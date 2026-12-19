@@ -4,9 +4,15 @@ import 'package:flutter/services.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/record_table.dart';
 import '../../data/app_spec.dart';
-import '../../spec.dart';
 
+/// The record as a page for an appointment: the days as rows, the measures as
+/// columns, and the average on the last line.
+///
+/// This screen used to be one block of stored text with every value joined by
+/// " | " on the same line as its date, which read as debug output and gave the
+/// page no structure at all: there was nowhere honest to end a frame on it.
 class ReportPage extends StatelessWidget {
   const ReportPage({super.key, required this.state});
   final AppState state;
@@ -14,8 +20,8 @@ class ReportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
+    final theme = Theme.of(context);
     final entries = state.entries;
-    final lines = _buildLines(entries, lang);
     return Scaffold(
       appBar: AppBar(title: Text(spec.reportTitle(lang))),
       body: ListView(
@@ -24,14 +30,49 @@ class ReportPage extends StatelessWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(18),
-              child: SelectableText(lines.join('\n'),
-                  style: const TextStyle(height: 1.6)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(spec.name(lang), style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(
+                    lang == 'ar'
+                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
+                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    lang == 'ar'
+                        ? '${lat(entries.length)} ${t('entries', lang)} · آخر أربعة أسابيع في جدول واحد'
+                        : '${lat(entries.length)} ${t('entries', lang)} · the last weeks in one table',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),
+          if (entries.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  lang == 'ar'
+                      ? 'لا تسجيلات بعد. سجّلي يوماً من شاشة السجل وسيظهر هنا كصف في الجدول.'
+                      : 'Nothing recorded yet. Log a day from the log screen and it appears here as a row in the table.',
+                  style: const TextStyle(height: 1.5),
+                ),
+              ),
+            )
+          else
+            RecordTable(entries: entries, lang: lang),
+          const SizedBox(height: 12),
+          Text(spec.disclaimer(lang), style: theme.textTheme.bodySmall),
+          const SizedBox(height: 12),
           FilledButton.tonalIcon(
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: lines.join('\n')));
+              await Clipboard.setData(ClipboardData(text: reportLines(lang).join('\n')));
               if (!context.mounted) return;
               ScaffoldMessenger.of(context)
                   .showSnackBar(SnackBar(content: Text(t('saved', lang))));
@@ -39,51 +80,29 @@ class ReportPage extends StatelessWidget {
             icon: const Icon(Icons.copy_all_outlined),
             label: Text(t('share_report', lang)),
           ),
-          const SizedBox(height: 12),
-          Text(
-            spec.disclaimer(lang),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
         ],
       ),
     );
   }
 
-  List<String> _buildLines(List<LogEntry> entries, String lang) {
-    final lines = <String>[];
-    lines.add('${spec.name(lang)} - ${spec.reportTitle(lang)}');
-    lines.add('${t('entries', lang)}: ${lat(entries.length)}');
+  /// The same page as text, for pasting into a message to a midwife.
+  List<String> reportLines(String lang) {
+    final entries = state.entries;
+    final lines = <String>[
+      spec.name(lang),
+      spec.reportTitle(lang),
+      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('entries', lang)}: ${lat(entries.length)}',
+    ];
     if (entries.isNotEmpty) {
-      lines.add('${t('history', lang)}: ${latDate(entries.first.date)} - ${latDate(entries.last.date)}');
+      lines
+        ..add('')
+        ..addAll(recordTableLines(entries, lang));
     }
-    for (final field in spec.logFields) {
-      final numbers = entries
-          .map((entry) => entry.values[field.key])
-          .whereType<num>()
-          .map((value) => value.toDouble())
-          .toList();
-      if (numbers.isEmpty) continue;
-      final avg = numbers.reduce((a, b) => a + b) / numbers.length;
-      final rounded = (avg * 10).round() / 10;
-      lines.add('${field.label(lang)}: ${t('average', lang)} ${lat(rounded)}');
-    }
-    lines.add('');
-    for (final entry in entries.take(30)) {
-      final parts = <String>[latDate(entry.date)];
-      for (final field in spec.logFields) {
-        final value = entry.values[field.key];
-        if (value == null || value.toString().isEmpty) continue;
-        var text = value.toString();
-        if (field.kind == FieldKind.choice) {
-          for (final choice in field.choices) {
-            if (choice.value == text) text = choice.label(lang);
-          }
-        }
-        parts.add('${field.label(lang)} ${lat(text)}');
-      }
-      if (entry.note.isNotEmpty) parts.add(entry.note);
-      lines.add(parts.join(' | '));
-    }
+    lines
+      ..add('')
+      ..add(spec.disclaimer(lang))
+      ..add('RoidNet · roidnet.com');
     return lines;
   }
 }

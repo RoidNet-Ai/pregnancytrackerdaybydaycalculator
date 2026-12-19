@@ -1,0 +1,118 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
+
+/// The report is a table and the log writes its dates out.
+///
+/// The report used to be one block of text with every value joined to its date
+/// by " | ", and the log printed the stored ISO date on every row. Both passed
+/// every test in the suite, because nothing read the shape of what was drawn.
+void main() {
+  Future<AppState> seeded(String locale) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true,
+      'locale': locale,
+      'flags': '{}',
+      'steps': <String>[],
+      'start': DateTime(2026, 8, 1).toIso8601String(),
+      'entries':
+          '[{"date":"2026-12-19T09:00:00.000","values":{"weight":71.4,"bp":118,"symptoms":5,"movements":"usual","sleep":6,"mood":7},"note":"Saw the midwife, all fine"},'
+              '{"date":"2026-12-12T09:00:00.000","values":{"weight":70.8,"bp":112,"symptoms":7,"movements":"less","sleep":5,"mood":5},"note":""}]',
+    });
+    final state = AppState();
+    await state.load();
+    return state;
+  }
+
+  Future<List<String>> screenTexts(WidgetTester tester, Widget page, String lang) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      locale: Locale(lang),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: page,
+    ));
+    await tester.pump(const Duration(milliseconds: 200));
+    return tester
+        .widgetList<Text>(find.byType(Text))
+        .map((text) => text.data ?? '')
+        .toList();
+  }
+
+  testWidgets('the English report is a table with written-out dates',
+      (tester) async {
+    final state = await seeded('en');
+    final texts = await screenTexts(tester, ReportPage(state: state), 'en');
+    final page = texts.join('\n');
+    expect(page, contains('19 Dec'));
+    expect(page, isNot(contains('2026-12-19')),
+        reason: 'the report still prints a stored ISO date');
+    expect(page, isNot(contains('|')),
+        reason: 'the report still joins a row with pipes');
+    // A column per measure, each heading once, not a label repeated per row.
+    // Sleep and Mood have the same short heading and long label, so a heading
+    // that equals the long label is only wrong when it is not the heading.
+    for (final field in spec.logFields) {
+      if (field.kind == FieldKind.text) continue;
+      final heading = recordHeading(field, 'en');
+      expect(texts.where((text) => text == heading).length, 1,
+          reason: 'the $heading column heading is not drawn exactly once');
+      if (heading != field.label('en')) {
+        expect(texts.where((text) => text == field.label('en')), isEmpty,
+            reason:
+                'the report still repeats "${field.label('en')}" on every row');
+      }
+    }
+    expect(page, contains('average'));
+    expect(page, contains('71.4'));
+    expect(page, contains('Saw the midwife, all fine'));
+  });
+
+  testWidgets('the Arabic report is a table with written-out dates',
+      (tester) async {
+    final state = await seeded('ar');
+    final texts = await screenTexts(tester, ReportPage(state: state), 'ar');
+    final page = texts.join('\n');
+    expect(page, contains('19 ديسمبر'));
+    expect(page, isNot(contains('2026-12-19')));
+    expect(page, isNot(contains('|')));
+    expect(page, contains('المتوسط'));
+  });
+
+  testWidgets('the log writes its dates out and hides delete behind a menu',
+      (tester) async {
+    final state = await seeded('en');
+    await screenTexts(tester, LogPage(state: state), 'en');
+    // The add-entry form fills the first screen of a 390x844 phone, so the
+    // history is below it: scroll rather than pretend to a taller phone.
+    for (var i = 0; i < 6 && find.text('19 December 2026').evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('19 December 2026'), findsOneWidget);
+    expect(find.textContaining('2026-12-19'), findsNothing,
+        reason: 'the log still prints a stored ISO date');
+    expect(find.byType(PopupMenuButton<String>), findsWidgets);
+    expect(find.widgetWithText(TextButton, 'Delete'), findsNothing,
+        reason: 'Delete is still a button on every row');
+
+    // The menu deletes, and the snackbar puts it back.
+    await tester.tap(find.byType(PopupMenuButton<String>).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(state.entries.length, 1);
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(state.entries.length, 2);
+  });
+}

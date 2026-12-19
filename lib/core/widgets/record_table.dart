@@ -1,0 +1,261 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/app_spec.dart';
+import '../state/app_state.dart';
+import '../../spec.dart';
+import '../l10n/digits.dart';
+import '../l10n/strings.dart';
+
+/// The record as a table: one row per day, one column per measure, the note
+/// under its own row, and the four-week average on the last line.
+///
+/// The report used to be the stored text run together - a date, then every
+/// label and value joined with " | " on one line - which is not a page anyone
+/// can hand to a midwife. It is the same data with the dates written out and
+/// the numbers in columns that line up, so a change over four weeks can be
+/// read down a column instead of parsed out of a sentence.
+class RecordTable extends StatelessWidget {
+  const RecordTable({super.key, required this.entries, required this.lang});
+
+  final List<LogEntry> entries;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final columns = recordColumns();
+    final headerStyle =
+        theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700);
+    // The values sit at the same size as the headings: at 14 sp the seven
+    // columns did not fit a 390 dp phone and the last one fell off the edge.
+    final cellStyle = theme.textTheme.bodySmall ?? const TextStyle();
+
+    // Column widths are measured from the strings they hold, not guessed in
+    // pixels: Alexandria is a wide face, and a hardcoded width that fits
+    // "Sleep" in one font breaks it into "Slee" and "p" in another. A column
+    // is as wide as its widest cell, and the table scrolls sideways on a
+    // narrow phone rather than breaking a word.
+    final dateCells = <String>[
+      lang == 'ar' ? 'التاريخ' : 'Date',
+      for (final entry in entries) shortDate(entry.date, lang),
+      t('average', lang),
+    ];
+    final dateWidth = _widthOf(context, dateCells, headerStyle, cellStyle);
+    final cells = <LogField, List<String>>{
+      for (final field in columns)
+        field: <String>[
+          recordHeading(field, lang),
+          for (final entry in entries)
+            recordValue(field, entry.values[field.key], lang),
+          _average(field),
+        ],
+    };
+    final widths = <LogField, double>{
+      for (final field in columns)
+        field: _widthOf(context, cells[field]!, headerStyle, cellStyle),
+    };
+    final total = dateWidth +
+        columns.fold<double>(0, (sum, field) => sum + widths[field]!);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _cell(context, dateCells.first,
+                      width: dateWidth, style: headerStyle),
+                  for (final field in columns)
+                    _cell(context, cells[field]!.first,
+                        width: widths[field]!, style: headerStyle),
+                ],
+              ),
+              Divider(height: 12, color: scheme.outlineVariant),
+              for (var i = 0; i < entries.length; i++) ...[
+                Row(
+                  children: [
+                    _cell(context, dateCells[i + 1],
+                        width: dateWidth, style: cellStyle),
+                    for (final field in columns)
+                      _cell(context, cells[field]![i + 1],
+                          width: widths[field]!, style: cellStyle),
+                  ],
+                ),
+                if (entries[i].note.trim().isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2, bottom: 4),
+                    child: SizedBox(
+                      width: total,
+                      child: Text(
+                        entries[i].note.trim(),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ),
+                Divider(
+                  height: 10,
+                  color: scheme.outlineVariant.withValues(alpha: 0.5),
+                ),
+              ],
+              Row(
+                children: [
+                  _cell(context, dateCells.last,
+                      width: dateWidth, style: headerStyle),
+                  for (final field in columns)
+                    _cell(context, cells[field]!.last,
+                        width: widths[field]!, style: headerStyle),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The widest string in a column, measured with the style it is drawn in,
+  /// plus the padding the cell adds.
+  double _widthOf(
+    BuildContext context,
+    List<String> texts,
+    TextStyle? headerStyle,
+    TextStyle cellStyle,
+  ) {
+    var widest = 0.0;
+    for (var i = 0; i < texts.length; i++) {
+      final style = (i == 0 || i == texts.length - 1) ? headerStyle : cellStyle;
+      final painter = TextPainter(
+        text: TextSpan(text: texts[i], style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+    }
+    return widest.ceilToDouble() + 5;
+  }
+
+  /// The mean of the numbers logged for a column, or nothing where the column
+  /// is a choice: an average of "usual" would be a number that means nothing.
+  String _average(LogField field) {
+    if (field.kind == FieldKind.choice || field.kind == FieldKind.text) {
+      return '';
+    }
+    final numbers = entries
+        .map((entry) => entry.values[field.key])
+        .whereType<num>()
+        .map((value) => value.toDouble())
+        .toList();
+    if (numbers.isEmpty) return '';
+    final mean = numbers.reduce((a, b) => a + b) / numbers.length;
+    return lat((mean * 10).round() / 10);
+  }
+
+  Widget _cell(
+    BuildContext context,
+    String text, {
+    required double width,
+    required TextStyle? style,
+  }) {
+    return Container(
+      width: width,
+      padding: const EdgeInsetsDirectional.only(end: 5),
+      child: Text(text, style: style, softWrap: false),
+    );
+  }
+}
+
+/// A free-text answer is not a column: it has no width of its own and it is
+/// what the note line under the row is for.
+List<LogField> recordColumns() =>
+    spec.logFields.where((field) => field.kind != FieldKind.text).toList();
+
+/// Column headings short enough to fit a phone-width table. The log form keeps
+/// the long label, because there it has a whole row to itself.
+const _shortLabels = <String, List<String>>{
+  'weight': ['Weight', 'الوزن'],
+  'bp': ['BP', 'الضغط'],
+  'symptoms': ['Feel', 'الشعور'],
+  'movements': ['Move', 'الحركة'],
+  'sleep': ['Sleep', 'النوم'],
+  'mood': ['Mood', 'المزاج'],
+};
+
+String recordHeading(LogField field, String lang) {
+  final pair = _shortLabels[field.key];
+  return pair == null ? field.label(lang) : (lang == 'ar' ? pair[1] : pair[0]);
+}
+
+/// A stored value as it should read: numbers in Latin digits, a choice in the
+/// language the person is reading, anything else as written.
+/// A choice in a column, short enough to sit in one: "Less" under a "Move"
+/// heading, where the log form has room for "Less than usual".
+const _shortChoices = <String, List<String>>{
+  'usual': ['Usual', 'كالمعتاد'],
+  'less': ['Less', 'أقل'],
+  'more': ['More', 'أكثر'],
+};
+
+String recordValue(LogField field, Object? value, String lang) {
+  if (value == null) return '';
+  final text = '$value';
+  if (text.trim().isEmpty) return '';
+  if (value is num) return lat(value);
+  final short = _shortChoices[text];
+  if (short != null) return lang == 'ar' ? short[1] : short[0];
+  for (final choice in field.choices) {
+    if (choice.value == text) return choice.label(lang);
+  }
+  return text;
+}
+
+/// The same table as text, for pasting into a message to a midwife. Columns are
+/// padded so it stays a table wherever it is pasted.
+List<String> recordTableLines(List<LogEntry> entries, String lang) {
+  final columns = recordColumns();
+  final headers = <String>[
+    lang == 'ar' ? 'التاريخ' : 'Date',
+    for (final field in columns) recordHeading(field, lang),
+  ];
+  final rows = <List<String>>[
+    for (final entry in entries)
+      <String>[
+        shortDate(entry.date, lang),
+        for (final field in columns)
+          recordValue(field, entry.values[field.key], lang),
+      ],
+  ];
+  final widths = <int>[
+    for (var i = 0; i < headers.length; i++)
+      [headers[i].length, ...rows.map((row) => row[i].length)]
+          .reduce((a, b) => a > b ? a : b),
+  ];
+  String pad(List<String> cells) {
+    final buffer = StringBuffer();
+    for (var i = 0; i < cells.length; i++) {
+      buffer.write(cells[i]);
+      if (i < cells.length - 1) {
+        buffer.write(' ' * (widths[i] - cells[i].length + 2));
+      }
+    }
+    return buffer.toString();
+  }
+
+  final lines = <String>[
+    pad(headers),
+    pad([for (final width in widths) '-' * width]),
+  ];
+  for (var i = 0; i < rows.length; i++) {
+    lines.add(pad(rows[i]));
+    final note = entries[i].note.trim();
+    if (note.isNotEmpty) {
+      lines.add('  ${t('notes', lang)}: $note');
+    }
+  }
+  return lines;
+}

@@ -6,8 +6,8 @@ import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/record_table.dart';
 import '../../data/app_spec.dart';
-import '../../spec.dart';
 
 /// The appointment sheet: the record gathered into one page a person can hand
 /// over or read out in a consultation.
@@ -44,7 +44,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       spec.name(lang),
       spec.sheetIntro(lang),
       '',
-      '${t('sheet_prepared', lang)}: ${latDate(DateTime.now())}',
+      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (spec.stepCount > 0) {
@@ -55,19 +55,8 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
     if (entries.isNotEmpty) {
       lines
         ..add('')
-        ..add(t('sheet_record', lang));
-      for (final entry in entries) {
-        final parts = <String>[latDate(entry.date)];
-        for (final field in spec.logFields) {
-          final value = entry.values[field.key];
-          if (value == null || '$value'.trim().isEmpty) continue;
-          parts.add('${field.label(lang)}: ${_value(field, value, lang)}');
-        }
-        if (entry.note.trim().isNotEmpty) {
-          parts.add('${t('notes', lang)}: ${entry.note.trim()}');
-        }
-        lines.add('- ${parts.join(' · ')}');
-      }
+        ..add(t('sheet_record', lang))
+        ..addAll(recordTableLines(entries, lang));
     }
     if (spec.redFlags.isNotEmpty) {
       lines
@@ -82,17 +71,6 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       ..add(spec.disclaimer(lang))
       ..add('RoidNet · roidnet.com');
     return lines;
-  }
-
-  /// A stored value as it should read: numbers in Latin digits, a choice in the
-  /// language the person is reading, anything else as written.
-  String _value(LogField field, Object value, String lang) {
-    if (value is num) return lat(value);
-    final text = '$value';
-    for (final choice in field.choices) {
-      if (choice.value == text) return choice.label(lang);
-    }
-    return text;
   }
 
   @override
@@ -144,10 +122,39 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(18),
-                  child: SelectableText(lines.join('\n'),
-                      style: const TextStyle(height: 1.6)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(spec.name(lang), style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${t('sheet_prepared', lang)} ${readableDate(DateTime.now(), lang)}',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${lat(widget.state.entries.length)} ${t('entries', lang)}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+              const SizedBox(height: 12),
+              if (widget.state.entries.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      lang == 'ar'
+                          ? 'لا تسجيلات بعد. سجّلي يوماً من شاشة السجل وسيظهر هنا كصف في الجدول.'
+                          : 'Nothing recorded yet. Log a day from the log screen and it appears here as a row in the table.',
+                      style: const TextStyle(height: 1.5),
+                    ),
+                  ),
+                )
+              else
+                RecordTable(entries: widget.state.entries, lang: lang),
               const SizedBox(height: 12),
               FilledButton.tonalIcon(
                 onPressed: () async {

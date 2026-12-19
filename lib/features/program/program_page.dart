@@ -44,7 +44,10 @@ class ProgramPage extends StatelessWidget {
             ),
           ),
           for (var w = 0; w < spec.weeks.length; w++) ...[
-            SectionLabel('${t('week_n', lang)} ${lat(w + 1)}'),
+            // The section label used to hold the space between weeks. Without
+            // it the cards ran together into one continuous band, which made
+            // an eight-week programme read as one list.
+            const SizedBox(height: 14),
             Card(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
@@ -53,8 +56,11 @@ class ProgramPage extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                      // The title already names the week ("Week 6: the heart
+                      // is beating"), so a section label above it printed the
+                      // week twice.
                       child: Text(spec.weeks[w].title(lang),
-                          style: Theme.of(context).textTheme.titleSmall),
+                          style: Theme.of(context).textTheme.titleMedium),
                     ),
                     for (var s = 0; s < spec.weeks[w].steps.length; s++)
                       CheckboxListTile(
