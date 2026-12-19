@@ -1,0 +1,186 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../spec.dart';
+
+/// What to call a source on screen. In Arabic an English source title would be
+/// a sentence in another language in the middle of the page, so the Arabic
+/// screens name the body in Arabic, by domain when the source itself carries no
+/// Arabic name. The link stays checkable either way.
+String sourceLabel(Source source, String lang) {
+  if (lang != 'ar') return source.label;
+  if (source.labelAr.isNotEmpty) return source.labelAr;
+  final host = (Uri.tryParse(source.url)?.host ?? '').toLowerCase();
+  const bodies = <String, String>{
+    'nhs.uk': 'هيئة الصحة البريطانية',
+    'nhs.wales': 'هيئة الصحة البريطانية في ويلز',
+    'nice.org.uk': 'المعهد الوطني للصحة والرعاية',
+    'gov.uk': 'موقع الحكومة البريطانية',
+    'monashfodmap.com': 'جامعة موناش: برنامج فودماب',
+    'fda.gov': 'إدارة الغذاء والدواء الأمريكية',
+    'who.int': 'منظمة الصحة العالمية',
+    'mhra.gov.uk': 'وكالة تنظيم الأدوية البريطانية',
+    'yellowcard.mhra.gov.uk': 'وكالة تنظيم الأدوية البريطانية',
+    'cdc.gov': 'مراكز السيطرة على الأمراض الأمريكية',
+    'diabetes.org.uk': 'منظمة السكري البريطانية',
+    'versusarthritis.org': 'منظمة التهاب المفاصل البريطانية',
+    'bda.uk.com': 'رابطة أخصائيي التغذية البريطانية',
+    'kentcht.nhs.uk': 'خدمة الصحة البريطانية في كينت',
+    'gloshospitals.nhs.uk': 'مستشفيات غلوسترشير: هيئة الصحة البريطانية',
+  };
+  for (final entry in bodies.entries) {
+    if (host == entry.key || host.endsWith('.${entry.key}')) return entry.value;
+  }
+  return host.isEmpty ? 'مصدر رسمي' : 'مصدر رسمي · $host';
+}
+
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+      ),
+    );
+  }
+}
+
+class Pill extends StatelessWidget {
+  const Pill(this.text, {super.key, this.tone});
+  final String text;
+  final Color? tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: (tone ?? scheme.primary).withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: tone ?? scheme.primary,
+        ),
+      ),
+    );
+  }
+}
+
+class ProgressLine extends StatelessWidget {
+  const ProgressLine({super.key, required this.value, this.label});
+  final double value;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null) ...[
+          Text(label!, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 6),
+        ],
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: LinearProgressIndicator(
+            value: value.clamp(0, 1),
+            minHeight: 8,
+            backgroundColor: scheme.surfaceContainerHighest,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class ItemCard extends StatefulWidget {
+  const ItemCard({super.key, required this.item, required this.lang, this.index});
+  final Item item;
+  final String lang;
+  final int? index;
+
+  @override
+  State<ItemCard> createState() => _ItemCardState();
+}
+
+class _ItemCardState extends State<ItemCard> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => setState(() => _open = !_open),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      item.title(widget.lang),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  Icon(
+                    _open ? Icons.expand_less : Icons.expand_more,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+              if (_open) ...[
+                const SizedBox(height: 10),
+                Text(item.body(widget.lang), style: const TextStyle(height: 1.5)),
+                if (item.source != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    sourceLabel(item.source!, widget.lang),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class EmptyNote extends StatelessWidget {
+  const EmptyNote(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 24),
+      child: Center(
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+        ),
+      ),
+    );
+  }
+}
