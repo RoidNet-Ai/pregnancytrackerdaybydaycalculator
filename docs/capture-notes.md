@@ -77,3 +77,26 @@ letters or more rendered on an Arabic screen except an allowlist of acronyms
 that have no Arabic name. Run it from the first commit of a new app, not after
 the frames are rendered: on a brand-new app it found a 415 px overflow on the
 first run.
+
+## What the wrong-form guard cannot do
+
+`test/content_test.dart` pins the Arabic forms that were wrong once - a missed period
+translated as a missed appointment, a verb missing its hamza, the word for a documentary
+film used for a log entry. That guard catches a mistake that has already been made and
+written down.
+
+It cannot catch a sentence that is grammatical and means the wrong thing, which is exactly
+what the missed period was. Nothing in a test suite can: the letters are right, the layout
+is right, and only a reader who knows the language sees it. That is why the rendered frame
+is not optional, and why the guard is a memory aid rather than a check.
+
+## A passing test can certify clipped text
+
+The blood pressure note under the report table ran off the end of the card on the first
+render: it sat inside the table's horizontal scroller, had no width to wrap into, and was
+drawn one line wide and cut. The test passed, because the text was present in the widget
+tree and the assertion only asked whether it was there.
+
+Same lesson as the guard, from the other side. The wrong-form guard cannot catch a
+grammatical sentence that means the wrong thing; a widget test cannot catch text that is
+present and clipped. Both are memory aids. The render is the check.
