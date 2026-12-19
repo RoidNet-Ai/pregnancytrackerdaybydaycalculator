@@ -45,7 +45,7 @@ final AppSpec spec = AppSpec(
       titleEn: 'Week 4: the first missed period',
       titleAr: 'الأسبوع الرابع: أول دورة فائتة',
       steps: [
-        PlanStep('Take a pregnancy test, and start folic acid 400 micrograms daily if you have not', 'أجري اختبار الحمل، وابدئي حمض الفوليك 400 ميكروغرام يومياً إن لم تكوني بدأت'),
+        PlanStep('Take a pregnancy test, and start folic acid 400 micrograms daily if you have not already', 'أجري اختبار الحمل، وابدئي حمض الفوليك 400 ميكروغرام يومياً إن لم تكوني قد بدأتِ'),
         PlanStep('Book with your GP or midwife: the first appointment is usually at 8 to 10 weeks', 'احجزي مع الطبيبة أو القابلة: الموعد الأول عادة بين الأسبوع الثامن والعاشر'),
         PlanStep('Stop alcohol and smoking now, not at twelve weeks', 'توقفي عن الكحول والتدخين الآن، لا في الأسبوع الثاني عشر'),
       ],

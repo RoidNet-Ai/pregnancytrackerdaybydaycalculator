@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/l10n/strings.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 
 void main() {
@@ -96,5 +97,35 @@ void main() {
         expect(digits.hasMatch(item.bodyAr), isFalse, reason: item.titleEn);
       }
     }
+  });
+
+  test('the Arabic carries its meaning, not just its letters', () {
+    // Three defects read off rendered frames, none of which any test could see:
+    // a missed period translated as a missed appointment, a verb without its
+    // hamza beside one with it, and the word for a documentary film used for a
+    // log entry. They are pinned here so they cannot come back.
+    final all = <String>[
+      for (final week in spec.weeks) ...[
+        week.titleAr,
+        for (final step in week.steps) step.titleAr,
+      ],
+      for (final section in spec.sections) ...[
+        section.titleAr,
+        for (final item in section.items) ...[item.titleAr, item.bodyAr],
+      ],
+      for (final entry in uiStrings.entries) entry.value['ar'] ?? '',
+    ].join('\n');
+    const wrong = <String, String>{
+      'أول موعد فائت': 'a missed period rendered as a missed appointment',
+      'اجري اختبار': 'a verb missing its hamza, next to one that has it',
+      'تسجيلية': 'the word for a documentary film used for a log entry',
+    };
+    for (final entry in wrong.entries) {
+      expect(all.contains(entry.key), isFalse,
+          reason: '${entry.value}: ${entry.key}');
+    }
+    expect(all, contains('أجري اختبار الحمل'));
+    expect(all, contains('أول دورة فائتة'));
+    expect(all, contains('أضيفي تسجيلاً'));
   });
 }
