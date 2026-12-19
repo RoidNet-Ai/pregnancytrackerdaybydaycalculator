@@ -4,6 +4,10 @@ import 'package:pregnancytrackerdaybydaycalculator/core/l10n/strings.dart';
 /// The shared chrome table is written from one template file into every app, so
 /// a key that names one app's subject would appear in all of them. This list is
 /// the contract: if a key is added that is not generic, this fails.
+///
+/// The rule for adding one, so the allowlist does not become a dumping ground:
+/// a key may live here only if every app built from the kit shows it. Anything
+/// an app says about itself belongs in its own spec, not in this table.
 const _genericKeys = {
   'app_language', 'english', 'arabic', 'home', 'today', 'programme', 'log',
   'guide', 'settings', 'about', 'sources', 'disclaimer', 'start_here',

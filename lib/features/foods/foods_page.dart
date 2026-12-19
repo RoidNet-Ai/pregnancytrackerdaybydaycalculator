@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/widgets/widgets.dart';
@@ -46,6 +47,19 @@ class _FoodsPageState extends State<FoodsPage> {
       case FoodStatus.fine:
         return lang == 'ar' ? 'ليس في القائمة' : 'Not on the list';
     }
+  }
+
+  /// The body's short name. The full citation is a tap away on the row; a
+  /// citation taller than the claim makes the list hard to read.
+  String _shortBody(Source source, String lang) {
+    final host = (Uri.tryParse(source.url)?.host ?? '').toLowerCase();
+    if (host.endsWith('nhs.uk')) {
+      return lang == 'ar' ? 'هيئة الصحة البريطانية' : 'NHS';
+    }
+    if (host.endsWith('tommys.org')) {
+      return lang == 'ar' ? 'توميز' : "Tommy's";
+    }
+    return sourceLabel(source, lang);
   }
 
   Color _tone(FoodStatus status, ColorScheme scheme) {
@@ -122,28 +136,24 @@ class _FoodsPageState extends State<FoodsPage> {
               ),
             ),
           ),
-          SizedBox(
-            height: 46,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 2, 12, 0),
+            // Wrapped, not scrolled: a horizontal scroller hides filters, and a
+            // reader who cannot see the fifth status does not know it exists.
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: FilterChip(
-                    label: Text(lang == 'ar' ? 'الكل' : 'All'),
-                    selected: _status == null,
-                    onSelected: (_) => setState(() => _status = null),
-                  ),
+                FilterChip(
+                  label: Text(lang == 'ar' ? 'الكل' : 'All'),
+                  selected: _status == null,
+                  onSelected: (_) => setState(() => _status = null),
                 ),
                 for (final status in _statusOrder)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: FilterChip(
-                      label: Text(_statusLabel(status, lang)),
-                      selected: _status == status,
-                      onSelected: (_) => setState(() => _status = status),
-                    ),
+                  FilterChip(
+                    label: Text(_statusLabel(status, lang)),
+                    selected: _status == status,
+                    onSelected: (_) => setState(() => _status = status),
                   ),
               ],
             ),
@@ -219,16 +229,36 @@ class _FoodsPageState extends State<FoodsPage> {
                                 style: const TextStyle(height: 1.45)),
                             const SizedBox(height: 6),
                             for (final source in food.sources)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 2),
-                                child: Text(
-                                  reviewed == null
-                                      ? sourceLabel(source, lang)
-                                      : lang == 'ar'
-                                          ? '${sourceLabel(source, lang)} · قرئ في ${readableDate(reviewed, lang)}'
-                                          : '${sourceLabel(source, lang)} · read ${readableDate(reviewed, lang)}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: scheme.onSurfaceVariant,
+                              InkWell(
+                                onTap: () async {
+                                  final uri = Uri.tryParse(source.url);
+                                  if (uri == null) return;
+                                  await launchUrl(uri,
+                                      mode: LaunchMode.externalApplication);
+                                },
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 2),
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          reviewed == null
+                                              ? _shortBody(source, lang)
+                                              : lang == 'ar'
+                                                  ? '${_shortBody(source, lang)} · قرئ في ${readableDate(reviewed, lang)}'
+                                                  : '${_shortBody(source, lang)} · read ${readableDate(reviewed, lang)}',
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                            color: scheme.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Icon(Icons.open_in_new,
+                                          size: 12,
+                                          color: scheme.onSurfaceVariant),
+                                    ],
                                   ),
                                 ),
                               ),
