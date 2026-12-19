@@ -546,7 +546,7 @@ Week(
           titleEn: 'Tell your employer early enough for a risk assessment',
           titleAr: 'أبلغي جهة عملك مبكراً بما يكفي لتقييم المخاطر',
           bodyEn: 'Employers have to assess workplace risks for a pregnant employee once they know. Telling them at the point where the job becomes hard, rather than at the point you leave, is what makes the adjustment possible.',
-          bodyAr: 'على جهة العمل تقييم مخاطر مكان العمل للموظفة الحامل بعد علمها. والإبلاغ عند صيرورة العمل صعباً، لا عند موعد الإجازة، هو ما يجعل التعديل ممكناً.',
+          bodyAr: 'على جهة العمل تقييم مخاطر مكان العمل للموظفة الحامل بعد أن تعلم بحملها. والإبلاغ عند صيرورة العمل صعباً، لا عند موعد الإجازة، هو ما يجعل التعديل ممكناً.',
           source: Source('NHS: keeping well in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/'),
         ),
         Item(
