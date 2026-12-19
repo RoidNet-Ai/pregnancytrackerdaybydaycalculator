@@ -121,4 +121,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.entries.length, 2);
   });
+
+  testWidgets('the Arabic log names its heading once and the add icon leads',
+      (tester) async {
+    final state = await seeded('ar');
+    await screenTexts(tester, LogPage(state: state), 'ar');
+    final texts = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((text) => text.data ?? '')
+        .toList();
+    // The page title and the section heading must not be the same word: one
+    // screen, one word, two headings is the doubled label in another language.
+    expect(texts.where((text) => text == 'السجل').length, 1);
+    expect(texts, contains('التسجيلات'));
+
+    // In Arabic the leading edge is the right, so the plus belongs to the
+    // right of its label.
+    final iconX = tester.getCenter(find.byIcon(Icons.add)).dx;
+    final label = find.descendant(
+      of: find.byType(FilledButton),
+      matching: find.byType(Text),
+    );
+    expect(tester.getCenter(label.first).dx, lessThan(iconX));
+  });
 }

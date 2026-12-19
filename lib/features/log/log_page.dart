@@ -123,26 +123,88 @@ class _LogPageState extends State<LogPage> {
             ),
           ),
           const SizedBox(height: 4),
-          SectionLabel(t('history', lang)),
+          // The page title is already "السجل" in Arabic; a section heading
+          // with the same word puts it twice on one screen. English can say
+          // "Log" and "History" and Arabic cannot, so the heading takes its
+          // own word rather than repeating the title.
+          SectionLabel(lang == 'ar' ? 'التسجيلات' : t('history', lang)),
           if (entries.isEmpty) EmptyNote(t('no_entries', lang)),
           for (var i = 0; i < entries.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Card(
-                child: ListTile(
-                  title: Text(readableDate(entries[i].date, lang)),
-                  subtitle: Text(_describe(entries[i], lang)),
-                  // A diary kept for nine months: Delete was a word on every
-                  // row, in the same place, one mis-tap from losing a day.
-                  trailing: PopupMenuButton<String>(
-                    tooltip: lang == 'ar' ? 'خيارات' : 'Entry options',
-                    icon: const Icon(Icons.more_vert),
-                    onSelected: (_) => _delete(entries[i], i),
-                    itemBuilder: (context) => [
-                      PopupMenuItem<String>(
-                        value: 'delete',
-                        child: Text(t('delete', lang)),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 8, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              readableDate(entries[i].date, lang),
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          // A diary kept for nine months: Delete was a word on
+                          // every row, in the same place, one mis-tap from
+                          // losing a day.
+                          PopupMenuButton<String>(
+                            tooltip: lang == 'ar' ? 'خيارات' : 'Entry options',
+                            icon: const Icon(Icons.more_vert),
+                            onSelected: (_) => _delete(entries[i], i),
+                            itemBuilder: (context) => [
+                              PopupMenuItem<String>(
+                                value: 'delete',
+                                child: Text(t('delete', lang)),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
+                      const SizedBox(height: 2),
+                      // The entry used to be one run-on line of seven fields
+                      // separated by dots, wrapping over four lines: legible
+                      // and not scannable. As a grid of label over value the
+                      // eye can go straight to the weight.
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final width = (constraints.maxWidth - 12) / 2;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 8,
+                            children: [
+                              for (final cell in _cells(entries[i], lang))
+                                SizedBox(
+                                  width: width,
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        cell.key,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                      ),
+                                      Text(cell.value,
+                                          style: const TextStyle(height: 1.3)),
+                                    ],
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                      if (entries[i].note.trim().isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(entries[i].note.trim(),
+                            style: Theme.of(context).textTheme.bodySmall),
+                      ],
                     ],
                   ),
                 ),
@@ -168,21 +230,22 @@ class _LogPageState extends State<LogPage> {
     );
   }
 
-  String _describe(LogEntry entry, String lang) {
-    final parts = <String>[];
+  /// The entry as label and value pairs, one pair per field that was filled.
+  /// The note is not a pair: it is a sentence and it sits under the grid.
+  List<MapEntry<String, String>> _cells(LogEntry entry, String lang) {
+    final cells = <MapEntry<String, String>>[];
     for (final field in spec.logFields) {
       final value = entry.values[field.key];
-      if (value == null || value.toString().isEmpty) continue;
+      if (value == null || value.toString().trim().isEmpty) continue;
       var text = value.toString();
       if (field.kind == FieldKind.choice) {
         for (final choice in field.choices) {
           if (choice.value == text) text = choice.label(lang);
         }
       }
-      parts.add('${field.label(lang)}: ${lat(text)}');
+      cells.add(MapEntry(field.label(lang), lat(text)));
     }
-    if (entry.note.isNotEmpty) parts.add(entry.note);
-    return parts.join('  ·  ');
+    return cells;
   }
 }
 
