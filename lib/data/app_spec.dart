@@ -5,8 +5,8 @@ import '../spec.dart';
 const AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',
-  nameEn: 'Pregnancy Tracker Day by Day',
-  nameAr: 'متابعة الحمل يوماً بيوم',
+  nameEn: 'Pregnancy Day by Day',
+  nameAr: 'الحمل يوماً بيوم',
   taglineEn: 'Your pregnancy week by week, and the twelve weeks after',
   taglineAr: 'حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تليه',
   seedColor: Color(0xFF8A4F6D),
@@ -107,8 +107,8 @@ const AppSpec spec = AppSpec(
       ],
     ),
     Week(
-      titleEn: 'Week 24: the point of viability questions',
-      titleAr: 'الأسبوع الرابع والعشرون: أسئلة البقاء',
+      titleEn: 'Week 24: the earliest a baby might survive',
+      titleAr: 'الأسبوع الرابع والعشرون: أبكر وقت قد يعيش فيه الطفل',
       steps: [
         PlanStep('Babies born this early can sometimes survive with intensive care; ask what your hospital offers', 'الأطفال المولودون في هذا الوقت قد يبقون أحياناً مع رعاية مركزة؛ اسألي ماذا يوفر مستشفاك'),
         PlanStep('Your midwife will start measuring your bump and checking blood pressure and urine', 'ستبدأ القابلة بقياس البطن وفحص الضغط والبول'),
