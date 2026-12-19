@@ -99,22 +99,30 @@ class LogField {
   String label(String lang) => lang == 'ar' ? labelAr : labelEn;
 }
 
+/// What the guidance says about a food, in the shapes the NHS page uses.
+enum FoodStatus { avoid, cook, limit, check, fine }
+
 class FoodEntry {
   const FoodEntry({
     required this.nameEn,
     required this.nameAr,
-    required this.group,
+    required this.status,
     required this.noteEn,
     required this.noteAr,
+    required this.sources,
   });
 
   final String nameEn;
   final String nameAr;
+  final FoodStatus status;
 
-  /// One of the FODMAP group ids the reintroduction board uses, or 'free'.
-  final String group;
+  /// What the cited page says about this food, in one sentence.
   final String noteEn;
   final String noteAr;
+
+  /// The bodies this row's sentence comes from. Never empty: a food rule
+  /// without a source is a claim, and this is a safety list.
+  final List<Source> sources;
 
   String name(String lang) => lang == 'ar' ? nameAr : nameEn;
   String note(String lang) => lang == 'ar' ? noteAr : noteEn;
@@ -144,6 +152,7 @@ class AppSpec {
     this.signatureTitleAr = '',
     this.reportTitleAr = 'الملخص',
     this.foods = const [],
+    this.foodsReviewedOn,
     this.foodTitleEn = '',
     this.foodTitleAr = '',
     this.hasSound = false,
@@ -179,6 +188,10 @@ class AppSpec {
   final String reportTitleEn;
   final String reportTitleAr;
   final List<FoodEntry> foods;
+  /// The day the food list was last read against its sources. Shown on the
+  /// page: pregnancy food guidance changes, and a safety list with no date on
+  /// it looks current forever.
+  final DateTime? foodsReviewedOn;
   final String foodTitleEn;
   final String foodTitleAr;
   final bool hasSound;

@@ -7,6 +7,7 @@ import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/about/about_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/clinic/clinic_sheet_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/foods/foods_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
@@ -39,6 +40,7 @@ Future<void> _sweep(WidgetTester tester, String lang) async {
   final pages = <String, Widget Function()>{
     'home': () => HomePage(state: state),
     'guide': () => GuidePage(state: state),
+    'foods': () => FoodsPage(state: state),
     'section': () => SectionPage(section: spec.sections.first, state: state),
     'log': () => LogPage(state: state),
     'report': () => ReportPage(state: state),

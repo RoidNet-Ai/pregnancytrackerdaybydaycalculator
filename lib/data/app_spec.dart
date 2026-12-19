@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../spec.dart';
+import 'foods.dart';
 
-const AppSpec spec = AppSpec(
+/// Not const: the food list carries the day it was reviewed, and a date is
+/// not a compile-time constant.
+final AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',
   nameEn: 'Pregnancy Day by Day',
@@ -10,6 +13,10 @@ const AppSpec spec = AppSpec(
   taglineEn: 'Your pregnancy week by week, and the twelve weeks after',
   taglineAr: 'حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تليه',
   seedColor: Color(0xFF8A4F6D),
+  foodTitleEn: 'Foods to avoid',
+  foodTitleAr: 'أطعمة تُتجنب',
+  foods: foodLibrary,
+  foodsReviewedOn: foodsReviewedOn,
   introEn: 'Set your due date once and the app shows what this week means: what is happening, what to book, what to avoid, and the signs that mean call today. The twelve weeks after the birth follow in the same plan.',
   introAr: 'حددي موعد الولادة مرة واحدة، ويعرض التطبيق معنى هذا الأسبوع: ما يحدث، وما تحجزينه، وما تتجنبينه، والعلامات التي تعني اتصلي اليوم. وتأتي الاثنا عشر أسبوعاً بعد الولادة في الخطة نفسها.',
   hasSignature: true,

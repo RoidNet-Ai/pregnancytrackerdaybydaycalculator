@@ -35,6 +35,9 @@ const Map<String, Map<String, String>> uiStrings = {
   'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
   'delete': {'en': 'Delete', 'ar': 'حذف'},
   'history': {'en': 'History', 'ar': 'السجل'},
+  // The log's own section heading. It cannot be 'history' in Arabic, where the
+  // page title is already السجل: one word, two headings, one screen.
+  'log_history': {'en': 'History', 'ar': 'التسجيلات'},
   'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا توجد تسجيلات بعد.'},
   'stats': {'en': 'Summary', 'ar': 'الملخص'},
   'share_report': {'en': 'Share summary', 'ar': 'شارك الملخص'},

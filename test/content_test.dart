@@ -23,21 +23,35 @@ void main() {
     }
   });
 
-  test('the food library is real when present', () {
+  test('the food list carries a source and a date for every row', () {
     if (spec.foods.isEmpty) return;
-    expect(spec.foods.length, greaterThanOrEqualTo(60));
-    const groups = {'fructans', 'gos', 'lactose', 'fructose', 'sorbitol', 'mannitol', 'free'};
+    // This is a safety list, so the contract is provenance rather than a count:
+    // every row names a body it came from, and the page says when it was last
+    // read against them.
+    expect(spec.foodsReviewedOn, isNotNull,
+        reason: 'the food page has no reviewed-on date to show');
+    expect(spec.foodsReviewedOn!.isAfter(DateTime.now()), isFalse,
+        reason: 'the reviewed-on date is in the future');
+    const known = {
+      'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/',
+      'https://www.tommys.org/pregnancy-information/im-pregnant/nutrition-in-pregnancy/foods-avoid-pregnancy',
+    };
     for (final food in spec.foods) {
-      expect(groups.contains(food.group), isTrue,
-          reason: '${food.nameEn} has an unknown group ${food.group}');
+      expect(food.sources, isNotEmpty,
+          reason: '${food.nameEn} states a rule with no source');
+      for (final source in food.sources) {
+        expect(known.contains(source.url), isTrue,
+            reason: '${food.nameEn} cites a page that was not read: ${source.url}');
+      }
       expect(food.nameEn.trim(), isNotEmpty);
-      expect(food.nameAr.trim(), isNotEmpty);
-      expect(RegExp(r'[؀-ۿ]').hasMatch(food.nameAr), isTrue,
+      expect(RegExp(r'[\u0600-\u06FF]').hasMatch(food.nameAr), isTrue,
           reason: '${food.nameEn} Arabic name is not Arabic');
       expect(food.noteEn.trim().length, greaterThan(20),
-          reason: '${food.nameEn} has no usable portion note');
+          reason: '${food.nameEn} has no usable English sentence');
       expect(food.noteAr.trim().length, greaterThan(15),
-          reason: '${food.nameEn} has no usable Arabic note');
+          reason: '${food.nameEn} has no usable Arabic sentence');
+      expect(RegExp(r'[\u0600-\u06FF]').hasMatch(food.noteAr), isTrue,
+          reason: '${food.nameEn} Arabic sentence is not Arabic');
     }
   });
 

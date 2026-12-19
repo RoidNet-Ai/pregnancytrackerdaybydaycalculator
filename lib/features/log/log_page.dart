@@ -127,7 +127,7 @@ class _LogPageState extends State<LogPage> {
           // with the same word puts it twice on one screen. English can say
           // "Log" and "History" and Arabic cannot, so the heading takes its
           // own word rather than repeating the title.
-          SectionLabel(lang == 'ar' ? 'التسجيلات' : t('history', lang)),
+          SectionLabel(t('log_history', lang)),
           if (entries.isEmpty) EmptyNote(t('no_entries', lang)),
           for (var i = 0; i < entries.length; i++)
             Padding(
