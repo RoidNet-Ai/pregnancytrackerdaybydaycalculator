@@ -46,8 +46,7 @@ class RecordTable extends StatelessWidget {
       for (final field in columns)
         field: <String>[
           recordHeading(field, lang),
-          for (final entry in entries)
-            recordValue(field, entry.values[field.key], lang),
+          for (final entry in entries) recordEntryValue(field, entry, lang),
           _average(field),
         ],
     };
@@ -61,7 +60,10 @@ class RecordTable extends StatelessWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-        child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,6 +116,19 @@ class RecordTable extends StatelessWidget {
             ],
           ),
         ),
+        // The notes sit outside the horizontal scroller, so they wrap to the
+        // card instead of running off the end of the table.
+        if (columns.any((field) => field.key == 'bp') &&
+            _bpPairs().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(_bpNote(lang), style: theme.textTheme.bodySmall),
+        ],
+        if (columns.any((field) => field.kind == FieldKind.scale)) ...[
+          const SizedBox(height: 4),
+          Text(_scaleNote(columns, lang), style: theme.textTheme.bodySmall),
+        ],
+          ],
+        ),
       ),
     );
   }
@@ -146,14 +161,75 @@ class RecordTable extends StatelessWidget {
     if (field.kind == FieldKind.choice || field.kind == FieldKind.text) {
       return '';
     }
-    final numbers = entries
-        .map((entry) => entry.values[field.key])
+    if (field.key == 'bp') {
+      // A blood pressure average is a pair before it is a column: averaging the
+      // systolic over three days and the diastolic over two gives a number that
+      // looks like a reading somebody took and is not one. Both sides are
+      // averaged over the entries that carry both, and the note under the table
+      // says how many that is.
+      final pairs = _bpPairs();
+      if (pairs.isEmpty) {
+        final sys = _mean(field.key);
+        return sys.isEmpty ? '' : '$sys/-';
+      }
+      return '${_meanOf(pairs, 'bp')}/${_meanOf(pairs, 'bp_dia')}';
+    }
+    return _mean(field.key);
+  }
+
+  List<LogEntry> _bpPairs() => entries.where((entry) {
+        final sys = entry.values['bp'];
+        final dia = entry.values['bp_dia'];
+        return sys != null &&
+            '$sys'.trim().isNotEmpty &&
+            dia != null &&
+            '$dia'.trim().isNotEmpty;
+      }).toList();
+
+  String _meanOf(List<LogEntry> subset, String key) {
+    final numbers = subset
+        .map((entry) => entry.values[key])
         .whereType<num>()
         .map((value) => value.toDouble())
         .toList();
     if (numbers.isEmpty) return '';
-    final mean = numbers.reduce((a, b) => a + b) / numbers.length;
-    return lat((mean * 10).round() / 10);
+    return _fmt(numbers.reduce((a, b) => a + b) / numbers.length);
+  }
+
+  String _bpNote(String lang) {
+    final count = _bpPairs().length;
+    return lang == 'ar'
+        ? 'متوسط ضغط الدم محسوب على الأيام التي فيها الرقمان: ${lat(count)}'
+        : 'Blood pressure average is over the ${lat(count)} days that carry both numbers';
+  }
+
+  String _scaleNote(List<LogField> columns, String lang) {
+    final top = columns
+        .where((field) => field.kind == FieldKind.scale)
+        .map((field) => field.max)
+        .reduce((a, b) => a > b ? a : b);
+    return lang == 'ar'
+        ? 'المقاييس من ${lat(0)} إلى ${lat(top)}'
+        : 'Scales run from ${lat(0)} to ${lat(top)}';
+  }
+
+  /// One decimal at most, and no trailing ".0": an average of whole numbers
+  /// that comes out whole reads as a number, not as a measurement to a tenth.
+  String _fmt(double mean) {
+    final rounded = (mean * 10).round() / 10;
+    return rounded == rounded.roundToDouble()
+        ? lat(rounded.toInt())
+        : lat(rounded);
+  }
+
+  String _mean(String key) {
+    final numbers = entries
+        .map((entry) => entry.values[key])
+        .whereType<num>()
+        .map((value) => value.toDouble())
+        .toList();
+    if (numbers.isEmpty) return '';
+    return _fmt(numbers.reduce((a, b) => a + b) / numbers.length);
   }
 
   Widget _cell(
@@ -172,8 +248,24 @@ class RecordTable extends StatelessWidget {
 
 /// A free-text answer is not a column: it has no width of its own and it is
 /// what the note line under the row is for.
-List<LogField> recordColumns() =>
-    spec.logFields.where((field) => field.kind != FieldKind.text).toList();
+List<LogField> recordColumns() => spec.logFields
+    .where((field) => field.kind != FieldKind.text && field.key != 'bp_dia')
+    .toList();
+
+/// A column's value for one entry. Blood pressure is the one column that holds
+/// two numbers: "118/76", and "118/-" where the diastolic was never recorded,
+/// which is the truth about an entry saved before the field existed.
+String recordEntryValue(LogField field, LogEntry entry, String lang) {
+  if (field.key == 'bp') {
+    final sys = entry.values['bp'];
+    final dia = entry.values['bp_dia'];
+    final sysText = sys == null ? '' : lat(sys);
+    if (sysText.trim().isEmpty) return '';
+    final diaText = dia == null ? '' : lat(dia);
+    return diaText.trim().isEmpty ? '$sysText/-' : '$sysText/$diaText';
+  }
+  return recordValue(field, entry.values[field.key], lang);
+}
 
 /// Column headings short enough to fit a phone-width table. The log form keeps
 /// the long label, because there it has a whole row to itself.
@@ -226,8 +318,7 @@ List<String> recordTableLines(List<LogEntry> entries, String lang) {
     for (final entry in entries)
       <String>[
         shortDate(entry.date, lang),
-        for (final field in columns)
-          recordValue(field, entry.values[field.key], lang),
+        for (final field in columns) recordEntryValue(field, entry, lang),
       ],
   ];
   final widths = <int>[

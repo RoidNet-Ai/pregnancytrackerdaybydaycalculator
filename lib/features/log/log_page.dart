@@ -243,7 +243,12 @@ class _LogPageState extends State<LogPage> {
           if (choice.value == text) text = choice.label(lang);
         }
       }
-      cells.add(MapEntry(field.label(lang), lat(text)));
+      // A number with no scale on it teaches the reader nothing: "Sleep 6" is
+      // only meaningful against the top of the slider it came from.
+      final shown = field.kind == FieldKind.scale
+          ? '${lat(text)} / ${lat(field.max)}'
+          : lat(text);
+      cells.add(MapEntry(field.label(lang), shown));
     }
     return cells;
   }

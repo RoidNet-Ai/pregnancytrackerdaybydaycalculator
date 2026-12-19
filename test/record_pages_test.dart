@@ -4,8 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
-import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
-import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 
@@ -23,8 +21,8 @@ void main() {
       'steps': <String>[],
       'start': DateTime(2026, 8, 1).toIso8601String(),
       'entries':
-          '[{"date":"2026-12-19T09:00:00.000","values":{"weight":71.4,"bp":118,"symptoms":5,"movements":"usual","sleep":6,"mood":7},"note":"Saw the midwife, all fine"},'
-              '{"date":"2026-12-12T09:00:00.000","values":{"weight":70.8,"bp":112,"symptoms":7,"movements":"less","sleep":5,"mood":5},"note":""}]',
+          '[{"date":"2026-12-19T09:00:00.000","values":{"weight":71.4,"bp":118,"bp_dia":76,"symptoms":5,"movements":"usual","sleep":6,"mood":7},"note":"Saw the midwife, all fine"},'
+              '{"date":"2026-12-12T09:00:00.000","values":{"weight":70.8,"bp":112,"bp_dia":70,"symptoms":7,"movements":"less","sleep":5,"mood":5},"note":""}]',
     });
     final state = AppState();
     await state.load();
@@ -61,8 +59,7 @@ void main() {
     // A column per measure, each heading once, not a label repeated per row.
     // Sleep and Mood have the same short heading and long label, so a heading
     // that equals the long label is only wrong when it is not the heading.
-    for (final field in spec.logFields) {
-      if (field.kind == FieldKind.text) continue;
+    for (final field in recordColumns()) {
       final heading = recordHeading(field, 'en');
       expect(texts.where((text) => text == heading).length, 1,
           reason: 'the $heading column heading is not drawn exactly once');
@@ -102,6 +99,8 @@ void main() {
     await tester.tap(find.text('Add entry'));
     await tester.pumpAndSettle();
     expect(find.text('Save'), findsOneWidget);
+    await tester.ensureVisible(find.text('Cancel'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(find.text('Save'), findsNothing);
@@ -143,5 +142,33 @@ void main() {
       matching: find.byType(Text),
     );
     expect(tester.getCenter(label.first).dx, lessThan(iconX));
+  });
+
+  testWidgets('a blood pressure shows both numbers, and a dash when half was saved',
+      (tester) async {
+    final state = await seeded('en');
+    // One entry saved before the diastolic field existed.
+    await state.addEntry(LogEntry(
+      date: DateTime(2026, 12, 1, 9),
+      values: const {'weight': 69.5, 'bp': 110, 'symptoms': 4},
+    ));
+    final texts = await screenTexts(tester, ReportPage(state: state), 'en');
+    final page = texts.join('\n');
+    expect(page, contains('118/76'),
+        reason: 'the report still shows a blood pressure as one number');
+    expect(page, contains('110/-'),
+        reason: 'an entry with no diastolic must say so, not look complete');
+    // 118/76 and 112/70 pair up; 110/- does not. The average is over the two
+    // that carry both, and the page says so.
+    expect(page, contains('115/73'),
+        reason: 'the BP average mixed its denominators');
+    expect(page, contains('over the 2 days that carry both numbers'));
+  });
+
+  testWidgets('a scale on the log shows what it is out of', (tester) async {
+    final state = await seeded('en');
+    final texts = await screenTexts(tester, LogPage(state: state), 'en');
+    expect(texts, contains('5 / 10'),
+        reason: 'a number with no scale on it teaches the reader nothing');
   });
 }

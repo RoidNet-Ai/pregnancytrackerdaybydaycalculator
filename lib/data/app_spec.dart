@@ -570,11 +570,23 @@ Week(
     ),
     LogField(
       key: 'bp',
-      labelEn: 'Blood pressure (systolic)',
-      labelAr: 'ضغط الدم (الانقباضي)',
+      labelEn: 'Blood pressure, systolic',
+      labelAr: 'ضغط الدم، الانقباضي',
       kind: FieldKind.number,
       min: 70,
       max: 200,
+    ),
+    // A blood pressure is two numbers. Systolic alone is half a reading, and
+    // diastolic is the half pre-eclampsia is watched through. The systolic keeps
+    // the key 'bp' so entries saved before this change still read: they show a
+    // dash where the diastolic would be, which is the truth about them.
+    LogField(
+      key: 'bp_dia',
+      labelEn: 'Blood pressure, diastolic',
+      labelAr: 'ضغط الدم، الانبساطي',
+      kind: FieldKind.number,
+      min: 40,
+      max: 140,
     ),
     LogField(
       key: 'symptoms',
