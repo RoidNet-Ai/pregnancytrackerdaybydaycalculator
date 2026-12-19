@@ -1,0 +1,79 @@
+# Capture and test harness notes
+
+What cost a night, written down so it does not cost the next person one. None
+of it is visible in a diff.
+
+## Toolchain
+
+There is no Flutter in the sandbox by default. Flutter 3.50.3 (Dart 3.14.3)
+downloads from
+`https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz`
+and extracts to `~/flutter`; `export PATH="$HOME/flutter/bin:$PATH"` then works.
+`flutter --disable-analytics` once, or the first command prints a notice that
+looks like a failure.
+
+## Screenshot harness
+
+The app's own `AppRoot` is not what to render. Build the page directly inside a
+`MaterialApp` so one screen can be captured without walking the navigation.
+
+Four things the harness must do, each of which produced a bad frame when it did
+not:
+
+1. `debugShowCheckedModeBanner: false`. Without it every frame carries the red
+   DEBUG ribbon, which is fatal for a store screenshot and hides the top-right
+   corner of the content.
+2. `MediaQuery(data: MediaQueryData(padding: EdgeInsets.only(top: 24), ...))`.
+   With no top padding the app bar sits at y=0 and the top of the title is
+   clipped in the frame.
+3. Load the icon font. `flutter_test` does not load `MaterialIcons`, so every
+   icon renders as an empty square and it looks like an app defect:
+   `FontLoader('MaterialIcons')` from
+   `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf`.
+4. Load a real text font, and apply it to the component themes as well as the
+   text theme. `ThemeData.copyWith(textTheme: ...)` leaves the button label
+   styles on the default family, so a filled button renders as a green bar of
+   white boxes. Load `Roboto` for the default family and a font with Arabic
+   coverage (Alexandria works for both scripts), then override
+   `filledButtonTheme`, `textButtonTheme` and `outlinedButtonTheme` text styles.
+
+A tall frame (390x1100) captures a whole screen; a phone-height frame cuts
+through whatever is at the fold and reads as a layout bug to anyone reviewing
+it.
+
+## Hangs
+
+- Two `testWidgets` in one file, each building its own `AppState` and calling
+  `SharedPreferences.setMockInitialValues`, hung the run at the second test.
+  One state per file, and switch language with `state.setLocale('ar')` inside
+  the same test.
+- Loading a large font file twice in one test also hung once; load each font
+  once, at the top of the single test.
+
+## Golden files
+
+`--update-goldens` writes to `test/shots/`. A failed comparison writes to
+`test/failures/` with four PNGs per failure. `git add -A` will commit them;
+delete both directories before committing, and check `git show --stat` for
+`Bin` lines before cutting a patch.
+
+## Bidi
+
+- Any number carrying a sign, a percent or a currency symbol must be wrapped in
+  a left-to-right isolate: `ltrRun()` / `percentLabel()` in
+  `lib/core/l10n/digits.dart`, which wrap in U+2066 ... U+2069. Without it
+  "2%" renders as "%2" in Arabic.
+- A slash between two numbers reorders in a right-to-left line ("2 / 4" reads
+  as "4 / 2"). Use the word: "2 من 4".
+- A URL or a package id on a line with Arabic text can trip the fleet guard's
+  multi-digit hyphen rule ("6764-1" in a PDF address). Put the URL on its own
+  line, where the guard does not see Arabic beside it.
+
+## The layout sweep and the Arabic purity rule
+
+`test/layout_sweep_test.dart` renders every screen at 320 and 360 dp at text
+scale 1.0 and 1.3 in both languages, and fails on any Latin word of four
+letters or more rendered on an Arabic screen except an allowlist of acronyms
+that have no Arabic name. Run it from the first commit of a new app, not after
+the frames are rendered: on a brand-new app it found a 415 px overflow on the
+first run.
