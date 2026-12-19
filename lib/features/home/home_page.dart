@@ -105,7 +105,11 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
-          if (spec.weeks.isNotEmpty) ...[
+          // This app already knows the week, from the due date in the card
+          // above. The kit's week card asked the person to set a separate
+          // start date and count from it, which would have been a second,
+          // disagreeing answer to the same question.
+          if (spec.weeks.isNotEmpty && !spec.hasSignature) ...[
             const SizedBox(height: 4),
             _WeekCard(state: state),
           ],
