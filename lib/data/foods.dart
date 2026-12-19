@@ -29,7 +29,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Milk, cream, yoghurt, butter and ice cream made from unpasteurised milk can carry listeria; buy the pasteurised ones.',
     noteAr:
-        'الحليب والقشدة والزبادي والزبدة والمثلجات المصنوعة من حليب غير مبستر قد تحمل الليستيريا؛ اشترِ المبستر منها.',
+        'الحليب والقشدة والزبادي والزبدة والمثلجات المصنوعة من حليب غير مبستر قد تحمل الليستيريا؛ اشتري المبستر منها.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -64,12 +64,12 @@ const foodLibrary = <FoodEntry>[
   ),
   FoodEntry(
     nameEn: 'Pre-packaged sandwiches and salads',
-    nameAr: 'ساندويتشات وسلطات معلبة',
+    nameAr: 'ساندويتشات وسلطات معبأة مسبقاً',
     status: FoodStatus.check,
     noteEn:
         'The NHS repeats this rule in four sections, so it is one row here: keep them chilled and eat before the use-by date, whatever the filling.',
     noteAr:
-        'تكرر هيئة الصحة البريطانية هذه القاعدة في أربعة أقسام، فهي صف واحد هنا: أبقِها مبردة وكُلها قبل تاريخ الانتهاء، أياً كان الحشو.',
+        'تكرر هيئة الصحة البريطانية هذه القاعدة في أربعة أقسام، فهي صف واحد هنا: أبقيها مبردة وكُلها قبل تاريخ الانتهاء، أياً كان الحشو.',
     sources: [_nhs],
   ),
   FoodEntry(
@@ -129,7 +129,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Keep them chilled and eat them before the use-by date; the NHS puts them among foods to be careful with, not to avoid.',
     noteAr:
-        'أبقِها مبردة وكُلها قبل تاريخ الانتهاء؛ وتضعها هيئة الصحة البريطانية في ما يُحذر منه لا في ما يُتجنب.',
+        'أبقيها مبردة وكُلها قبل تاريخ الانتهاء؛ وتضعها هيئة الصحة البريطانية في ما يُحذر منه لا في ما يُتجنب.',
     sources: [_nhs],
   ),
   FoodEntry(
@@ -139,7 +139,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS says keep it chilled and eat it before the use-by date; Tommy\'s says avoid pate altogether, so this row carries both rather than choosing.',
     noteAr:
-        'تقول هيئة الصحة البريطانية أبقِه مبرداً وكُله قبل تاريخ الانتهاء؛ وتقول توميز تجنب الباتيه كله، فهذا الصف يحمل القولين ولا يختار أحدهما.',
+        'تقول هيئة الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتقول توميز تجنب الباتيه كله، فهذا الصف يحمل القولين ولا يختار أحدهما.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -260,7 +260,7 @@ const foodLibrary = <FoodEntry>[
   ),
   FoodEntry(
     nameEn: 'Herbal teas: peppermint, chamomile',
-    nameAr: 'أعشاب مغلية: النعناع والبابونج',
+    nameAr: 'شاي الأعشاب: النعناع والبابونج',
     status: FoodStatus.limit,
     noteEn: 'No more than 4 cups of herbal tea a day.',
     noteAr: 'لا أكثر من أربعة أكواب من شاي الأعشاب في اليوم.',
@@ -268,7 +268,7 @@ const foodLibrary = <FoodEntry>[
   ),
   FoodEntry(
     nameEn: 'Herbal teas containing liquorice root',
-    nameAr: 'أعشاب مغلية تحتوي جذر عرق السوس',
+    nameAr: 'شاي أعشاب يحتوي جذر عرق السوس',
     status: FoodStatus.avoid,
     noteEn: 'Avoid herbal teas with liquorice root in them.',
     noteAr: 'تجنبي شاي الأعشاب الذي يحتوي جذر عرق السوس.',
@@ -304,10 +304,10 @@ const foodLibrary = <FoodEntry>[
   ),
   FoodEntry(
     nameEn: 'Pre-packaged and pre-cut fruit, like melon',
-    nameAr: 'فواكه معلبة ومقطعة مسبقاً، مثل البطيخ',
+    nameAr: 'فواكه معبأة ومقطعة مسبقاً، مثل البطيخ',
     status: FoodStatus.check,
     noteEn: 'Keep it chilled and eat it before the use-by date.',
-    noteAr: 'أبقِها مبردة وكُلها قبل تاريخ الانتهاء.',
+    noteAr: 'أبقيها مبردة وكُلها قبل تاريخ الانتهاء.',
     sources: [_nhs],
   ),
   FoodEntry(
@@ -317,7 +317,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS says keep it chilled and eat it before the use-by date; Tommy\'s puts all pate, vegetable included, on the avoid list, so this row carries both.',
     noteAr:
-        'تقول هيئة الصحة البريطانية أبقِه مبرداً وكُله قبل تاريخ الانتهاء؛ وتضع توميز كل الباتيه، ومنه النباتي، في قائمة التجنب، فهذا الصف يحمل القولين.',
+        'تقول هيئة الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتضع توميز كل الباتيه، ومنه النباتي، في قائمة التجنب، فهذا الصف يحمل القولين.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -327,7 +327,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Not on the avoid list: both bodies say there is no need to avoid peanuts in pregnancy unless you are allergic to them.',
     noteAr:
-        'ليس في قائمة التجنب: تقول الجهتان إنه لا حاجة لتجنب الفول السوداني في الحمل إلا إذا كنتِ تحسسين منه.',
+        'ليس في قائمة التجنب: تقول الجهتان إنه لا حاجة لتجنب الفول السوداني في الحمل إلا إذا كانت لديك حساسية منه.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(

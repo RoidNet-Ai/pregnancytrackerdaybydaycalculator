@@ -43,9 +43,9 @@ final AppSpec spec = AppSpec(
   weeks: [
     Week(
       titleEn: 'Week 4: the first missed period',
-      titleAr: 'الأسبوع الرابع: أول موعد فائت',
+      titleAr: 'الأسبوع الرابع: أول دورة فائتة',
       steps: [
-        PlanStep('Take a pregnancy test, and start folic acid 400 micrograms daily if you have not', 'اجري اختبار الحمل، وابدئي حمض الفوليك 400 ميكروغرام يومياً إن لم تكوني بدأت'),
+        PlanStep('Take a pregnancy test, and start folic acid 400 micrograms daily if you have not', 'أجري اختبار الحمل، وابدئي حمض الفوليك 400 ميكروغرام يومياً إن لم تكوني بدأت'),
         PlanStep('Book with your GP or midwife: the first appointment is usually at 8 to 10 weeks', 'احجزي مع الطبيبة أو القابلة: الموعد الأول عادة بين الأسبوع الثامن والعاشر'),
         PlanStep('Stop alcohol and smoking now, not at twelve weeks', 'توقفي عن الكحول والتدخين الآن، لا في الأسبوع الثاني عشر'),
       ],
@@ -126,7 +126,7 @@ final AppSpec spec = AppSpec(
       titleEn: 'Week 28: the third trimester',
       titleAr: 'الأسبوع الثامن والعشرون: الثلث الثالث',
       steps: [
-        PlanStep('Anti-D injections are offered from 28 weeks if you are RhD negative', 'يُعرض إبرة Anti-D من الأسبوع الثامن والعشرين إن كنت سالبة العامل الريصي'),
+        PlanStep('Anti-D injections are offered from 28 weeks if you are RhD negative', 'تُعرض إبرة Anti-D من الأسبوع الثامن والعشرين إن كنت سالبة العامل الريصي'),
         PlanStep('Growth and blood pressure checks become more frequent from here', 'فحوصات النمو وضغط الدم تصبح أكثر تكراراً من هنا'),
         PlanStep('Sleep on your side, not your back, for the rest of the pregnancy', 'نامي على جنبك لا على ظهرك لبقية الحمل'),
       ],
@@ -218,7 +218,7 @@ Week(
     ),
     Week(
       titleEn: 'After the birth, week 4: build the base',
-      titleAr: 'بعد الولادة، الأسبوع الرابع: ابنِ الأساس',
+      titleAr: 'بعد الولادة، الأسبوع الرابع: ابني الأساس',
       steps: [
         PlanStep('Walk fifteen minutes daily', 'امشي خمس عشرة دقيقة يومياً'),
         PlanStep('Check the abdominal gap', 'افحصي فرجة عضلات البطن'),
@@ -267,14 +267,14 @@ Week(
       steps: [
         PlanStep('One thing for yourself this week', 'شيء واحد لنفسك هذا الأسبوع'),
         PlanStep('Plan the nights with your partner', 'خططي الليالي مع شريكك'),
-        PlanStep('Sleep one four-hour block', 'نومي كتلة أربع ساعات'),
+        PlanStep('Sleep one four-hour block', 'نامي أربع ساعات متصلة'),
       ],
     ),
     Week(
       titleEn: 'After the birth, week 10: return to movement',
       titleAr: 'بعد الولادة، الأسبوع العاشر: عودة للحركة',
       steps: [
-        PlanStep('Try a gentle run-walk if dry and steady', 'جربي جرياً ومشياً لطيفاً إن لم يكن نزيف وثبت القاع'),
+        PlanStep('Try a gentle run-walk if dry and steady', 'جربي جرياً ومشياً لطيفاً إن لم يكن هناك نزيف وكان قاع الحوض ثابتاً'),
         PlanStep('Stretch hips and upper back daily', 'مددي الوركين وأعلى الظهر يومياً'),
         PlanStep('Check the bleeding has stopped', 'تأكدي من توقف النزيف'),
       ],
@@ -310,7 +310,7 @@ Week(
           titleEn: 'Folic acid 400 micrograms until 12 weeks',
           titleAr: 'حمض الفوليك 400 ميكروغرام حتى الأسبوع الثاني عشر',
           bodyEn: 'It lowers the risk of problems with the baby\'s spine and brain. If you did not start before pregnancy, start now; it still matters early on.',
-          bodyAr: 'يقلل خطر مشاكل في عمود الطفل الدماغ. إن لم تبدئي قبل الحمل فابدئي الآن؛ فالأمر يهم في البداية.',
+          bodyAr: 'يقلل خطر مشاكل في عمود الطفل الفقري ودماغه. إن لم تبدئي قبل الحمل فابدئي الآن؛ فالأمر يهم في البداية.',
           source: Source('NHS: vitamins, supplements and nutrition in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/'),
         ),
         Item(
@@ -384,7 +384,7 @@ Week(
           titleEn: 'The booking appointment, 8 to 10 weeks',
           titleAr: 'موعد الحجز، الأسبوع الثامن إلى العاشر',
           bodyEn: 'Blood tests, blood pressure, and the questions that decide your care for the next eight months. Bring your own questions written down.',
-          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. احملي أسئلتك مكتوبة.',
+          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. أحضري أسئلتك مكتوبة.',
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
         Item(
@@ -396,14 +396,14 @@ Week(
         ),
         Item(
           titleEn: 'The anomaly scan, 18 to 21 weeks',
-          titleAr: 'تصوير التشوهات، الأسبوع الثامن عشر إلى الحادي والعشرون',
+          titleAr: 'تصوير التشوهات، الأسبوع الثامن عشر إلى الحادي والعشرين',
           bodyEn: 'A detailed check of the baby\'s organs. It finds most, not all, problems, and the sonographer should say what it cannot see.',
           bodyAr: 'فحص مفصل لأعضاء الجنين. يكتشف معظم المشاكل لا كلها، وعلى المصوّر أن يوضح ما لا يمكن رؤيته.',
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
         Item(
           titleEn: 'Growth checks from 24 weeks',
-          titleAr: 'فحوصات النمو من الأسبوع الرابع والعشرون',
+          titleAr: 'فحوصات النمو من الأسبوع الرابع والعشرين',
           bodyEn: 'Fundal height, blood pressure and urine at each visit. A measurement that drops is a reason for a scan, not a diagnosis.',
           bodyAr: 'قياس ارتفاع الرحم والضغط والبول في كل زيارة. القياس المتراجع سبب لتصوير لا تشخيص.',
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
@@ -442,7 +442,7 @@ Week(
           titleEn: 'A fever, or fluid that keeps leaking',
           titleAr: 'حرارة مرتفعة أو سائل يتسرب باستمرار',
           bodyEn: 'Fever and suspected leaking waters both need a call to the maternity unit, day or night.',
-          bodyAr: 'الحرارة و الاشتباه بنزول الماء يحتاجان اتصالاً بوحدة الولادة ليلاً أو نهاراً.',
+          bodyAr: 'الحرارة والاشتباه بنزول الماء يحتاجان اتصالاً بوحدة الولادة ليلاً أو نهاراً.',
           source: Source('NHS: signs that labour has begun', 'https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/'),
         ),
       ],
@@ -495,7 +495,7 @@ Week(
           titleEn: 'Bleeding after birth is expected, and it changes',
           titleAr: 'النزيف بعد الولادة متوقع ويتغير',
           bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking a pad an hour, or clots the size of a plum, means call.',
-          bodyAr: 'يكون غزيراً وأحمر في البداية ثم يميل للبني ويخف عبر أسابيع. تشبيع فوطه كل ساعة أو خثرات بحجم البرقوق تعني اتصلي.',
+          bodyAr: 'يكون غزيراً وأحمر في البداية ثم يميل للبني ويخف عبر أسابيع. تشبيع فوطة كل ساعة أو خثرات بحجم البرقوق تعني اتصلي.',
           source: Source('NHS: your body after the birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
         Item(
