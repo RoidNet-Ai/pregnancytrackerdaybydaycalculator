@@ -26,6 +26,13 @@ class _LogPageState extends State<LogPage> {
   };
   final TextEditingController _note = TextEditingController();
 
+  /// The form is behind a button until it is wanted. It used to sit open at the
+  /// top of the screen at full height, so the history - the reason the screen
+  /// exists - started below the fold, and a person opening the log at three in
+  /// the morning to check yesterday's reading had to scroll past a blank form
+  /// to find it.
+  bool _adding = false;
+
   @override
   void dispose() {
     _note.dispose();
@@ -49,6 +56,7 @@ class _LogPageState extends State<LogPage> {
                 : field.min;
       }
       _note.clear();
+      _adding = false;
     });
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(t('saved', widget.state.lang))));
@@ -63,6 +71,13 @@ class _LogPageState extends State<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
+          if (!_adding)
+            FilledButton.tonalIcon(
+              onPressed: () => setState(() => _adding = true),
+              icon: const Icon(Icons.add),
+              label: Text(t('add_entry', lang)),
+            ),
+          if (_adding)
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -90,14 +105,24 @@ class _LogPageState extends State<LogPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: _save,
-                    child: Text(t('save', lang)),
+                  Row(
+                    children: [
+                      FilledButton(
+                        onPressed: _save,
+                        child: Text(t('save', lang)),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton(
+                        onPressed: () => setState(() => _adding = false),
+                        child: Text(t('cancel', lang)),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
           ),
+          const SizedBox(height: 4),
           SectionLabel(t('history', lang)),
           if (entries.isEmpty) EmptyNote(t('no_entries', lang)),
           for (var i = 0; i < entries.length; i++)

@@ -92,13 +92,19 @@ void main() {
       (tester) async {
     final state = await seeded('en');
     await screenTexts(tester, LogPage(state: state), 'en');
-    // The add-entry form fills the first screen of a 390x844 phone, so the
-    // history is below it: scroll rather than pretend to a taller phone.
-    for (var i = 0; i < 6 && find.text('19 December 2026').evaluate().isEmpty; i++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
-      await tester.pumpAndSettle();
-    }
+    // The log opens on the history: the newest entry is visible without
+    // scrolling past a full-height blank form.
     expect(find.text('19 December 2026'), findsOneWidget);
+    expect(find.text('Add entry'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Notes (optional)'), findsNothing,
+        reason: 'the form is open before the button is tapped');
+
+    await tester.tap(find.text('Add entry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save'), findsNothing);
     expect(find.textContaining('2026-12-19'), findsNothing,
         reason: 'the log still prints a stored ISO date');
     expect(find.byType(PopupMenuButton<String>), findsWidgets);
