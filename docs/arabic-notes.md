@@ -34,3 +34,7 @@ read".
 ## Open items
 None left open. The reported bug (Week 4 "first missed period" rendered as
 "أول موعد فائت", the first missed appointment) is fixed in 9ffe4d2.
+
+## Verification
+The changes were compiled and tested on a machine with Flutter, not only
+dispatched: `flutter analyze` clean and 47 of 47 tests pass at a79fb2b.
