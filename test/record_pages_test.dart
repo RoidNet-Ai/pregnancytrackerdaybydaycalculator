@@ -144,7 +144,8 @@ void main() {
     expect(tester.getCenter(label.first).dx, lessThan(iconX));
   });
 
-  testWidgets('a blood pressure shows both numbers, and a dash when half was saved',
+  testWidgets(
+      'a blood pressure shows both numbers, and the systolic alone when half was saved',
       (tester) async {
     final state = await seeded('en');
     // One entry saved before the diastolic field existed.
@@ -180,6 +181,29 @@ void main() {
         reason: 'an incomplete reading must be named, not drawn as punctuation');
     expect(find.textContaining('110/-'), findsNothing,
         reason: 'a dash is punctuation where a decision belongs');
+  });
+
+  testWidgets('an incomplete blood pressure reads the same in Arabic',
+      (tester) async {
+    // The app ships in both languages and the cell is built the same way in
+    // both, but a dash is a character, and a character does not translate: the
+    // Arabic build is where the same defect would survive a test written only
+    // in English.
+    final state = await seeded('ar');
+    await state.addEntry(LogEntry(
+      date: DateTime(2026, 12, 1, 9),
+      values: const {'weight': 69.5, 'bp': 110, 'symptoms': 4},
+    ));
+    await screenTexts(tester, ReportPage(state: state), 'ar');
+    final table = find.byType(RecordTable);
+    expect(table, findsOneWidget);
+    expect(find.descendant(of: table, matching: find.text('110')), findsOneWidget,
+        reason: 'the systolic stands alone in Arabic too');
+    expect(find.descendant(of: table, matching: find.textContaining('/-')),
+        findsNothing,
+        reason: 'a dash in the Arabic build is the same defect in another script');
+    expect(find.textContaining('الانقباضي فقط'), findsOneWidget,
+        reason: 'the note names the incomplete reading in Arabic');
   });
 
   testWidgets('a scale on the log shows what it is out of', (tester) async {
