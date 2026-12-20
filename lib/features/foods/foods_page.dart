@@ -2,10 +2,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/arabic.dart';
 import '../../core/widgets/widgets.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
+
+/// "9 of 36 foods" / "9 من 36 طعاماً". The noun follows the total, not the
+/// number shown: 3 to 10 take the plural أطعمة, 11 and up the singular
+/// accusative طعاماً, and the dual after من is genitive طعامين. A literal
+/// طعاماً for every total is wrong the day the list holds three items.
+String foodsCount(int shown, int total, String lang) {
+  if (lang != 'ar') return '${lat(shown)} of ${lat(total)} foods';
+  final unit = arUnit(total,
+      one: 'طعام', two: 'طعامين', few: 'أطعمة', many: 'طعاماً');
+  return '${lat(shown)} من ${lat(total)} $unit';
+}
 
 /// The food list: what the health authorities say to avoid, cook, limit or
 /// check in pregnancy, with the body each rule comes from under it.
@@ -163,9 +175,7 @@ class _FoodsPageState extends State<FoodsPage> {
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                lang == 'ar'
-                    ? '${lat(foods.length)} من ${lat(spec.foods.length)} طعاماً'
-                    : '${lat(foods.length)} of ${lat(spec.foods.length)} foods',
+                foodsCount(foods.length, spec.foods.length, lang),
                 style: theme.textTheme.bodySmall,
               ),
             ),

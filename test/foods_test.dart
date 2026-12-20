@@ -65,4 +65,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Nothing found'), findsOneWidget);
   });
+
+  // The noun after من follows the total, and the boundary is at ten and
+  // eleven. A literal طعاماً for every total is right at eleven and wrong at
+  // three, which is the kind of defect that only shows up once a list shrinks.
+  test('the food count agrees with the total at the boundary', () {
+    expect(foodsCount(3, 3, 'ar'), '3 من 3 أطعمة');
+    expect(foodsCount(5, 10, 'ar'), '5 من 10 أطعمة');
+    expect(foodsCount(9, 11, 'ar'), '9 من 11 طعاماً');
+    expect(foodsCount(9, 12, 'ar'), '9 من 12 طعاماً');
+    expect(foodsCount(1, 1, 'ar'), '1 من 1 طعام');
+    expect(foodsCount(1, 2, 'ar'), '1 من 2 طعامين');
+    expect(foodsCount(3, 3, 'en'), '3 of 3 foods');
+  });
 }
