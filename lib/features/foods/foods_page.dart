@@ -130,7 +130,7 @@ class _FoodsPageState extends State<FoodsPage> {
               onChanged: (value) => setState(() => _query = value),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
-                hintText: lang == 'ar' ? 'ابحث عن طعام' : 'Search a food',
+                hintText: lang == 'ar' ? 'ابحثي عن طعام' : 'Search a food',
                 border: const OutlineInputBorder(),
                 isDense: true,
               ),
