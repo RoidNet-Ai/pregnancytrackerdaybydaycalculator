@@ -1,7 +1,7 @@
 name: pregnancytrackerdaybydaycalculator
-description: "Twelve-week postpartum and C-section recovery programme: weekly steps, bleeding and pain log, pelvic floor, mood check, and the signs that need a doctor."
+description: "Pregnancy week by week with the twelve weeks after the birth in the same plan: weekly steps, what to book and avoid, a daily log, a sourced guide, and the signs that need a doctor."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+1035
 
 environment:
   sdk: ^3.14.0
@@ -22,3 +22,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # The typeface ships with the app rather than being asked for by name: a
+  # device whose system font cannot draw Arabic draws empty boxes, and a capture
+  # can only load a family the app actually carries.
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/almarai/Almarai-Regular.ttf
+        - asset: assets/fonts/almarai/Almarai-Bold.ttf
+          weight: 700

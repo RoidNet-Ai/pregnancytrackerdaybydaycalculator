@@ -75,15 +75,31 @@ class PlanStep {
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
 }
 
+/// Which half of a plan a week belongs to.
+///
+/// A plan that runs through a birth has two halves, and the app has to know
+/// which one the person is in: before the birth the week comes from the due
+/// date, after it from the birth date. Deciding that from a title string would
+/// break the first time a title was reworded.
+enum WeekPhase { pregnancy, afterBirth }
+
 class Week {
   const Week({
     required this.titleEn,
     required this.titleAr,
     required this.steps,
+    this.phase = WeekPhase.pregnancy,
+    this.weekNumber = 0,
   });
   final String titleEn;
   final String titleAr;
   final List<PlanStep> steps;
+  final WeekPhase phase;
+
+  /// The week's own number: the gestational week for a pregnancy week, the
+  /// recovery week (1 to 12) for a week after the birth.
+  final int weekNumber;
+
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
 }
 

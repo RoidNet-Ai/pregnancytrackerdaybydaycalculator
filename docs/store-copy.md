@@ -1,68 +1,90 @@
-# Store copy: Postpartum Recovery Plan
+# Store copy: Pregnancy Day by Day
 
 Copy is final for both stores. Nothing here is uploaded: the repo only holds the text.
 
+This is the listing for `com.roidnet.pregnancytrackerdaybydaycalculator`, which is
+already live with the title **Pregnancy Tracker & Bump Baby**. Two things follow
+from that and both are decisions for him, not for the build:
+
+- **The title.** The live title promises a bump tracker and a baby tracker. This
+  app has neither: it is a week-by-week plan with a log, a sourced guide and
+  guided sessions. The copy below renames it to what the app is. Renaming costs
+  the listing some search history; keeping the old title keeps a promise the app
+  no longer keeps. Renaming is the honest option and the one this copy assumes.
+- **The features that go.** The live listing advertises an AI assistant chat,
+  bump-size tracking and exercises. None of them exist in this tree, so the
+  description has to stop saying they do.
+
+- Contains ads: yes (one non-personalised banner; the lifetime purchase removes it)
+- In-app purchases: yes (one lifetime purchase, no subscription)
+
 ## English
 
-- App name (24 chars): Postpartum Recovery Plan
-- App Store subtitle (24 chars): Twelve weeks of recovery
-- Play short description (77 chars): Twelve weeks after birth or caesarean, with pelvic floor, mood and red flags.
-- Keywords: postpartum recovery, after birth, caesarean recovery, pelvic floor, new mother
+- App name (20 chars): Pregnancy Day by Day
+- App Store subtitle (25 chars): Weeks of pregnancy, then recovery
+- Play short description (78 chars): Week by week in pregnancy and the twelve weeks after the birth, with a log.
+- Keywords: pregnancy week by week, pregnancy tracker, due date, postpartum recovery, caesarean recovery
 
 Full description:
 
-Postpartum Recovery Plan is twelve weeks of staged recovery after a vaginal birth or a caesarean, built on NHS postnatal guidance.
+Pregnancy Day by Day follows the whole thing in one plan: your pregnancy week by week, and the twelve weeks after the birth.
 
-Week one is rest and watching: bleeding, the wound, feeding and nothing else. From week three the plan adds short walks and pelvic floor work, and from week six it builds strength, with running only when the pelvic floor is ready.
+Set your due date once. The app works out the week you are in, shows what is happening that week, what to book, what to avoid, and the signs that mean call today. When the baby arrives you enter the birth date and the same plan carries on into recovery: bleeding, the wound, the pelvic floor, mood and sleep, week by week, without starting a second app or a second record.
 
-It covers the things nobody explains: what lochia should do, how a caesarean wound heals, how to check for separated abdominal muscles, how to start pelvic floor contractions and build to ten seconds, and why leaking when you cough is a stop sign rather than something to live with.
+It is written on NHS and NICE guidance, and every claim links to the page it came from: antenatal appointments and tests, your baby's movements, foods to avoid in pregnancy, pre-eclampsia, the signs that labour has started, your body after the birth, pelvic floor training and postnatal depression.
 
-The mood section is direct. Baby blues peak on day three and fade by day ten; after two weeks, low mood, guilt and broken sleep are postnatal depression until proven otherwise, and intrusive thoughts without a plan are common while thoughts with a plan are an emergency.
+What is inside:
+- 28 weeks of the plan: 16 pregnancy weeks from week 4 to week 40, then the 12 weeks after the birth
+- A due date calculator that turns one date into your week, the days left and this week's steps
+- A daily log for weight, blood pressure, your baby's movements, sleep, mood and how you felt, kept on the phone
+- A guide of 28 entries across 7 sections, in English and Arabic
+- A foods page that says what is off the list and why, with the source on every row
+- Guided sessions with a timer, so pelvic floor work is done rather than intended
+- A one-page summary of your record for the midwife or the six-week check, included with the one-time purchase
 
-Log bleeding, pain, mood, sleep and pelvic floor sets. The summary is one page for the six-week check.
+The red flags are not buried. Reduced movements, bleeding, a severe headache or flashing lights, a fever or leaking fluid: each one says what to do and who to call. The weeks after the birth carry their own: bleeding that changes for the worse, the pelvic floor, and the two-week line for mood.
 
-Works offline. No account and no cloud: your entries stay on the phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on this phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
 
-This is a recovery plan and a record, not a medical device, and it does not replace your midwife or doctor.
+This is a plan and a record, not a medical device, and it does not replace your midwife or doctor.
 
 ## Arabic
 
-- App name (23 chars): خطة التعافي بعد الولادة
-- App Store subtitle (27 chars): اثنا عشر أسبوعاً من التعافي
-- Play short description (73 chars): اثنا عشر أسبوعاً بعد الولادة أو القيصرية مع قاع الحوض والمزاج والتحذيرات.
-- Keywords: التعافي بعد الولادة, القيصرية, النفاس, قاع الحوض, تمارين بعد الولادة
+- App name (16 chars): الحمل يوماً بيوم
+- App Store subtitle (26 chars): أسابيع الحمل ثم أسابيع التعافي
+- Play short description (74 chars): حملك أسبوعاً بأسبوع والاثنا عشر أسبوعاً بعد الولادة، مع سجل يومي.
+- Keywords: متابعة الحمل, الحمل أسبوع بأسبوع, حساب موعد الولادة, التعافي بعد الولادة, القيصرية
 
 Full description:
 
-خطة التعافي بعد الولادة اثنا عشر أسبوعاً من التعافي التدريجي بعد الولادة الطبيعية أو القيصرية، مبنية على إرشادات هيئة الصحة البريطانية للنفاس.
+الحمل يوماً بيوم يتابع الرحلة كاملة في خطة واحدة: حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تلي الولادة.
 
-الأسبوع الأول راحة ومراقبة: النزيف والجرح والرضاعة ولا شيء غير ذلك. من الأسبوع الثالث تضيف الخطة مشياً قصيراً وتمارين قاع الحوض، ومن السادس تبني القوة، والجري فقط حين يكون قاع الحوض جاهزاً.
+أدخلي موعد الولادة مرة واحدة، ويحسب التطبيق أسبوعك، ويعرض ما يحدث فيه، وما تحجزينه، وما تتجنبينه، والعلامات التي تعني اتصلي اليوم. وعندما يولد الطفل تدخلين تاريخ الولادة، فتتابع الخطة نفسها أسابيع التعافي: النزيف والجرح وقاع الحوض والمزاج والنوم، أسبوعاً بأسبوع، دون تطبيق ثانٍ ودون سجل ثانٍ.
 
-وتغطي ما لا يشرحه أحد: كيف يجب أن يكون النفاس، وكيف يشفى جرح القيصرية، وكيف تفحصين انفصال عضلات البطن، وكيف تبدئين انقباضات قاع الحوض وتصلين إلى عشر ثوان، ولماذا التسريب عند السعال علامة توقف لا شيء يُتعايش معه.
+مبني على إرشادات هيئة الصحة البريطانية (NHS) و(NICE)، وكل معلومة مرتبطة بصفحتها: مواعيد الحمل والتحاليل، حركة الجنين، الأطعمة الممنوعة في الحمل، تسمم الحمل، علامات بدء المخاض، جسمك بعد الولادة، تمارين قاع الحوض، واكتئاب ما بعد الولادة.
 
-قسم المزاج صريح. كآبة النفاس تبلغ ذروتها اليوم الثالث وتخفت قبل العاشر؛ وبعد أسبوعين يصبح المزاج المنخفض والشعور بالذنب والنوم المتقطع اكتئاباً نفاسياً حتى يثبت العكس، والأفكار المقتحمة دون خطة شائعة أما مع خطة فحالة طارئة.
+ما يوجد داخل التطبيق:
+- 28 أسبوعاً من الخطة: 16 أسبوعاً من الحمل من الأسبوع الرابع إلى الأربعين، ثم 12 أسبوعاً بعد الولادة
+- حاسبة موعد الولادة التي تحوّل تاريخاً واحداً إلى أسبوعك وأيامك المتبقية وخطوات هذا الأسبوع
+- سجل يومي للوزن والضغط وحركة الجنين والنوم والمزاج وما شعرت به، يبقى على الهاتف
+- دليل من 28 مدخلاً في 7 أقسام، بالعربية والإنجليزية
+- صفحة أطعمة تقول ما هو ممنوع ولماذا، مع المصدر في كل سطر
+- جلسات موجّهة بمؤقّت، حتى تُؤدّى تمارين قاع الحوض لا تُنوى فقط
+- ملخص من صفحة واحدة لسجلك للقابلة أو لفحص الستة أسابيع، ضمن الشراء لمرة واحدة
 
-سجلي النزيف والألم والمزاج والنوم ومجموعات قاع الحوض. والملخص صفحة واحدة لفحص الستة أسابيع.
+والتحذيرات ليست مدفونة. قلة حركة الجنين، النزيف، الصداع الشديد أو تشوش الرؤية، الحرارة أو تسرب السائل: كل واحدة تقول ماذا تفعلين وبمن تتصلين. ولأسابيع ما بعد الولادة تحذيراتها: نزيف يتغير للأسوأ، وقاع الحوض، وخط الأسبوعين للمزاج.
 
-يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على هذا الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
-هذه خطة تعافٍ وسجل وليست جهازاً طبياً ولا تستبدل القابلة أو الطبيب.
+هذه خطة وسجل وليست جهازاً طبياً ولا تستبدل القابلة أو الطبيب.
 
 ## Screenshot plan (phone, 8 shots per language)
 
-- The twelve-week plan with week three marked done
-- A week card with its three steps
-- The log with bleeding, pain and mood filled
-- Pelvic floor guidance screen
-- The mood section, baby blues versus depression
-- The recovery summary ready to copy
-- Red flags screen
-- Settings with the language switch
-
-## Store declarations
-
-Health declaration: recovery information and a personal record, no diagnosis. Data safety: all data stays on device; nothing collected, nothing shared.
-Contains ads: yes, one banner, non-personalised (no profile, no tracking).
-In-app purchases: yes, one lifetime product (Pro) that removes the ads and opens the appointment sheet.
-Tracking: no. ATT prompt: none, because nothing is tracked across apps or sites.
-Privacy policy required before upload.
+- The home card in pregnancy: the week, the days to go, this week's step
+- The home card after the birth: recovery week and the day count
+- The plan, both halves in one list, with this week marked
+- A pregnancy week card with its steps
+- A recovery week card with its steps
+- The log with weight, blood pressure, movements and mood filled
+- The foods page with a source on the row
+- The summary ready to hand over

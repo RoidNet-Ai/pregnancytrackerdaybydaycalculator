@@ -3,7 +3,7 @@
 Pregnancy, week by week, and the twelve weeks after the birth in the same plan.
 
 - Package: `com.roidnet.pregnancytrackerdaybydaycalculator`
-- Name: Pregnancy Tracker Day by Day / متابعة الحمل يوماً بيوم
+- Name: Pregnancy Day by Day / الحمل يوماً بيوم (the live listing still carries the old title; see docs/store-copy.md)
 - Content: 28 guide entries in English and Arabic, 7 sections, 28 programme weeks (16 pregnancy weeks from week 4 to week 40, and the twelve weeks after the birth), 7 log fields.
 - Languages: English and Arabic, full RTL, Latin digits.
 - Storage: on device only (shared_preferences). No account, no network calls, no analytics, no ads.
@@ -48,6 +48,21 @@ Arabic screen. `test/gestation_test.dart` pins the week arithmetic.
 - NICE NG123: pelvic floor muscle training - https://www.nice.org.uk/guidance/ng123
 - NHS: postnatal depression - https://www.nhs.uk/mental-health/conditions/post-natal-depression/
 
+## Where the plan switches phase
+
+The plan has two halves and each reads its own date. While she is pregnant the
+due date is the only date the app needs: `weeksPregnant` turns it into a week,
+`pregnancyIndexFor` picks the plan week at or below it, and the home card shows
+that week and the days left. When the baby arrives she enters the birth date,
+`daysSinceBirth` and `recoveryWeekFor` count the twelve recovery weeks from it,
+and the home card shows the recovery week instead. Both dates are stored as
+flags (`due_date`, `birth_date`), both screens read them through the same
+constants, and the week list marks the week she is in whichever half that is.
+
+Past the due date and before a birth date is entered, the card keeps the NHS
+line about calling the midwife and offers the birth date beside it, rather than
+leaving her on a card that only says "past due".
+
 ## Where this app came from
 
 Built from the health kit as it stands in `RoidNet-Ai/postpartumrecovery`
@@ -60,6 +75,19 @@ are already in this tree.
 
 ## Status
 
-Built, analysed and tested locally. No repo existed for it when this was
-written; not uploaded to Google Play or the App Store, not signed with his keys,
-not published.
+Built, analysed and tested locally. Version `1.1.0+1035`, which is above the
+live app's `1.0.0` (versionCode 1034) so it can be shipped as an update to
+`com.roidnet.pregnancytrackerdaybydaycalculator` and inherit its installs.
+
+Not uploaded to Google Play or the App Store, not signed with his keys, not
+published. The upload needs his keystore secrets in this repo and the same
+upload key the live app already uses; a new key means a Play upload-key reset.
+The app's own workflows build and publish a GitHub Release only, they do not
+upload to Play.
+
+Still to do before it is a complete merge, in order: the recovery log fields and
+recovery red flags from the postpartum app are not carried over (this app logs
+weight, blood pressure, movements, sleep and mood, and its red-flag screen is
+the pregnancy list; the recovery guidance lives in the guide's "after" section),
+and the kit work done in `postpartumrecovery` after this tree was copied is not
+pulled across.

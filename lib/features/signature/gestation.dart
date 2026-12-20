@@ -6,6 +6,14 @@
 /// days, which is 40 weeks - the convention the NHS uses.
 library;
 
+import '../../spec.dart';
+
+/// The two dates the plan runs on. They are named here rather than written out
+/// in each screen: the home card and the week list have to read the same keys,
+/// or one of them shows the pregnancy phase to a woman who has given birth.
+const String kDueDateKey = 'due_date';
+const String kBirthDateKey = 'birth_date';
+
 /// Days from the first day of the last period to the due date.
 const int pregnancyDays = 280;
 
@@ -36,4 +44,51 @@ int planWeekFor(int weeks) {
   if (weeks < 4) return 4;
   if (weeks > 40) return 40;
   return weeks;
+}
+
+/// Days since the birth; negative while the birth date is still ahead.
+int daysSinceBirth({required DateTime birthDate, required DateTime now}) {
+  final today = DateTime(now.year, now.month, now.day);
+  final birth = DateTime(birthDate.year, birthDate.month, birthDate.day);
+  return today.difference(birth).inDays;
+}
+
+/// The recovery week for a person [days] days after the birth.
+///
+/// 0 means the birth date is still ahead. Past twelve weeks it stays at 12:
+/// the programme has finished, and the app says so rather than inventing a
+/// thirteenth week. One rule, so the home card, the week list and the report
+/// cannot disagree about which week she is in.
+int recoveryWeekFor(int days) {
+  if (days < 0) return 0;
+  return (days ~/ 7 + 1).clamp(1, 12);
+}
+
+/// The index in [weeks] of the pregnancy week to show for gestational [week].
+///
+/// The plan carries a week every two weeks (4, 6, 8 and so on), so week 21 has
+/// no entry of its own. It shows the last entry at or below it, week 20, which
+/// is the content that still applies. Falling back to the first entry, as the
+/// old lookup did when no title matched, showed a woman at week 21 the
+/// first-missed-period card.
+int pregnancyIndexFor(List<Week> weeks, int week) {
+  var best = -1;
+  for (var i = 0; i < weeks.length; i++) {
+    final w = weeks[i];
+    if (w.phase == WeekPhase.pregnancy && w.weekNumber <= week) best = i;
+  }
+  if (best >= 0) return best;
+  for (var i = 0; i < weeks.length; i++) {
+    if (weeks[i].phase == WeekPhase.pregnancy) return i;
+  }
+  return 0;
+}
+
+/// The index in [weeks] of recovery week [week], or -1 when the plan has none.
+int recoveryIndexFor(List<Week> weeks, int week) {
+  for (var i = 0; i < weeks.length; i++) {
+    final w = weeks[i];
+    if (w.phase == WeekPhase.afterBirth && w.weekNumber == week) return i;
+  }
+  return -1;
 }

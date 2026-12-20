@@ -42,6 +42,8 @@ final AppSpec spec = AppSpec(
 
   weeks: [
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 4,
       titleEn: 'Week 4: the first missed period',
       titleAr: 'الأسبوع الرابع: أول دورة فائتة',
       steps: [
@@ -51,6 +53,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 6,
       titleEn: 'Week 6: the heart is beating',
       titleAr: 'الأسبوع السادس: القلب ينبض',
       steps: [
@@ -60,6 +64,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 8,
       titleEn: 'Week 8: the first appointment',
       titleAr: 'الأسبوع الثامن: الموعد الأول',
       steps: [
@@ -69,6 +75,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 10,
       titleEn: 'Week 10: the dating scan is booked',
       titleAr: 'الأسبوع العاشر: موعد تصوير تحديد العمر',
       steps: [
@@ -78,6 +86,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 12,
       titleEn: 'Week 12: the risk of miscarriage drops',
       titleAr: 'الأسبوع الثاني عشر: خطر الإجهاض ينخفض',
       steps: [
@@ -87,6 +97,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 14,
       titleEn: 'Week 14: the second trimester',
       titleAr: 'الأسبوع الرابع عشر: الثلث الثاني',
       steps: [
@@ -96,6 +108,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 16,
       titleEn: 'Week 16: you may feel the first movements',
       titleAr: 'الأسبوع السادس عشر: قد تشعرين بأول حركة',
       steps: [
@@ -105,6 +119,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 20,
       titleEn: 'Week 20: the anomaly scan',
       titleAr: 'الأسبوع العشرون: تصوير التشوهات',
       steps: [
@@ -114,6 +130,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 24,
       titleEn: 'Week 24: the earliest a baby might survive',
       titleAr: 'الأسبوع الرابع والعشرون: أبكر وقت قد يعيش فيه الطفل',
       steps: [
@@ -123,6 +141,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 28,
       titleEn: 'Week 28: the third trimester',
       titleAr: 'الأسبوع الثامن والعشرون: الثلث الثالث',
       steps: [
@@ -132,6 +152,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 32,
       titleEn: 'Week 32: count the pattern, not the number',
       titleAr: 'الأسبوع الثاني والثلاثون: النمط لا العدد',
       steps: [
@@ -141,6 +163,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 34,
       titleEn: 'Week 34: the birth plan conversation',
       titleAr: 'الأسبوع الرابع والثلاثون: حديث خطة الولادة',
       steps: [
@@ -150,6 +174,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 36,
       titleEn: 'Week 36: the baby turns head down',
       titleAr: 'الأسبوع السادس والثلاثون: الجنين يتجه للأسفل',
       steps: [
@@ -159,6 +185,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 38,
       titleEn: 'Week 38: early signs of labour',
       titleAr: 'الأسبوع الثامن والثلاثون: علامات المخاض المبكرة',
       steps: [
@@ -168,6 +196,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 39,
       titleEn: 'Week 39: when to go in',
       titleAr: 'الأسبوع التاسع والثلاثون: متى تذهبين',
       steps: [
@@ -177,6 +207,8 @@ final AppSpec spec = AppSpec(
       ],
     ),
     Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 40,
       titleEn: 'Week 40: the due date is a guess',
       titleAr: 'الأسبوع الأربعون: موعد الولادة تقدير',
       steps: [
@@ -190,6 +222,8 @@ final AppSpec spec = AppSpec(
     // baby arrives.
 
 Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 1,
       titleEn: 'After the birth, week 1: rest and watch',
       titleAr: 'بعد الولادة، الأسبوع الأول: راحة ومراقبة',
       steps: [
@@ -199,6 +233,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 2,
       titleEn: 'After the birth, week 2: feeding rhythm',
       titleAr: 'بعد الولادة، الأسبوع الثاني: إيقاع الرضاعة',
       steps: [
@@ -208,6 +244,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 3,
       titleEn: 'After the birth, week 3: first steps outside',
       titleAr: 'بعد الولادة، الأسبوع الثالث: أول خطوات في الخارج',
       steps: [
@@ -217,6 +255,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 4,
       titleEn: 'After the birth, week 4: build the base',
       titleAr: 'بعد الولادة، الأسبوع الرابع: ابني الأساس',
       steps: [
@@ -226,6 +266,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 5,
       titleEn: 'After the birth, week 5: prepare the review',
       titleAr: 'بعد الولادة، الأسبوع الخامس: جهزي المراجعة',
       steps: [
@@ -235,6 +277,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 6,
       titleEn: 'After the birth, week 6: the check',
       titleAr: 'بعد الولادة، الأسبوع السادس: الفحص',
       steps: [
@@ -244,6 +288,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 7,
       titleEn: 'After the birth, week 7: add strength',
       titleAr: 'بعد الولادة، الأسبوع السابع: أضيفي قوة',
       steps: [
@@ -253,6 +299,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 8,
       titleEn: 'After the birth, week 8: test the pelvic floor',
       titleAr: 'بعد الولادة، الأسبوع الثامن: اختبري قاع الحوض',
       steps: [
@@ -262,6 +310,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 9,
       titleEn: 'After the birth, week 9: routine, not rush',
       titleAr: 'بعد الولادة، الأسبوع التاسع: روتين لا عجلة',
       steps: [
@@ -271,6 +321,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 10,
       titleEn: 'After the birth, week 10: return to movement',
       titleAr: 'بعد الولادة، الأسبوع العاشر: عودة للحركة',
       steps: [
@@ -280,6 +332,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 11,
       titleEn: 'After the birth, week 11: the new normal',
       titleAr: 'بعد الولادة، الأسبوع الحادي عشر: الطبيعي الجديد',
       steps: [
@@ -289,6 +343,8 @@ Week(
       ],
     ),
     Week(
+      phase: WeekPhase.afterBirth,
+      weekNumber: 12,
       titleEn: 'After the birth, week 12: close the program',
       titleAr: 'بعد الولادة، الأسبوع الثاني عشر: أنهِ البرنامج',
       steps: [

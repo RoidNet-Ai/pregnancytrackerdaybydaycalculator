@@ -102,6 +102,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes a stored flag, so the screen that reads it goes back to asking
+  /// for the value. Used when a birth date was entered by mistake.
+  Future<void> clearFlag(String key) async {
+    _flags.remove(key);
+    await _prefs?.setString(_flagsKey, jsonEncode(_flags));
+    notifyListeners();
+  }
+
   Future<void> setFlag(String key, String value) async {
     _flags[key] = value;
     await _prefs?.setString(_flagsKey, jsonEncode(_flags));
@@ -192,7 +200,10 @@ class AppState extends ChangeNotifier {
         // that reads as a measurement of something else.
         return ((field.min + field.max) / 2).round();
       case FieldKind.text:
-        return 'Example';
+        // No sample text. An English placeholder would be English content in an
+        // Arabic app, and a translated one would be a sentence this app does not
+        // own - the field belongs to the person.
+        return '';
       case FieldKind.choice:
         return field.choices.isEmpty ? 'example' : field.choices.first.value;
     }
