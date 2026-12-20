@@ -54,6 +54,11 @@ jobs:
     name: Play Data safety upload
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/play-data-safety.yml@main
     with:
+      # This repo was stamped from the postpartum kit, and this line came with
+      # it: it named com.roidnet.postpartumrecovery, so a release run would have
+      # posted data-safety labels to the wrong app's listing. The package here
+      # must be this app's, and it must match applicationId in
+      # android/app/build.gradle.kts. Change both together or neither.
       package: com.roidnet.pregnancytrackerdaybydaycalculator
       only_csv: pregnancytrackerdaybydaycalculator.csv
     secrets: inherit

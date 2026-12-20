@@ -64,6 +64,12 @@ void main() {
   test('the pregnancy week shown is the last one at or below the gestational week', () {
     // The plan carries a week every two weeks, so week 21 has no entry of its
     // own. It must show week 20, not the first entry in the list.
+    //
+    // This is not a style preference. The lookup used to match a title prefix
+    // and, when nothing matched, return the first entry: a woman at week 21 was
+    // shown "Week 4: the first missed period", and nothing on the screen said
+    // the lookup had missed. If a future simplification replaces this with a
+    // fallback, that is the bug it reintroduces - silently, on every odd week.
     expect(spec.weeks[pregnancyIndexFor(spec.weeks, 21)].weekNumber, 20);
     expect(spec.weeks[pregnancyIndexFor(spec.weeks, 4)].weekNumber, 4);
     expect(spec.weeks[pregnancyIndexFor(spec.weeks, 5)].weekNumber, 4);
@@ -80,8 +86,10 @@ void main() {
     expect(recoveryIndexFor(spec.weeks, 13), -1);
   });
 
-  test('the plan carries both halves, sixteen pregnancy weeks and twelve after', () {
-    expect(spec.weeks.where((w) => w.phase == WeekPhase.pregnancy).length, 16);
+  test('the plan carries both halves, the pregnancy weeks and twelve after', () {
+    // Twenty-one pregnancy weeks: the original sixteen plus 18, 22, 26, 30 and
+    // 33, added so the app has something to say in the weeks it used to skip.
+    expect(spec.weeks.where((w) => w.phase == WeekPhase.pregnancy).length, 21);
     expect(spec.weeks.where((w) => w.phase == WeekPhase.afterBirth).length, 12);
   });
 }

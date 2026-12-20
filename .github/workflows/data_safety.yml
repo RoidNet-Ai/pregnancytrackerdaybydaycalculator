@@ -8,6 +8,10 @@ jobs:
   upload:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/play-data-safety.yml@main
     with:
+      # Stamped from the postpartum kit and left pointing at its package: a run
+      # would have posted these labels to com.roidnet.postpartumrecovery. The
+      # package must be this app's, and the CSV must exist for it in the
+      # dashboard's data-safety folder.
       package: com.roidnet.pregnancytrackerdaybydaycalculator
       only_csv: pregnancytrackerdaybydaycalculator.csv
     secrets: inherit

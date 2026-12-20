@@ -4,7 +4,7 @@ Pregnancy, week by week, and the twelve weeks after the birth in the same plan.
 
 - Package: `com.roidnet.pregnancytrackerdaybydaycalculator`
 - Name: Pregnancy Day by Day / الحمل يوماً بيوم (the live listing still carries the old title; see docs/store-copy.md)
-- Content: 28 guide entries in English and Arabic, 7 sections, 28 programme weeks (16 pregnancy weeks from week 4 to week 40, and the twelve weeks after the birth), 7 log fields.
+- Content: 28 guide entries in English and Arabic, 7 sections, 33 programme weeks (21 pregnancy weeks from week 4 to week 40, and the twelve weeks after the birth), 7 log fields.
 - Languages: English and Arabic, full RTL, Latin digits.
 - Storage: on device only (shared_preferences). No account, no network calls, no analytics, no ads.
 

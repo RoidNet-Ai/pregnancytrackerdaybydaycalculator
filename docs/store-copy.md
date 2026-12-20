@@ -34,7 +34,7 @@ Set your due date once. The app works out the week you are in, shows what is hap
 It is written on NHS and NICE guidance, and every claim links to the page it came from: antenatal appointments and tests, your baby's movements, foods to avoid in pregnancy, pre-eclampsia, the signs that labour has started, your body after the birth, pelvic floor training and postnatal depression.
 
 What is inside:
-- 28 weeks of the plan: 16 pregnancy weeks from week 4 to week 40, then the 12 weeks after the birth
+- 33 weeks of the plan: 21 pregnancy weeks from week 4 to week 40, then the 12 weeks after the birth
 - A due date calculator that turns one date into your week, the days left and this week's steps
 - A daily log for weight, blood pressure, your baby's movements, sleep, mood and how you felt, kept on the phone
 - A guide of 28 entries across 7 sections, in English and Arabic
@@ -64,7 +64,7 @@ Full description:
 مبني على إرشادات هيئة الصحة البريطانية (NHS) و(NICE)، وكل معلومة مرتبطة بصفحتها: مواعيد الحمل والتحاليل، حركة الجنين، الأطعمة الممنوعة في الحمل، تسمم الحمل، علامات بدء المخاض، جسمك بعد الولادة، تمارين قاع الحوض، واكتئاب ما بعد الولادة.
 
 ما يوجد داخل التطبيق:
-- 28 أسبوعاً من الخطة: 16 أسبوعاً من الحمل من الأسبوع الرابع إلى الأربعين، ثم 12 أسبوعاً بعد الولادة
+- 33 أسبوعاً من الخطة: 21 أسبوعاً من الحمل من الأسبوع الرابع إلى الأربعين، ثم 12 أسبوعاً بعد الولادة
 - حاسبة موعد الولادة التي تحوّل تاريخاً واحداً إلى أسبوعك وأيامك المتبقية وخطوات هذا الأسبوع
 - سجل يومي للوزن والضغط وحركة الجنين والنوم والمزاج وما شعرت به، يبقى على الهاتف
 - دليل من 28 مدخلاً في 7 أقسام، بالعربية والإنجليزية

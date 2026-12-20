@@ -145,3 +145,38 @@ outbox is stale, and only the run tells you the two files came from the same mom
 The postpartum kit carries the same rules in its own docs/capture-notes.md. The two files
 name each other, because these are the rules that keep getting broken and one copy is the
 copy a reader never finds.
+
+## Which page supports which sentence
+
+The week content is written from NHS pages, and each sentence below is traceable to the page
+named beside it. A sentence that a page does not carry does not belong in the app, and the
+fastest way to find out that it does not is to look for it.
+
+| Week content | Page |
+|---|---|
+| Week 4: home test from about three and a half weeks, 99% accurate; refer yourself or see your GP; the booking appointment | NHS week 4 (best-start-in-life) |
+| Week 4, 8, 10, 12: booking appointment at 8 to 12 weeks, blood pressure, urine, blood group, screening offered | NHS your antenatal appointments and tests |
+| Week 10: bloating and heartburn advice; symptoms that worry you | NHS week 10 |
+| Week 12: 10 to 20 miscarriages in every 100 before 12 weeks, 1 or 2 in every 100 after | Gloucestershire Hospitals NHS FT, early miscarriage |
+| Week 12: folic acid for the first 12 weeks; vitamin D 10 micrograms from early October to late March | NHS vitamins and supplements in pregnancy |
+| Week 12, 18, 20: the 11 to 14 week scan, the detailed scan at 18 to 21, what screening is offered | NHS your antenatal appointments and tests; NHS the 20-week screening scan |
+| Week 14: no extra calories yet; the extra 200 a day from the third trimester; dental care free in pregnancy and for a year after | NHS week 14; NHS week 12; NHS free dental treatment |
+| Week 18: first movements; the detailed scan looks at the baby in detail; the sex is not always revealed | NHS week 18 |
+| Week 20: 11 conditions, the placenta and blood flow, the scan cannot find all conditions | NHS the 20-week screening scan |
+| Week 22, 26, 30: whooping cough vaccine; smoking risks; aches and NHS 111 | NHS weeks 22, 26, 30 |
+| Week 26, 30, 33: movements slowing, antenatal appointments in paid work time, RSV vaccine, Braxton Hicks | NHS weeks 26, 30, 33 |
+| Week 33: group B strep; the calls to make when labour starts | NHS week 33 |
+| Week 39: labour within a week either side of the due date; a show; phoning when labour starts | NHS week 39 |
+| Red flags: bleeding, one-sided pain, the ectopic combination | NHS ectopic pregnancy; NHS miscarriage |
+
+## Two places where the NHS contradicts itself
+
+The dating scan is "11 to 14 week scan" on the antenatal appointments page and "8 to 14
+weeks" on the week 4 page. The app says 11 to 14 and cites the appointments page. If you read
+the week 4 page and think the app is wrong, this is why it is not: the appointments page is
+the one the app follows.
+
+The detailed scan is "between 18 and 21 weeks" on the 20-week scan page and "around 18 to 20
+weeks" on the week 18 page. The app uses 18 to 21 and cites the scan page.
+
+Neither of these is resolved silently. If a later edit changes one, change the note with it.

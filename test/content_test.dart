@@ -146,7 +146,10 @@ void main() {
       expect(all.contains(entry.key), isFalse,
           reason: '${entry.value}: ${entry.key}');
     }
-    expect(all, contains('أجري اختبار الحمل'));
+    // The week 4 step was rewritten to the NHS wording (a home test from about
+    // three and a half weeks, 99% accurate), so the control follows the content:
+    // the Arabic still has to say the words for a pregnancy test.
+    expect(all, contains('اختبار الحمل'));
     expect(all, contains('أول دورة فائتة'));
     expect(all, contains('أضيفي تسجيلاً'));
   });

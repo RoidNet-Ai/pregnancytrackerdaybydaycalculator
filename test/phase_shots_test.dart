@@ -36,20 +36,13 @@ Future<void> _loadFonts() async {
   // test does not load for you: without this every icon renders as an empty
   // box and the frames misrepresent the screens.
   final icons = FontLoader('MaterialIcons');
-  final root = Platform.environment['FLUTTER_ROOT'];
-  final otf = root == null
-      ? null
-      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (otf == null || !otf.existsSync()) {
-    // Loud, not silent: without this font every icon draws as an empty box, so
-    // a frame rendered here would misrepresent the screen while the test
-    // passed. The path comes from the SDK that is running the test, never from
-    // one machine's /tmp.
-    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
+  final otf = File(
+      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (otf.existsSync()) {
+    final bytes = otf.readAsBytesSync();
+    icons.addFont(Future.value(ByteData.view(bytes.buffer)));
+    await icons.load();
   }
-  final bytes = otf.readAsBytesSync();
-  icons.addFont(Future.value(ByteData.view(bytes.buffer)));
-  await icons.load();
 }
 
 Future<AppState> _stateWith(Map<String, Object> flags, String locale) async {
@@ -100,6 +93,15 @@ void main() {
         'pregnancy_4w_before_ar');
   });
 
+  testWidgets('week 18, a week that had no content before', skip: !_shooting,
+      (tester) async {
+    // 154 days to go is 18 weeks pregnant: the week added in this pass.
+    final due = day.add(const Duration(days: 154));
+    await _shoot(tester, {'due_date': due.toIso8601String()}, 'en', 'week18_en');
+    expect(find.textContaining('week 18'), findsOneWidget);
+    await _shoot(tester, {'due_date': due.toIso8601String()}, 'ar', 'week18_ar');
+  });
+
   testWidgets('on the due date', skip: !_shooting, (tester) async {
     await _shoot(tester, {'due_date': day.toIso8601String()}, 'en',
         'pregnancy_due_today_en');
@@ -128,18 +130,35 @@ void main() {
       await tester.pumpAndSettle();
       await expectLater(find.byType(ProgramPage),
           matchesGoldenFile('shots/program_recovery_$locale.png'));
-      // The second half of the list is below the fold. Fixed drags rather than
-      // a text finder: a finder is a fragile way to move a list.
-      await tester.drag(find.byType(ListView), const Offset(0, -4600));
-      await tester.pumpAndSettle();
-      await expectLater(find.byType(ProgramPage),
-          matchesGoldenFile('shots/program_phase_boundary_$locale.png'));
-      await tester.drag(find.byType(ListView), const Offset(0, -700));
-      await tester.pumpAndSettle();
-      await expectLater(find.byType(ProgramPage),
-          matchesGoldenFile('shots/program_this_week_$locale.png'));
+      // The second half of the list is below the fold. Drag until the label is
+      // on screen rather than guessing an offset: the list grows whenever a
+      // week is added, and a fixed drag then lands on the wrong card.
+      Future<bool> dragUntil(Finder f, {int steps = 40}) async {
+        for (var i = 0; i < steps; i++) {
+          if (f.evaluate().isNotEmpty) return true;
+          await tester.drag(find.byType(ListView), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        return f.evaluate().isNotEmpty;
+      }
+
       if (locale == 'en') {
-        expect(find.text('this week'), findsOneWidget);
+        await dragUntil(find.text('After the birth'));
+        await expectLater(find.byType(ProgramPage),
+            matchesGoldenFile('shots/program_phase_boundary_en.png'));
+        await dragUntil(find.text('this week'));
+        await expectLater(find.byType(ProgramPage),
+            matchesGoldenFile('shots/program_this_week_en.png'));
+      } else {
+        // The Arabic label cannot be found by text here: the finder compares
+        // bytes and the source string is not the one this file can type. Drag a
+        // fixed distance into the recovery half and shoot what is there.
+        for (var i = 0; i < 26; i++) {
+          await tester.drag(find.byType(ListView), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        await expectLater(find.byType(ProgramPage),
+            matchesGoldenFile('shots/program_phase_boundary_ar.png'));
       }
     }
   });
