@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/app_spec.dart';
 import '../state/app_state.dart';
 import '../../spec.dart';
-import '../l10n/arabic.dart';
 import '../l10n/digits.dart';
 import '../l10n/strings.dart';
 
@@ -173,12 +172,24 @@ class RecordTable extends StatelessWidget {
         // Nothing pairs in the window, so there is no pair to average: the
         // systolic mean stands alone and the note says the readings are
         // incomplete.
-        return _mean(field.key);
+        return _withCount(_mean(field.key), _countWith(field.key));
       }
-      return '${_meanOf(pairs, 'bp')}/${_meanOf(pairs, 'bp_dia')}';
+      return _withCount(
+          '${_meanOf(pairs, 'bp')}/${_meanOf(pairs, 'bp_dia')}', pairs.length);
     }
-    return _mean(field.key);
+    return _withCount(_mean(field.key), _countWith(field.key));
   }
+
+  /// A mean over two rows printed beside a mean over five is a number with an
+  /// invisible denominator. The count rides with the number, and a full column
+  /// stays clean.
+  String _withCount(String text, int count) {
+    if (text.isEmpty || count >= entries.length) return text;
+    return ltrRun('$text (${lat(count)})');
+  }
+
+  int _countWith(String key) =>
+      entries.where((entry) => (entry.values[key] as num?) != null).length;
 
   List<LogEntry> _bpPairs() => entries.where((entry) {
         final sys = entry.values['bp'];
@@ -200,13 +211,10 @@ class RecordTable extends StatelessWidget {
   }
 
   String _bpNote(String lang) {
-    final pairs = _bpPairs().length;
     final incomplete = _incompleteReadings(entries).length;
     final parts = <String>[
-      if (pairs > 0)
-        lang == 'ar'
-            ? 'متوسط ضغط الدم محسوب على ${countWithUnit(pairs, 'ar', one: 'يوم واحد فيه الرقمان', two: 'يومين فيهما الرقمان', few: 'أيام فيها الرقمان', many: 'يوماً فيها الرقمان', singular: 'day', plural: 'days')}'
-            : 'Blood pressure average is over ${countWithUnit(pairs, 'en', one: 'one day', two: 'two days', few: 'days', many: 'days', singular: 'day that carries both numbers', plural: 'days that carry both numbers')}',
+      // The count rides in the average cell now, so the note carries only what
+      // a cell cannot say: that some readings are half a reading.
       if (incomplete == 1)
         lang == 'ar'
             ? 'قراءة واحدة فيها الرقم الانقباضي فقط، دون الانبساطي'

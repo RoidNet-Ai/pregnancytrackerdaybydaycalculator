@@ -168,9 +168,13 @@ void main() {
             matching: find.textContaining('/', findRichText: true)),
         findsNWidgets(3),
         reason: 'only the two complete readings and their average carry a slash');
-    // The average pairs up the two complete readings and says what it is over.
-    expect(find.descendant(of: table, matching: find.text('115/73')),
-        findsOneWidget);
+    // The average pairs up the two complete readings and carries the count it
+    // is over: three rows, two pairs.
+    expect(
+        find.descendant(
+            of: table, matching: find.textContaining('115/73 (2)')),
+        findsOneWidget,
+        reason: 'the average must name the number of pairs it is over');
     // And the page says the incomplete reading is incomplete.
     expect(find.textContaining('systolic only'), findsOneWidget,
         reason: 'an incomplete reading must be named, not drawn as punctuation');
