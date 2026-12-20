@@ -42,10 +42,10 @@ class ReportPage extends StatelessWidget {
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
+                  // The span, not "the last weeks": the table lists every entry
+                  // it holds, so the header should say which days those are.
                   Text(
-                    lang == 'ar'
-                        ? '${lat(entries.length)} ${t('entries', lang)} · آخر أربعة أسابيع في جدول واحد'
-                        : '${lat(entries.length)} ${t('entries', lang)} · the last weeks in one table',
+                    _span(lang),
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ],
@@ -83,6 +83,20 @@ class ReportPage extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// "3 entries · 5 Dec to 19 Dec", and a single day where there is one. An
+  /// empty report says nothing about a span it does not have.
+  String _span(String lang) {
+    final entries = state.entries;
+    final count = '${lat(entries.length)} ${t('entries', lang)}';
+    if (entries.isEmpty) return count;
+    final newest = shortDate(entries.first.date, lang);
+    final oldest = shortDate(entries.last.date, lang);
+    if (newest == oldest) return '$count · $newest';
+    return lang == 'ar'
+        ? '$count · من $oldest إلى $newest'
+        : '$count · $oldest to $newest';
   }
 
   /// The same page as text, for pasting into a message to a midwife.

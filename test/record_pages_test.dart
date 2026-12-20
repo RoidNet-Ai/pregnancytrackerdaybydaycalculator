@@ -184,4 +184,12 @@ void main() {
     expect(texts, contains('5 / 10'),
         reason: 'a number with no scale on it teaches the reader nothing');
   });
+
+  testWidgets('the header names the span the table covers', (tester) async {
+    final state = await seeded('en');
+    await screenTexts(tester, ReportPage(state: state), 'en');
+    // The entries are 19 and 12 December; the header says which days it holds
+    // rather than "the last weeks", which names nothing.
+    expect(find.text('2 entries · 12 Dec to 19 Dec'), findsOneWidget);
+  });
 }
