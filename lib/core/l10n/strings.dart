@@ -53,10 +53,6 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'open_source': {'en': 'Open source', 'ar': 'افتح المصدر'},
   'entries': {'en': 'entries', 'ar': 'تسجيلات'},
-  // Items in a guide section are not log entries: they are reference items
-  // (vitamin D, the foods off the list). Counting them as تسجيلات counted
-  // recordings.
-  'items': {'en': 'items', 'ar': 'عناصر'},
   'completed': {'en': 'completed', 'ar': 'مكتمل'},
   'read_more': {'en': 'Read more', 'ar': 'اقرأ المزيد'},
   'read_less': {'en': 'Read less', 'ar': 'أقل'},
@@ -125,6 +121,16 @@ const Map<String, Map<String, String>> uiStrings = {
   },
 };
 
+/// Copy that belongs to this app rather than to the shared chrome table.
+///
+/// The chrome table is written from one template into every app, so a key that
+/// names one app's subject appears in all of them - and ui_keys_test exists to
+/// stop exactly that. Items in this app's guide are reference items (vitamin D,
+/// the foods off the list), not log entries, so the word lives here instead.
+const Map<String, Map<String, String>> appStrings = {
+  'items': {'en': 'items', 'ar': 'عناصر'},
+};
+
 /// The voice of the app comes from the spec, not from a startup call, so a
 /// screen rendered in isolation (a capture, a test) cannot fall back to the
 /// masculine chrome. An app that says ابدئي in a paragraph and ابدأ on the
@@ -134,7 +140,7 @@ String t(String key, String lang) {
     final gendered = uiStrings['${key}_f'];
     if (gendered != null) return gendered['ar'] ?? key;
   }
-  final row = uiStrings[key];
+  final row = appStrings[key] ?? uiStrings[key];
   if (row == null) return key;
   return row[lang] ?? row['en'] ?? key;
 }
