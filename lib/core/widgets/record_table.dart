@@ -118,8 +118,12 @@ class RecordTable extends StatelessWidget {
         ),
         // The notes sit outside the horizontal scroller, so they wrap to the
         // card instead of running off the end of the table.
+        // The note is the only place that says a reading is half a reading, so
+        // it has to be drawn whenever there is one, including when nothing in
+        // the window pairs and the average cell says so.
         if (columns.any((field) => field.key == 'bp') &&
-            _bpPairs().isNotEmpty) ...[
+            (_bpPairs().isNotEmpty ||
+                _incompleteReadings(entries).isNotEmpty)) ...[
           const SizedBox(height: 8),
           Text(_bpNote(lang), style: theme.textTheme.bodySmall),
         ],
@@ -169,10 +173,12 @@ class RecordTable extends StatelessWidget {
       // says how many that is.
       final pairs = _bpPairs();
       if (pairs.isEmpty) {
-        // Nothing pairs in the window, so there is no pair to average: the
-        // systolic mean stands alone and the note says the readings are
-        // incomplete.
-        return _withCount(_mean(field.key), _countWith(field.key));
+        // Nothing in the window pairs, so there is no blood pressure average to
+        // show. A systolic mean in the same cell would be a blood pressure in
+        // one state and something else in another, and the person reading it
+        // has no way to tell which one they are looking at; the note under the
+        // table already says how many readings are half a reading.
+        return lang == 'ar' ? 'لا قراءة مزدوجة' : 'No paired reading';
       }
       return _withCount(
           '${_meanOf(pairs, 'bp')}/${_meanOf(pairs, 'bp_dia')}', pairs.length);
