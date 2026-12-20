@@ -152,17 +152,30 @@ void main() {
       date: DateTime(2026, 12, 1, 9),
       values: const {'weight': 69.5, 'bp': 110, 'symptoms': 4},
     ));
-    final texts = await screenTexts(tester, ReportPage(state: state), 'en');
-    final page = texts.join('\n');
-    expect(page, contains('118/76'),
-        reason: 'the report still shows a blood pressure as one number');
-    expect(page, contains('110/-'),
-        reason: 'an entry with no diastolic must say so, not look complete');
-    // 118/76 and 112/70 pair up; 110/- does not. The average is over the two
-    // that carry both, and the page says so.
-    expect(page, contains('115/73'),
-        reason: 'the BP average mixed its denominators');
-    expect(page, contains('over the 2 days that carry both numbers'));
+    await screenTexts(tester, ReportPage(state: state), 'en');
+    // Asserted on the rendered tree, not on a formatted string: the cell the
+    // person reads is what is being tested.
+    final table = find.byType(RecordTable);
+    expect(table, findsOneWidget);
+    expect(
+        find.descendant(of: table, matching: find.text('118/76')), findsOneWidget,
+        reason: 'a complete reading must show both numbers');
+    expect(find.descendant(of: table, matching: find.text('110')), findsOneWidget,
+        reason: 'an incomplete reading shows the systolic alone, no slash');
+    expect(
+        find.descendant(
+            of: table,
+            matching: find.textContaining('/', findRichText: true)),
+        findsNWidgets(3),
+        reason: 'only the two complete readings and their average carry a slash');
+    // The average pairs up the two complete readings and says what it is over.
+    expect(find.descendant(of: table, matching: find.text('115/73')),
+        findsOneWidget);
+    // And the page says the incomplete reading is incomplete.
+    expect(find.textContaining('systolic only'), findsOneWidget,
+        reason: 'an incomplete reading must be named, not drawn as punctuation');
+    expect(find.textContaining('110/-'), findsNothing,
+        reason: 'a dash is punctuation where a decision belongs');
   });
 
   testWidgets('a scale on the log shows what it is out of', (tester) async {

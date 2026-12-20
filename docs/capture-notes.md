@@ -100,3 +100,13 @@ tree and the assertion only asked whether it was there.
 Same lesson as the guard, from the other side. The wrong-form guard cannot catch a
 grammatical sentence that means the wrong thing; a widget test cannot catch text that is
 present and clipped. Both are memory aids. The render is the check.
+
+## Seeds for store frames carry complete readings only
+
+A capture seed is a picture of a person using the app well, and a frame is not a place to
+show a half-entered record. A blood pressure seed always carries both numbers, and so does
+every other two-part measurement: a store frame showing a reading with its second half
+missing reads as a broken app, however honest the screen itself is being about it.
+
+The app still handles the incomplete case properly - that is a real state a real person
+reaches - it just does not appear in art.

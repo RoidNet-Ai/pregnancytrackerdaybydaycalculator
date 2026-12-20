@@ -169,8 +169,10 @@ class RecordTable extends StatelessWidget {
       // says how many that is.
       final pairs = _bpPairs();
       if (pairs.isEmpty) {
-        final sys = _mean(field.key);
-        return sys.isEmpty ? '' : '$sys/-';
+        // Nothing pairs in the window, so there is no pair to average: the
+        // systolic mean stands alone and the note says the readings are
+        // incomplete.
+        return _mean(field.key);
       }
       return '${_meanOf(pairs, 'bp')}/${_meanOf(pairs, 'bp_dia')}';
     }
@@ -197,10 +199,23 @@ class RecordTable extends StatelessWidget {
   }
 
   String _bpNote(String lang) {
-    final count = _bpPairs().length;
-    return lang == 'ar'
-        ? 'متوسط ضغط الدم محسوب على الأيام التي فيها الرقمان: ${lat(count)}'
-        : 'Blood pressure average is over the ${lat(count)} days that carry both numbers';
+    final pairs = _bpPairs().length;
+    final incomplete = _incompleteReadings(entries).length;
+    final parts = <String>[
+      if (pairs > 0)
+        lang == 'ar'
+            ? 'متوسط ضغط الدم محسوب على الأيام التي فيها الرقمان: ${lat(pairs)}'
+            : 'Blood pressure average is over the ${lat(pairs)} days that carry both numbers',
+      if (incomplete == 1)
+        lang == 'ar'
+            ? 'قراءة واحدة فيها الرقم الانقباضي فقط، دون الانبساطي'
+            : 'One reading has the systolic only, with no diastolic recorded'
+      else if (incomplete > 1)
+        lang == 'ar'
+            ? '${lat(incomplete)} قراءات فيها الرقم الانقباضي فقط، دون الانبساطي'
+            : '${lat(incomplete)} readings have the systolic only, with no diastolic recorded',
+    ];
+    return parts.join('\n');
   }
 
   String _scaleNote(List<LogField> columns, String lang) {
@@ -253,8 +268,13 @@ List<LogField> recordColumns() => spec.logFields
     .toList();
 
 /// A column's value for one entry. Blood pressure is the one column that holds
-/// two numbers: "118/76", and "118/-" where the diastolic was never recorded,
-/// which is the truth about an entry saved before the field existed.
+/// two numbers: "118/76". Where the diastolic was never recorded the cell shows
+/// the systolic alone, with no slash, and the note under the table says how many
+/// readings in the window are incomplete.
+///
+/// A dash was the wrong answer: "118/-" is punctuation standing where a decision
+/// belongs, and a person who only remembers the top number is not a gap in the
+/// data. They logged a real reading; it is the second number that is missing.
 String recordEntryValue(LogField field, LogEntry entry, String lang) {
   if (field.key == 'bp') {
     final sys = entry.values['bp'];
@@ -262,10 +282,19 @@ String recordEntryValue(LogField field, LogEntry entry, String lang) {
     final sysText = sys == null ? '' : lat(sys);
     if (sysText.trim().isEmpty) return '';
     final diaText = dia == null ? '' : lat(dia);
-    return diaText.trim().isEmpty ? '$sysText/-' : '$sysText/$diaText';
+    return diaText.trim().isEmpty ? sysText : '$sysText/$diaText';
   }
   return recordValue(field, entry.values[field.key], lang);
 }
+
+/// The entries whose blood pressure has only the systolic.
+List<LogEntry> _incompleteReadings(List<LogEntry> entries) => entries.where((entry) {
+      final sys = entry.values['bp'];
+      final dia = entry.values['bp_dia'];
+      return sys != null &&
+          '$sys'.trim().isNotEmpty &&
+          (dia == null || '$dia'.trim().isEmpty);
+    }).toList();
 
 /// Column headings short enough to fit a phone-width table. The log form keeps
 /// the long label, because there it has a whole row to itself.
