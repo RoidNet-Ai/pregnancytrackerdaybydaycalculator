@@ -1,5 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Whether a date-only value is ahead of the reader's today by more than a day.
+///
+/// A reviewed-on date is a calendar date, not a moment. The runner that checks
+/// it has its own clock and its own timezone, and a runner twelve hours behind
+/// the person who wrote the date sees yesterday: on a UTC machine at 23:56 on
+/// 19 December, a reviewed-on date of 20 December is a few minutes in the
+/// future and the check went red for a date that is right in Istanbul.
+///
+/// One day of slack covers every timezone there is, from UTC-12 to UTC+14, and
+/// still catches a date typed a week ahead. Pass [now] to pin the check.
+bool isDateAheadOfToday(DateTime value, {DateTime? now}) {
+  final today = now ?? DateTime.now();
+  final todayDate = DateTime(today.year, today.month, today.day);
+  final latestAllowed = todayDate.add(const Duration(days: 1));
+  return DateTime(value.year, value.month, value.day).isAfter(latestAllowed);
+}
+
 enum FieldKind { scale, number, text, choice }
 
 class Source {

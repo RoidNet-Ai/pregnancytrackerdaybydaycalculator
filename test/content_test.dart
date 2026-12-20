@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/l10n/strings.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 
 void main() {
   test('content is substantial in both languages', () {
@@ -24,6 +25,24 @@ void main() {
     }
   });
 
+  // The boundary that went red at midnight UTC: a runner on 19 December at
+  // 23:56 checking a date of 20 December. The date is right where it was
+  // written, so the check must pass there.
+  test('a date-only value gets a day of slack for the runner timezone', () {
+    final now = DateTime(2026, 12, 19, 23, 56);
+    expect(isDateAheadOfToday(DateTime(2026, 12, 20), now: now), isFalse,
+        reason: 'tomorrow on the runner is today where it was written');
+    expect(isDateAheadOfToday(DateTime(2026, 12, 19), now: now), isFalse);
+    expect(isDateAheadOfToday(DateTime(2026, 12, 18), now: now), isFalse,
+        reason: 'a date in the past is never ahead');
+    expect(isDateAheadOfToday(DateTime(2026, 12, 21), now: now), isTrue,
+        reason: 'two days ahead is a real mistake, not a timezone');
+    // The same value with the clock at a different hour of the same day is the
+    // same answer, because the comparison is date against date.
+    expect(isDateAheadOfToday(DateTime(2026, 12, 20), now: DateTime(2026, 12, 19, 0, 1)), isFalse);
+    expect(isDateAheadOfToday(DateTime(2026, 12, 20), now: DateTime(2026, 12, 20, 23, 59)), isFalse);
+  });
+
   test('the food list carries a source and a date for every row', () {
     if (spec.foods.isEmpty) return;
     // This is a safety list, so the contract is provenance rather than a count:
@@ -31,7 +50,10 @@ void main() {
     // read against them.
     expect(spec.foodsReviewedOn, isNotNull,
         reason: 'the food page has no reviewed-on date to show');
-    expect(spec.foodsReviewedOn!.isAfter(DateTime.now()), isFalse,
+    // Date against date, with a day of slack for the runner's timezone: a
+    // reviewed-on date that is right where the app is written must not fail on
+    // a machine that is still on yesterday.
+    expect(isDateAheadOfToday(spec.foodsReviewedOn!), isFalse,
         reason: 'the reviewed-on date is in the future');
     const known = {
       'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/',
