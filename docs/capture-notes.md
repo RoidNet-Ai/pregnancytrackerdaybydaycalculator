@@ -110,3 +110,38 @@ missing reads as a broken app, however honest the screen itself is being about i
 
 The app still handles the incomplete case properly - that is a real state a real person
 reaches - it just does not appear in art.
+
+## A capture seed may not invent content in the target language
+
+A seed is a picture of the app working, and the seed is the one thing in a frame the app did
+not write. So a seed may not invent content in the target language: either the seed carries
+both languages or it carries none.
+
+An English seed rendered on the Arabic screen does not show a translation defect. It shows
+the seed, and it sends someone hunting through the app for a string that was never in the
+app. A note the person typed themselves in their own language is honest, and it is what a
+bilingual record looks like.
+
+## A frame that passes by luck is not a frame that passes
+
+A frame that passes because its text happened to wrap short is indistinguishable from one
+that was solved, until you look at the other language. The second language is the test, not
+the second opinion.
+
+Arabic is usually the longer of the two in the same box, and a heading that fits in English
+at 360 dp can run off the card in Arabic. A screenshot taken in one language is half a
+check; the pair is the check.
+
+## A pair of frames is shot in one run, from one tree
+
+Two frames of the same record, rendered at different moments, can disagree, and the
+disagreement is invisible until someone reads them side by side. A report that says "over 1
+day that carries both numbers" beside a sheet that says "over the 1 days" is not two bugs,
+it is one stale file: the second was copied to the outbox before the fix and never re-shot.
+
+So the pair is shot in one run, not merely from one tree. A tree can be right while the
+outbox is stale, and only the run tells you the two files came from the same moment.
+
+The postpartum kit carries the same rules in its own docs/capture-notes.md. The two files
+name each other, because these are the rules that keep getting broken and one copy is the
+copy a reader never finds.

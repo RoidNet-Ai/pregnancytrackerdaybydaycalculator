@@ -219,14 +219,25 @@ class RecordTable extends StatelessWidget {
     return parts.join('\n');
   }
 
+  /// The sentence names the columns that are scales, so it cannot be read as
+  /// covering the weight in kilograms or the blood pressure in millimetres of
+  /// mercury beside them.
   String _scaleNote(List<LogField> columns, String lang) {
-    final top = columns
-        .where((field) => field.kind == FieldKind.scale)
-        .map((field) => field.max)
-        .reduce((a, b) => a > b ? a : b);
+    final scaled =
+        columns.where((field) => field.kind == FieldKind.scale).toList();
+    if (scaled.isEmpty) return '';
+    final top = scaled.map((field) => field.max).reduce((a, b) => a > b ? a : b);
+    final names = [
+      for (final field in scaled)
+        recordHeading(field, lang).replaceAll('\n', ' '),
+    ];
+    final last = names.removeLast();
+    final list = names.isEmpty
+        ? last
+        : '${names.join(lang == 'ar' ? '، ' : ', ')}${lang == 'ar' ? ' و' : ' and '}$last';
     return lang == 'ar'
-        ? 'المقاييس من ${lat(0)} إلى ${lat(top)}'
-        : 'Scales run from ${lat(0)} to ${lat(top)}';
+        ? '$list من ${lat(0)} إلى ${lat(top)}'
+        : '$list ${scaled.length == 1 ? 'runs' : 'run'} from ${lat(0)} to ${lat(top)}';
   }
 
   /// One decimal at most, and no trailing ".0": an average of whole numbers
