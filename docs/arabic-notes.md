@@ -49,3 +49,11 @@ None left open. The reported bug (Week 4 "first missed period" rendered as
 ## Verification
 The changes were compiled and tested on a machine with Flutter, not only
 dispatched: `flutter analyze` clean and 47 of 47 tests pass at a79fb2b.
+
+## How much was looked at
+
+356 pairs were extracted and compared against their English, out of
+485 Arabic strings in this repo - about 73%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
