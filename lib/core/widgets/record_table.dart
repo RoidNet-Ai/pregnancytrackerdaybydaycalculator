@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/app_spec.dart';
 import '../state/app_state.dart';
 import '../../spec.dart';
+import '../l10n/arabic.dart';
 import '../l10n/digits.dart';
 import '../l10n/strings.dart';
 
@@ -204,8 +205,8 @@ class RecordTable extends StatelessWidget {
     final parts = <String>[
       if (pairs > 0)
         lang == 'ar'
-            ? 'متوسط ضغط الدم محسوب على الأيام التي فيها الرقمان: ${lat(pairs)}'
-            : 'Blood pressure average is over the ${lat(pairs)} days that carry both numbers',
+            ? 'متوسط ضغط الدم محسوب على ${countWithUnit(pairs, 'ar', one: 'يوم واحد فيه الرقمان', two: 'يومين فيهما الرقمان', few: 'أيام فيها الرقمان', many: 'يوماً فيها الرقمان', singular: 'day', plural: 'days')}'
+            : 'Blood pressure average is over ${countWithUnit(pairs, 'en', one: 'one day', two: 'two days', few: 'days', many: 'days', singular: 'day that carries both numbers', plural: 'days that carry both numbers')}',
       if (incomplete == 1)
         lang == 'ar'
             ? 'قراءة واحدة فيها الرقم الانقباضي فقط، دون الانبساطي'
