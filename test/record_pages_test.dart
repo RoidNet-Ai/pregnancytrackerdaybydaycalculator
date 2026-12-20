@@ -206,6 +206,43 @@ void main() {
         reason: 'the note names the incomplete reading in Arabic');
   });
 
+  testWidgets('with no paired reading the average says so, in both languages',
+      (tester) async {
+    // A systolic mean drawn where a blood pressure average belongs is the same
+    // defect as a label naming the wrong denominator: the number is honest and
+    // the cell is not.
+    for (final lang in ['en', 'ar']) {
+      SharedPreferences.setMockInitialValues({
+        'onboarded': true,
+        'locale': lang,
+        'flags': '{}',
+        'steps': <String>[],
+        'start': DateTime(2026, 8, 1).toIso8601String(),
+        'entries':
+            '[{"date":"2026-12-19T09:00:00.000","values":{"weight":71.4,"bp":118},"note":""},'
+                '{"date":"2026-12-12T09:00:00.000","values":{"weight":70.8,"bp":112},"note":""}]',
+      });
+      final state = AppState();
+      await state.load();
+      await screenTexts(tester, ReportPage(state: state), lang);
+      final table = find.byType(RecordTable);
+      expect(table, findsOneWidget);
+      expect(
+          find.descendant(
+              of: table,
+              matching: find.text(
+                  lang == 'ar' ? 'لا قراءة مزدوجة' : 'No paired reading')),
+          findsOneWidget,
+          reason: 'the cell has to say there is no pair, not draw a mean');
+      expect(find.descendant(of: table, matching: find.text('115')),
+          findsNothing,
+          reason: '115 is the mean of the two systolics, not a blood pressure');
+      expect(find.textContaining(lang == 'ar' ? 'دون الانبساطي' : 'systolic only'),
+          findsOneWidget,
+          reason: 'the note still says why there is no pair');
+    }
+  });
+
   testWidgets('a scale on the log shows what it is out of', (tester) async {
     final state = await seeded('en');
     final texts = await screenTexts(tester, LogPage(state: state), 'en');
