@@ -53,6 +53,10 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'open_source': {'en': 'Open source', 'ar': 'افتح المصدر'},
   'entries': {'en': 'entries', 'ar': 'تسجيلات'},
+  // Items in a guide section are not log entries: they are reference items
+  // (vitamin D, the foods off the list). Counting them as تسجيلات counted
+  // recordings.
+  'items': {'en': 'items', 'ar': 'عناصر'},
   'completed': {'en': 'completed', 'ar': 'مكتمل'},
   'read_more': {'en': 'Read more', 'ar': 'اقرأ المزيد'},
   'read_less': {'en': 'Read less', 'ar': 'أقل'},

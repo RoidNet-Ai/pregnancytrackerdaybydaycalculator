@@ -339,7 +339,7 @@ Week(
     Section(
       id: 'movements',
       titleEn: 'Your baby\'s movements',
-      titleAr: 'حركة الجنين',
+      titleAr: 'حركة جنينك',
       subtitleEn: '',
       subtitleAr: '',
       items: [
@@ -352,7 +352,7 @@ Week(
         ),
         Item(
           titleEn: 'Reduced movements mean call the same day',
-          titleAr: 'قلة الحركة تعني اتصلي في اليوم نفسه',
+          titleAr: 'إذا قلّت الحركة، اتصلي في اليوم نفسه',
           bodyEn: 'Never wait until the next day, and never use a home doppler to check: it can give false reassurance.',
           bodyAr: 'لا تنتظري للغد أبداً، ولا تستخدمي دوبلر منزلياً للاطمئنان: قد يعطي طمأنة كاذبة.',
           source: Source('NHS: your baby\'s movements', 'https://www.nhs.uk/pregnancy/your-baby-s-movements/'),

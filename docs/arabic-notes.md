@@ -14,7 +14,10 @@ Use these, and only these, for the thing named. A second name for the same
 thing teaches the reader the app does not know what it is talking about.
 
 - record = السجل
-- entry = تسجيلة (plural تسجيلات)
+- entry (a logged record) = تسجيلة (plural تسجيلات)
+- item (an entry in a guide section: vitamin D, the foods off the list) = عنصر
+  (plural عناصر). Never تسجيلات - those are log entries, and counting a
+  reference list as recordings is how the section footer read 4 تسجيلات.
 - log (verb, addressed to her) = سجّلي
 - appointment = الموعد
 - period = الدورة
@@ -34,6 +37,14 @@ read".
 ## Open items
 None left open. The reported bug (Week 4 "first missed period" rendered as
 "أول موعد فائت", the first missed appointment) is fixed in 9ffe4d2.
+
+## Later fixes
+- The section footer counted guide items as تسجيلات (recordings); it now uses a
+  separate `items` key with عناصر, so the two languages count the same thing.
+- "Reduced movements mean call the same day" was a nominal phrase joined to an
+  imperative; now "إذا قلّت الحركة، اتصلي في اليوم نفسه".
+- The section heading حركة الجنين became حركة جنينك, to match the body text that
+  addresses her as جنينك.
 
 ## Verification
 The changes were compiled and tested on a machine with Flutter, not only
