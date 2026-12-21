@@ -137,6 +137,14 @@ Future<void> _loadFonts() async {
     ..addFont(_fontBytes('NotoSans-Regular.ttf'))
     ..addFont(_fontBytes('NotoSans-Bold.ttf'));
   await latin.load();
+  // The theme's own family is 'Almarai' (lib/core/theme/app_theme.dart), so the
+  // frames need it under that name as well as under the Arabic fallbacks: an
+  // unresolved family draws Ahem boxes, which pass a render and are unreadable.
+  final almarai = FontLoader('Almarai')
+    ..addFont(_fontBytes('Almarai-Regular.ttf'))
+    ..addFont(_fontBytes('Almarai-Bold.ttf'))
+    ..addFont(_fontBytes('Almarai-ExtraBold.ttf'));
+  await almarai.load();
   final arabic = FontLoader('Noto Sans Arabic')
     ..addFont(_fontBytes('Almarai-Regular.ttf'))
     ..addFont(_fontBytes('Almarai-Bold.ttf'))
