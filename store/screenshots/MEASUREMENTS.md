@@ -29,3 +29,22 @@ two Play frames committed earlier were removed rather than left looking current.
 
 A frame is evidence, a layout test is a shape check, and neither substitutes for
 the other.
+
+## Fonts: the theme's own family must be registered under its own name
+
+Solved on head 77bd10f, in the capture harness (`test/store_shots_test.dart`).
+
+`lib/core/theme/app_theme.dart` sets `fontFamily: 'Almarai'` and registers
+`Noto Sans Arabic` / `Noto Naskh Arabic` only as `fontFamilyFallback`. A harness
+that registers the Almarai files under the *fallback* names alone leaves the
+primary family unresolved, and Flutter's test environment then draws every glyph
+as a solid box (Ahem).
+
+Those boxes pass every check the harness makes: right size, right count, nothing
+sliced, nothing off the edge, colours and layout untouched. The frames render,
+the tests go green, and the picture is unreadable. Only looking at the pixels
+catches it.
+
+So: for every app, read the theme's `fontFamily` and register the font files
+under that exact name, then the fallbacks as well. Do not assume `Roboto` is the
+Latin family - this app has none, it uses Almarai for Latin too.
