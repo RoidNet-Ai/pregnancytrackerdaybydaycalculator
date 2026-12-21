@@ -23,7 +23,7 @@ APP = {
     # same line; the offset under each screen floats and is only valid where the
     # first and last row of the crop both land in a band.
     "phone_bottom": True,
-    "captures_commit": "PENDING",
+    "captures_commit": "3159cbdc26ac3de1446e0db988b7674a019d2847",
 }
 
 # capture, offset (en, ar), caption en, caption ar, card height (en, ar)

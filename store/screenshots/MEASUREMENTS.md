@@ -1,0 +1,31 @@
+# How these frames were measured
+
+Captures come from the app's own widget test, `test/store_shots_test.dart`, into
+`store/captures`. This set was shot from
+**3159cbdc26ac3de1446e0db988b7674a019d2847**, on 77bd10f.
+
+Apple 6.7in: canvas 1290x2796, card top 660, scale 0.98974.
+`bottom = 660 + capture_row * 0.98974`, placed inside a gap: a row where every
+sampled pixel is the page background.
+
+| # | capture | bottom en | bottom ar |
+|---|---|---|---|
+| 01 | home | 2565 | 2556 |
+| 02 | log | 2222 | 2670 |
+| 03 | guide | 2369 | 2171 |
+
+Every frame rendered and looked at in both languages; each ends in a gap.
+
+## What is missing, and why
+
+`program` and `report` have no full-width gap inside the rows an Apple canvas can
+show at this head: their last reachable gaps leave a card under 30 percent of the
+canvas tall, with the next gap past the bottom of the canvas. They are named
+missing rather than cropped short.
+
+Play is missing for a different reason: this repo's harness shoots one size, the
+Apple one, and has no 9:16 pass, so there is no Play capture at this head. The
+two Play frames committed earlier were removed rather than left looking current.
+
+A frame is evidence, a layout test is a shape check, and neither substitutes for
+the other.
