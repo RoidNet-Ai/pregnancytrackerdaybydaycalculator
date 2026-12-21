@@ -11,3 +11,4 @@
 | 2026-12-20 | The week card shows the last plan week at or below the gestational week. | Week 21 shows week 20's content; the old title lookup fell back to week 4. |
 | 2026-12-20 | The app carries its typeface. | Almarai ships in assets/fonts; the theme names it, so Arabic does not depend on the device font. |
 | 2026-12-20 | Version 1.1.0+1035, above the live app's 1034. | An update to the existing package, not a new listing. |
+| 2026-12-21 | The recovery half carries the postpartum app's 77 entries instead of the 28-entry overview alone, so one app holds the deep version of the twelve weeks after the birth. | Fourteen sections ported as `pp_*` with their NHS and NICE sources; 105 entries across 21 sections; `everyday` moved ahead of the birth so the recovery block reads in order. |

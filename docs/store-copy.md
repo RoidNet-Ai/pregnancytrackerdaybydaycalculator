@@ -37,7 +37,7 @@ What is inside:
 - 33 weeks of the plan: 21 pregnancy weeks from week 4 to week 40, then the 12 weeks after the birth
 - A due date calculator that turns one date into your week, the days left and this week's steps
 - A daily log for weight, blood pressure, your baby's movements, sleep, mood and how you felt, kept on the phone
-- A guide of 28 entries across 7 sections, in English and Arabic
+- A guide of 105 entries across 21 sections, in English and Arabic
 - A foods page that says what is off the list and why, with the source on every row
 - Guided sessions with a timer, so pelvic floor work is done rather than intended
 - A one-page summary of your record for the midwife or the six-week check, included with the one-time purchase
@@ -67,7 +67,7 @@ Full description:
 - 33 أسبوعاً من الخطة: 21 أسبوعاً من الحمل من الأسبوع الرابع إلى الأربعين، ثم 12 أسبوعاً بعد الولادة
 - حاسبة موعد الولادة التي تحوّل تاريخاً واحداً إلى أسبوعك وأيامك المتبقية وخطوات هذا الأسبوع
 - سجل يومي للوزن والضغط وحركة الجنين والنوم والمزاج وما شعرت به، يبقى على الهاتف
-- دليل من 28 مدخلاً في 7 أقسام، بالعربية والإنجليزية
+- دليل من 105 مدخلاً في 21 قسماً، بالعربية والإنجليزية
 - صفحة أطعمة تقول ما هو ممنوع ولماذا، مع المصدر في كل سطر
 - جلسات موجّهة بمؤقّت، حتى تُؤدّى تمارين قاع الحوض لا تُنوى فقط
 - ملخص من صفحة واحدة لسجلك للقابلة أو لفحص الستة أسابيع، ضمن الشراء لمرة واحدة
