@@ -1,0 +1,280 @@
+// Store-art captures, not regression goldens.
+//
+// These frames feed store/screenshots/tools/render.py. Every frame is the app's
+// own widget tree drawn at phone size and written straight to PNG: nothing is
+// compared by the suite, nothing is painted into the image.
+//
+//   flutter test test/store_shots_test.dart
+//
+// Four weeks of a real log are seeded through the same prefs keys the app
+// reads, plus a due date twenty weeks out and a programme six weeks in, so the
+// week card, the progress line and the report all have something true to show.
+// The fonts come from store/fonts: this app ships no font assets, and a widget
+// test draws Arabic as empty boxes without them. The theme sets no Latin family
+// (so Latin falls to Roboto) and asks for ['Noto Sans Arabic', 'Noto Naskh
+// Arabic'] in Arabic, so those are the names the faces are loaded under.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
+
+/// Four weeks of a real log, newest first: a weight that drifts up the way it
+/// does in the second half, a blood pressure that stays in range, and the
+/// numbers the report adds up.
+const _weight = [
+  71.4, 71.2, 71.0, 70.8, 70.9, 70.6, 70.4, 70.3, 70.2, 70.1,
+  69.9, 69.8, 69.6, 69.5, 69.4, 69.2, 69.1, 68.9, 68.8, 68.7,
+  68.5, 68.4, 68.2, 68.1, 68.0, 67.8, 67.7, 67.6,
+];
+const _bp = [
+  118, 120, 117, 119, 121, 118, 116, 119, 120, 118,
+  117, 119, 121, 118, 116, 117, 119, 120, 118, 117,
+  116, 118, 119, 117, 116, 115, 117, 116,
+];
+// Diastolic beside every systolic: a blood pressure is two numbers, and the
+// report only averages the pairs. One entry has none on purpose - the newest
+// but one - so the set carries the "118/-" case the app draws when the second
+// number was never recorded, and the dash is visible in the frame.
+const _bpDia = <int>[
+  76, 78, 75, 77, 79, 76, 74, 77, 78, 76,
+  75, 77, 79, 76, 74, 75, 77, 78, 76, 75,
+  74, 76, 77, 75, 73, 74, 75, 74,
+];
+const _symptoms = [
+  5, 6, 5, 4, 5, 6, 7, 5, 4, 5,
+  6, 5, 4, 5, 6, 5, 4, 5, 6, 5,
+  4, 5, 6, 5, 4, 5, 4, 5,
+];
+const _movements = [
+  'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'less', 'usual', 'usual', 'usual',
+  'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual',
+  'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual', 'usual',
+];
+const _sleep = [
+  6, 5, 6, 7, 6, 5, 4, 6, 7, 6,
+  5, 6, 7, 6, 5, 6, 7, 6, 5, 6,
+  7, 6, 5, 6, 7, 6, 7, 6,
+];
+const _mood = [
+  7, 6, 7, 8, 7, 6, 5, 7, 8, 7,
+  6, 7, 8, 7, 6, 7, 8, 7, 6, 7,
+  8, 7, 6, 7, 8, 7, 8, 7,
+];
+
+/// Notes are free text the person typed, so the app does not translate them: an
+/// Arabic frame seeded with English notes would put Latin words on an Arabic
+/// screen.
+const _notes = {
+  0: 'Saw the midwife, all fine',
+  3: 'Back pain after the walk',
+  7: 'Slept badly, heartburn',
+  12: 'First kick I could feel from outside',
+  18: 'Bump measured on the line',
+};
+const _notesAr = {
+  0: 'رأيت القابلة، كل شيء بخير',
+  3: 'ألم في الظهر بعد المشي',
+  7: 'نمت بشكل سيئ، حرقة في المعدة',
+  12: 'أول ركلة أشعر بها من الخارج',
+  18: 'قياس البطن على الخط',
+};
+
+List<Map<String, Object?>> _entries({bool arabic = false}) {
+  // The clock is pinned: a store capture whose rows move with the calendar
+  // cannot be reproduced, re-solved or checked by anyone, including me.
+  final now = DateTime(2026, 12, 20);
+  final notes = arabic ? _notesAr : _notes;
+  return List<Map<String, Object?>>.generate(28, (i) {
+    final day = now.subtract(Duration(days: i));
+    return {
+      'date': DateTime(day.year, day.month, day.day, 20).toIso8601String(),
+      'values': {
+        'weight': _weight[i],
+        'bp': _bp[i],
+        'bp_dia': _bpDia[i],
+        'symptoms': _symptoms[i],
+        'movements': _movements[i],
+        'sleep': _sleep[i],
+        'mood': _mood[i],
+        'note': '',
+      },
+      'note': notes[i] ?? '',
+    };
+  });
+}
+
+String captureDir() {
+  var d = Directory.current;
+  for (var i = 0; i < 4; i++) {
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    d = d.parent;
+  }
+  return 'store/captures';
+}
+
+Future<ByteData> _fontBytes(String name) async {
+  final bytes = await File('store/fonts/$name').readAsBytes();
+  return ByteData.view(Uint8List.fromList(bytes).buffer);
+}
+
+Future<void> _loadFonts() async {
+  final latin = FontLoader('Roboto')
+    ..addFont(_fontBytes('NotoSans-Regular.ttf'))
+    ..addFont(_fontBytes('NotoSans-Bold.ttf'));
+  await latin.load();
+  final arabic = FontLoader('Noto Sans Arabic')
+    ..addFont(_fontBytes('Almarai-Regular.ttf'))
+    ..addFont(_fontBytes('Almarai-Bold.ttf'))
+    ..addFont(_fontBytes('Almarai-ExtraBold.ttf'));
+  await arabic.load();
+  final naskh = FontLoader('Noto Naskh Arabic')
+    ..addFont(_fontBytes('Almarai-Regular.ttf'))
+    ..addFont(_fontBytes('Almarai-Bold.ttf'));
+  await naskh.load();
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await icons.load();
+}
+
+/// Six weeks behind the person and the seventh begun: the programme has
+/// finished, current and waiting weeks on it, and the home screen has a real
+/// progress line rather than a zero.
+List<String> _doneSteps() {
+  final done = <String>[];
+  for (var w = 0; w < spec.weeks.length; w++) {
+    for (var s = 0; s < spec.weeks[w].steps.length; s++) {
+      if (w < 6 || (w == 6 && s < 1)) done.add('w${w}s$s');
+    }
+  }
+  return done;
+}
+
+Future<AppState> _boot({required bool arabic}) async {
+  SharedPreferences.resetStatic();
+  final today = DateTime.now();
+  SharedPreferences.setMockInitialValues({
+    'locale': arabic ? 'ar' : 'en',
+    'entries': jsonEncode(_entries(arabic: arabic)),
+    'steps': _doneSteps(),
+    'onboarded': true,
+    'example_cleared': true,
+    // Twenty weeks of pregnancy: the week card names the week it is in, and
+    // the signature line counts the days to the due date.
+    'flags': jsonEncode({
+      'due_date': DateTime(today.year, today.month, today.day)
+          .add(const Duration(days: 140))
+          .toIso8601String(),
+      'programme_start': DateTime(today.year, today.month, today.day)
+          .subtract(const Duration(days: 42))
+          .toIso8601String(),
+    }),
+  });
+  final state = AppState();
+  await state.load();
+  return state;
+}
+
+Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
+  final path = '${captureDir()}/$name.png';
+  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  // toImage inside runAsync: this app keeps an animation running on the screen
+  // (the progress line), and awaiting the image on the test's own clock
+  // deadlocks the raster thread - the capture is written and the test then
+  // never completes.
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 3.0);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    await File(path).writeAsBytes(bytes!.buffer.asUint8List());
+  });
+}
+
+Widget _wrap(AppState state, Widget page, {required bool arabic}) {
+  return MaterialApp(
+    theme: buildTheme(spec),
+    locale: state.locale,
+    supportedLocales: const [Locale('en'), Locale('ar')],
+    // The plural list, the same one lib/app.dart declares: material, widgets
+    // and cupertino together. The singular delegates leave Arabic without a
+    // Cupertino delegate, and the first widget that asks for one throws - a
+    // defect the harness would then blame on the app.
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    builder: (context, child) => Directionality(
+      textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
+      child: child ?? const SizedBox.shrink(),
+    ),
+    home: page,
+  );
+}
+
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppState state,
+  GlobalKey key,
+  Widget page, {
+  required bool arabic,
+}) async {
+  await tester.pumpWidget(
+    RepaintBoundary(key: key, child: _wrap(state, page, arabic: arabic)),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
+void main() {
+  // The test renderer draws shadows as solid shapes by default, which turns a
+  // soft card shadow into a black ring. Draw the real shadow.
+  debugDisableShadows = false;
+
+  setUpAll(() async {
+    Directory(captureDir()).createSync(recursive: true);
+    await _loadFonts();
+  });
+
+  // One test per screen. A single test that pumps five pages hangs on the
+  // second pump in this app, and it also hides which screen caused it; one
+  // small test each tells you exactly that.
+  final pages = <String, Widget Function(AppState)>{
+    'home': (s) => HomePage(state: s),
+    'log': (s) => LogPage(state: s),
+    'program': (s) => ProgramPage(state: s),
+    'report': (s) => ReportPage(state: s),
+    'guide': (s) => GuidePage(state: s),
+  };
+
+  for (final arabic in [false, true]) {
+    for (final entry in pages.entries) {
+      final suffix = arabic ? '_ar' : '';
+      testWidgets('capture ${entry.key}$suffix', (tester) async {
+        debugDisableShadows = false;
+        addTearDown(() => debugDisableShadows = true);
+        tester.view.physicalSize = const Size(1170, 2900);
+        tester.view.devicePixelRatio = 3.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final state = await _boot(arabic: arabic);
+        final key = GlobalKey();
+        await _pumpPage(tester, state, key, entry.value(state), arabic: arabic);
+        await tester.pump(const Duration(milliseconds: 300));
+        await _shoot(tester, key, '${entry.key}$suffix');
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      });
+    }
+  }
+}
