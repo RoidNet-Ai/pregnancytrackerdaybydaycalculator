@@ -245,8 +245,13 @@ class _LogPageState extends State<LogPage> {
       }
       // A number with no scale on it teaches the reader nothing: "Sleep 6" is
       // only meaningful against the top of the slider it came from.
+      // A scale reading names its top. The separator has to be a word in Arabic:
+      // "6 / 10" with a spaced slash is a neutral between two numbers, so it takes
+      // the paragraph direction and renders as "10 / 6".
       final shown = field.kind == FieldKind.scale
-          ? '${lat(text)} / ${lat(field.max)}'
+          ? (lang == 'ar'
+              ? '${lat(text)} من ${lat(field.max)}'
+              : '${lat(text)} / ${lat(field.max)}')
           : lat(text);
       cells.add(MapEntry(field.label(lang), shown));
     }
