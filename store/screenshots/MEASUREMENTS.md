@@ -57,3 +57,17 @@ strings the frames were checked against, on the home screen: «تغيير موع
 الولادة», «إن وصل المولود فأدخلي تاريخ الولادة», and «وليس من سياسة كل مستشفى
 الإفصاح عنه» closing the week-20 paragraph; English reads "Change the due date"
 and "If the baby has arrived, set the birth date".
+
+## The DEBUG banner, and why the harness has to set the flag
+
+The first pass of these frames carried Flutter's debug banner: a red-bordered
+white ribbon across the card's top corner with the word DEBUG on it, half covered
+by the ribbon, painted at 45 degrees. It only showed on the home frame, because
+the banner sits in the app bar's top corner and every other frame is cropped
+below it.
+
+The app was never at fault: lib/app.dart sets `debugShowCheckedModeBanner: false`.
+The harness was: test/store_shots_test.dart builds its own MaterialApp in _wrap,
+and the flag defaults to true in a debug build. It now sets the flag, the same way
+test/phase_shots_test.dart already did. All ten frames were re-shot at 75f9b18
+with it.

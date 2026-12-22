@@ -215,6 +215,12 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
 
 Widget _wrap(AppState state, Widget page, {required bool arabic}) {
   return MaterialApp(
+    // The framework's debug banner is a red-bordered white ribbon across a top
+    // corner with the word DEBUG on it. It is on by default in a debug build, so
+    // a harness that builds its own MaterialApp has to turn it off or every frame
+    // that starts at row 0 carries it into the store. The app itself sets this in
+    // lib/app.dart; the harness has to do the same for the pages it wraps.
+    debugShowCheckedModeBanner: false,
     theme: buildTheme(spec),
     locale: state.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
