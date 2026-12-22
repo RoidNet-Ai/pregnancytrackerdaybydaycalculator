@@ -48,3 +48,23 @@ catches it.
 So: for every app, read the theme's `fontFamily` and register the font files
 under that exact name, then the fallbacks as well. Do not assume `Roboto` is the
 Latin family - this app has none, it uses Almarai for Latin too.
+
+## The Play set: its own capture pass
+
+Play frames come from a second capture pass at 1170x1640, the viewport that fits
+the Play page whole: 1640 rows render to 1379px of card, inside the 1405px the
+page has under the card top, so no frame is cropped by the page edge. The pass
+runs through the same widget test with --dart-define=SHOT_SIZE=1170x1640
+--dart-define=CAPTURE_SUBDIR=captures_play, and set_config points Play at
+store/captures_play through captures_dir_play.
+
+Both frames start in a band with no card and end in the band after the card they
+show. The span is cut in capture rows, and the card height is that span x 0.84103:
+
+| frame | en rows / card | ar rows / card |
+| --- | --- | --- |
+| home | 186-1455 / 1067px | 186-1395 / 1017px |
+| guide | 360-1534 / 987px | 360-1535 / 988px |
+
+`program` and `report` stay out of both sets for the reason already recorded
+above: no full-width gap inside the rows a canvas can show.
