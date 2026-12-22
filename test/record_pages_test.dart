@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:pregnancytrackerdaybydaycalculator/core/l10n/digits.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
@@ -56,13 +57,16 @@ void main() {
         reason: 'the report still prints a stored ISO date');
     expect(page, isNot(contains('|')),
         reason: 'the report still joins a row with pipes');
-    // A column per measure, each heading once, not a label repeated per row.
-    // Sleep and Mood have the same short heading and long label, so a heading
-    // that equals the long label is only wrong when it is not the heading.
+    // A column per measure, one heading per card and not a label repeated on
+    // every row. Sleep and Mood have the same short heading and long label, so
+    // a heading that equals the long label is only wrong when it is not the
+    // heading. The record is a card per week now, so the count that is right is
+    // one per card: an unlabelled card is a column of numbers nobody can read.
+    final cards = reportWeeks(state.entries).length;
     for (final field in recordColumns()) {
       final heading = recordHeading(field, 'en');
-      expect(texts.where((text) => text == heading).length, 1,
-          reason: 'the $heading column heading is not drawn exactly once');
+      expect(texts.where((text) => text == heading).length, cards,
+          reason: 'the $heading heading is not drawn once per week card');
       if (heading != field.label('en')) {
         expect(texts.where((text) => text == field.label('en')), isEmpty,
             reason:
@@ -237,9 +241,12 @@ void main() {
       expect(find.descendant(of: table, matching: find.text('115')),
           findsNothing,
           reason: '115 is the mean of the two systolics, not a blood pressure');
+      // The record is a card per week now, and 19 and 12 December fall in two
+      // of them: each card names the half reading it holds, and neither card
+      // speaks for rows it does not show.
       expect(find.textContaining(lang == 'ar' ? 'دون الانبساطي' : 'systolic only'),
-          findsOneWidget,
-          reason: 'the note still says why there is no pair');
+          findsNWidgets(2),
+          reason: 'the note still says why there is no pair, in the card it is in');
     }
   });
 
@@ -248,6 +255,16 @@ void main() {
     final texts = await screenTexts(tester, LogPage(state: state), 'en');
     expect(texts, contains('5 / 10'),
         reason: 'a number with no scale on it teaches the reader nothing');
+  });
+
+  test('the percent rounds instead of flooring', () {
+    // 19 of 101 is 18.8. The program floored it and printed 18%.
+    expect(percentOf(19, 101), 19, reason: '18.8 rounds to 19');
+    expect(percentOf(0, 101), 0, reason: 'nothing done reads 0%');
+    expect(percentOf(101, 101), 100, reason: 'all done reads 100%');
+    expect(percentOf(100, 101), 99, reason: 'never 100% before the last step');
+    expect(percentOf(1, 1000), 1, reason: 'never 0% after the first step');
+    expect(percentOf(3, 0), 0, reason: 'no steps is 0%, not a division');
   });
 
   testWidgets('the header names the span the table covers', (tester) async {

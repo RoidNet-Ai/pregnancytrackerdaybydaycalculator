@@ -15,6 +15,7 @@
 // Arabic'] in Arabic, so those are the names the faces are loaded under.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -117,13 +118,15 @@ List<Map<String, Object?>> _entries({bool arabic = false}) {
   });
 }
 
+const String _captureSubdir = String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
     d = d.parent;
   }
-  return 'store/captures';
+  return 'store/$_captureSubdir';
 }
 
 Future<ByteData> _fontBytes(String name) async {
@@ -212,6 +215,12 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
 
 Widget _wrap(AppState state, Widget page, {required bool arabic}) {
   return MaterialApp(
+    // The framework's debug banner is a red-bordered white ribbon across a top
+    // corner with the word DEBUG on it. It is on by default in a debug build, so
+    // a harness that builds its own MaterialApp has to turn it off or every frame
+    // that starts at row 0 carries it into the store. The app itself sets this in
+    // lib/app.dart; the harness has to do the same for the pages it wraps.
+    debugShowCheckedModeBanner: false,
     theme: buildTheme(spec),
     locale: state.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
@@ -269,7 +278,8 @@ void main() {
       testWidgets('capture ${entry.key}$suffix', (tester) async {
         debugDisableShadows = false;
         addTearDown(() => debugDisableShadows = true);
-        tester.view.physicalSize = const Size(1170, 2900);
+        final parts = const String.fromEnvironment('SHOT_SIZE', defaultValue: '1170x2900').split('x');
+        tester.view.physicalSize = Size(double.parse(parts[0]), double.parse(parts[1]));
         tester.view.devicePixelRatio = 3.0;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);

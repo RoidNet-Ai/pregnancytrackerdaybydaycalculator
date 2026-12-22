@@ -54,9 +54,15 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
-    """Where the store captures live: the app's own captures dir, never test/goldens."""
+def capture_path(name, lang, profile="apple"):
+    """Where the store captures live: the app's own captures dir, never test/goldens.
+
+    Play is a second capture pass at a viewport that fits the Play page whole, so
+    it reads its own dir when the set names one.
+    """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
+    if profile == "play":
+        d = cfg.APP.get("captures_dir_play") or d
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -69,7 +75,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         offset = offset[0] if lang == "en" else offset[1]
     if isinstance(phone_h, (tuple, list)):
         phone_h = phone_h[0] if lang == "en" else phone_h[1]
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
@@ -85,6 +91,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # The two languages wrap the same cards at different heights, so the span
         # that ends in a real gap is not the same number in both.
         rows = rows[0] if lang == "en" else rows[1]
+    # The card's height has to be the crop's own rendered height. Left to the
+    # profile default the card is shorter than the crop and clips it, so the
+    # frame ends at whatever row the profile happens to cut and not at the row
+    # the fit solved for. rows is a capture-row span, so the height is that span
+    # times the rows-to-canvas factor for this profile.
+    if rows and phone_h is None:
+        row_scale = 396.0 * canvas2.PROFILES[profile]["phone_scale"] / 1170.0
+        phone_h = int(round(rows * row_scale))
     shift = ""
     if offset or rows:
         from PIL import Image
@@ -143,12 +157,12 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    # No search graphic. A 1290x2796 phone frame under graphics/<locale>/ is a
+    # screenshot in the feature-graphic folder: the store tree takes exactly the
+    # 1024x500 feature graphic there, and a text-led 1290x2796 image has no slot
+    # in either store's listing (Apple 2.3.3 wants a screenshot of the app in
+    # use, and this app has no Search Ads creative pipeline). It was written here
+    # for months, so it is removed here rather than only deleted from the tree.
 
 
 def main():
@@ -181,8 +195,16 @@ def main():
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))
-            made += 2
+            made += 1
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+
+    # A render is not done until the frames are known to be free of the
+    # framework's debug banner: a flag in a harness can be dropped again, a pixel
+    # check cannot. Non-zero here fails the render.
+    import subprocess as _sp, sys as _sys
+    _check = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_frames.py")
+    if _sp.call([_sys.executable, _check, args.out]) != 0:
+        raise SystemExit("render refused: a frame carries the framework's debug banner")
 
 
 if __name__ == "__main__":

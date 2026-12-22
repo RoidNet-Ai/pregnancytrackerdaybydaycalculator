@@ -1366,10 +1366,16 @@ Week(
       min: 40,
       max: 140,
     ),
+    // "How you felt today" sat next to a separate "Mood" scale on the same
+    // form, and the report printed the two side by side with different numbers:
+    // the same question asked twice with two answers, which is what makes a
+    // reader distrust the page. The key is `symptoms` and it always was a
+    // symptom score, so the label says so: this is the body, and Mood is the
+    // other one. Two numbers, two questions, and now two names.
     LogField(
       key: 'symptoms',
-      labelEn: 'How you felt today',
-      labelAr: 'كيف شعرت اليوم',
+      labelEn: 'How your body felt',
+      labelAr: 'كيف شعر جسمك اليوم',
       kind: FieldKind.scale,
       min: 0,
       max: 10,
