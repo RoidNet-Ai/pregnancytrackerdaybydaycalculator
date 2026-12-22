@@ -23,7 +23,6 @@ class RecordTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final columns = recordColumns();
     final headerStyle =
         theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700);
@@ -57,82 +56,142 @@ class RecordTable extends StatelessWidget {
     final total = dateWidth +
         columns.fold<double>(0, (sum, field) => sum + widths[field]!);
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    final weeks = reportWeeks(entries);
+    final layout = _Layout(
+      dateHeading: dateCells.first,
+      dateWidth: dateWidth,
+      widths: widths,
+      total: total,
+      headerStyle: headerStyle,
+      cellStyle: cellStyle,
+    );
+
+    // A week per card. Twenty-eight rows in one card is a wall: the eye has no
+    // place to stop and the page has no shape. The summary above says what the
+    // page covers, and each card below says what one week held - and the gap
+    // between two cards is a real edge on the screen, not a place a crop has to
+    // pretend is one.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final week in weeks) ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _cell(context, dateCells.first,
-                      width: dateWidth, style: headerStyle),
-                  for (final field in columns)
-                    _cell(context, cells[field]!.first,
-                        width: widths[field]!, style: headerStyle),
-                ],
-              ),
-              Divider(height: 12, color: scheme.outlineVariant),
-              for (var i = 0; i < entries.length; i++) ...[
-                Row(
-                  children: [
-                    _cell(context, dateCells[i + 1],
-                        width: dateWidth, style: cellStyle),
-                    for (final field in columns)
-                      _cell(context, cells[field]![i + 1],
-                          width: widths[field]!, style: cellStyle),
-                  ],
-                ),
-                if (entries[i].note.trim().isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2, bottom: 4),
-                    child: SizedBox(
-                      width: total,
-                      child: Text(
-                        entries[i].note.trim(),
-                        style: theme.textTheme.bodySmall,
-                      ),
+                    padding:
+                        const EdgeInsetsDirectional.only(start: 4, bottom: 6),
+                    child: Text(
+                      weekHeading(week, lang),
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
-                Divider(
-                  height: 10,
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
-                ),
-              ],
-              Row(
-                children: [
-                  _cell(context, dateCells.last,
-                      width: dateWidth, style: headerStyle),
-                  for (final field in columns)
-                    _cell(context, cells[field]!.last,
-                        width: widths[field]!, style: headerStyle),
+                  _rows(context, layout, week.entries),
+                  // The note is the only place that says a reading is half a
+                  // reading, so it rides in the card that holds the reading
+                  // rather than under the page where it would name rows the
+                  // card above it does not hold.
+                  if (columns.any((field) => field.key == 'bp') &&
+                      (_bpPairs(week.entries).isNotEmpty ||
+                          _incompleteReadings(week.entries).isNotEmpty)) ...[
+                    const SizedBox(height: 8),
+                    Text(_bpNote(lang, week.entries),
+                        style: theme.textTheme.bodySmall),
+                  ],
                 ],
               ),
-            ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        // One mean for the record, in the columns it belongs to. A week's mean
+        // beside a four-week record would be a number with an invisible
+        // denominator, so the mean stays a single line under the weeks.
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _cell(context, t('average', lang),
+                          width: dateWidth, style: headerStyle),
+                      for (final field in columns)
+                        _cell(context, cells[field]!.last,
+                            width: widths[field]!, style: headerStyle),
+                    ],
+                  ),
+                ),
+                if (columns.any((field) => field.kind == FieldKind.scale)) ...[
+                  const SizedBox(height: 4),
+                  Text(_scaleNote(columns, lang),
+                      style: theme.textTheme.bodySmall),
+                ],
+              ],
+            ),
           ),
         ),
-        // The notes sit outside the horizontal scroller, so they wrap to the
-        // card instead of running off the end of the table.
-        // The note is the only place that says a reading is half a reading, so
-        // it has to be drawn whenever there is one, including when nothing in
-        // the window pairs and the average cell says so.
-        if (columns.any((field) => field.key == 'bp') &&
-            (_bpPairs().isNotEmpty ||
-                _incompleteReadings(entries).isNotEmpty)) ...[
-          const SizedBox(height: 8),
-          Text(_bpNote(lang), style: theme.textTheme.bodySmall),
-        ],
-        if (columns.any((field) => field.kind == FieldKind.scale)) ...[
-          const SizedBox(height: 4),
-          Text(_scaleNote(columns, lang), style: theme.textTheme.bodySmall),
-        ],
+      ],
+    );
+  }
+
+  /// The rows of one card: the column headings, then a row per entry, with the
+  /// note under the row it belongs to. Every width was measured over the whole
+  /// report, so a column sits in the same place in every card on the page.
+  Widget _rows(BuildContext context, _Layout layout, List<LogEntry> rows) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final columns = recordColumns();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _cell(context, layout.dateHeading,
+                  width: layout.dateWidth, style: layout.headerStyle),
+              for (final field in columns)
+                _cell(context, recordHeading(field, lang),
+                    width: layout.widths[field]!, style: layout.headerStyle),
+            ],
+          ),
+          Divider(height: 12, color: scheme.outlineVariant),
+          for (var i = 0; i < rows.length; i++) ...[
+            Row(
+              children: [
+                _cell(context, shortDate(rows[i].date, lang),
+                    width: layout.dateWidth, style: layout.cellStyle),
+                for (final field in columns)
+                  _cell(context, recordEntryValue(field, rows[i], lang),
+                      width: layout.widths[field]!, style: layout.cellStyle),
+              ],
+            ),
+            if (rows[i].note.trim().isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 4),
+                child: SizedBox(
+                  width: layout.total,
+                  child: Text(
+                    rows[i].note.trim(),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+              ),
+            if (i < rows.length - 1)
+              Divider(
+                height: 10,
+                color: scheme.outlineVariant.withValues(alpha: 0.5),
+              ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -197,7 +256,7 @@ class RecordTable extends StatelessWidget {
   int _countWith(String key) =>
       entries.where((entry) => (entry.values[key] as num?) != null).length;
 
-  List<LogEntry> _bpPairs() => entries.where((entry) {
+  List<LogEntry> _bpPairs([List<LogEntry>? rows]) => (rows ?? entries).where((entry) {
         final sys = entry.values['bp'];
         final dia = entry.values['bp_dia'];
         return sys != null &&
@@ -216,8 +275,8 @@ class RecordTable extends StatelessWidget {
     return _fmt(numbers.reduce((a, b) => a + b) / numbers.length);
   }
 
-  String _bpNote(String lang) {
-    final incomplete = _incompleteReadings(entries).length;
+  String _bpNote(String lang, List<LogEntry> rows) {
+    final incomplete = _incompleteReadings(rows).length;
     final parts = <String>[
       // The count rides in the average cell now, so the note carries only what
       // a cell cannot say: that some readings are half a reading.
@@ -285,6 +344,65 @@ class RecordTable extends StatelessWidget {
       child: Text(text, style: style, softWrap: false),
     );
   }
+}
+
+/// The column widths and styles solved once for the whole report, so every card
+/// on the page lines up with every other one.
+class _Layout {
+  const _Layout({
+    required this.dateHeading,
+    required this.dateWidth,
+    required this.widths,
+    required this.total,
+    required this.headerStyle,
+    required this.cellStyle,
+  });
+
+  final String dateHeading;
+  final double dateWidth;
+  final Map<LogField, double> widths;
+  final double total;
+  final TextStyle? headerStyle;
+  final TextStyle cellStyle;
+}
+
+/// One week of the record: the entries a single card holds, newest first.
+class ReportWeek {
+  const ReportWeek({required this.entries});
+
+  final List<LogEntry> entries;
+}
+
+/// The record split into weeks, newest first, seven days at a time counted back
+/// from the newest entry.
+///
+/// Counted back from the last thing recorded rather than from a calendar week:
+/// the page is a record of what a person logged, and someone who logged on a
+/// Thursday wants the card that ends on that Thursday, not the one the calendar
+/// happened to start on a Monday.
+List<ReportWeek> reportWeeks(List<LogEntry> entries) {
+  if (entries.isEmpty) return const <ReportWeek>[];
+  final first = entries.first.date;
+  final newest = DateTime(first.year, first.month, first.day);
+  final buckets = <int, List<LogEntry>>{};
+  for (final entry in entries) {
+    final day = DateTime(entry.date.year, entry.date.month, entry.date.day);
+    final away = newest.difference(day).inDays;
+    final index = away <= 0 ? 0 : away ~/ 7;
+    (buckets[index] ??= <LogEntry>[]).add(entry);
+  }
+  final keys = buckets.keys.toList()..sort();
+  return <ReportWeek>[
+    for (final key in keys) ReportWeek(entries: buckets[key]!),
+  ];
+}
+
+/// "12 Dec to 18 Dec", and the single day where a week holds one entry.
+String weekHeading(ReportWeek week, String lang) {
+  final newest = shortDate(week.entries.first.date, lang);
+  final oldest = shortDate(week.entries.last.date, lang);
+  if (newest == oldest) return newest;
+  return lang == 'ar' ? 'من $oldest إلى $newest' : '$oldest to $newest';
 }
 
 /// A free-text answer is not a column: it has no width of its own and it is
