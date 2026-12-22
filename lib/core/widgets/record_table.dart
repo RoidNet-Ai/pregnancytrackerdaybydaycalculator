@@ -40,7 +40,6 @@ class RecordTable extends StatelessWidget {
       for (final entry in entries) shortDate(entry.date, lang),
       t('average', lang),
     ];
-    final dateWidth = _widthOf(context, dateCells, headerStyle, cellStyle);
     final cells = <LogField, List<String>>{
       for (final field in columns)
         field: <String>[
@@ -49,97 +48,122 @@ class RecordTable extends StatelessWidget {
           _average(field),
         ],
     };
-    final widths = <LogField, double>{
-      for (final field in columns)
-        field: _widthOf(context, cells[field]!, headerStyle, cellStyle),
-    };
-    final total = dateWidth +
-        columns.fold<double>(0, (sum, field) => sum + widths[field]!);
 
-    final weeks = reportWeeks(entries);
-    final layout = _Layout(
-      dateHeading: dateCells.first,
-      dateWidth: dateWidth,
-      widths: widths,
-      total: total,
-      headerStyle: headerStyle,
-      cellStyle: cellStyle,
-    );
+    return LayoutBuilder(builder: (context, constraints) {
+      // One gap for every column, as wide as the card can hold.
+      //
+      // The gap used to be a flat 5 px inside each cell, and a column is as wide
+      // as its widest string, so a column whose widest string was a value left 5
+      // px before the next column while a column whose widest string was its
+      // heading left forty. "Usual 6" read as one value, in both languages, and
+      // the Arabic word is a different width from the English one so the defect
+      // was not the same number of pixels in both. Solved once from the width the
+      // card actually has: the tightest gap in the table is the gap everywhere in
+      // it, and the table fills the card instead of stopping short of the edge.
+      final widest = <double>[
+        _widestOf(context, dateCells, headerStyle, cellStyle),
+        for (final field in columns)
+          _widestOf(context, cells[field]!, headerStyle, cellStyle),
+      ];
+      final sumWidest = widest.fold<double>(0, (a, b) => a + b);
+      // The card's own horizontal padding is not width the table can use, and
+      // the builder sits above the card: solving the gap against the full width
+      // made the table 24 dp wider than the card and the last column was cut by
+      // the edge of the phone ("Mood" printed as "Moc").
+      final usable = constraints.maxWidth - 2 * _cardPadH;
+      final gap = ((usable - sumWidest) / widest.length).clamp(8.0, 14.0);
+      final dateWidth = widest.first + gap;
+      final widths = <LogField, double>{
+        for (var i = 0; i < columns.length; i++) columns[i]: widest[i + 1] + gap,
+      };
+      final total = dateWidth +
+          columns.fold<double>(0, (sum, field) => sum + widths[field]!);
 
-    // A week per card. Twenty-eight rows in one card is a wall: the eye has no
-    // place to stop and the page has no shape. The summary above says what the
-    // page covers, and each card below says what one week held - and the gap
-    // between two cards is a real edge on the screen, not a place a crop has to
-    // pretend is one.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final week in weeks) ...[
+      final weeks = reportWeeks(entries);
+      final layout = _Layout(
+        dateHeading: dateCells.first,
+        dateWidth: dateWidth,
+        widths: widths,
+        total: total,
+        headerStyle: headerStyle,
+        cellStyle: cellStyle,
+      );
+
+      // A week per card. Twenty-eight rows in one card is a wall: the eye has no
+      // place to stop and the page has no shape. The summary above says what the
+      // page covers, and each card below says what one week held - and the gap
+      // between two cards is a real edge on the screen, not a place a crop has to
+      // pretend is one.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final week in weeks) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(_cardPadH, 12, _cardPadH, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding:
+                          const EdgeInsetsDirectional.only(start: 4, bottom: 6),
+                      child: Text(
+                        weekHeading(week, lang),
+                        style: theme.textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    _rows(context, layout, week.entries),
+                    // The note is the only place that says a reading is half a
+                    // reading, so it rides in the card that holds the reading
+                    // rather than under the page where it would name rows the
+                    // card above it does not hold.
+                    if (columns.any((field) => field.key == 'bp') &&
+                        (_bpPairs(week.entries).isNotEmpty ||
+                            _incompleteReadings(week.entries).isNotEmpty)) ...[
+                      const SizedBox(height: 8),
+                      Text(_bpNote(lang, week.entries),
+                          style: theme.textTheme.bodySmall),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          // One mean for the record, in the columns it belongs to. A week's mean
+          // beside a four-week record would be a number with an invisible
+          // denominator, so the mean stays a single line under the weeks.
           Card(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              padding: const EdgeInsets.fromLTRB(_cardPadH, 12, _cardPadH, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding:
-                        const EdgeInsetsDirectional.only(start: 4, bottom: 6),
-                    child: Text(
-                      weekHeading(week, lang),
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w700),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _cell(context, t('average', lang),
+                            width: dateWidth, style: headerStyle),
+                        for (final field in columns)
+                          _cell(context, cells[field]!.last,
+                              width: widths[field]!, style: headerStyle),
+                      ],
                     ),
                   ),
-                  _rows(context, layout, week.entries),
-                  // The note is the only place that says a reading is half a
-                  // reading, so it rides in the card that holds the reading
-                  // rather than under the page where it would name rows the
-                  // card above it does not hold.
-                  if (columns.any((field) => field.key == 'bp') &&
-                      (_bpPairs(week.entries).isNotEmpty ||
-                          _incompleteReadings(week.entries).isNotEmpty)) ...[
-                    const SizedBox(height: 8),
-                    Text(_bpNote(lang, week.entries),
+                  if (columns.any((field) => field.kind == FieldKind.scale)) ...[
+                    const SizedBox(height: 4),
+                    Text(_scaleNote(columns, lang),
                         style: theme.textTheme.bodySmall),
                   ],
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 12),
         ],
-        // One mean for the record, in the columns it belongs to. A week's mean
-        // beside a four-week record would be a number with an invisible
-        // denominator, so the mean stays a single line under the weeks.
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _cell(context, t('average', lang),
-                          width: dateWidth, style: headerStyle),
-                      for (final field in columns)
-                        _cell(context, cells[field]!.last,
-                            width: widths[field]!, style: headerStyle),
-                    ],
-                  ),
-                ),
-                if (columns.any((field) => field.kind == FieldKind.scale)) ...[
-                  const SizedBox(height: 4),
-                  Text(_scaleNote(columns, lang),
-                      style: theme.textTheme.bodySmall),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+      );
+    });
   }
 
   /// The rows of one card: the column headings, then a row per entry, with the
@@ -196,9 +220,9 @@ class RecordTable extends StatelessWidget {
     );
   }
 
-  /// The widest string in a column, measured with the style it is drawn in,
-  /// plus the padding the cell adds.
-  double _widthOf(
+  /// The widest string in a column, measured with the style it is drawn in.
+  /// The gap between columns is added once for the whole table, not here.
+  double _widestOf(
     BuildContext context,
     List<String> texts,
     TextStyle? headerStyle,
@@ -215,7 +239,7 @@ class RecordTable extends StatelessWidget {
       )..layout();
       if (painter.width > widest) widest = painter.width;
     }
-    return widest.ceilToDouble() + 5;
+    return widest.ceilToDouble();
   }
 
   /// The mean of the numbers logged for a column, or nothing where the column
@@ -366,6 +390,10 @@ class _Layout {
   final TextStyle cellStyle;
 }
 
+/// The card's horizontal padding. Named because the column gap is solved
+/// against the width that is left after it.
+const double _cardPadH = 12;
+
 /// One week of the record: the entries a single card holds, newest first.
 class ReportWeek {
   const ReportWeek({required this.entries});
@@ -445,7 +473,7 @@ List<LogEntry> _incompleteReadings(List<LogEntry> entries) => entries.where((ent
 const _shortLabels = <String, List<String>>{
   'weight': ['Weight', 'الوزن'],
   'bp': ['BP', 'الضغط'],
-  'symptoms': ['Feel', 'الشعور'],
+  'symptoms': ['Body', 'الجسم'],
   'movements': ['Move', 'الحركة'],
   'sleep': ['Sleep', 'النوم'],
   'mood': ['Mood', 'المزاج'],
