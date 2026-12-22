@@ -157,12 +157,12 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    # No search graphic. A 1290x2796 phone frame under graphics/<locale>/ is a
+    # screenshot in the feature-graphic folder: the store tree takes exactly the
+    # 1024x500 feature graphic there, and a text-led 1290x2796 image has no slot
+    # in either store's listing (Apple 2.3.3 wants a screenshot of the app in
+    # use, and this app has no Search Ads creative pipeline). It was written here
+    # for months, so it is removed here rather than only deleted from the tree.
 
 
 def main():
@@ -195,7 +195,7 @@ def main():
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))
-            made += 2
+            made += 1
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the

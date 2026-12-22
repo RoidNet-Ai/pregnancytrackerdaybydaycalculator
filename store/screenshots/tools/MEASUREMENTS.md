@@ -1,4 +1,36 @@
-# Band measurements, head fc3edf2
+# Band measurements
+
+## Head 5ab20e3, the head this set ships from
+
+Re-shot on 5ab20e3: main 92e6ea5 (the Arabic score fix) merged with this branch's
+percent fix and the report's card per week.
+
+Rows in the captures (`store/captures`, 1170x2900; `store/captures_play`,
+1170x1640). A band is a run of rows with no pure-white card pixel and no ink
+across the width, so a frame can end in it without slicing a card or a heading.
+
+| screen | apple en | apple ar | play en | play ar |
+|---|---|---|---|---|
+| home | 1604-1817 | 1485-1697 | 1452-1545 | 1332-1424 |
+| log | 2103-2132 | 2007-2036 | 1335-1364 | 1287-1316 |
+| guide | 1995-2024 | 1923-1952 | 1398-1489 | 1406-1490 |
+| program | 1611-1658 | 1542-1589 | 1611-1639 | 1542-1589 |
+| report | 1503-1544 | 1503-1544 | 1503-1544 | 1503-1544 |
+
+The report has a band to end in now. It used to be two cards, a summary and one
+long table, with a single gap at 528-563, so it was named missing: a frame that
+ended there was a card a fifth of the canvas tall with the rest of the canvas
+empty, and a frame that ran past it ended inside the table. The page is a card
+per week, and the gap between the first and second week card is at 1503. The
+screen changed; the rule did not.
+
+Every frame opens on the app bar in Apple (offset 0) and below it in Play
+(offset 180, home 186). The end row of each crop is the `rows` field in
+set_config.py, solved on these bands; `check_containers.py` re-tests the top and
+bottom edge of every Apple crop against the cards themselves.
+
+## History: head fc3edf2
+
 
 Rows in the captures (`store/captures`, 1170x2900). A band is a run of rows with
 no pure-white card pixel and no ink across the width, so a frame can end in it
