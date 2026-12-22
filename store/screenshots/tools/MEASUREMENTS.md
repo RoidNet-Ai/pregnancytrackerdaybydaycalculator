@@ -1,9 +1,15 @@
 # Band measurements
 
-## Head 5ab20e3, the head this set ships from
+## Head a6e1823, the head this set ships from
 
-Re-shot on 5ab20e3: main 92e6ea5 (the Arabic score fix) merged with this branch's
-percent fix and the report's card per week.
+Re-shot on a6e1823: main 92e6ea5 (the Arabic score fix) merged with this branch's
+percent fix, the report's card per week, and the label and gap fix (the log says
+"How your body felt" where it used to say "How you felt today", and the report
+table solves one gap from the card's width so no column is cut).
+
+The bands below were re-measured on these captures and did not move: the fix
+changed a label's words and the table's column widths, not the height of any
+card.
 
 Rows in the captures (`store/captures`, 1170x2900; `store/captures_play`,
 1170x1640). A band is a run of rows with no pure-white card pixel and no ink

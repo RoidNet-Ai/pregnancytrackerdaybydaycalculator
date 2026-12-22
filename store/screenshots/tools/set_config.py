@@ -2,9 +2,10 @@
 """The Pregnancy Day by Day store set, frame by frame.
 
 Every frame is a real capture from store/captures, written by the app's own
-widget test (test/store_shots_test.dart) at 5ab20e3, which is main 92e6ea5 (the
-Arabic score fix) merged with this branch's percent fix and the report's card per
-week. Nothing here draws an app screen: if a capture is missing the frame cannot
+widget test (test/store_shots_test.dart) at a6e1823, which is main 92e6ea5 (the
+Arabic score fix) merged with this branch's percent fix, the report's card per
+week, and the label and gap fix that names the body score and keeps the report
+table inside the card. Nothing here draws an app screen: if a capture is missing the frame cannot
 be built.
 
 `offset` moves the capture up inside the card, in capture pixels (the captures
@@ -26,14 +27,14 @@ APP = {
     # same line; the offset under each screen floats and is only valid where the
     # first and last row of the crop both land in a band.
     "phone_bottom": True,
-    "captures_commit": "5ab20e311318521ce00d787f053f7e9d6f49689c",
+    "captures_commit": "a6e182383d5a84bd08b30502fbb5acabc33fd074",
 }
 
 # capture, offset (en, ar), caption en, caption ar, card height, rows (en, ar)
 #
 # `rows` is a span of capture rows: the frame shows capture rows offset ..
 # offset+rows, and the card is as tall as that span renders. Both ends are
-# solved on this app's own captures at 5ab20e3 by the blank bands below, so a
+# solved on this app's own captures at a6e1823 by the blank bands below, so a
 # frame opens in a band with no card and ends in the band after the card it
 # shows. The Apple canvas fits 2158 rows under a card top of 660; a screen whose
 # last reachable band is past that row cannot be framed at all.
@@ -51,7 +52,7 @@ APPLE = [
     # after two, ar after three) because each language wraps the entries at its
     # own height. Both now end after the second entry, so the two frames show
     # the same thing.
-    ("guide", (0, 0), "The guide, from the first week to the twelfth after birth",
+    ("guide", (0, 0), "The guide, from week one to twelve after birth",
                       "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", None, (2021, 1949)),
     # program: en band 1611-1658, ar band 1542-1589.
     ("program", (0, 0), "The whole program, week by week",
@@ -88,7 +89,7 @@ PLAY = [
     # the entries under "Your baby's movements", so the frame ends before the
     # heading rather than on it: a heading with nothing under it reads as an
     # empty section.
-    ("guide", (180, 180), "The guide, from the first week to the twelfth after birth",
+    ("guide", (180, 180), "The guide, from week one to twelve after birth",
                           "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", None, (1303, 1302)),
     # program: en band 1611-1639, ar band 1542-1589.
     ("program", (180, 180), "The whole program, week by week",
