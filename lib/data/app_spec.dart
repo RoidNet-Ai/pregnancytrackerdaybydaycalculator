@@ -135,7 +135,7 @@ final AppSpec spec = AppSpec(
       titleEn: 'Week 20: the anomaly scan',
       titleAr: 'الأسبوع العشرون: التصوير التفصيلي',
       steps: [
-        PlanStep('The sonographer may be able to tell you the sex, but not everyone wants to know, and it is not always hospital policy to reveal it', 'قد يستطيع المصوّر أن يخبرك بالجنس، لكن ليس كل الناس يريدون معرفته، وليس في كل المستشفيات يُذكر'),
+        PlanStep('The sonographer may be able to tell you the sex, but not everyone wants to know, and it is not always hospital policy to reveal it', 'قد يستطيع المصوّر أن يخبرك بالجنس، لكن ليس كل الناس يريدون معرفته، وليس من سياسة كل مستشفى الإفصاح عنه'),
         PlanStep('It is screening, not a guarantee: some conditions can be seen more clearly than others, so the scan may not find everything', 'هو فحص لا ضمان: بعض الحالات تُرى أوضح من غيرها، وقد لا يجد التصوير كل شيء'),
         PlanStep('Ask whether the placenta is low, and what that would mean for later scans', 'اسألي هل المشيمة منخفضة، وماذا يعني ذلك للتصوير اللاحق'),
       ],

@@ -238,12 +238,12 @@ class _SignatureSectionState extends State<SignatureSection> {
           children: [
             TextButton(
               onPressed: _pickDueDate,
-              child: Text(ar ? 'تغيير الموعد' : 'Change the due date'),
+              child: Text(ar ? 'تغيير موعد الولادة' : 'Change the due date'),
             ),
             TextButton(
               onPressed: _pickBirthDate,
               child: Text(ar
-                  ? 'ولد الطفل: أدخلي تاريخ الولادة'
+                  ? 'إن وصل المولود فأدخلي تاريخ الولادة'
                   : 'The baby has arrived: set the birth date'),
             ),
           ],
