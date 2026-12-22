@@ -48,3 +48,12 @@ catches it.
 So: for every app, read the theme's `fontFamily` and register the font files
 under that exact name, then the fallbacks as well. Do not assume `Roboto` is the
 Latin family - this app has none, it uses Almarai for Latin too.
+
+## Re-shot at 75f9b18
+
+All ten frames are from 75f9b18a524f590fb13db0b5ab6eafa206c1dd2d, the head that
+carries the Arabic ruling and the matching English on the birth-date button. The
+strings the frames were checked against, on the home screen: «تغيير موعد
+الولادة», «إن وصل المولود فأدخلي تاريخ الولادة», and «وليس من سياسة كل مستشفى
+الإفصاح عنه» closing the week-20 paragraph; English reads "Change the due date"
+and "If the baby has arrived, set the birth date".
