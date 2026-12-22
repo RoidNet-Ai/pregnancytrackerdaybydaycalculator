@@ -244,7 +244,7 @@ class _SignatureSectionState extends State<SignatureSection> {
               onPressed: _pickBirthDate,
               child: Text(ar
                   ? 'إن وصل المولود فأدخلي تاريخ الولادة'
-                  : 'The baby has arrived: set the birth date'),
+                  : 'If the baby has arrived, set the birth date'),
             ),
           ],
         ),
