@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:pregnancytrackerdaybydaycalculator/core/l10n/digits.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
@@ -248,6 +249,16 @@ void main() {
     final texts = await screenTexts(tester, LogPage(state: state), 'en');
     expect(texts, contains('5 / 10'),
         reason: 'a number with no scale on it teaches the reader nothing');
+  });
+
+  test('the percent rounds instead of flooring', () {
+    // 19 of 101 is 18.8. The program floored it and printed 18%.
+    expect(percentOf(19, 101), 19, reason: '18.8 rounds to 19');
+    expect(percentOf(0, 101), 0, reason: 'nothing done reads 0%');
+    expect(percentOf(101, 101), 100, reason: 'all done reads 100%');
+    expect(percentOf(100, 101), 99, reason: 'never 100% before the last step');
+    expect(percentOf(1, 1000), 1, reason: 'never 0% after the first step');
+    expect(percentOf(3, 0), 0, reason: 'no steps is 0%, not a division');
   });
 
   testWidgets('the header names the span the table covers', (tester) async {

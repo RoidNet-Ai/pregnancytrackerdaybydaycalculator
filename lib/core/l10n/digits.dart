@@ -48,6 +48,15 @@ String ltrRun(String text) => '\u2066$text\u2069';
 
 String percentLabel(num value) => ltrRun('${lat(value)}%');
 
+/// A percentage that rounds to the nearest whole number instead of flooring,
+/// and never reads 100% before the last step is done: 19 of 101 is 18.8, which
+/// is 19%, not 18%.
+int percentOf(int done, int total) {
+  if (total <= 0 || done <= 0) return 0;
+  if (done >= total) return 100;
+  return (done * 100 / total).round().clamp(1, 99);
+}
+
 /// A weight or other signed measurement, e.g. "+1.2 kg".
 String signedLabel(num value, String unit) {
   final sign = value > 0 ? '+' : (value < 0 ? '-' : '');
