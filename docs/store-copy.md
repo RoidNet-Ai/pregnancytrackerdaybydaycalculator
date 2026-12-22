@@ -33,15 +33,15 @@ Pregnancy Tracker & Bump Baby follows the whole thing in one plan: your pregnanc
 
 Set your due date once. The app works out the week you are in, shows what is happening that week, what to book, what to avoid, and the signs that mean call today. When the baby arrives you enter the birth date and the same plan carries on into recovery: bleeding, the wound, the pelvic floor, mood and sleep, week by week, without starting a second app or a second record.
 
-It is written on NHS and NICE guidance, and every claim links to the page it came from: antenatal appointments and tests, your baby's movements, foods to avoid in pregnancy, pre-eclampsia, the signs that labour has started, your body after the birth, pelvic floor training and postnatal depression.
+It is written on NHS and NICE guidance, and each entry names the page it came from: antenatal appointments and tests, your baby's movements, foods to avoid in pregnancy, pre-eclampsia, the signs that labour has started, your body after the birth, pelvic floor training and postnatal depression.
 
 What is inside:
 - 33 weeks of the plan: 21 pregnancy weeks from week 4 to week 40, then the 12 weeks after the birth
 - A due date calculator that turns one date into your week, the days left and this week's steps
 - A daily log for weight, blood pressure, your baby's movements, sleep, mood and how you felt, kept on the phone
-- A guide of 105 entries across 21 sections, in English and Arabic
+- A guide of 110 entries across 21 sections, in English and Arabic: 105 of them name the page their facts came from, and the five red-flag cards say what to do and who to call
 - A foods page that says what is off the list and why, with the source on every row
-- A one-page summary of your record for the midwife or the six-week check, included with the one-time purchase
+- A one-page summary of your record for the midwife or the six-week check
 
 The red flags are not buried. Reduced movements, bleeding, a severe headache or flashing lights, a fever or leaking fluid: each one says what to do and who to call. The weeks after the birth carry their own: bleeding that changes for the worse, the pelvic floor, and the two-week line for mood.
 
@@ -62,15 +62,15 @@ Full description:
 
 أدخلي موعد الولادة مرة واحدة، ويحسب التطبيق أسبوعك، ويعرض ما يحدث فيه، وما تحجزينه، وما تتجنبينه، والعلامات التي تعني اتصلي اليوم. وعندما يولد الطفل تدخلين تاريخ الولادة، فتتابع الخطة نفسها أسابيع التعافي: النزيف والجرح وقاع الحوض والمزاج والنوم، أسبوعاً بأسبوع، دون تطبيق ثانٍ ودون سجل ثانٍ.
 
-مبني على إرشادات هيئة الصحة البريطانية (NHS) و(NICE)، وكل معلومة مرتبطة بصفحتها: مواعيد الحمل والتحاليل، حركة الجنين، الأطعمة الممنوعة في الحمل، تسمم الحمل، علامات بدء المخاض، جسمك بعد الولادة، تمارين قاع الحوض، واكتئاب ما بعد الولادة.
+مبني على إرشادات هيئة الصحة البريطانية (NHS) و(NICE)، وكل مدخل يسمّي الصفحة التي جاء منها: مواعيد الحمل والتحاليل، حركة الجنين، الأطعمة الممنوعة في الحمل، تسمم الحمل، علامات بدء المخاض، جسمك بعد الولادة، تمارين قاع الحوض، واكتئاب ما بعد الولادة.
 
 ما يوجد داخل التطبيق:
 - 33 أسبوعاً من الخطة: 21 أسبوعاً من الحمل من الأسبوع الرابع إلى الأربعين، ثم 12 أسبوعاً بعد الولادة
 - حاسبة موعد الولادة التي تحوّل تاريخاً واحداً إلى أسبوعك وأيامك المتبقية وخطوات هذا الأسبوع
 - سجل يومي للوزن والضغط وحركة الجنين والنوم والمزاج وما شعرت به، يبقى على الهاتف
-- دليل من 105 مدخلاً في 21 قسماً، بالعربية والإنجليزية
+- دليل من 110 مدخلات في 21 قسماً، بالعربية والإنجليزية: 105 منها تسمّي الصفحة التي جاءت منها المعلومة، والبطاقات الخمس للتحذيرات تقول ماذا تفعلين وبمن تتصلين
 - صفحة أطعمة تقول ما هو ممنوع ولماذا، مع المصدر في كل سطر
-- ملخص من صفحة واحدة لسجلك للقابلة أو لفحص الستة أسابيع، ضمن الشراء لمرة واحدة
+- ملخص من صفحة واحدة لسجلك للقابلة أو لفحص الستة أسابيع
 
 والتحذيرات ليست مدفونة. قلة حركة الجنين، النزيف، الصداع الشديد أو تشوش الرؤية، الحرارة أو تسرب السائل: كل واحدة تقول ماذا تفعلين وبمن تتصلين. ولأسابيع ما بعد الولادة تحذيراتها: نزيف يتغير للأسوأ، وقاع الحوض، وخط الأسبوعين للمزاج.
 

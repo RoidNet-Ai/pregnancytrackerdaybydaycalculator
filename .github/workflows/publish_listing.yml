@@ -1,0 +1,39 @@
+name: Publish listing text
+
+# Pushes docs/store-copy.md's two descriptions to Google Play through the Play
+# Developer API, using the same service account the fleet already uses for its
+# Play uploads. Nothing here signs into a console: the credential is the
+# repository's own scoped secret.
+#
+# Dry run by default. A real run needs dry_run unchecked, and it commits one
+# edit containing both locales. Running it twice with the same text changes
+# nothing the second time - the script compares before it writes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the diff and change nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: pip install pyjwt cryptography
+      - name: Publish both locales
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 tools/publish_listing.py \
+            --package com.roidnet.pregnancytrackerdaybydaycalculator \
+            ${{ inputs.dry_run && '--dry-run' || '' }}
