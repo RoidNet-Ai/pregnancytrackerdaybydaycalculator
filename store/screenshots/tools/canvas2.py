@@ -72,7 +72,14 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
         # A set is read as one design, and the eye reads the bottom line: every
         # frame ends at the same y, and the capture's crop offset is solved per
         # screen so the cut still lands in a band with no card pixel and no ink.
-        phone_h = int(phone_bottom) - phone_top
+        # A frame that names the row span it shows sets a floor on the card: the
+        # card is never shorter than that span's own rendered height, because a
+        # shorter card clips the crop and cuts the last card's text (that is how
+        # the program frame lost the second line of its last card). Under the
+        # shared bottom the frame ends in paper below the crop, which is the same
+        # page background the crop itself ends on, so the padding is invisible.
+        shared = int(phone_bottom) - phone_top
+        phone_h = shared if phone_h is None else max(int(phone_h), shared)
     phone_h = cap if phone_h is None else min(max(int(phone_h), pr["floor"]), cap)
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
@@ -90,7 +97,8 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
 .brand .dot{{width:{pr['dot']}px;height:{pr['dot']}px;border-radius:{pr['dot_radius']}px;
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}}
 .headline{{position:absolute;top:{pr['head_top']}px;inset-inline-start:{pr['inset']}px;
-  inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
+  inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em;
+  white-space:pre-line}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
 .phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;

@@ -91,6 +91,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # The two languages wrap the same cards at different heights, so the span
         # that ends in a real gap is not the same number in both.
         rows = rows[0] if lang == "en" else rows[1]
+    # The card's height has to be the crop's own rendered height. Left to the
+    # profile default the card is shorter than the crop and clips it, so the
+    # frame ends at whatever row the profile happens to cut and not at the row
+    # the fit solved for. rows is a capture-row span, so the height is that span
+    # times the rows-to-canvas factor for this profile.
+    if rows and phone_h is None:
+        row_scale = 396.0 * canvas2.PROFILES[profile]["phone_scale"] / 1170.0
+        phone_h = int(round(rows * row_scale))
     shift = ""
     if offset or rows:
         from PIL import Image

@@ -2,7 +2,7 @@
 """The Pregnancy Day by Day store set, frame by frame.
 
 Every frame is a real capture from store/captures, written by the app's own
-widget test (test/store_shots_test.dart) on main 291d0ab. Nothing here draws an
+widget test (test/store_shots_test.dart) on main 75f9b18. Nothing here draws an
 app screen: if a capture is missing the frame cannot be built.
 
 `offset` moves the capture up inside the card, in capture pixels (the captures
@@ -27,42 +27,62 @@ APP = {
     "captures_commit": "75f9b18a524f590fb13db0b5ab6eafa206c1dd2d",
 }
 
-# capture, offset (en, ar), caption en, caption ar, card height (en, ar)
+# capture, offset (en, ar), caption en, caption ar, card height, rows (en, ar)
+#
+# `rows` is a span of capture rows: the frame shows capture rows offset ..
+# offset+rows, and the card is as tall as that span renders. Both ends are
+# solved on this app's own captures at 75f9b18 by the blank bands below, so a
+# frame opens in a band with no card and ends in the band after the card it
+# shows. The Apple canvas fits 2158 rows under a card top of 660; a screen whose
+# last reachable band is past that row cannot be framed at all.
 APPLE = [
-    # The home screen, ending under the week card's closing border.
+    # home: en band 1659-1814, ar band 1539-1694. The two languages wrap the
+    # home cards at different heights, so the row that ends in the band is not
+    # the same number in both.
     ("home", (0, 0), "Your dates, your week, and what comes next",
-                      "مواعيدك وأسبوعك وما يأتي بعد", None, (2565, 2556)),
-    # The log, which is the app's record of the day.
+                      "مواعيدك وأسبوعك وما يأتي بعد", None, (1736, 1616)),
+    # log: en band 2106-2129, ar band 2010-2033.
     ("log", (0, 0), "What you log today is what the report reads later",
-                     "ما تسجله اليوم هو ما يقرأه التقرير لاحقاً", None, (2222, 2670)),
-    # The guide, now carrying the twelve postpartum weeks and their entries.
+                     "ما تسجله اليوم هو ما يقرأه التقرير لاحقاً", None, (2117, 2021)),
+    # guide: en band 1998-2021, ar band 2118-2141.
     ("guide", (0, 0), "The guide, from the first week to the twelfth after birth",
-                      "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", None, (2369, 2171)),
+                      "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", None, (2009, 2129)),
+    # program: en band 1614-1655, ar band 1545-1586.
+    ("program", (0, 0), "The whole program, week by week",
+                        "البرنامج كامل،\nأسبوعاً بأسبوع", None, (1634, 1565)),
 ]
 
-# Two screens are named missing rather than cropped short: `program` and
-# `report` have no full-width gap inside the rows an Apple canvas can show at
-# this head (their last reachable gaps leave a card under 30 percent of the
-# canvas).
-#
+# Named missing, and why: `report` has one blank band inside the reachable rows
+# (528-563) and nothing after it, so any frame of it would end inside a card.
+# It is left out rather than cropped through one.
+
 # Play is its own capture pass at 1170x1640, the viewport that fits the Play page
-# whole: 1640 rows render to 1379px of card inside the 1405px the page has under
-# the card top, so no frame is cropped by the page edge. Each frame below starts
-# in a band with no card and ends in the band after the card it shows; the span
-# is cut in capture rows, and the card height is that span x 0.84103.
+# whole. The card top is 540 and 1640 rows render to 1379px of card, so the
+# whole viewport fits under it; each frame below opens in the band at the top of
+# the page and ends in the band after the card it shows.
 PLAY = [
-    # home: en rows 186-1455 (card 1067px), ar rows 186-1395 (1017px).
+    # home: en band 1455-1490, ar band 1335-1370.
     ("home", (186, 186), "Your dates, your week, and what comes next",
-                         "مواعيدك وأسبوعك وما يأتي بعد", (1067, 1017), (1269, 1209)),
-    # guide: en rows 360-1534 (987px), ar rows 360-1535 (988px).
-    ("guide", (360, 360), "The guide, from the first week to the twelfth after birth",
-                          "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", (987, 988), (1174, 1175)),
+                         "مواعيدك وأسبوعك وما يأتي بعد", None, (1284, 1164)),
+    # log: en band 1338-1361, ar band 1290-1313.
+    ("log", (180, 180), "What you log today is what the report reads later",
+                        "ما تسجله اليوم هو ما يقرأه التقرير لاحقاً", None, (1170, 1120)),
+    # guide: en band 1534-1565, ar band 1535-1565.
+    ("guide", (180, 180), "The guide, from the first week to the twelfth after birth",
+                          "الدليل، من الأسبوع الأول إلى الثاني عشر بعد الولادة", None, (1370, 1370)),
+    # program: en band 1614-1639, ar band 1545-1586.
+    ("program", (180, 180), "The whole program, week by week",
+                            "البرنامج كامل،\nأسبوعاً بأسبوع", None, (1446, 1385)),
 ]
 
 SEARCH = {
     "capture": "home",
-    "claim_en": "Your week, your dates, your questions",
-    "claim_ar": "أسبوعك ومواعيدك وأسئلتك",
+    # The claim has to be true of the crop, not of the app. It said "your
+    # questions" and the crop has no question anywhere in it: it shows the week
+    # card, the due date, and the week-20 anomaly scan with its note. So it names
+    # those three.
+    "claim_en": "Your week, your dates, your next scan",
+    "claim_ar": "أسبوعك ومواعيدك وفحصك القادم",
     "phone_top": 1080,
     "headline_size": 124,
 }
