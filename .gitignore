@@ -49,3 +49,4 @@ app.*.map.json
 
 # internal generator metadata
 meta.json
+store/screenshots/tools/out/
