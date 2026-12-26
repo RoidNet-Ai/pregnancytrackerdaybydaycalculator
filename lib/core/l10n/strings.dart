@@ -27,6 +27,13 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'example_clear': {'en': 'Clear the example', 'ar': 'امسح المثال'},
   'week_n': {'en': 'Week', 'ar': 'الأسبوع'},
+  // The size line on a week card. It says out loud that the fruit is an
+  // illustration: a card that prints a lemon as if it measured the baby is
+  // making a claim no growth chart makes, and this app does not make those.
+  'size_illustration': {
+    'en': 'An illustration, not a measurement: no growth chart says this.',
+    'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.'
+  },
   'day_n': {'en': 'Day', 'ar': 'اليوم'},
   'mark_done': {'en': 'Mark done', 'ar': 'تم'},
   'done': {'en': 'Done', 'ar': 'منجز'},

@@ -31,6 +31,17 @@ int weeksPregnant({required DateTime dueDate, required DateTime now}) {
   return daysSinceStart ~/ 7;
 }
 
+/// The due date that follows from the first day of the last period.
+///
+/// The rule the app already counts with, read the other way round: the due date
+/// is [pregnancyDays] after that day. A person who knows the date of her last
+/// period has a due date already, and asking her for one she was never given is
+/// where an app loses her at the first screen. One constant, so the two ways in
+/// cannot disagree by a day.
+DateTime dueDateFromLastPeriod(DateTime lastPeriod) =>
+    DateTime(lastPeriod.year, lastPeriod.month, lastPeriod.day)
+        .add(const Duration(days: pregnancyDays));
+
 /// Days until the due date; negative once it has passed.
 int daysToDue({required DateTime dueDate, required DateTime now}) {
   final today = DateTime(now.year, now.month, now.day);

@@ -27,7 +27,17 @@ class HomePage extends StatelessWidget {
     final total = spec.stepCount;
     return Scaffold(
       appBar: AppBar(
-        title: Text(spec.name(lang)),
+        // The name in the bar is the listing's own title, and it is longer than
+        // the one this tree used to carry. A title that is too wide is clipped,
+        // and a clipped glyph throws nothing: no exception, no debug stripe, a
+        // name with its last letters missing. FittedBox lays the paragraph out
+        // at its full intrinsic width and then scales the whole thing down to
+        // the space the bar has, so the name is whole at every text scale.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(spec.name(lang)),
+        ),
         actions: [
           IconButton(
             onPressed: () => Navigator.of(context).push(

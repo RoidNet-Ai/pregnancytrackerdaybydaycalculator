@@ -8,8 +8,8 @@ import 'foods.dart';
 final AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',
-  nameEn: 'Pregnancy Day by Day',
-  nameAr: 'الحمل يوماً بيوم',
+  nameEn: 'Pregnancy Tracker & Bump Baby',
+  nameAr: 'متابعة الحمل يوم بيوم | حملي',
   taglineEn: 'Your pregnancy week by week, and the twelve weeks after',
   taglineAr: 'حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تليه',
   seedColor: Color(0xFF8A4F6D),
@@ -46,6 +46,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 4,
       titleEn: 'Week 4: the first missed period',
       titleAr: 'الأسبوع الرابع: أول دورة فائتة',
+      sizeEn: 'a poppy seed',
+      sizeAr: 'بذرة خشخاش',
       steps: [
         PlanStep('A home pregnancy test can be positive from about three and a half weeks, and the NHS puts their accuracy at 99%', 'اختبار الحمل المنزلي قد يظهر إيجابياً من نحو ثلاثة أسابيع ونصف، وتذكر هيئة الصحة البريطانية أن دقته 99%'),
         PlanStep('Refer yourself to your hospital maternity service, or see your GP, to arrange the booking appointment', 'سجلي نفسك في قسم الولادة في مستشفاك، أو راجعي الطبيبة، لترتيب موعد الحجز'),
@@ -57,6 +59,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 6,
       titleEn: 'Week 6: the heart is beating',
       titleAr: 'الأسبوع السادس: القلب ينبض',
+      sizeEn: 'a lentil',
+      sizeAr: 'حبة عدس',
       steps: [
         PlanStep('The heart starts to beat around day 22 and is usually visible on a scan by week 6', 'يبدأ القلب بالنبض حول اليوم الثاني والعشرين ويُرى عادة في التصوير بحلول الأسبوع السادس'),
         PlanStep('Nausea is common and does not mean something is wrong; small frequent meals help', 'الغثيان شائع ولا يعني مشكلة؛ الوجبات الصغيرة المتكررة تساعد'),
@@ -68,6 +72,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 8,
       titleEn: 'Week 8: the first appointment',
       titleAr: 'الأسبوع الثامن: الموعد الأول',
+      sizeEn: 'a raspberry',
+      sizeAr: 'حبة توت العليق',
       steps: [
         PlanStep('The booking appointment takes about an hour: history, blood tests, blood pressure', 'موعد الحجز يستغرق نحو ساعة: التاريخ الصحي وتحاليل الدم وضغط الدم'),
         PlanStep('You will be offered screening for sickle cell and thalassaemia', 'سيُعرض عليك فحص الأنيميا المنجلية والثلاسيميا'),
@@ -79,6 +85,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 10,
       titleEn: 'Week 10: the booking appointment',
       titleAr: 'الأسبوع العاشر: موعد الحجز',
+      sizeEn: 'a strawberry',
+      sizeAr: 'حبة فراولة',
       steps: [
         PlanStep('The booking appointment can land around now: questions about your health, your blood pressure, a urine test and a blood test', 'موعد الحجز قد يأتي في هذا الوقت: أسئلة عن صحتك، وضغط الدم، وعينة بول، وتحليل دم'),
         PlanStep('If bloating or heartburn is the problem: six small meals a day, eat slowly, and avoid eating late at night', 'إن كان الانتفاخ أو حرقة المعدة هو المشكلة: ست وجبات صغيرة في اليوم، وأكل ببطء، وتجنب الأكل في وقت متأخر'),
@@ -90,6 +98,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 12,
       titleEn: 'Week 12: the risk of miscarriage drops',
       titleAr: 'الأسبوع الثاني عشر: خطر فقدان الحمل ينخفض',
+      sizeEn: 'a lime',
+      sizeAr: 'ليمونة خضراء',
       steps: [
         PlanStep('Most miscarriages happen in the first 12 weeks: 10 to 20 in every 100 pregnancies, against 1 or 2 in every 100 after 12 weeks', 'معظم حالات فقدان الحمل تحدث في الأسابيع الاثني عشر الأولى: من 10 إلى 20 في كل 100 حمل، مقابل 1 أو 2 في كل 100 بعد الأسبوع الثاني عشر'),
         PlanStep('Nausea usually eases between 12 and 16 weeks, though not for everyone', 'الغثيان عادة يخف بين الأسبوع الثاني عشر والسادس عشر، وليس عند الجميع'),
@@ -101,6 +111,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 14,
       titleEn: 'Week 14: the second trimester',
       titleAr: 'الأسبوع الرابع عشر: الثلث الثاني',
+      sizeEn: 'a lemon',
+      sizeAr: 'ليمونة',
       steps: [
         PlanStep('Your baby does not need extra calories yet; the extra 200 a day starts in the third trimester', 'جنينك لا يحتاج سعرات إضافية الآن؛ الـ200 سعرة الإضافية تبدأ في الثلث الثالث'),
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
@@ -112,6 +124,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 16,
       titleEn: 'Week 16: you may feel the first movements',
       titleAr: 'الأسبوع السادس عشر: قد تشعرين بأول حركة',
+      sizeEn: 'an avocado',
+      sizeAr: 'حبة أفوكادو',
       steps: [
         PlanStep('First movements feel like fluttering and are easy to mistake for wind', 'أول الحركات تشبه الرفرفة ويسهل الخلط بينها وبين الغازات'),
         PlanStep('From now on, note the pattern of movements rather than counting to a number', 'من الآن، لاحظي نمط الحركة بدل العد إلى رقم محدد'),
@@ -123,6 +137,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 18,
       titleEn: 'Week 18: the first flutters',
       titleAr: 'الأسبوع الثامن عشر: أول حركة',
+      sizeEn: 'a sweet potato',
+      sizeAr: 'حبة بطاطا حلوة',
       steps: [
         PlanStep('You may feel the first movements around now: a bubbling or fluttering, not a kick', 'قد تشعرين بأول حركة الآن: إحساس بفقاعات أو رفرفة، لا رفسة'),
         PlanStep('The detailed scan is offered at around 18 to 20 weeks, and it looks at your baby in detail', 'التصوير التفصيلي يُعرض عادة بين الأسبوع الثامن عشر والعشرين، وينظر إلى الجنين بالتفصيل'),
@@ -134,6 +150,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 20,
       titleEn: 'Week 20: the anomaly scan',
       titleAr: 'الأسبوع العشرون: التصوير التفصيلي',
+      sizeEn: 'a banana',
+      sizeAr: 'حبة موز',
       steps: [
         PlanStep('The sonographer may be able to tell you the sex, but not everyone wants to know, and it is not always hospital policy to reveal it', 'قد يستطيع المصوّر أن يخبرك بالجنس، لكن ليس كل الناس يريدون معرفته، وليس من سياسة كل مستشفى الإفصاح عنه'),
         PlanStep('It is screening, not a guarantee: some conditions can be seen more clearly than others, so the scan may not find everything', 'هو فحص لا ضمان: بعض الحالات تُرى أوضح من غيرها، وقد لا يجد التصوير كل شيء'),
@@ -145,6 +163,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 22,
       titleEn: 'Week 22: the whooping cough vaccine',
       titleAr: 'الأسبوع الثاني والعشرون: لقاح السعال الديكي',
+      sizeEn: 'a papaya',
+      sizeAr: 'حبة بابايا',
       steps: [
         PlanStep('If you have not had the whooping cough vaccine, ask your midwife or GP for it', 'إن لم تأخذي لقاح السعال الديكي، اطلبيه من القابلة أو الطبيبة'),
         PlanStep('Smoking starves your baby of oxygen and raises the risk of losing the pregnancy, stillbirth and cot death; your midwife or doctor can refer you to stop-smoking support', 'التدخين يحرم جنينك من الأكسجين ويرفع خطر فقدان الحمل والولادة الميتة وموت الرضيع المفاجئ؛ ويمكن للقابلة أو الطبيبة إحالتك إلى دعم للإقلاع عن التدخين'),
@@ -156,6 +176,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 24,
       titleEn: 'Week 24: the earliest a baby might survive',
       titleAr: 'الأسبوع الرابع والعشرون: أبكر وقت قد يعيش فيه الطفل',
+      sizeEn: 'an ear of corn',
+      sizeAr: 'كوز ذرة',
       steps: [
         PlanStep('Babies born this early can sometimes survive with intensive care; ask what your hospital offers', 'الأطفال المولودون في هذا الوقت قد يبقون أحياناً مع رعاية مركزة؛ اسألي ماذا يوفر مستشفاك'),
         PlanStep('Your midwife will start measuring your bump and checking blood pressure and urine', 'ستبدأ القابلة بقياس البطن وفحص الضغط والبول'),
@@ -167,6 +189,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 26,
       titleEn: 'Week 26: know the movement pattern',
       titleAr: 'الأسبوع السادس والعشرون: اعرفي نمط الحركة',
+      sizeEn: 'a courgette',
+      sizeAr: 'حبة كوسا',
       steps: [
         PlanStep('If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night', 'إن قلّت الحركة أو توقفت، اتصلي بالقابلة أو وحدة الولادة فوراً، ليلاً أو نهاراً'),
         PlanStep('Antenatal appointments can be taken in paid work time, and you can ask for a risk assessment of your workplace', 'يمكنك حضور مواعيد الحمل في وقت العمل المدفوع، ويمكنك طلب تقييم لمخاطر مكان عملك'),
@@ -178,6 +202,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 28,
       titleEn: 'Week 28: the third trimester',
       titleAr: 'الأسبوع الثامن والعشرون: الثلث الثالث',
+      sizeEn: 'an aubergine',
+      sizeAr: 'حبة باذنجان',
       steps: [
         PlanStep('Anti-D injections are offered from 28 weeks if you are RhD negative', 'تُعرض إبرة Anti-D من الأسبوع الثامن والعشرين إن كنت سالبة العامل الريصي'),
         PlanStep('Growth and blood pressure checks become more frequent from here', 'فحوصات النمو وضغط الدم تصبح أكثر تكراراً من هنا'),
@@ -189,6 +215,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 30,
       titleEn: 'Week 30: the vaccines and the breathlessness',
       titleAr: 'الأسبوع الثلاثون: اللقاحات وضيق النفس',
+      sizeEn: 'a large cabbage',
+      sizeAr: 'رأس ملفوف كبير',
       steps: [
         PlanStep('Ask about the RSV vaccine (respiratory syncytial virus): it lowers the risk of bronchiolitis, a severe lung infection that makes feeding and breathing hard', 'اسألي عن لقاح الفيروس المخلوي التنفسي (RSV): يقلل خطر التهاب القصيبات، وهو عدوى رئوية شديدة تصعّب التنفس والتغذية'),
         PlanStep('Whooping cough vaccine this week, if you have not had it', 'لقاح السعال الديكي هذا الأسبوع، إن لم تأخذيه'),
@@ -200,6 +228,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 32,
       titleEn: 'Week 32: count the pattern, not the number',
       titleAr: 'الأسبوع الثاني والثلاثون: النمط لا العدد',
+      sizeEn: 'a coconut',
+      sizeAr: 'حبة جوز هند',
       steps: [
         PlanStep('Know your baby\'s usual pattern of movements, and call the same day if it changes', 'اعرفي نمط حركة جنينك المعتاد واتصلي في اليوم نفسه إن تغيّر'),
         PlanStep('Never wait until the next day to report reduced movements, and never use a home doppler instead', 'لا تنتظري للغد للإبلاغ عن قلة الحركة، ولا تستخدمي جهاز دوبلر منزلي بدلاً من ذلك'),
@@ -211,6 +241,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 33,
       titleEn: 'Week 33: Braxton Hicks, and when they are not',
       titleAr: 'الأسبوع الثالث والثلاثون: انقباضات براكستون هيكس، ومتى لا تكون كذلك',
+      sizeEn: 'a pineapple',
+      sizeAr: 'حبة أناناس',
       steps: [
         PlanStep('Braxton Hicks (practice contractions) should not hurt; if they become painful or regular, contact your midwife or hospital in case labour is starting', 'انقباضات براكستون هيكس (الانقباضات التدريبية) لا تُوجع؛ وإن صارت مؤلمة أو منتظمة اتصلي بالقابلة أو المستشفى، فقد يكون المخاض قد بدأ'),
         PlanStep('A heavy feeling low in the pelvis can mean the baby is head down and ready', 'ثقل في أسفل الحوض قد يعني أن الجنين نزل برأسه واستعد'),
@@ -222,6 +254,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 34,
       titleEn: 'Week 34: the birth plan conversation',
       titleAr: 'الأسبوع الرابع والثلاثون: حديث خطة الولادة',
+      sizeEn: 'a cantaloupe melon',
+      sizeAr: 'حبة شمام',
       steps: [
         PlanStep('Write down what matters to you: pain relief, who is with you, feeding, skin to skin', 'اكتبي ما يهمك: تسكين الألم ومن يكون معك والرضاعة والتلامس الجلدي'),
         PlanStep('Ask where you would give birth if you went into labour tonight', 'اسألي أين ستلدين لو بدأ المخاض الليلة'),
@@ -233,6 +267,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 36,
       titleEn: 'Week 36: the baby turns head down',
       titleAr: 'الأسبوع السادس والثلاثون: الجنين يتجه للأسفل',
+      sizeEn: 'a head of romaine lettuce',
+      sizeAr: 'رأس خس',
       steps: [
         PlanStep('Most babies settle head down by 36 weeks; if not, ask about the options', 'معظم الأجنة يستقر رأسها للأسفل بحلول الأسبوع السادس والثلاثين؛ وإن لم يحدث اسألي عن الخيارات'),
         PlanStep('Your midwife will discuss position, and what happens if it stays breech', 'ستناقش القابلة الوضع وماذا يحدث إن بقي الجنين مقعدياً'),
@@ -244,6 +280,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 38,
       titleEn: 'Week 38: early signs of labour',
       titleAr: 'الأسبوع الثامن والثلاثون: علامات المخاض المبكرة',
+      sizeEn: 'a leek',
+      sizeAr: 'عود كرّاث',
       steps: [
         PlanStep('A show, backache and irregular tightenings can go on for days before labour', 'نزول الإفراز الدموي وألم الظهر والانقباضات غير المنتظمة قد تستمر أياماً قبل المخاض'),
         PlanStep('Waters breaking means call the hospital, and note the time and colour', 'نزول الماء يعني الاتصال بالمستشفى، وسجلي الوقت واللون'),
@@ -255,6 +293,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 39,
       titleEn: 'Week 39: when to go in',
       titleAr: 'الأسبوع التاسع والثلاثون: متى تذهبين',
+      sizeEn: 'a small pumpkin',
+      sizeAr: 'حبة قرع صغير',
       steps: [
         PlanStep('Most women go into labour within a week either side of the due date', 'معظم النساء يدخلن المخاض في الأسبوع الذي يسبق موعد الولادة أو الذي يليه'),
         PlanStep('A show, a slimy blob of mucus that is yellow or bloody, can be one of the first signs', 'نزول الإفراز المخاطي المصحوب بدم قد يكون من أول علامات قرب الولادة'),
@@ -268,6 +308,8 @@ final AppSpec spec = AppSpec(
       weekNumber: 40,
       titleEn: 'Week 40: the due date is a guess',
       titleAr: 'الأسبوع الأربعون: موعد الولادة تقدير',
+      sizeEn: 'a watermelon',
+      sizeAr: 'حبة بطيخ',
       steps: [
         PlanStep('Only about one in twenty babies arrives on the due date; most come within two weeks of it', 'واحد من كل عشرين طفلاً فقط يولد في الموعد؛ ومعظمهم خلال أسبوعين منه'),
         PlanStep('You will be offered a membrane sweep, and a discussion about induction', 'سيُعرض عليك مسح الأغشية ومناقشة التحفيز'),

@@ -64,6 +64,17 @@ class ProgramPage extends StatelessWidget {
               SectionLabel(spec.weeks[w].phase == WeekPhase.afterBirth
                   ? (ar ? 'بعد الولادة' : 'After the birth')
                   : (ar ? 'أثناء الحمل' : 'Pregnancy')),
+              // Said once, where the pregnancy weeks begin, rather than beside
+              // every row: the sizes below are illustrations and the list has to
+              // say so before the first one is read.
+              if (spec.weeks[w].phase == WeekPhase.pregnancy)
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 0),
+                  child: Text(
+                    t('size_illustration', lang),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
             ],
             const SizedBox(height: 14),
             Card(
@@ -102,6 +113,16 @@ class ProgramPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (spec.weeks[w].size(lang).isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 2),
+                        child: Text(
+                          ar
+                              ? 'بحجم ${spec.weeks[w].size(lang)} تقريباً'
+                              : 'About the size of ${spec.weeks[w].size(lang)}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
                     for (var s = 0; s < spec.weeks[w].steps.length; s++)
                       CheckboxListTile(
                         value: state.isStepDone('w${w}s$s'),

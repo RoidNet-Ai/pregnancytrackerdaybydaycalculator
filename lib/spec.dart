@@ -90,17 +90,33 @@ class Week {
     required this.steps,
     this.phase = WeekPhase.pregnancy,
     this.weekNumber = 0,
+    this.sizeEn = '',
+    this.sizeAr = '',
   });
   final String titleEn;
   final String titleAr;
   final List<PlanStep> steps;
   final WeekPhase phase;
 
+  /// How big the baby is around this week, as a fruit or a vegetable people
+  /// can picture: "a lemon", "an avocado".
+  ///
+  /// It is an illustration, not a measurement. No growth chart says a lemon,
+  /// and a card that printed it as a fact about the baby's size would be
+  /// making a claim this app cannot keep, so the screens print the note in
+  /// `size_illustration` beside it. Empty means the week is not a pregnancy
+  /// week: the twelve recovery weeks have no size and must not invent one.
+  final String sizeEn;
+  final String sizeAr;
+
   /// The week's own number: the gestational week for a pregnancy week, the
   /// recovery week (1 to 12) for a week after the birth.
   final int weekNumber;
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
+
+  /// The illustration for this week, or an empty string when it has none.
+  String size(String lang) => lang == 'ar' ? sizeAr : sizeEn;
 }
 
 class Choice {

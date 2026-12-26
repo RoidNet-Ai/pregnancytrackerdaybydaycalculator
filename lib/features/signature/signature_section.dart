@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
@@ -36,6 +37,23 @@ class _SignatureSectionState extends State<SignatureSection> {
     );
     if (picked != null) {
       await widget.state.setDateFlag(kDueDateKey, picked);
+      if (mounted) setState(() {});
+    }
+  }
+
+  /// The other way in. Someone who knows the first day of her last period has
+  /// a due date already, and this is the way the app that came before this one
+  /// started, so it is not a new question for the people who already use it.
+  Future<void> _pickLastPeriod() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: now.subtract(const Duration(days: 60)),
+      firstDate: now.subtract(const Duration(days: 300)),
+      lastDate: now,
+    );
+    if (picked != null) {
+      await widget.state.setDateFlag(kDueDateKey, dueDateFromLastPeriod(picked));
       if (mounted) setState(() {});
     }
   }
@@ -101,6 +119,24 @@ class _SignatureSectionState extends State<SignatureSection> {
           child: FilledButton.tonal(
             onPressed: _pickDueDate,
             child: Text(ar ? 'اختاري الموعد' : 'Set the date'),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: _pickLastPeriod,
+            child: Text(ar
+                ? 'أعرف أول يوم من آخر دورة'
+                : 'I know the first day of my last period'),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(bottom: 4),
+          child: Text(
+            ar
+                ? 'من ذلك اليوم يُحسب موعد الولادة: 280 يوماً بعده، وهي القاعدة نفسها التي يعدّ بها باقي التطبيق.'
+                : 'The due date is 280 days after that day, which is the rule the rest of the app counts with.',
+            style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
         Align(
@@ -190,6 +226,19 @@ class _SignatureSectionState extends State<SignatureSection> {
                   weekEntry.title(lang),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
+                if (weekEntry.size(lang).isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    ar
+                        ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                        : 'About the size of ${weekEntry.size(lang)}',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  Text(
+                    t('size_illustration', lang),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
                 const SizedBox(height: 4),
                 if (weekEntry.steps.isNotEmpty)
                   Text(

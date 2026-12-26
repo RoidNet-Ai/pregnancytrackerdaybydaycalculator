@@ -1,4 +1,4 @@
-# Arabic notes - Pregnancy Day by Day
+# Arabic notes - Pregnancy Tracker & Bump Baby
 
 Read this before adding or changing an Arabic string in this app.
 
