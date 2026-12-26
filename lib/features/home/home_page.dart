@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/calendar/hijri.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
 import '../../core/l10n/strings.dart';
@@ -60,6 +61,17 @@ class HomePage extends StatelessWidget {
             child: Text(spec.tagline(lang),
                 style: Theme.of(context).textTheme.titleMedium),
           ),
+          // Today's date in the Hijri calendar, when that is the calendar the
+          // person chose. Nothing is printed for the Gregorian choice: the phone
+          // already shows that date, and a second copy of it is noise.
+          if (state.calendar == 'hijri')
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              child: Text(
+                '${t('today', lang)}: ${hijriLabel(DateTime.now(), lang)}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
           if (spec.hasSignature) ...[
             SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
                 ? spec.signatureTitleAr

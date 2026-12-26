@@ -88,6 +88,15 @@ class AppState extends ChangeNotifier {
 
   String? flag(String key) => _flags[key];
 
+  /// Which calendar the dates are shown in: 'greg' or 'hijri'.
+  ///
+  /// Gregorian is the default and prints nothing extra, because the phone
+  /// already shows a Gregorian date. The Hijri line is opt-in, the way the app
+  /// that came before this one offered it.
+  String get calendar => _flags['calendar'] ?? 'greg';
+
+  Future<void> setCalendar(String value) => setFlag('calendar', value);
+
   /// A date kept as an ISO day, used to work out which week of a programme the
   /// person is in without asking them to count.
   DateTime? dateFlag(String key) {

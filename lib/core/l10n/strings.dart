@@ -6,6 +6,11 @@ import '../../data/app_spec.dart';
 /// the content test enforces that.
 const Map<String, Map<String, String>> uiStrings = {
   'app_language': {'en': 'Language', 'ar': 'اللغة'},
+  // The calendar switch. The app that came before this one offered both, and a
+  // reader in the Gulf counts appointments and Ramadan in the Hijri one.
+  'calendar': {'en': 'Calendar', 'ar': 'التقويم'},
+  'gregorian': {'en': 'Gregorian', 'ar': 'ميلادي'},
+  'hijri': {'en': 'Hijri', 'ar': 'هجري'},
   'english': {'en': 'English', 'ar': 'الإنجليزية'},
   'arabic': {'en': 'Arabic', 'ar': 'العربية'},
   'home': {'en': 'Home', 'ar': 'الرئيسية'},
