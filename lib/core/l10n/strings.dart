@@ -35,6 +35,11 @@ const Map<String, Map<String, String>> uiStrings = {
   // The size line on a week card. It says out loud that the fruit is an
   // illustration: a card that prints a lemon as if it measured the baby is
   // making a claim no growth chart makes, and this app does not make those.
+  // The three parts of a week card, carried from the app that came before this
+  // one: what is developing, what she may feel, and the week's tip.
+  'development': {'en': 'What is developing', 'ar': 'ما يتطور'},
+  'symptoms': {'en': 'What you may feel', 'ar': 'ما قد تشعرين به'},
+  'week_tip': {'en': 'This week\'s tip', 'ar': 'نصيحة هذا الأسبوع'},
   'size_illustration': {
     'en': 'An illustration, not a measurement: no growth chart says this.',
     'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.'

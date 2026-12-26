@@ -92,6 +92,12 @@ class Week {
     this.weekNumber = 0,
     this.sizeEn = '',
     this.sizeAr = '',
+    this.developmentEn = '',
+    this.developmentAr = '',
+    this.symptomsEn = '',
+    this.symptomsAr = '',
+    this.tipEn = '',
+    this.tipAr = '',
   });
   final String titleEn;
   final String titleAr;
@@ -109,6 +115,21 @@ class Week {
   final String sizeEn;
   final String sizeAr;
 
+  /// What is developing this week, what she may feel, and the week's own tip.
+  ///
+  /// Carried from the app that came before this one, which showed all three
+  /// beside the size and whose users read them every week. The words are that
+  /// app's own copy, kept because they are already the app's voice and because
+  /// the people who have it open it for exactly this. Every screen that prints
+  /// them prints the app's disclaimer under them: this is educational content,
+  /// not medical advice, and the week card is where that is easiest to forget.
+  final String developmentEn;
+  final String developmentAr;
+  final String symptomsEn;
+  final String symptomsAr;
+  final String tipEn;
+  final String tipAr;
+
   /// The week's own number: the gestational week for a pregnancy week, the
   /// recovery week (1 to 12) for a week after the birth.
   final int weekNumber;
@@ -117,6 +138,15 @@ class Week {
 
   /// The illustration for this week, or an empty string when it has none.
   String size(String lang) => lang == 'ar' ? sizeAr : sizeEn;
+
+  /// What is developing, in this language.
+  String development(String lang) => lang == 'ar' ? developmentAr : developmentEn;
+
+  /// What she may feel this week, in this language.
+  String symptoms(String lang) => lang == 'ar' ? symptomsAr : symptomsEn;
+
+  /// The week's tip, in this language.
+  String tip(String lang) => lang == 'ar' ? tipAr : tipEn;
 }
 
 class Choice {

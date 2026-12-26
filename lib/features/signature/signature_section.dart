@@ -349,6 +349,40 @@ class _SignatureSectionState extends State<SignatureSection> {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
+                // The three parts of the week the app that came before this one
+                // showed, kept because they are what people open it for: what is
+                // developing, what she may feel, and the week's own tip.
+                if (weekEntry.development(lang).isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(t('development', lang),
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(weekEntry.development(lang),
+                      style: Theme.of(context).textTheme.bodySmall),
+                ],
+                if (weekEntry.symptoms(lang).isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(t('symptoms', lang),
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(weekEntry.symptoms(lang),
+                      style: Theme.of(context).textTheme.bodySmall),
+                ],
+                if (weekEntry.tip(lang).isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(t('week_tip', lang),
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(weekEntry.tip(lang),
+                      style: Theme.of(context).textTheme.bodySmall),
+                ],
+                // The old app repeated the advice line on the week page, and it
+                // was right to: this is the screen that reads most like advice.
+                const SizedBox(height: 10),
+                Text(
+                  spec.disclaimer(lang),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 4),
                 if (weekEntry.steps.isNotEmpty)
                   Text(
