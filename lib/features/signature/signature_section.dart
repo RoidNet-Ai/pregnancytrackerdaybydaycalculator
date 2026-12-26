@@ -45,17 +45,111 @@ class _SignatureSectionState extends State<SignatureSection> {
   /// a due date already, and this is the way the app that came before this one
   /// started, so it is not a new question for the people who already use it.
   Future<void> _pickLastPeriod() async {
-    final now = DateTime.now();
-    final picked = await showDatePicker(
+    final picked = await _pickPastDate(daysBack: 60, window: 300);
+    if (picked == null || !mounted) return;
+    final cycle = await _askCycleLength();
+    await widget.state
+        .setDateFlag(kDueDateKey, dueDateFromLastPeriod(picked, cycleLength: cycle));
+    if (mounted) setState(() {});
+  }
+
+  /// Conception, for a person who knows the day rather than the period.
+  Future<void> _pickConceptionDate() async {
+    final picked = await _pickPastDate(daysBack: 100, window: 300);
+    if (picked == null) return;
+    await widget.state.setDateFlag(kDueDateKey, dueDateFromConception(picked));
+    if (mounted) setState(() {});
+  }
+
+  /// An IVF transfer, which is day 3 or day 5 and is not the same date as
+  /// conception. Asked once, then the date.
+  Future<void> _pickTransferDate() async {
+    final ar = widget.state.lang == 'ar';
+    final embryoDay = await showDialog<int>(
       context: context,
-      initialDate: now.subtract(const Duration(days: 60)),
-      firstDate: now.subtract(const Duration(days: 300)),
+      builder: (context) => SimpleDialog(
+        title: Text(ar ? 'يوم نقل الجنين' : 'Which transfer day?'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(context).pop(3),
+            child: Text(ar ? 'اليوم الثالث' : 'Day 3'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(context).pop(5),
+            child: Text(ar ? 'اليوم الخامس' : 'Day 5'),
+          ),
+        ],
+      ),
+    );
+    if (embryoDay == null || !mounted) return;
+    final picked = await _pickPastDate(daysBack: 100, window: 300);
+    if (picked == null) return;
+    await widget.state
+        .setDateFlag(kDueDateKey, dueDateFromTransfer(picked, embryoDay: embryoDay));
+    if (mounted) setState(() {});
+  }
+
+  Future<DateTime?> _pickPastDate({required int daysBack, required int window}) {
+    final now = DateTime.now();
+    return showDatePicker(
+      context: context,
+      initialDate: now.subtract(Duration(days: daysBack)),
+      firstDate: now.subtract(Duration(days: window)),
       lastDate: now,
     );
-    if (picked != null) {
-      await widget.state.setDateFlag(kDueDateKey, dueDateFromLastPeriod(picked));
-      if (mounted) setState(() {});
-    }
+  }
+
+  /// Her cycle, asked once. 28 is offered as the answer and as the way out,
+  /// because 28 is what the 280-day rule already assumes: a person who does not
+  /// know her cycle loses nothing by leaving it.
+  Future<int> _askCycleLength() async {
+    final ar = widget.state.lang == 'ar';
+    var selected = 28;
+    final picked = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(ar ? 'طول الدورة' : 'Cycle length'),
+        content: StatefulBuilder(
+          builder: (context, setDialogState) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                ar
+                    ? 'من أول يوم في الدورة إلى أول يوم في الدورة التالية. إن لم تكوني متأكدة اتركيها 28.'
+                    : 'From the first day of one period to the first day of the next. If you are not sure, leave it at 28.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              DropdownButton<int>(
+                value: selected,
+                isExpanded: true,
+                items: [
+                  for (var day = 20; day <= 45; day++)
+                    DropdownMenuItem(
+                      value: day,
+                      child: Text('${lat(day)} ${ar ? 'يوماً' : 'days'}'),
+                    ),
+                ],
+                onChanged: (value) =>
+                    setDialogState(() => selected = value ?? 28),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(28),
+            child: Text(ar ? 'لست متأكدة (28)' : 'Not sure (28)'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(selected),
+            child: Text(ar ? 'متابعة' : 'Continue'),
+          ),
+        ],
+      ),
+    );
+    return picked ?? 28;
   }
 
   Future<void> _pickBirthDate() async {
@@ -128,6 +222,22 @@ class _SignatureSectionState extends State<SignatureSection> {
             child: Text(ar
                 ? 'أعرف أول يوم من آخر دورة'
                 : 'I know the first day of my last period'),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: _pickConceptionDate,
+            child: Text(ar ? 'أعرف تاريخ الحمل' : 'I know the conception date'),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: _pickTransferDate,
+            child: Text(ar
+                ? 'حمل عن طريق أطفال الأنابيب'
+                : 'It was an IVF transfer'),
           ),
         ),
         Padding(

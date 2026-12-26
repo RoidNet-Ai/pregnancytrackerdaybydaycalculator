@@ -31,16 +31,46 @@ int weeksPregnant({required DateTime dueDate, required DateTime now}) {
   return daysSinceStart ~/ 7;
 }
 
+/// Days from conception to the due date: the same 40 weeks counted from the
+/// other end, which is the 280 days less the two weeks before ovulation.
+const int conceptionDays = 266;
+
+DateTime _dayOnly(DateTime value) =>
+    DateTime(value.year, value.month, value.day);
+
 /// The due date that follows from the first day of the last period.
 ///
 /// The rule the app already counts with, read the other way round: the due date
 /// is [pregnancyDays] after that day. A person who knows the date of her last
 /// period has a due date already, and asking her for one she was never given is
-/// where an app loses her at the first screen. One constant, so the two ways in
-/// cannot disagree by a day.
-DateTime dueDateFromLastPeriod(DateTime lastPeriod) =>
-    DateTime(lastPeriod.year, lastPeriod.month, lastPeriod.day)
-        .add(const Duration(days: pregnancyDays));
+/// where an app loses her at the first screen.
+///
+/// [cycleLength] is her own cycle, because 280 days assumes ovulation on day 14
+/// of a 28-day cycle. A 35-day cycle ovulates about a week later, so the due
+/// date moves a week later with it. Someone who does not know her cycle leaves
+/// it at 28 and gets exactly the answer she would have got without the question.
+DateTime dueDateFromLastPeriod(DateTime lastPeriod, {int cycleLength = 28}) {
+  final shift = cycleLength.clamp(20, 45) - 28;
+  return _dayOnly(lastPeriod).add(Duration(days: pregnancyDays + shift));
+}
+
+/// The due date from the day of conception: [conceptionDays], counted from the
+/// other end of the same 40 weeks.
+DateTime dueDateFromConception(DateTime conception) =>
+    _dayOnly(conception).add(const Duration(days: conceptionDays));
+
+/// The due date from an IVF transfer on [embryoDay], which is day 3 or day 5.
+///
+/// The embryo is already that many days old when it is transferred, so those
+/// days come off the 266: a day-5 transfer is 261 days to the due date and a
+/// day-3 transfer is 263. A person who knows her transfer day should not have
+/// to work backwards to a period date she was never counting.
+DateTime dueDateFromTransfer(DateTime transfer, {required int embryoDay}) {
+  if (embryoDay != 3 && embryoDay != 5) {
+    throw ArgumentError.value(embryoDay, 'embryoDay', 'is 3 or 5');
+  }
+  return _dayOnly(transfer).add(Duration(days: conceptionDays - embryoDay));
+}
 
 /// Days until the due date; negative once it has passed.
 int daysToDue({required DateTime dueDate, required DateTime now}) {
