@@ -95,12 +95,18 @@ enum WeekPhase { pregnancy, afterBirth }
 
 /// The groups a week's cards are read in, in the order they are read.
 ///
+/// `standing` is not a week's group: it holds the cards that are true whatever
+/// week she is in, they live in one file, and every week renders them at the
+/// foot. They are kept out of the week's own count so the count means what it
+/// says, and out of the week's own file so a correction is made once rather
+/// than in fifty-four copies that drift.
+///
 /// The order is the one the owner set: the baby, her body, the appointments,
 /// what to ask, what to avoid, and then the flags for that week. It is a
 /// reading order, not a ranking: the flags are last because they are the part
 /// nobody wants to read first, and they are tinted so they are found in one
 /// glance when they are needed.
-enum CardGroup { baby, body, appointments, ask, avoid, flags }
+enum CardGroup { baby, body, appointments, ask, avoid, flags, standing }
 
 /// One idea, with its own heading, its own source and the date that source was
 /// checked.

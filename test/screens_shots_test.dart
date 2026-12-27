@@ -311,6 +311,56 @@ void main() {
     }
   });
 
+  testWidgets('week 22 at the rich shape', (tester) async {
+    // The week the 73-card shape was approved on: the contents page closed,
+    // the contents page with one group open, the cards themselves, and the
+    // standing group at the foot.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 22,
+    );
+    for (final locale in ['en', 'ar']) {
+      Future<void> shoot(
+        String name,
+        Future<void> Function(WidgetTester) act,
+      ) async {
+        final state = await _state(locale: locale, weeksPregnantNow: 22);
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          _app(state, WeekCardsPage(state: state, index: index)),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        await act(tester);
+        await tester.pumpAndSettle();
+        await expectLater(find.byType(MaterialApp),
+            matchesGoldenFile('shots/week22_$name$locale.png'));
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+
+      await shoot('index_', (t) async {});
+      await shoot('open_', (t) async {
+        await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+      });
+      await shoot('body_', (t) async {
+        await t.drag(find.byType(ListView).first, const Offset(0, -1400));
+      });
+      await shoot('standing_', (t) async {
+        // To the standing group's own heading rather than to the end of the
+        // page: the point of the shot is that the group announces itself.
+        await t.scrollUntilVisible(
+          find
+              .text(locale == 'en'
+                  ? 'These hold whatever week you are in.'
+                  : 'هذه تنطبق في أي أسبوع كنت.'),
+          600,
+          maxScrolls: 400,
+        );
+        await t.drag(find.byType(ListView).first, const Offset(0, 160));
+      });
+    }
+  });
+
   testWidgets('the week page in three palettes', (tester) async {
     // The same screen three times, so only the colour differs. He judges
     // colour by looking, not by reading a description of it.

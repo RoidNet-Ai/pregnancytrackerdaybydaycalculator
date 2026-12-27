@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
+import '../../data/standing_cards.dart';
 import '../../spec.dart';
 
 /// The week in full: the depth behind the week page, one idea a card.
@@ -41,6 +42,11 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
   /// a title and only the object tells them apart.
   final _keys = <WeekCard, GlobalKey>{};
 
+  /// Which group of the contents page is open. One at a time, and none by
+  /// default: the closed page shows the shape of the week in one screen, and a
+  /// tap shows the titles of the group the reader wants.
+  CardGroup? _open;
+
   GlobalKey _keyFor(WeekCard card) =>
       _keys.putIfAbsent(card, () => GlobalKey());
 
@@ -63,6 +69,8 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         (CardGroup.avoid, t('cards_avoid', lang)),
         (CardGroup.flags, t('cards_flags', lang)),
       ];
+
+  List<WeekCard> _standing() => standingCards;
 
   @override
   Widget build(BuildContext context) {
@@ -98,18 +106,36 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
               ),
             ],
           ],
+          // The cards that hold whatever week she is in. They live in one file
+          // and are rendered here rather than copied into the week, and they
+          // are not part of the week's own count.
+          if (_standing().isNotEmpty) ...[
+            SectionLabel(t('cards_standing', lang)),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(2, 0, 2, gapM),
+              child: Text(
+                t('cards_standing_note', lang),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            for (final card in _standing())
+              KeyedSubtree(
+                key: _keyFor(card),
+                child: _card(card, card.group, theme, scheme, lang),
+              ),
+          ],
         ],
       ),
     );
   }
 
-  /// The week's cards, listed above them.
+  /// The week's cards, as a contents page: group headings with their counts.
   ///
-  /// A week of eighty cards is a book, and a book with no contents page is
-  /// read by scrolling until the right page appears. Every card is one line
-  /// here, under its group's name, and a tap puts that card at the top of the
-  /// screen. It is the same list the page is built from, so a card cannot be
-  /// missing from the index.
+  /// Eighty-eight titles in a column is not an index, it is a second page - it
+  /// pushed the first card four screens down. So the closed page shows the
+  /// shape of the week in one screen, and a tap opens that group's titles in
+  /// place. One group at a time, because the point is to find a card rather
+  /// than to read the list.
   Widget _index(Week week, String lang, ThemeData theme) {
     final style = theme.textTheme.bodyLarge;
     return _CardBox(
@@ -122,31 +148,88 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
               fontWeight: FontWeight.w700,
             ),
           ),
-          for (final (group, heading) in _groups(lang)) ...[
-            if (week.cards.any((c) => c.group == group)) ...[
-              const SizedBox(height: gapS + 4),
-              Text(
-                heading,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              for (final card in week.cards.where((c) => c.group == group))
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: () => _jump(card),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Text(card.title(lang), style: style),
-                    ),
-                  ),
-                ),
-            ],
-          ],
+          const SizedBox(height: 2),
+          for (final (group, heading) in _groups(lang))
+            if (week.cards.any((c) => c.group == group))
+              _indexGroup(group, heading, week, lang, theme, style),
+          if (_standing().isNotEmpty)
+            _indexGroup(
+              CardGroup.standing,
+              t('cards_standing', lang),
+              week,
+              lang,
+              theme,
+              style,
+              count: _standing().length,
+            ),
         ],
       ),
+    );
+  }
+
+  Widget _indexGroup(
+    CardGroup group,
+    String heading,
+    Week week,
+    String lang,
+    ThemeData theme,
+    TextStyle? style, {
+    int? count,
+  }) {
+    final cards = group == CardGroup.standing
+        ? _standing()
+        : week.cards.where((c) => c.group == group).toList();
+    final open = _open == group;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () => setState(() => _open = open ? null : group),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      heading,
+                      style: style?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  Text(
+                    lat(count ?? cards.length),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    open ? Icons.expand_less : Icons.expand_more,
+                    size: 20,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (open)
+          for (final card in cards)
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () {
+                  setState(() => _open = null);
+                  _jump(card);
+                },
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 12, top: 5, bottom: 5),
+                  child: Text(card.title(lang), style: style),
+                ),
+              ),
+            ),
+      ],
     );
   }
 

@@ -171,6 +171,14 @@ const Map<String, Map<String, String>> appStrings = {
   'cards_unit': {'en': 'cards', 'ar': 'بطاقة'},
   'cards_checked': {'en': 'checked', 'ar': 'آخر مراجعة:'},
   'cards_index': {'en': 'In this week', 'ar': 'في هذا الأسبوع'},
+  // The cards that are true whatever week she is in. They sit at the foot of
+  // every week under their own heading, because they are not this week's news
+  // and they are not counted in this week's count.
+  'cards_standing': {'en': 'Every week', 'ar': 'في كل أسبوع'},
+  'cards_standing_note': {
+    'en': 'These hold whatever week you are in.',
+    'ar': 'هذه تنطبق في أي أسبوع كنت.',
+  },
   // Weeks 1 to 3 have no steps on purpose: the period, the days before
   // ovulation, fertilisation. The page says so rather than showing an empty
   // list, which would read as content that failed to load.

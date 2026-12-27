@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../spec.dart';
 import 'foods.dart';
 import 'week_cards.dart';
+import 'week_cards_22.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -510,6 +511,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Smoking starves your baby of oxygen and raises the risk of losing the pregnancy, stillbirth and cot death; your midwife or doctor can refer you to stop-smoking support', 'التدخين يحرم جنينك من الأكسجين ويرفع خطر فقدان الحمل والولادة الميتة وموت الرضيع المفاجئ؛ ويمكن للقابلة أو الطبيبة إحالتك إلى دعم للإقلاع عن التدخين'),
         PlanStep('Aches and pains are common now; anything that worries you is a call to your midwife, your GP, or NHS 111 in the UK', 'الآلام شائعة الآن؛ وأي شيء يقلقك سبب للاتصال بالقابلة أو الطبيبة، أو بالرقم 111 في بريطانيا'),
       ],
+      cards: week22Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

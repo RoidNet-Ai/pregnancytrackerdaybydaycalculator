@@ -8,7 +8,8 @@ for the rest of the app.
 
 | | Week 21 |
 |---|---|
-| Cards | 38 |
+| Cards of its own | 23 |
+| Cards rendered (with the 15 standing) | 38 |
 | Groups | the baby 7, your body 8, appointments and tests 7, what to ask 4, what to avoid 7, when to call 5 |
 | English body words | 1,004 (26.4 a card) |
 | English with headings | 1,194 |
@@ -18,6 +19,10 @@ for the rest of the app.
 
 The card cap is 55 words and it is a test, not a preference: a card that runs
 past it is two ideas sharing a heading, and the fix is to split it.
+
+The numbers below were measured when week 21 still carried its own copies of the
+15 standing cards; they now live in one file, so a week's own count is 15 lower
+than the words per week suggest.
 
 ## What one week cost
 
@@ -75,3 +80,32 @@ flags expanded from 5 entries into about 20 cards.
 
 So the honest total for the settled target is 54 weeks at 88 cards plus about
 18,000 words of sections: about 143,000 words and 4,900 cards.
+
+## Week 22, measured at the rich shape
+
+| | Week 21 (first sample) | Week 22 (rich shape) |
+|---|---|---|
+| Cards of its own | 23 | 73 |
+| Cards rendered on the page | 23 + 15 standing | 73 + 15 standing |
+| English body words | 1,004 (26.4 a card) | 1,953 (22.2 a card) |
+| Arabic body words | 741 | 1,490 |
+| Groups | 7 / 8 / 7 / 4 / 7 / 5 | 9 baby / 38 body / 8 appointments / 5 ask / 5 avoid / 8 flags |
+| Sources | 6 NHS pages | 17 NHS pages |
+
+The rich shape is not longer cards, it is more of them: the average card got
+shorter as the week got deeper, because one idea per card is what makes seventy
+of them readable.
+
+## The standing group
+
+The 15 cards that must be true in every week she opens - alcohol, caffeine, the
+cheeses, the raw meat, the raw fish, smoking, the three movement flags, the
+doppler, a fall, pelvic pain, and the three "ask" cards about classes, pelvic
+floor and telling work - now live once, in `lib/data/standing_cards.dart`. No
+week file carries a copy; a test fails if one does.
+
+The week page renders them at the foot under "Every week" / "في كل أسبوع", with
+a line saying they hold whatever week you are in. They are not in the week's
+group counts and not in its card count, so a reader who opens week 22 without
+having read week 21 still meets them, and week 22 still reports 73 rather than
+claiming the 88 it renders.
