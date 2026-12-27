@@ -14,14 +14,22 @@ import '../../data/app_spec.dart';
 /// " | " on the same line as its date, which read as debug output and gave the
 /// page no structure at all: there was nowhere honest to end a frame on it.
 class ReportPage extends StatelessWidget {
-  const ReportPage({super.key, required this.state});
+  const ReportPage({super.key, required this.state, this.preparedAt});
+
   final AppState state;
+
+  /// The instant this page says it was prepared at. Null in normal use, where
+  /// it is now; the capture harness passes one fixed instant so the frame the
+  /// store uploads does not carry the day it was rendered. Pinning the whole
+  /// app's clock instead would turn a still frame into one that ticks.
+  final DateTime? preparedAt;
 
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
     final theme = Theme.of(context);
     final entries = state.entries;
+    final prepared = preparedAt ?? DateTime.now();
     return Scaffold(
       appBar: AppBar(title: Text(spec.reportTitle(lang))),
       body: ListView(
@@ -37,8 +45,8 @@ class ReportPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     lang == 'ar'
-                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
-                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                        ? 'أُعدّ في ${readableDate(prepared, lang)}'
+                        : 'Prepared ${readableDate(prepared, lang)}',
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
@@ -102,10 +110,11 @@ class ReportPage extends StatelessWidget {
   /// The same page as text, for pasting into a message to a midwife.
   List<String> reportLines(String lang) {
     final entries = state.entries;
+    final prepared = preparedAt ?? DateTime.now();
     final lines = <String>[
       spec.name(lang),
       spec.reportTitle(lang),
-      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('sheet_prepared', lang)}: ${readableDate(prepared, lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (entries.isNotEmpty) {

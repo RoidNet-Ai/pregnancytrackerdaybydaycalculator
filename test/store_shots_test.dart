@@ -173,6 +173,11 @@ List<String> _doneSteps() {
   return done;
 }
 
+/// The instant the report page says it was prepared at. The page reads the
+/// clock in normal use; the harness passes this, so the frame the store uploads
+/// does not change with the day it happens to be rendered on.
+final DateTime _preparedAt = DateTime(2026, 12, 20, 9, 30);
+
 Future<AppState> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
   // Deliberately relative, not pinned. The app computes the week and the days
@@ -275,7 +280,7 @@ void main() {
     'home': (s) => HomePage(state: s),
     'log': (s) => LogPage(state: s),
     'program': (s) => ProgramPage(state: s),
-    'report': (s) => ReportPage(state: s),
+    'report': (s) => ReportPage(state: s, preparedAt: _preparedAt),
     'guide': (s) => GuidePage(state: s),
   };
 
