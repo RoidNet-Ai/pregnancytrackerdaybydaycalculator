@@ -153,7 +153,7 @@ final AppSpec spec = AppSpec(
       tipEn: 'Start 400 micrograms of folic acid daily if you have not already, and book your first prenatal visit.',
       tipAr: 'ابدئي بـ400 ميكروغرام من حمض الفوليك يوميا إن لم تكوني بدأت، واحجزي أول موعد لمتابعة الحمل.',
       steps: [
-        PlanStep('A home pregnancy test can be positive from about three and a half weeks, and the NHS puts their accuracy at 99%', 'اختبار الحمل المنزلي قد يظهر إيجابياً من نحو ثلاثة أسابيع ونصف، وتذكر هيئة الصحة البريطانية أن دقته 99%'),
+        PlanStep('A home pregnancy test can be positive from about three and a half weeks, and the NHS puts their accuracy at 99%', 'اختبار الحمل المنزلي قد يظهر إيجابياً من نحو ثلاثة أسابيع ونصف، وتذكر الصحة البريطانية أن دقته 99%'),
         PlanStep('Refer yourself to your hospital maternity service, or see your GP, to arrange the booking appointment', 'سجلي نفسك في قسم الولادة في مستشفاك، أو راجعي الطبيبة، لترتيب موعد الحجز'),
         PlanStep('Stop alcohol and smoking now, not at twelve weeks', 'توقفي عن الكحول والتدخين الآن، لا في الأسبوع الثاني عشر'),
       ],
@@ -1184,14 +1184,14 @@ final AppSpec spec = AppSpec(
           titleEn: 'Vitamin D every day, all year',
           titleAr: 'فيتامين د كل يوم طوال السنة',
           bodyEn: 'The NHS advises 10 micrograms daily in pregnancy, for the mother\'s bones and the baby\'s.',
-          bodyAr: 'تنصح هيئة الصحة البريطانية بعشرة ميكروغرامات يومياً في الحمل، لعظام الأم والطفل.',
+          bodyAr: 'تنصح الصحة البريطانية بعشرة ميكروغرامات يومياً في الحمل، لعظام الأم والطفل.',
           source: Source('NHS: vitamins, supplements and nutrition in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/'),
         ),
         Item(
           titleEn: 'The foods that are off the list',
           titleAr: 'الأطعمة الخارجة عن القائمة',
           bodyEn: 'Unpasteurised dairy, mould-ripened soft cheese, pate, raw or undercooked meat and eggs, liver, and high-mercury fish such as shark and swordfish. The full NHS list is worth reading once.',
-          bodyAr: 'الألبان غير المبسترة والأجبان الطرية المعتقة والباتيه واللحم والبيض النيئ أو غير المطبوخ جيداً والكبد والأسماك عالية الزئبق مثل القرش وأبو سيف. قائمة هيئة الصحة البريطانية تستحق قراءة واحدة.',
+          bodyAr: 'الألبان غير المبسترة والأجبان الطرية المعتقة والباتيه واللحم والبيض النيئ أو غير المطبوخ جيداً والكبد والأسماك عالية الزئبق مثل القرش وأبو سيف. قائمة الصحة البريطانية تستحق قراءة واحدة.',
           source: Source('NHS: foods to avoid in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/'),
         ),
         Item(
@@ -1260,7 +1260,7 @@ final AppSpec spec = AppSpec(
         _appointment(
           'anatomyScan',
           bodyEn: 'A detailed check of the organs that finds most, not all, problems. NICE sets the window at 18 weeks and 0 days to 20 weeks and 6 days, and the NHS books up to 21, so a 21-week date is not late.',
-          bodyAr: 'فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها. وتحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، وهيئة الصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً.',
+          bodyAr: 'فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها. وتحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، والصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً.',
         ),
         Item(
           titleEn: 'Growth checks from 24 weeks',
@@ -1282,7 +1282,7 @@ final AppSpec spec = AppSpec(
           titleEn: 'Go to sleep on your side from 28 weeks',
           titleAr: 'نامي على جنبك من الأسبوع الثامن والعشرين',
           bodyEn: 'The NHS advises going to sleep on your side from 28 weeks of pregnancy. If you wake on your back, simply turn onto your side; it is going to sleep on your back that the advice is about, not every turn in the night.',
-          bodyAr: 'تنصح هيئة الصحة البريطانية بالنوم على الجنب من الأسبوع الثامن والعشرين من الحمل. وإن استيقظت على ظهرك فاستديري إلى جنبك ببساطة؛ النصيحة عن النوم على الظهر لا عن كل استدارة في الليل.',
+          bodyAr: 'تنصح الصحة البريطانية بالنوم على الجنب من الأسبوع الثامن والعشرين من الحمل. وإن استيقظت على ظهرك فاستديري إلى جنبك ببساطة؛ النصيحة عن النوم على الظهر لا عن كل استدارة في الليل.',
           source: Source('NHS: keeping well in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/'),
         ),
         Item(
@@ -1303,7 +1303,7 @@ final AppSpec spec = AppSpec(
           titleEn: 'Keep moving at the level you can talk through',
           titleAr: 'واصلي الحركة بمستوى تستطيعين الكلام أثناءه',
           bodyEn: 'The NHS advice is to keep up the exercise you already did, not to start a new hard programme. The practical test is being able to hold a conversation while you move; if you cannot, ease off.',
-          bodyAr: 'نصيحة هيئة الصحة البريطانية أن تواصلي التمرين الذي كنت تفعلينه، لا أن تبدئي برنامجاً شاقاً جديداً. الاختبار العملي هو قدرتك على الكلام أثناء الحركة؛ فإن لم تقدري فخففي.',
+          bodyAr: 'نصيحة الصحة البريطانية أن تواصلي التمرين الذي كنت تفعلينه، لا أن تبدئي برنامجاً شاقاً جديداً. الاختبار العملي هو قدرتك على الكلام أثناء الحركة؛ فإن لم تقدري فخففي.',
           source: Source('NHS: exercise in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/exercise/'),
         ),
       ],
@@ -1414,7 +1414,7 @@ final AppSpec spec = AppSpec(
           titleEn: 'Feeding: fed is the goal',
           titleAr: 'الرضاعة: الهدف أن يُغذّى الطفل',
           bodyEn: 'Breast and bottle are both supported by the NHS, and mixed feeding is common. Ask for help with either without justifying it.',
-          bodyAr: 'الثدي والزجاجة مدعومان من هيئة الصحة البريطانية، والرضاعة المختلطة شائعة. اطلبي المساعدة في أي منهما دون تبرير.',
+          bodyAr: 'الثدي والزجاجة مدعومان من الصحة البريطانية، والرضاعة المختلطة شائعة. اطلبي المساعدة في أي منهما دون تبرير.',
           source: Source('NHS: breastfeeding and bottle feeding', 'https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/'),
         ),
       ],

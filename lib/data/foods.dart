@@ -10,7 +10,7 @@ import '../spec.dart';
 const _nhs = Source(
   'NHS: foods to avoid in pregnancy',
   'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/',
-  labelAr: 'هيئة الصحة البريطانية: أطعمة تُتجنب في الحمل',
+  labelAr: 'الصحة البريطانية: أطعمة تُتجنب في الحمل',
 );
 
 const _tommys = Source(
@@ -69,7 +69,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS repeats this rule in four sections, so it is one row here: keep them chilled and eat before the use-by date, whatever the filling.',
     noteAr:
-        'تكرر هيئة الصحة البريطانية هذه القاعدة في أربعة أقسام، فهي صف واحد هنا: أبقيها مبردة وكُلها قبل تاريخ الانتهاء، أياً كان الحشو.',
+        'تكرر الصحة البريطانية هذه القاعدة في أربعة أقسام، فهي صف واحد هنا: أبقيها مبردة وكُلها قبل تاريخ الانتهاء، أياً كان الحشو.',
     sources: [_nhs],
   ),
   FoodEntry(
@@ -99,7 +99,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Game may carry lead shot and is often hung; the NHS lists it among the foods to avoid.',
     noteAr:
-        'لحوم الصيد قد تحمل رصاص الطلقات وتُعلّق مدة طويلة؛ وتذكرها هيئة الصحة البريطانية ضمن ما يُتجنب.',
+        'لحوم الصيد قد تحمل رصاص الطلقات وتُعلّق مدة طويلة؛ وتذكرها الصحة البريطانية ضمن ما يُتجنب.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -129,7 +129,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Keep them chilled and eat them before the use-by date; the NHS puts them among foods to be careful with, not to avoid.',
     noteAr:
-        'أبقيها مبردة وكُلها قبل تاريخ الانتهاء؛ وتضعها هيئة الصحة البريطانية في ما يُحذر منه لا في ما يُتجنب.',
+        'أبقيها مبردة وكُلها قبل تاريخ الانتهاء؛ وتضعها الصحة البريطانية في ما يُحذر منه لا في ما يُتجنب.',
     sources: [_nhs],
   ),
   FoodEntry(
@@ -139,7 +139,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS says keep it chilled and eat it before the use-by date; Tommy\'s says avoid pate altogether, so this row carries both rather than choosing.',
     noteAr:
-        'تقول هيئة الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتقول توميز تجنب الباتيه كله، فهذا الصف يحمل القولين ولا يختار أحدهما.',
+        'تقول الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتقول توميز تجنب الباتيه كله، فهذا الصف يحمل القولين ولا يختار أحدهما.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -169,7 +169,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Raw fish and raw shellfish can carry parasites and bacteria; the NHS lists them among foods to avoid.',
     noteAr:
-        'السمك النيء والمحار النيء قد يحملان طفيليات وبكتيريا؛ وتذكرهما هيئة الصحة البريطانية ضمن ما يُتجنب.',
+        'السمك النيء والمحار النيء قد يحملان طفيليات وبكتيريا؛ وتذكرهما الصحة البريطانية ضمن ما يُتجنب.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -189,7 +189,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Swordfish is on the NHS avoid list for pregnancy, with shark and marlin.',
     noteAr:
-        'سمك أبو سيف في قائمة التجنب لدى هيئة الصحة البريطانية، ومعه القرش والمارلين.',
+        'سمك أبو سيف في قائمة التجنب لدى الصحة البريطانية، ومعه القرش والمارلين.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -197,7 +197,7 @@ const foodLibrary = <FoodEntry>[
     nameAr: 'سمك القرش',
     status: FoodStatus.avoid,
     noteEn: 'Shark is on the NHS avoid list for pregnancy.',
-    noteAr: 'سمك القرش في قائمة التجنب في الحمل لدى هيئة الصحة البريطانية.',
+    noteAr: 'سمك القرش في قائمة التجنب في الحمل لدى الصحة البريطانية.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -205,7 +205,7 @@ const foodLibrary = <FoodEntry>[
     nameAr: 'سمك المارلين',
     status: FoodStatus.avoid,
     noteEn: 'Marlin is on the NHS avoid list for pregnancy.',
-    noteAr: 'سمك المارلين في قائمة التجنب في الحمل لدى هيئة الصحة البريطانية.',
+    noteAr: 'سمك المارلين في قائمة التجنب في الحمل لدى الصحة البريطانية.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -225,7 +225,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'No more than 2 portions a week, and the NHS counts fresh and tinned together.',
     noteAr:
-        'لا أكثر من حصتين في الأسبوع، وتحتسب هيئة الصحة البريطانية الطازج والمعلب معاً.',
+        'لا أكثر من حصتين في الأسبوع، وتحتسب الصحة البريطانية الطازج والمعلب معاً.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -281,7 +281,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS advice is not to drink alcohol at all while pregnant or trying to conceive.',
     noteAr:
-        'نصيحة هيئة الصحة البريطانية ألا تشربي الكحول إطلاقاً في الحمل أو عند محاولة الحمل.',
+        'نصيحة الصحة البريطانية ألا تشربي الكحول إطلاقاً في الحمل أو عند محاولة الحمل.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -317,7 +317,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'The NHS says keep it chilled and eat it before the use-by date; Tommy\'s puts all pate, vegetable included, on the avoid list, so this row carries both.',
     noteAr:
-        'تقول هيئة الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتضع توميز كل الباتيه، ومنه النباتي، في قائمة التجنب، فهذا الصف يحمل القولين.',
+        'تقول الصحة البريطانية أبقيه مبرداً وكُله قبل تاريخ الانتهاء؛ وتضع توميز كل الباتيه، ومنه النباتي، في قائمة التجنب، فهذا الصف يحمل القولين.',
     sources: [_nhs, _tommys],
   ),
   FoodEntry(
@@ -337,7 +337,7 @@ const foodLibrary = <FoodEntry>[
     noteEn:
         'Tommy\'s advises avoiding CBD products in pregnancy; the NHS foods page does not cover it, so this row has one source and says so.',
     noteAr:
-        'تنصح توميز بتجنب منتجات الكانابيديول في الحمل؛ ولا تغطيها صفحة هيئة الصحة البريطانية، فهذا الصف له مصدر واحد ويقول ذلك.',
+        'تنصح توميز بتجنب منتجات الكانابيديول في الحمل؛ ولا تغطيها صفحة الصحة البريطانية، فهذا الصف له مصدر واحد ويقول ذلك.',
     sources: [_tommys],
   ),
 ];

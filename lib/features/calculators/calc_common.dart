@@ -49,7 +49,7 @@ const String _readAr = '27 ديسمبر 2026';
 
 const CalcSource dueDateSource = CalcSource(
   labelEn: 'NHS: due date calculator',
-  labelAr: 'هيئة الصحة البريطانية: حاسبة موعد الولادة',
+  labelAr: 'الصحة البريطانية: حاسبة موعد الولادة',
   url: 'https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/',
   checkedEn: _readEn,
   checkedAr: _readAr,
@@ -57,7 +57,7 @@ const CalcSource dueDateSource = CalcSource(
 
 const CalcSource trimesterSource = CalcSource(
   labelEn: 'NHS: week-by-week guide to pregnancy',
-  labelAr: 'هيئة الصحة البريطانية: دليل الحمل أسبوعاً بأسبوع',
+  labelAr: 'الصحة البريطانية: دليل الحمل أسبوعاً بأسبوع',
   url: 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/',
   checkedEn: _readEn,
   checkedAr: _readAr,
@@ -73,7 +73,7 @@ const CalcSource weightGainSource = CalcSource(
 
 const CalcSource weightGainNhsSource = CalcSource(
   labelEn: 'NHS: weight gain in pregnancy',
-  labelAr: 'هيئة الصحة البريطانية: زيادة الوزن في الحمل',
+  labelAr: 'الصحة البريطانية: زيادة الوزن في الحمل',
   url: 'https://www.nhs.uk/pregnancy/keeping-well/weight-gain/',
   checkedEn: _readEn,
   checkedAr: _readAr,
@@ -81,7 +81,7 @@ const CalcSource weightGainNhsSource = CalcSource(
 
 const CalcSource labourSource = CalcSource(
   labelEn: 'NHS: signs that labour has begun',
-  labelAr: 'هيئة الصحة البريطانية: علامات بدء المخاض',
+  labelAr: 'الصحة البريطانية: علامات بدء المخاض',
   url: 'https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/',
   checkedEn: _readEn,
   checkedAr: _readAr,
@@ -109,7 +109,7 @@ const CalcSource niceSource = CalcSource(
 
 const CalcSource appointmentsSource = CalcSource(
   labelEn: 'NHS: antenatal care and appointments',
-  labelAr: 'هيئة الصحة البريطانية: رعاية الحمل والمواعيد',
+  labelAr: 'الصحة البريطانية: رعاية الحمل والمواعيد',
   url: 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/',
   checkedEn: _readEn,
   checkedAr: _readAr,
@@ -180,7 +180,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'due_rule_title': {'en': 'How this app counts', 'ar': 'كيف يحسب هذا التطبيق'},
   'due_rule_body': {
     'en': 'From the first day of your last period, 280 days later. That is 40 weeks, which is Naegele\'s rule and the convention the NHS uses.',
-    'ar': 'من أول يوم في آخر دورة، بعد 280 يوماً. وهي أربعون أسبوعاً. وهذه قاعدة نايغيله، وهي الطريقة التي تستخدمها هيئة الصحة البريطانية.',
+    'ar': 'من أول يوم في آخر دورة، بعد 280 يوماً. وهي أربعون أسبوعاً. وهذه قاعدة نايغيله، وهي الطريقة التي تستخدمها الصحة البريطانية.',
   },
   'due_rule_cycle': {
     'en': 'A cycle longer than 28 days moves the date later by the same number of days.',
@@ -188,7 +188,7 @@ const Map<String, Map<String, String>> calcStrings = {
   },
   'due_rule_normal': {
     'en': 'The NHS says a pregnancy normally lasts from 37 to 42 weeks.',
-    'ar': 'تقول هيئة الصحة البريطانية إن الحمل يستمر عادة من 37 إلى 42 أسبوعاً.',
+    'ar': 'تقول الصحة البريطانية إن الحمل يستمر عادة من 37 إلى 42 أسبوعاً.',
   },
   'due_saved': {
     'en': 'This is now the app\'s due date, so the week pages and the appointments follow it.',
@@ -218,7 +218,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'age_open_due': {'en': 'Open the due date calculator', 'ar': 'افتحي حاسبة موعد الولادة'},
   'age_note': {
     'en': 'Some clinics start the second trimester at week 14. This app follows the NHS, which starts it at week 13.',
-    'ar': 'بعض العيادات تبدأ الثلث الثاني من الأسبوع 14. وهذا التطبيق يتبع هيئة الصحة البريطانية، وهي تبدأه من الأسبوع 13.',
+    'ar': 'بعض العيادات تبدأ الثلث الثاني من الأسبوع 14. وهذا التطبيق يتبع الصحة البريطانية، وهي تبدأه من الأسبوع 13.',
   },
 
   // Weight gain.
@@ -262,7 +262,7 @@ const Map<String, Map<String, String>> calcStrings = {
     'en': 'Where the sources differ',
     'ar': 'حيث تختلف المصادر',
   },
-  'wg_nhs_fact': {'en': 'NHS: most women', 'ar': 'هيئة الصحة: أكثر النساء'},
+  'wg_nhs_fact': {'en': 'NHS: most women', 'ar': 'الصحة البريطانية: أكثر النساء'},
   'wg_nhs_value': {'en': '10 to 12.5 kg', 'ar': 'من 10 إلى 12.5 كغم'},
   'wg_nhs_note': {
     'en': 'One figure, not split by BMI.',
@@ -304,7 +304,7 @@ const Map<String, Map<String, String>> calcStrings = {
   },
   'ct_rule_nhs': {
     'en': 'The NHS says to call your midwife or maternity unit if you think you are in labour, or if your contractions come every five minutes or more often.',
-    'ar': 'تقول هيئة الصحة البريطانية: اتصلي بقابلتك أو وحدة الولادة إن ظننت أنك في المخاض، أو إن صارت الانقباضات كل خمس دقائق أو أكثر.',
+    'ar': 'تقول الصحة البريطانية: اتصلي بقابلتك أو وحدة الولادة إن ظننت أنك في المخاض، أو إن صارت الانقباضات كل خمس دقائق أو أكثر.',
   },
   'ct_urgent': {
     'en': 'Call urgently if one contraction lasts longer than two minutes, or if you have six or more in ten minutes.',
@@ -346,7 +346,7 @@ const Map<String, Map<String, String>> calcStrings = {
   },
   'ap_where_bodies': {
     'en': 'NICE sets the booking appointment and the two scans. The NHS page sets the rest.',
-    'ar': 'المعهد الوطني يحدد موعد الحجز والتصويرين. وصفحة هيئة الصحة تحدد الباقي.',
+    'ar': 'المعهد الوطني يحدد موعد الحجز والتصويرين. وصفحة الصحة البريطانية تحدد الباقي.',
   },
 };
 

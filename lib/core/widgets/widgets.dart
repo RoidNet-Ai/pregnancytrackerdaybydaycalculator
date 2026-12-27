@@ -13,8 +13,8 @@ String sourceLabel(Source source, String lang) {
   if (source.labelAr.isNotEmpty) return source.labelAr;
   final host = (Uri.tryParse(source.url)?.host ?? '').toLowerCase();
   const bodies = <String, String>{
-    'nhs.uk': 'هيئة الصحة البريطانية',
-    'nhs.wales': 'هيئة الصحة البريطانية في ويلز',
+    'nhs.uk': 'الصحة البريطانية',
+    'nhs.wales': 'الصحة البريطانية في ويلز',
     'nice.org.uk': 'المعهد الوطني للصحة والرعاية',
     'gov.uk': 'موقع الحكومة البريطانية',
     'monashfodmap.com': 'جامعة موناش: برنامج فودماب',
@@ -27,7 +27,7 @@ String sourceLabel(Source source, String lang) {
     'versusarthritis.org': 'منظمة التهاب المفاصل البريطانية',
     'bda.uk.com': 'رابطة أخصائيي التغذية البريطانية',
     'kentcht.nhs.uk': 'خدمة الصحة البريطانية في كينت',
-    'gloshospitals.nhs.uk': 'مستشفيات غلوسترشير: هيئة الصحة البريطانية',
+    'gloshospitals.nhs.uk': 'مستشفيات غلوسترشير: الصحة البريطانية',
   };
   for (final entry in bodies.entries) {
     if (host == entry.key || host.endsWith('.${entry.key}')) return entry.value;

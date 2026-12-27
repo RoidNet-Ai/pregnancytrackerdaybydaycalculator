@@ -69,7 +69,7 @@ const List<CheckItem> prenatalChecklist = [
           'date is not late.',
       bodyAr: 'يُعرض الفحص من الأسبوع 18. ويحدد المعهد الوطني للصحة والرعاية '
           'الممتازة نافذته من الأسبوع 18 إلى الأسبوع 20 و6 أيام. '
-          'وتحجز هيئة الصحة حتى الأسبوع 21. فموعد في الأسبوع 21 ليس متأخراً.'),
+          'وتحجز الصحة البريطانية حتى الأسبوع 21. فموعد في الأسبوع 21 ليس متأخراً.'),
   CheckItem(id: 'glucose', trimester: Trimester.second,
       labelEn: 'Glucose test for gestational diabetes, weeks 24 to 28',
       labelAr: 'فحص سكري الحمل، من الأسبوع 24 إلى 28'),

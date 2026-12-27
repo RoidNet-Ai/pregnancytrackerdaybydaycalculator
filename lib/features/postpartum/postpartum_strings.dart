@@ -13,7 +13,7 @@ const Map<String, Map<String, String>> ppStrings = {
   'title': {'en': 'After the birth', 'ar': 'بعد الولادة'},
   'hub_note': {
     'en': 'The forty days, the recovery, the feeds, the mood and the baby\'s appointments. This half of the app stays with you after the birth.',
-    'ar': 'الأربعون يوماً، والتعافي، والرضعات، والمزاج، ومواعيد الطفل. هذا النصف من التطبيق يبقى معك بعد الولادة.',
+    'ar': 'الأربعون يوماً، والتعافي، وسجل الرضعات، والمزاج، ومواعيد الطفل. هذا النصف من التطبيق يبقى معك بعد الولادة.',
   },
   'need_birth_date': {
     'en': 'Set the date of the birth and this half of the app counts the days, the weeks and the appointments for you.',

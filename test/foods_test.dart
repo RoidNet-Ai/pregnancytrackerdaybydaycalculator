@@ -44,7 +44,7 @@ void main() {
     expect(texts.join(' '), contains('NHS'));
     texts = await render(tester, await appState('ar'));
     expect(texts.join(' '), contains('رُوجعت في 20 ديسمبر 2026'));
-    expect(texts.join(' '), contains('هيئة الصحة البريطانية'));
+    expect(texts.join(' '), contains('الصحة البريطانية'));
   });
 
   testWidgets('every row on screen carries its source line', (tester) async {

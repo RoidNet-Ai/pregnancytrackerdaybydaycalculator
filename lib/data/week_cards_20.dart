@@ -104,7 +104,7 @@ const week20Cards = <WeekCard>[
     titleEn: 'The scan window, and why 21 is not late',
     titleAr: 'نافذة التصوير، ولماذا الأسبوع 21 ليس متأخراً',
     bodyEn: 'NICE offers the anomaly scan from 18 weeks and 0 days to 20 weeks and 6 days. The NHS books appointments up to 21 weeks, so a 21-week date is inside the national window, not late.',
-    bodyAr: 'تحدد NICE التصوير التفصيلي بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة. وهيئة الصحة البريطانية تحجز المواعيد حتى الأسبوع 21، فموعد في الأسبوع 21 داخل النافذة الوطنية وليس متأخراً.',
+    bodyAr: 'تحدد NICE التصوير التفصيلي بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة. والصحة البريطانية تحجز المواعيد حتى الأسبوع 21، فموعد في الأسبوع 21 داخل النافذة الوطنية وليس متأخراً.',
     source: Source('NICE · NG201', 'https://www.nice.org.uk/guidance/ng201/chapter/Recommendations', labelAr: 'NICE · توصيات NG201'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
