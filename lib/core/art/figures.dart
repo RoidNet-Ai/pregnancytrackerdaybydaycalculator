@@ -628,8 +628,8 @@ class CotFigure extends CustomPainter {
         ..color = primary.withValues(alpha: 0.20),
     );
 
-    // The baby: a head on the pillow, a curl of hair, one shut eye, a cheek,
-    // and the shoulder going under the blanket. The first version was a circle
+    // The baby: a head on the pillow, one shut eye, a cheek, and the shoulder
+    // going under the blanket. The first version was a circle
     // with a dot on a beige tube, and it read as a lollipop.
     final headR = s * 0.082;
     final head = Offset(
@@ -637,19 +637,9 @@ class CotFigure extends CustomPainter {
       pillow.center.dy - size.height * 0.020 + breath,
     );
     canvas.drawCircle(head, headR, Paint()..color = const Color(0xFFF4D8C3));
-    canvas.drawPath(
-      Path()
-        ..moveTo(head.dx - headR * 0.20, head.dy - headR * 0.94)
-        ..quadraticBezierTo(
-          head.dx + headR * 0.30, head.dy - headR * 1.40,
-          head.dx + headR * 0.78, head.dy - headR * 0.80,
-        ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.010
-        ..strokeCap = StrokeCap.round
-        ..color = const Color(0xFF8A5A4A).withValues(alpha: 0.70),
-    );
+    // No hair. A tuft at this size is three pixels above the skull, and three
+    // pixels above a skull is a smudge rather than hair: at forty pixels it read
+    // as a hook floating over the head.
     canvas.drawPath(
       Path()
         ..moveTo(head.dx - headR * 0.56, head.dy + headR * 0.02)
@@ -684,17 +674,32 @@ class CotFigure extends CustomPainter {
       blanket,
       Paint()..color = Color.alphaBlend(feel.withValues(alpha: 0.30), const Color(0xFFF7E7D6)),
     );
+    // The sheet turned down over the blanket: a cream band across the head end,
+    // with a shadow line under it and a soft shadow at its edge. The first
+    // version drew the fold in white at 85% on a pale blanket, which at the size
+    // this is actually seen at was no fold at all, and the blanket read as a
+    // length of timber.
+    final fold = Rect.fromLTRB(
+      blanket.left + s * 0.006,
+      blanket.top + s * 0.002,
+      blanket.right - s * 0.014,
+      blanket.top + s * 0.042,
+    );
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(
-          blanket.left + s * 0.008,
-          blanket.top - s * 0.002,
-          blanket.right - s * 0.010,
-          blanket.top + s * 0.020,
-        ),
-        Radius.circular(s * 0.010),
+      RRect.fromRectAndCorners(
+        fold,
+        topLeft: Radius.circular(s * 0.060),
+        topRight: Radius.circular(s * 0.030),
       ),
-      Paint()..color = Colors.white.withValues(alpha: 0.85),
+      Paint()..color = const Color(0xFFFFFCF6),
+    );
+    canvas.drawLine(
+      Offset(fold.left + s * 0.020, fold.bottom),
+      Offset(fold.right, fold.bottom),
+      Paint()
+        ..strokeWidth = s * 0.006
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFFD9A88D).withValues(alpha: 0.50),
     );
   }
 
