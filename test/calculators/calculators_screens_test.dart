@@ -82,7 +82,7 @@ void main() {
       await pumpPage(tester, state, GestationReferencePage(state: state));
 
       expect(tester.takeException(), isNull);
-      expect(find.text(lang == 'ar' ? 'الأثلاث الثلاثة' : 'The three trimesters'),
+      expect(find.text(lang == 'ar' ? 'أثلاث الحمل' : 'The three trimesters'),
           findsOneWidget);
       expect(find.text(lang == 'ar' ? 'أنت هنا' : 'you are here'), findsOneWidget);
     });
