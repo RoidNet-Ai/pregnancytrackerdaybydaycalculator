@@ -37,12 +37,22 @@ class Item {
     required this.bodyEn,
     required this.bodyAr,
     this.source,
+    this.now = false,
   });
   final String titleEn;
   final String titleAr;
   final String bodyEn;
   final String bodyAr;
   final Source? source;
+
+  /// True when this entry's own words ask for a call now rather than today.
+  ///
+  /// Only the red flags use it, and it is read off the sentence the entry
+  /// already carries - "straight away, day or night", "today, whatever the
+  /// amount" - rather than from a judgement made here about who is worse off.
+  /// The mark it draws adds urgency to the marked entries and takes nothing
+  /// away from the others, which keep their own call instruction in the body.
+  final bool now;
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
   String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;

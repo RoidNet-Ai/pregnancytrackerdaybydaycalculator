@@ -90,20 +90,42 @@ class SectionPage extends StatelessWidget {
               child: Text(section.subtitle(lang),
                   style: Theme.of(context).textTheme.bodyMedium),
             ),
-          // One card holding every entry in the section, with a hairline
-          // between the rows: a section of six entries is a list of six, not
-          // six cards that happen to be stacked. A row that needs two lines
-          // grows and its neighbours stay where they are.
-          if (section.items.isNotEmpty)
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  for (var i = 0; i < section.items.length; i++) ...[
-                    if (i > 0) const Divider(height: 1),
-                    ItemCard(item: section.items[i], lang: lang),
-                  ],
-                ],
+          // One card, one idea.
+          //
+          // This page used to be a single card of rows that opened into a
+          // paragraph, and the paragraph is what made the writing hard to read
+          // without anyone being able to say why. The same words on their own
+          // card, with the title as the card's heading, are read to the end.
+          // Nothing is shortened and no sentence is split across two cards: an
+          // entry is one thought, so an entry is one card.
+          for (final item in section.items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: gapM),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.title(lang),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                      const SizedBox(height: gapS),
+                      Text(item.body(lang),
+                          style: Theme.of(context).textTheme.bodyLarge),
+                      if (item.source != null) ...[
+                        const SizedBox(height: gapS),
+                        Text(
+                          sourceLabel(item.source!, lang),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
         ],

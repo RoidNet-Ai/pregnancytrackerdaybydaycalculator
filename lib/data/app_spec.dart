@@ -2100,6 +2100,7 @@ final AppSpec spec = AppSpec(
       titleAr: 'نزيف من المهبل',
       bodyEn: 'Call your midwife or maternity unit today, whatever the amount.',
       bodyAr: 'اتصلي بالقابلة أو وحدة الولادة اليوم، أياً كانت الكمية.',
+      now: true,
     ),
     Item(
       titleEn: 'Your baby is moving less than usual',
@@ -2118,6 +2119,7 @@ final AppSpec spec = AppSpec(
       titleAr: 'نزول الماء أو حرارة مرتفعة',
       bodyEn: 'Call the maternity unit straight away, day or night, and note the time.',
       bodyAr: 'اتصلي بوحدة الولادة فوراً ليلاً أو نهاراً وسجلي الوقت.',
+      now: true,
     ),
     Item(
       titleEn: 'Severe abdominal pain',

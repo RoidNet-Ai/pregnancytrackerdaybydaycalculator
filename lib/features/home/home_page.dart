@@ -115,10 +115,21 @@ class HomePage extends StatelessWidget {
           ],
           if (state.showExample) ...[
             const SizedBox(height: gapM),
-            Card(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            // A note about what you are looking at, so it is a tinted ground
+            // in the palette's own hue with the ink at full strength. It used
+            // to sit on surfaceContainerHighest, which is a neutral mixed from
+            // the seed: on the teal it came out a dull sage that read as a
+            // disabled control, which is the one thing this banner must not
+            // look like.
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary.withValues(
+                      alpha: 0.08,
+                    ),
+                borderRadius: BorderRadius.circular(18),
+              ),
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 12, 16),
+                padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 12, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -129,9 +140,13 @@ class HomePage extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(t('example_title', lang),
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w700)),
+                          child: Text(
+                            t('example_title', lang),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
                         ),
                         TextButton(
                           onPressed: state.dismissExample,
@@ -144,7 +159,7 @@ class HomePage extends StatelessWidget {
                       ],
                     ),
                     Text(t('example_body', lang),
-                        style: Theme.of(context).textTheme.bodySmall),
+                        style: Theme.of(context).textTheme.bodyMedium),
                   ],
                 ),
               ),
@@ -370,28 +385,32 @@ class _RedFlagPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // The one page in the app that is allowed to shout. Its colour is the
+    // error colour, which is the same red in every palette: a warning that
+    // changed hue with a theme would not be a warning.
+    final alert = theme.colorScheme.error;
     return Scaffold(
+      // White behind the words, like every page that is read rather than
+      // scanned, so the pale red grounds are the only colour on the screen.
+      backgroundColor: Colors.white,
       appBar: AppBar(title: Text(t('red_flags', lang))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           for (final item in spec.redFlags)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(item.title(lang),
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 6),
-                      Text(item.body(lang), style: const TextStyle(height: 1.5)),
-                    ],
-                  ),
-                ),
-              ),
+            TintBlock(
+              label: item.title(lang),
+              accent: alert,
+              tint: alert.withValues(alpha: 0.06),
+              labelStyle: theme.textTheme.titleMedium,
+              // Two of the five say call now rather than call today. The mark
+              // is the only difference between them: same ground, same red
+              // heading, same ink, same size, so nothing on the page reads as
+              // the safe one.
+              mark: item.now,
+              markGutter: true,
+              child: Text(item.body(lang), style: theme.textTheme.bodyLarge),
             ),
         ],
       ),

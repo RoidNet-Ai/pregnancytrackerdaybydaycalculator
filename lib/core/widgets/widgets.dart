@@ -47,6 +47,9 @@ class TintBlock extends StatelessWidget {
     required this.child,
     required this.accent,
     this.tint,
+    this.labelStyle,
+    this.mark = false,
+    this.markGutter = false,
   });
 
   final String label;
@@ -57,6 +60,22 @@ class TintBlock extends StatelessWidget {
 
   /// Overrides the ground when the block should be quieter than its heading.
   final Color? tint;
+
+  /// Overrides the heading's size. A block whose heading is the thing you read
+  /// first, like a red flag, asks for a larger one than a register on a week
+  /// page.
+  final TextStyle? labelStyle;
+
+  /// A small solid dot in the accent colour before the heading.
+  ///
+  /// The mark is how one block in a run of blocks says it cannot wait. It adds
+  /// a mark to the marked blocks and changes nothing on the others, so it can
+  /// never read as "the rest can wait": their own words are still there.
+  final bool mark;
+
+  /// Reserves the mark's space when this block has none, so a run of blocks
+  /// with and without a mark keeps one left edge for every heading.
+  final bool markGutter;
 
   @override
   Widget build(BuildContext context) {
@@ -71,12 +90,32 @@ class TintBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.w700,
+          Row(
+            children: [
+              if (mark || markGutter) ...[
+                if (mark)
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: Text(
+                  label,
+                  style:
+                      (labelStyle ?? Theme.of(context).textTheme.titleSmall)
+                          ?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
+              ),
+            ],
           ),
           const SizedBox(height: gapS),
           child,
