@@ -31,6 +31,7 @@ import 'week_cards_25.dart';
 import 'week_cards_26.dart';
 import 'week_cards_27.dart';
 import 'week_cards_28.dart';
+import 'week_cards_29.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -760,6 +761,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/
         PlanStep('Support your bump with a pillow and keep one between your knees; sleep on your side', 'ادعمي بطنك بوسادة وضعي أخرى بين ركبتيك، ونامي على جانبك'),
       ],
+      cards: week29Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
