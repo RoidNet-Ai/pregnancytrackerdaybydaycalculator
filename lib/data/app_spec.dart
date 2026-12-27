@@ -32,6 +32,7 @@ import 'week_cards_26.dart';
 import 'week_cards_27.dart';
 import 'week_cards_28.dart';
 import 'week_cards_29.dart';
+import 'week_cards_30.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -749,8 +750,8 @@ final AppSpec spec = AppSpec(
       developmentAr: 'تستمر العضلات والعظام بالتقوى وتصبح الحركات أقوى وأوضح.',
       symptomsEn: 'Shortness of breath is common as the uterus presses the diaphragm.',
       symptomsAr: 'ضيق التنفس شائع مع ضغط الرحم على الحجاب الحاجز.',
-      bodyEn: 'The hormone relaxin loosens every joint in the body, not only the pelvis, which is why knees and hips feel less stable and the lower back aches by the evening.',
-      bodyAr: 'هرمون الريلاكسين يرخي كل مفاصل الجسم لا الحوض وحده، ولهذا تشعرين بعدم ثبات في الركبتين والوركين وألم في أسفل الظهر مساءً.',
+      bodyEn: 'Your sense of balance can be all over the place now as your centre of gravity changes, which is why you may feel awkward and uncoordinated rather than because you have become clumsy.',
+      bodyAr: 'قد يضطرب توازنك الآن مع تغيّر مركز ثقل جسمك، ولهذا قد تشعرين بالثقل وعدم التناسق، لا لأنك صرت كثيرة التعثر.',
       tipEn: 'Keep track of daily movement patterns and call your provider if they slow clearly.',
       tipAr: 'تابعي أنماط الحركة اليومية واتصلي بطبيبتك إذا تباطأت بوضوح.',
       steps: [
@@ -766,8 +767,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 30,
-      titleEn: 'Week 30: the vaccines and the breathlessness',
-      titleAr: 'الأسبوع الثلاثون: اللقاحات وضيق النفس',
+      titleEn: 'Week 30: the eyes can focus now',
+      titleAr: 'الأسبوع الثلاثون: العينان تستطيعان التركيز الآن',
       sizeEn: 'a cabbage',
       sizeAr: 'رأس ملفوف',
       developmentEn: 'The brain develops its grooves and folds, and the baby begins regulating some of its own temperature.',
@@ -783,6 +784,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Whooping cough vaccine this week, if you have not had it', 'لقاح السعال الديكي هذا الأسبوع، إن لم تأخذيه'),
         PlanStep('Breathlessness on the stairs is the baby pressing on your lungs; if you are under stress, say so to your midwife or doctor', 'ضيق النفس عند صعود الدرج سببه ضغط الجنين على رئتيك؛ وإن كنت تحت ضغط نفسي فقولي ذلك للقابلة أو الطبيبة'),
       ],
+      cards: week30Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
