@@ -26,6 +26,7 @@ flutter:
   # so they are sharp at 3x on a large phone without being a download.
   assets:
     - assets/onboarding/
+    - assets/size/
   # The typeface ships with the app rather than being asked for by name: a
   # device whose system font cannot draw Arabic draws empty boxes, and a capture
   # can only load a family the app actually carries.

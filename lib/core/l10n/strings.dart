@@ -141,8 +141,8 @@ const Map<String, Map<String, String>> appStrings = {
   'gregorian': {'en': 'Gregorian', 'ar': 'ميلادي'},
   'hijri': {'en': 'Hijri', 'ar': 'هجري'},
   'size_illustration': {
-    'en': 'An illustration, not a measurement: no growth chart says this.',
-    'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.',
+    'en': 'Illustration, not a measurement.',
+    'ar': 'توضيحية، وليست قياساً.',
   },
   // The week page. One heading per field, in the order the plan was written,
   // because the page is read top to bottom and the headings are the only thing
