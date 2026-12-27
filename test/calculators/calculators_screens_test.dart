@@ -161,7 +161,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(
-        find.textContaining('5 ${lang == 'ar' ? 'مارس' : 'March'} 2026'),
+        find.textContaining('12 ${lang == 'ar' ? 'مارس' : 'March'} 2026'),
         findsOneWidget,
       );
     });
@@ -177,8 +177,8 @@ void main() {
 
   testWidgets('on the last day the card says so, and the day after it does not',
       (tester) async {
-    // The whooping cough window runs 16 to 32 weeks, and its last day is 57
-    // days before the due date. Both due dates here are set from today so the
+    // The whooping cough window runs 16 to 32 weeks, and its last day is 50
+    // days before the due date: week 32 opens 56 days out and runs six more. Both due dates here are set from today so the
     // test means the same thing whenever it runs; the assertion is about the
     // sentence, not the date.
     String dueFrom(Duration away) {
@@ -188,7 +188,7 @@ void main() {
 
     final lastDay = await stateWith({
       'locale': 'en',
-      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 57))}),
+      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 50))}),
     });
     await pumpPage(tester, lastDay, AppointmentDatesPage(state: lastDay));
     expect(tester.takeException(), isNull);
@@ -201,7 +201,7 @@ void main() {
 
     final dayAfter = await stateWith({
       'locale': 'en',
-      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 56))}),
+      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 49))}),
     });
     await pumpPage(tester, dayAfter, AppointmentDatesPage(state: dayAfter));
     expect(find.text('Due now'), findsNothing);
