@@ -1,4 +1,4 @@
-// The encyclopedia's rules, tested rather than trusted.
+// The card rules, tested rather than trusted.
 //
 // A card that cannot name its source is a claim this app cannot keep, and a
 // card that makes two points is the thing the owner named as the fault. Both
@@ -14,7 +14,7 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 21, 22, 23]));
+    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 21, 22, 23]));
   });
 
   test('the standing cards exist once, and are sourced like any other', () {
@@ -107,10 +107,21 @@ void main() {
       expect(titles.toSet().length, titles.length);
     });
 
-    test('week ${week.weekNumber}: the sources are NHS pages', () {
+    test('week ${week.weekNumber}: the sources are on the approved list', () {
+      // Four bodies, and the list closes at four: the NHS, Tommy's, the RCOG
+      // and NICE. All four are UK clinical or clinical-adjacent, none sells
+      // anything, and none is a blog. A card names the body it used, so a
+      // reader who follows the link lands on the name printed on the card.
+      const approved = <String>[
+        'nhs.uk',
+        'tommys.org',
+        'rcog.org.uk',
+        'nice.org.uk',
+      ];
       for (final card in cards) {
-        expect(card.source.url, contains('nhs.uk'),
-            reason: 'unsourced body: ${card.titleEn}');
+        expect(approved.any(card.source.url.contains), isTrue,
+            reason: 'not on the approved list: ${card.source.url} '
+                '(${card.titleEn})');
       }
     });
   }

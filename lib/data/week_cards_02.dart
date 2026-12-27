@@ -4,7 +4,7 @@
 // can honestly say is how ovulation is timed, how often to have sex, and when a
 // pregnancy test will actually work.
 //
-// 17 cards of its own, plus the 15 standing cards. The count fell out of the
+// 19 cards of its own, plus the 15 standing cards. The count fell out of the
 // sources rather than being set in advance.
 //
 // Sources read on 27 December 2026: periods and fertility in the menstrual
@@ -85,6 +85,26 @@ const week02Cards = <WeekCard>[
     checkedAr: '27 ديسمبر 2026',
   ),
 
+  WeekCard(
+    group: CardGroup.body,
+    titleEn: 'You will not know for a few weeks',
+    titleAr: 'لن تعرفي قبل أسابيع',
+    bodyEn: 'Once you stop contraception you will not know you are pregnant for the first few weeks, which is why the changes you make now are the ones that count.',
+    bodyAr: 'بعد إيقاف المانع لن تعرفي أنك حامل في الأسابيع الأولى، ولهذا فإن ما تغيّرينه الآن هو ما يهم.',
+    source: Source('Tommy\'s · Trying for a baby', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby', labelAr: 'توميز · محاولة الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.body,
+    titleEn: 'Exercise helps fertility',
+    titleAr: 'الحركة تساعد على الحمل',
+    bodyEn: 'Exercise has been shown to improve fertility, as well as making your pregnancy and baby healthier.',
+    bodyAr: 'ثبت أن الحركة تحسّن الخصوبة، إضافة إلى أنها تجعل حملك وطفلك أصح.',
+    source: Source('Tommy\'s · Trying for a baby', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby', labelAr: 'توميز · محاولة الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
   // ----------------------------------------------------------- the test
   WeekCard(
     group: CardGroup.appointments,

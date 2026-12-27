@@ -1,4 +1,4 @@
-# The encyclopedia: what week 21 says about the other 53
+# The shape a week is written to: what week 21 says about the other 53
 
 Week 21 was written first because it is the shape every other week copies. This
 is what that one week cost, measured rather than estimated, and what it implies
@@ -83,13 +83,20 @@ So the honest total for the settled target is 54 weeks at 88 cards plus about
 
 ## Five weeks, measured
 
-| Week | Cards of its own | Groups (baby / body / appointments / ask / avoid / flags) | English body words | Arabic body words | Pages cited |
-|---|---|---|---|---|---|
-| 21 | 23 | 7 / 7 / 7 / 1 / 0 / 1 | 610 (26.5) | 433 (18.8) | 4 |
-| 22 | 73 | 9 / 38 / 8 / 5 / 5 / 8 | 1,600 (21.9) | 1,207 (16.5) | 17 |
-| 23 | 76 | 9 / 39 / 10 / 5 / 5 / 8 | 1,462 (19.2) | 1,103 (14.5) | 7 |
-| 1 | 21 | 0 / 6 / 11 / 3 / 1 / 0 | 416 (19.8) | 309 (14.7) | 6 |
-| 2 | 17 | 0 / 7 / 8 / 2 / 0 / 0 | 308 (18.1) | 230 (13.5) | 3 |
+| Week | Cards of its own | Groups (baby / body / appointments / ask / avoid / flags) | English body words | Arabic body words | Pages cited | Cards per page |
+|---|---|---|---|---|---|---|
+| 1 | 25 | 0 / 7 / 14 / 3 / 1 / 0 | 509 (20.4) | 375 (15.0) | 8 | 3.1 |
+| 2 | 19 | 0 / 9 / 8 / 2 / 0 / 0 | 353 (18.6) | 260 (13.7) | 4 | 4.8 |
+| 3 | 8 | 0 / 5 / 3 / 0 / 0 / 0 | 152 (19.0) | 114 (14.3) | 4 | 2.0 |
+| 4 | 34 | 6 / 19 / 8 / 0 / 0 / 1 | 597 (17.6) | 447 (13.1) | 3 | 11.3 |
+| 5 | 18 | 6 / 8 / 2 / 0 / 0 / 2 | 379 (21.1) | 276 (15.3) | 3 | 6.0 |
+| 21 | 23 | 7 / 7 / 7 / 1 / 0 / 1 | 610 (26.5) | 433 (18.8) | 5 | 4.6 |
+| 22 | 73 | 9 / 38 / 8 / 5 / 5 / 8 | 1,600 (21.9) | 1,207 (16.5) | 18 | 4.1 |
+| 23 | 76 | 9 / 39 / 10 / 5 / 5 / 8 | 1,462 (19.2) | 1,103 (14.5) | 7 | 10.9 |
+
+The approved sources are four and the list closes at four: the NHS, Tommy's,
+the RCOG and NICE. A card names the body it used, so a card sourced to NICE
+says NICE on the card and not NHS.
 
 Every week also renders the 15 standing cards at the foot; they are in no
 column here because they are in no week's count.
@@ -120,9 +127,16 @@ you need help for 7, tiredness and sleep 7, vitamins 6, mental health 3, itching
 2. Two of those pages - itching and mental health - were only read properly
 after the count was questioned, and both had more to say than the week had taken.
 
-Weeks 1 and 2 have no baby group at all, because in week 1 the period is
-happening and in week 2 the egg has not been released. A week that has 17 cards
-ships with 17.
+Weeks 1 to 3 have no baby group at all, because in week 1 the period is
+happening, in week 2 the egg has not been released and in week 3 there is
+nothing to measure. A week that has 17 cards ships with 17.
+
+Week 4 is the other extreme: 11.3 cards a page, because the NHS writes one long
+page per week from week 4 onward and that page carries the whole symptom list.
+The honest reading is not that week 4 is thin research but that the week pages
+are dense sources, and a week that leans on one of them has to be able to say
+so. Where a second page exists and says more than one line - the bleeding page,
+for instance, which the week 4 flag now stands on - it gets read.
 
 ## The standing group
 

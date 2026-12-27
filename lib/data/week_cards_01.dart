@@ -5,7 +5,7 @@
 // that plainly rather than writing pregnancy content for a week that has no
 // pregnancy in it.
 //
-// 21 cards of its own, plus the 15 standing cards. The count was not chosen in
+// 25 cards of its own, plus the 15 standing cards. The count was not chosen in
 // advance: the groups hold what the sources support, and a week that has 21
 // cards ships with 21.
 //
@@ -223,6 +223,46 @@ const week01Cards = <WeekCard>[
     checkedAr: '27 ديسمبر 2026',
   ),
 
+  WeekCard(
+    group: CardGroup.body,
+    titleEn: 'Smoking lowers fertility',
+    titleAr: 'التدخين يقلل الخصوبة',
+    bodyEn: 'Smoking reduces fertility in both men and women, and being around other people who smoke can make it harder to get pregnant.',
+    bodyAr: 'التدخين يقلل الخصوبة عند الرجال والنساء، والجلوس مع من يدخنون قد يصعّب الحمل.',
+    source: Source('Tommy\'s · Trying for a baby', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby', labelAr: 'توميز · محاولة الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.appointments,
+    titleEn: 'At least two doses of MMR',
+    titleAr: 'جرعتان من لقاح MMR على الأقل',
+    bodyEn: 'Check that you have had at least 2 doses of the MMR vaccine before you get pregnant.',
+    bodyAr: 'تأكدي أنك أخذت جرعتين من لقاح MMR على الأقل قبل الحمل.',
+    source: Source('Tommy\'s · Trying for a baby', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby', labelAr: 'توميز · محاولة الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.appointments,
+    titleEn: 'Why folic acid starts early',
+    titleAr: 'لماذا يبدأ حمض الفوليك مبكراً',
+    bodyEn: 'Folic acid needs 2 to 3 months to build up in your body to the level that protects your baby, so start before you stop contraception if you can.',
+    bodyAr: 'يحتاج حمض الفوليك شهرين إلى ثلاثة ليبني مستواه في جسمك إلى الحد الذي يحمي طفلك، فابدئي قبل إيقاف المانع إن أمكن.',
+    source: Source('Tommy\'s · Folic acid', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/are-you-ready-to-conceive/benefits-taking-folic-acid-pregnancy', labelAr: 'توميز · حمض الفوليك'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.appointments,
+    titleEn: 'Folic acid, not folate',
+    titleAr: 'حمض الفوليك لا الفولات',
+    bodyEn: 'Check that a supplement says folic acid rather than folate on the label. Folic acid is the form shown to protect against neural tube defects.',
+    bodyAr: 'تأكدي أن المكمل مكتوب عليه حمض الفوليك لا الفولات. فحمض الفوليك هو الشكل الذي ثبت أنه يحمي من عيوب الأنبوب العصبي.',
+    source: Source('Tommy\'s · Folic acid', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/are-you-ready-to-conceive/benefits-taking-folic-acid-pregnancy', labelAr: 'توميز · حمض الفوليك'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
   // ------------------------------------------------------------- what to avoid
   WeekCard(
     group: CardGroup.avoid,

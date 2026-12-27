@@ -82,4 +82,14 @@ const week03Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.appointments,
+    titleEn: 'Taking it longer is not harmful',
+    titleAr: 'المتابعة أطول ليست ضارة',
+    bodyEn: 'If it takes longer than 2 or 3 months to get pregnant, it is not harmful to keep taking folic acid.',
+    bodyAr: 'إن تأخر الحمل أكثر من شهرين أو ثلاثة، فمتابعة حمض الفوليك ليست ضارة.',
+    source: Source('Tommy\'s · Folic acid', 'https://www.tommys.org/pregnancy-information/planning-a-pregnancy/are-you-ready-to-conceive/benefits-taking-folic-acid-pregnancy', labelAr: 'توميز · حمض الفوليك'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
 ];

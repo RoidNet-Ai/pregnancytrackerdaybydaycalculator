@@ -6,6 +6,8 @@ import 'week_cards.dart';
 import 'week_cards_01.dart';
 import 'week_cards_02.dart';
 import 'week_cards_03.dart';
+import 'week_cards_04.dart';
+import 'week_cards_05.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -112,6 +114,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Refer yourself to your hospital maternity service, or see your GP, to arrange the booking appointment', 'سجلي نفسك في قسم الولادة في مستشفاك، أو راجعي الطبيبة، لترتيب موعد الحجز'),
         PlanStep('Stop alcohol and smoking now, not at twelve weeks', 'توقفي عن الكحول والتدخين الآن، لا في الأسبوع الثاني عشر'),
       ],
+      cards: week04Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -136,6 +139,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/5-weeks/
         PlanStep('Wanting to eat things that are not food, like dirt or ice, can point to low iron; mention it to your midwife', 'الرغبة في أكل أشياء ليست طعاماً كالتراب أو الثلج قد تدل على نقص الحديد؛ اذكريها لقابلتك'),
       ],
+      cards: week05Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

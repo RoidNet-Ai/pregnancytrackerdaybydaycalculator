@@ -1,4 +1,4 @@
-// The encyclopedia, week 21, written first because it is the shape every other
+// Week 21, written first because it is the shape every other
 // week will copy.
 //
 // Every card names one source and the date that source was read. The sources

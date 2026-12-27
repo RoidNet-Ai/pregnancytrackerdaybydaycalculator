@@ -24,7 +24,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart'
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/onboarding/onboarding_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/week/encyclopedia_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/week/all_weeks_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_cards_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_page.dart';
 
@@ -221,7 +221,7 @@ void main() {
   });
 
   testWidgets('the week page, the entry to the full week', (tester) async {
-    // The door to the encyclopedia, at the foot of the week page: the week at a
+    // The door to the week cards, at the foot of the week page: the week at a
     // glance stays the surface, and the depth is one tap below it.
     final index = spec.weeks.indexWhere(
       (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
@@ -244,7 +244,7 @@ void main() {
   });
 
   testWidgets('the week in full, the cards', (tester) async {
-    // The encyclopedia's first week, at the size it is read: the card is one
+    // The first written week, at the size it is read: the card is one
     // idea with its own source line, and the flags keep the alert tint so the
     // part that must be found in a hurry is found by colour.
     final index = spec.weeks.indexWhere(
@@ -449,7 +449,7 @@ void main() {
     }
   });
 
-  testWidgets('the encyclopedia has a front door', (tester) async {
+  testWidgets('the week cards have a front door', (tester) async {
     // The cards used to be reachable only from inside a week. This page is the
     // index of what has been written, and it opens any week rather than hers.
     for (final locale in ['en', 'ar']) {
@@ -457,10 +457,10 @@ void main() {
       tester.view.physicalSize = const Size(390 * 2, 844 * 2);
       tester.view.devicePixelRatio = 2.0;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(_app(state, EncyclopediaPage(state: state)));
+      await tester.pumpWidget(_app(state, AllWeeksPage(state: state)));
       await tester.pump(const Duration(milliseconds: 400));
       await expectLater(find.byType(MaterialApp),
-          matchesGoldenFile('shots/encyclopedia_$locale.png'));
+          matchesGoldenFile('shots/all_weeks_$locale.png'));
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });
@@ -487,7 +487,7 @@ void main() {
   });
 
   testWidgets('an article page, English and Arabic', (tester) async {
-    // The white reading surface, on the page the encyclopedia will fill.
+    // The white reading surface, on the page the week cards fill.
     for (final locale in ['en', 'ar']) {
       final state = await _state(locale: locale);
       final section = spec.sections.firstWhere((s) => s.items.length >= 5);

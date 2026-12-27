@@ -157,8 +157,8 @@ const Map<String, Map<String, String>> appStrings = {
   // headings are the reading order, and the flags are last because they are
   // the part nobody wants to read first and are found by their colour when
   // they are needed.
-  'encyclopedia': {'en': 'The encyclopedia', 'ar': 'الموسوعة'},
-  'encyclopedia_note': {
+  'all_weeks': {'en': 'All weeks', 'ar': 'كل الأسابيع'},
+  'all_weeks_note': {
     'en': 'Every week written so far, with its sources. Open any week, not only yours.',
     'ar': 'كل أسبوع كُتب حتى الآن، مع مصادره. افتحي أي أسبوع، لا أسبوعك فقط.',
   },

@@ -4,7 +4,7 @@
 
 **Abundance of content does not prevent simplicity of reading, simplicity of
 colours, and simplicity of presentation. Both hold at once and neither gives
-way.** The encyclopedia gets big; every screen stays quiet. One primary colour,
+way.** The content gets big; every screen stays quiet. One primary colour,
 comfortable reading, nothing crowded.
 
 Content grows behind the surface, not on it. A section that holds forty entries

@@ -155,7 +155,7 @@ class WeekPage extends StatelessWidget {
             ),
           // The week in full. The surface above is the week at a glance, and
           // this is the depth behind it: one tap, and no card is between her
-          // and the week she was reading. A week the encyclopedia has not
+          // and the week she was reading. A week not yet
           // reached yet has no entry at all, rather than an empty one.
           if (week.cards.isNotEmpty)
             Padding(

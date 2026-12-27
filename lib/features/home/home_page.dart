@@ -12,7 +12,7 @@ import '../../spec.dart';
 import '../about/about_page.dart';
 import '../checklist/checklist_page.dart';
 import '../foods/foods_page.dart';
-import '../week/encyclopedia_page.dart';
+import '../week/all_weeks_page.dart';
 import '../guide/guide_page.dart';
 import '../kicks/kicks_page.dart';
 import '../log/log_page.dart';
@@ -294,12 +294,12 @@ class HomePage extends StatelessWidget {
                 if (spec.weeks.any((w) => w.cards.isNotEmpty))
                   ListTile(
                     leading: const Icon(Icons.auto_stories_outlined),
-                    title: Text(t('encyclopedia', lang)),
-                    subtitle: Text(t('encyclopedia_note', lang)),
+                    title: Text(t('all_weeks', lang)),
+                    subtitle: Text(t('all_weeks_note', lang)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => EncyclopediaPage(state: state),
+                        builder: (_) => AllWeeksPage(state: state),
                       ),
                     ),
                   ),

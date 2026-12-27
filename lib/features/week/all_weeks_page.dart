@@ -8,7 +8,7 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 import 'week_cards_page.dart';
 
-/// The encyclopedia's own front door.
+/// The front door to the week cards.
 ///
 /// The cards used to be reachable only from inside a week, which meant the one
 /// thing worth reading was invisible unless you already knew it was there, and
@@ -18,8 +18,8 @@ import 'week_cards_page.dart';
 ///
 /// It takes no week from the reader's own position on purpose. Nothing here
 /// depends on where she is in her pregnancy.
-class EncyclopediaPage extends StatelessWidget {
-  const EncyclopediaPage({super.key, required this.state});
+class AllWeeksPage extends StatelessWidget {
+  const AllWeeksPage({super.key, required this.state});
   final AppState state;
 
   /// The week's title without the "Week 12:" prefix, because the row already
@@ -42,12 +42,12 @@ class EncyclopediaPage extends StatelessWidget {
     return Scaffold(
       // A reading screen, like the week pages it opens into.
       backgroundColor: Colors.white,
-      appBar: AppBar(title: Text(t('encyclopedia', lang))),
+      appBar: AppBar(title: Text(t('all_weeks', lang))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
         children: [
           Text(
-            t('encyclopedia_note', lang),
+            t('all_weeks_note', lang),
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: gapM),

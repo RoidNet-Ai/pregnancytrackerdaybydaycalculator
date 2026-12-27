@@ -111,7 +111,7 @@ enum CardGroup { baby, body, appointments, ask, avoid, flags, standing }
 /// One idea, with its own heading, its own source and the date that source was
 /// checked.
 ///
-/// The card is the unit of the encyclopedia, not the chapter: a week with
+/// The card is the unit, not the chapter: a week with
 /// forty things worth knowing gets forty cards, and the reader still meets one
 /// idea at a time. Nothing goes in without a source, and the source travels
 /// with the card rather than sitting in a bibliography at the foot of a
@@ -211,7 +211,7 @@ class Week {
 
   /// The week in full, one idea per card.
   ///
-  /// Empty on the weeks the encyclopedia has not reached yet. The week page
+  /// Empty on the weeks not written yet. The week page
   /// keeps its short fields either way: the cards are the depth behind the
   /// surface, not a replacement for it, so a reader who wants the week at a
   /// glance never has to walk through forty cards to get it.
