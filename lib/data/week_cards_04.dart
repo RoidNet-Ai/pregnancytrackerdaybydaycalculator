@@ -293,9 +293,9 @@ const week04Cards = <WeekCard>[
   WeekCard(
     group: CardGroup.appointments,
     titleEn: 'About 10 appointments and 2 scans',
-    titleAr: 'نحو 10 مواعيد وتصويران',
+    titleAr: 'نحو 10 مواعيد وتصويرين',
     bodyEn: 'This is the usual number for a first pregnancy.',
-    bodyAr: 'وهذا هو العدد المعتاد في الحمل الأول.',
+    bodyAr: 'وهذا هو العدد المعتاد في حملك الأول.',
     source: Source('NHS · Week 4', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-4/', labelAr: 'الصحة البريطانية · الأسبوع 4'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
