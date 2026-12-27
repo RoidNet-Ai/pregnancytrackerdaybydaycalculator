@@ -954,6 +954,98 @@ class CotFigure extends CustomPainter {
     final s = math.min(size.width, size.height);
     final breath = math.sin(t * 2 * math.pi) * s * 0.004;
 
+    // The wall and the floor, so the cot stands in a room. A cot floating in a
+    // wash is the same fault as a chart floating in a wash: one object, no
+    // place.
+    final floorY = size.height * 0.885;
+    canvas.drawLine(
+      Offset(0, floorY),
+      Offset(size.width, floorY),
+      Paint()
+        ..strokeWidth = s * 0.006
+        ..color = primary.withValues(alpha: 0.16),
+    );
+    // A rug under the cot, with two stripes, because a bare floor is a diagram
+    // of a floor.
+    final rug = Rect.fromCenter(
+      center: Offset(size.width * 0.50, floorY + size.height * 0.055),
+      width: size.width * 0.62,
+      height: size.height * 0.105,
+    );
+    canvas.drawOval(rug, Paint()..color = feel.withValues(alpha: 0.30));
+    for (var i = 0; i < 2; i++) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: rug.center,
+          width: rug.width * (0.72 - i * 0.26),
+          height: rug.height * (0.62 - i * 0.22),
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = s * 0.006
+          ..color = feel.withValues(alpha: 0.45),
+      );
+    }
+
+    // A mobile over the cot: an arm, three threads and three small shapes, the
+    // whole thing swaying slowly. It is the motion on this panel now, and it is
+    // the one thing on a nursery wall that is meant to move.
+    final sway = math.sin(t * 2 * math.pi) * 0.10;
+    canvas.save();
+    canvas.translate(size.width * 0.42, size.height * 0.02);
+    canvas.rotate(sway);
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(size.width * 0.10, -size.height * 0.03,
+            size.width * 0.26, size.height * 0.045),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.010
+        ..strokeCap = StrokeCap.round
+        ..color = primary.withValues(alpha: 0.55),
+    );
+    final hangY = size.height * 0.045;
+    for (var i = 0; i < 3; i++) {
+      final x = size.width * (0.05 + i * 0.075);
+      final drop = size.height * (0.075 + 0.010 * math.sin(t * 2 * math.pi + i));
+      canvas.drawLine(
+        Offset(x, hangY),
+        Offset(x, hangY + drop),
+        Paint()
+          ..strokeWidth = s * 0.005
+          ..color = primary.withValues(alpha: 0.35),
+      );
+      final c = Offset(x, hangY + drop + s * 0.030);
+      if (i == 0) {
+        // A star.
+        final star = Path();
+        for (var k = 0; k < 10; k++) {
+          final a = -math.pi / 2 + k * math.pi / 5;
+          final r = k.isEven ? s * 0.030 : s * 0.013;
+          final pt = c + Offset(math.cos(a), math.sin(a)) * r;
+          k == 0 ? star.moveTo(pt.dx, pt.dy) : star.lineTo(pt.dx, pt.dy);
+        }
+        star.close();
+        canvas.drawPath(star, Paint()..color = feel.withValues(alpha: 0.85));
+      } else if (i == 1) {
+        // A moon.
+        canvas.drawPath(
+          Path.combine(
+            PathOperation.difference,
+            Path()..addOval(Rect.fromCircle(center: c, radius: s * 0.030)),
+            Path()
+              ..addOval(Rect.fromCircle(
+                  center: c + Offset(s * 0.014, -s * 0.010), radius: s * 0.026)),
+          ),
+          Paint()..color = primary.withValues(alpha: 0.70),
+        );
+      } else {
+        canvas.drawCircle(c, s * 0.022, Paint()..color = feel.withValues(alpha: 0.55));
+      }
+    }
+    canvas.restore();
+
     final wood = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
