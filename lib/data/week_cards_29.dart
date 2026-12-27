@@ -208,4 +208,15 @@ const week29Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'Bedtime kicking, and the pattern that matters',
+    titleAr: 'الرفس عند النوم، والنمط الذي يهم',
+    bodyEn: 'The evening kicking is your baby\'s own sleep and wake rhythm. What is worth watching is the pattern, because a change in it is the one sign where waiting is the wrong answer.',
+    bodyAr: 'الرفس المسائي هو إيقاع نوم طفلك ويقظته. والذي يستحق المتابعة هو النمط، لأن تغيّره هو العلامة التي لا يصح فيها الانتظار.',
+    source: Source('NHS · Week 29', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/', labelAr: 'الصحة البريطانية · الأسبوع 29'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'late-flags',
+  ),
 ];
