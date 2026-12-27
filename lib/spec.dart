@@ -129,6 +129,8 @@ class WeekCard {
     required this.checkedAr,
     this.opensWeek,
     this.opensSet,
+    this.opensSection,
+    this.opensCheck,
     this.hiddenIn = const [],
   });
 
@@ -155,6 +157,21 @@ class WeekCard {
   /// spans many weeks rather than to one week. Weeks 13 to 27 point at
   /// "second-trimester"; the third trimester gets its own.
   final String? opensSet;
+
+  /// The guide section this card opens, by id, when the card is a way in to a
+  /// page rather than a fact of its own.
+  ///
+  /// The whooping cough vaccine is the case that forced it: three cards in
+  /// weeks 21, 22 and 23 each named the same window, and the checklist already
+  /// owns that window. They now open the appointments section instead.
+  final String? opensSection;
+
+  /// The checklist line whose dates this card would otherwise restate.
+  ///
+  /// The card carries the id, and the page prints the checklist's own label
+  /// from it. That way the number is shown, and shown from the one place that
+  /// holds it, rather than copied into a card that drifts.
+  final String? opensCheck;
 
   /// Language codes this card must not appear in.
   ///

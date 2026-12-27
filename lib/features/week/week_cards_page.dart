@@ -7,6 +7,8 @@ import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import 'shared_set_page.dart';
+import 'week_card_view.dart';
+import '../guide/guide_page.dart';
 import '../../data/standing_cards.dart';
 import '../../spec.dart';
 
@@ -139,7 +141,7 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
   /// than to read the list.
   Widget _index(Week week, String lang, ThemeData theme) {
     final style = theme.textTheme.bodyLarge;
-    return _CardBox(
+    return CardBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -241,57 +243,22 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
     ColorScheme scheme,
     String lang,
   ) {
-    final body = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(card.body(lang), style: theme.textTheme.bodyLarge),
-        const SizedBox(height: gapS),
-        _sourceLine(card, lang, theme),
-      ],
-    );
-    if (group == CardGroup.flags) {
-      // A flag is the same object it is on the red flag page: the alert tint,
-      // the mark, the heading in the alert colour. It is not another kind of
-      // card, so the one part of this page that must be found in a hurry is
-      // found by colour rather than by scrolling.
-      return TintBlock(
-        label: card.title(lang),
-        accent: scheme.error,
-        tint: scheme.error.withValues(alpha: 0.06),
-        mark: true,
-        child: body,
+    // The card itself is a widget of its own, so a test can build one without
+    // a page. What stays here is only where it goes when it is tapped.
+    final box = WeekCardView(card: card, lang: lang);
+    final sectionId = card.opensSection;
+    if (sectionId != null) {
+      return InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) =>
+                GuidePage(state: widget.state, sectionId: sectionId),
+          ),
+        ),
+        child: box,
       );
     }
-    final box = _CardBox(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(
-                  card.title(lang),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              if (card.opensWeek != null || card.opensSet != null)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(start: gapS),
-                  child: Icon(
-                    Icons.chevron_right,
-                    color: scheme.primary,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: gapS),
-          body,
-        ],
-      ),
-    );
     final setId = card.opensSet;
     if (setId != null) {
       return InkWell(
@@ -318,54 +285,6 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         ),
       ),
       child: box,
-    );
-  }
-
-  /// Where this card came from and when it was last read there.
-  ///
-  /// It sits on the card rather than in a list at the foot of the page: the
-  /// reader who doubts one sentence needs the source beside that sentence, and
-  /// a page that ends in a bibliography is a page whose cards cannot be
-  /// checked one at a time.
-  Widget _sourceLine(WeekCard card, String lang, ThemeData theme) {
-    final style = theme.textTheme.bodySmall;
-    // Two lines, deliberately: the body it came from, then the day it was
-    // read there. On one line the date breaks after a stray word in Arabic and
-    // after the year in English, which reads as a mistake rather than as
-    // metadata.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(sourceLabel(card.source, lang), style: style),
-        Text(
-          '${t('cards_checked', lang)} ${card.checked(lang)}',
-          style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-        ),
-      ],
-    );
-  }
-}
-
-/// A card on a white page: a hairline, not a shadow and not a tint.
-///
-/// Twenty of these in a row are read as a list of thoughts. A shadow on each
-/// of them would make twenty raised objects, and a tint on each would make the
-/// page a pattern; a hairline makes the boundary without becoming the subject.
-class _CardBox extends StatelessWidget {
-  const _CardBox({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: gapM),
-      padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE6E2E4)),
-      ),
-      child: child,
     );
   }
 }

@@ -179,7 +179,7 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'بقية الأسابيع قيد الكتابة. الأسابيع الباهتة لم تجهز بعد.',
   },
   'week_pending': {'en': 'being written', 'ar': 'قيد الكتابة'},
-  'cards_checked': {'en': 'checked', 'ar': 'آخر مراجعة:'},
+  'cards_checked': {'en': 'Checked', 'ar': 'آخر مراجعة'},
   'cards_index': {'en': 'In this week', 'ar': 'في هذا الأسبوع'},
   // The cards that are true whatever week she is in. They sit at the foot of
   // every week under their own heading, because they are not this week's news

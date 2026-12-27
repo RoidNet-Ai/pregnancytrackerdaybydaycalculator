@@ -8,8 +8,12 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 
 class GuidePage extends StatefulWidget {
-  const GuidePage({super.key, required this.state});
+  const GuidePage({super.key, required this.state, this.sectionId});
   final AppState state;
+
+  /// Show one section rather than all of them, when a card opens the guide at
+  /// the thing it points at. Null is the ordinary guide.
+  final String? sectionId;
 
   @override
   State<GuidePage> createState() => _GuidePageState();
@@ -23,10 +27,13 @@ class _GuidePageState extends State<GuidePage> {
     final lang = widget.state.lang;
     final sections = spec.sections
         .where((section) =>
-            _query.isEmpty ||
-            section.title(lang).toLowerCase().contains(_query.toLowerCase()) ||
-            section.items.any((item) =>
-                item.title(lang).toLowerCase().contains(_query.toLowerCase())))
+            (widget.sectionId == null || section.id == widget.sectionId) &&
+            (_query.isEmpty ||
+                section.title(lang).toLowerCase().contains(_query.toLowerCase()) ||
+                section.items.any((item) => item
+                    .title(lang)
+                    .toLowerCase()
+                    .contains(_query.toLowerCase()))))
         .toList();
     return Scaffold(
       appBar: AppBar(title: Text(t('guide', lang))),

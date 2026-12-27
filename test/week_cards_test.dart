@@ -28,6 +28,23 @@ void main() {
     }
   });
 
+
+  test('a pointer card does not restate the dates it points at', () {
+    // Three weeks carried the whooping cough window in their own words, and the
+    // checklist owns that window. A card that points at a checklist line names
+    // no window of its own: the page prints the checklist's label instead.
+    final window = RegExp(r'\b\d+\s*(?:to|and|-)\s*\d+\s*weeks?\b',
+        caseSensitive: false);
+    for (final week in weeks) {
+      for (final card in week.cards.where((c) => c.opensCheck != null)) {
+        expect(window.hasMatch(card.bodyEn), isFalse,
+            reason: 'pointer restates a window: ${card.titleEn}');
+        expect(card.opensSection, isNotNull,
+            reason: 'pointer with nowhere to go: ${card.titleEn}');
+      }
+    }
+  });
+
   test('no week copies a standing card', () {
     // A copied card is a card that will drift from the original. The standing
     // cards live in one file and every week renders them from there.
