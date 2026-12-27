@@ -4,16 +4,6 @@ const week34Cards = <WeekCard>[
   // ---------------------------------------------------------------- the baby
   WeekCard(
     group: CardGroup.baby,
-    titleEn: 'About 2.5kg, and still moving',
-    titleAr: 'نحو 2.5 كيلوغرام، وما زال يتحرك',
-    bodyEn: 'Your baby weighs about 2.5kg now, and you should still be able to feel the movements.',
-    bodyAr: 'وزن طفلك الآن نحو 2.5 كيلوغرام، ويجب أن تشعري بحركته حتى الآن.',
-    source: Source('NHS · Week 34', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-34/', labelAr: 'الصحة البريطانية · الأسبوع 34'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
-  WeekCard(
-    group: CardGroup.baby,
     titleEn: 'Engagement, and the drop that is called lightening',
     titleAr: 'نزول الرأس، والهبوط الذي يسمى التنفيس',
     bodyEn: 'Engagement is the staged process of the baby moving head down into the pelvis, and the drop is called lightening.',
