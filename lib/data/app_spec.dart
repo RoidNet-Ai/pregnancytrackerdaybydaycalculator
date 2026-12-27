@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../spec.dart';
 import 'foods.dart';
 import 'week_cards.dart';
+import 'week_cards_01.dart';
+import 'week_cards_02.dart';
 import 'week_cards_22.dart';
+import 'week_cards_23.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -56,6 +59,7 @@ final AppSpec spec = AppSpec(
       bodyAr: 'تتساقط بطانة الرحم، وهي الدورة نفسها. يكون الإستروجين في أدنى مستوياته ويبدأ بالارتفاع في نهايتها.',
       tipEn: 'If you are trying to conceive, start 400 micrograms of folic acid daily now, before conception, which is when it matters most.',
       tipAr: 'إن كنت تحاولين الحمل، ابدئي الآن بـ400 ميكروغرام من حمض الفوليك يومياً قبل حدوث الحمل، فهو الأهم في هذه المرحلة.',
+    cards: week01Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -70,6 +74,7 @@ final AppSpec spec = AppSpec(
       bodyAr: 'يرتفع الإستروجين وتُبنى البطانة من جديد. تنضج بويضة واحدة في أحد المبيضين، ويأتي التبويض في نهاية هذا الأسبوع أو الذي يليه.',
       tipEn: 'The app counts your cycle length when it works out the due date, so enter it if yours is not 28 days.',
       tipAr: 'يحسب التطبيق طول دورتك عند تحديد موعد الولادة، فأدخليه إن لم تكن دورتك 28 يوماً.',
+    cards: week02Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -536,6 +541,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/
         PlanStep('Learn your baby\'s waking and sleeping rhythms, and call your midwife if the kicking slows', 'تعرّفي على أوقات يقظته ونومه، واتصلي بقابلتك إن خفّت الركلات'),
       ],
+      cards: week23Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

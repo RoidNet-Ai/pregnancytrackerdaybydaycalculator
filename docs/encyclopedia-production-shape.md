@@ -81,20 +81,48 @@ flags expanded from 5 entries into about 20 cards.
 So the honest total for the settled target is 54 weeks at 88 cards plus about
 18,000 words of sections: about 143,000 words and 4,900 cards.
 
-## Week 22, measured at the rich shape
+## Five weeks, measured
 
-| | Week 21 (first sample) | Week 22 (rich shape) |
-|---|---|---|
-| Cards of its own | 23 | 73 |
-| Cards rendered on the page | 23 + 15 standing | 73 + 15 standing |
-| English body words | 1,004 (26.4 a card) | 1,953 (22.2 a card) |
-| Arabic body words | 741 | 1,490 |
-| Groups | 7 / 8 / 7 / 4 / 7 / 5 | 9 baby / 38 body / 8 appointments / 5 ask / 5 avoid / 8 flags |
-| Sources | 6 NHS pages | 17 NHS pages |
+| Week | Cards of its own | Groups (baby / body / appointments / ask / avoid / flags) | English body words | Arabic body words | Pages cited |
+|---|---|---|---|---|---|
+| 21 | 23 | 7 / 7 / 7 / 1 / 0 / 1 | 610 (26.5) | 433 (18.8) | 4 |
+| 22 | 73 | 9 / 38 / 8 / 5 / 5 / 8 | 1,600 (21.9) | 1,207 (16.5) | 17 |
+| 23 | 76 | 9 / 39 / 10 / 5 / 5 / 8 | 1,462 (19.2) | 1,103 (14.5) | 7 |
+| 1 | 21 | 0 / 6 / 11 / 3 / 1 / 0 | 416 (19.8) | 309 (14.7) | 6 |
+| 2 | 17 | 0 / 7 / 8 / 2 / 0 / 0 | 308 (18.1) | 230 (13.5) | 3 |
 
-The rich shape is not longer cards, it is more of them: the average card got
-shorter as the week got deeper, because one idea per card is what makes seventy
-of them readable.
+Every week also renders the 15 standing cards at the foot; they are in no
+column here because they are in no week's count.
+
+## The group split is a fingerprint
+
+Week 21 was written before the group sizes were ever set: 7 / 7 / 7 / 1 / 0 / 1,
+which is what a week looks like when the content decides. Weeks 22 and 23 were
+written after, and both came out 9 / 38 / 8 / 5 / 5 / 8 - the second one because
+those sizes were copied into the plan before any source was read. Two weeks with
+identical splits are a template, not a coincidence, and the check costs one
+line: print the six counts.
+
+From week 23 onward the rule is content first. Read the week's pages, write the
+cards they support, then count. Week 23 has since been repaired where the
+template had bent it: one card strengthened onto its own source page, three
+added from pages that had more to give, and the count moved from 73 to 76
+without any of it being written to reach a number.
+
+## Cards per page
+
+The other number that a slot-filler cannot fake is cards per page, excluding the
+week's own page. Week 22 ran at about 4.3 cards a page across 16 non-week pages.
+Week 23 as first written ran at 14.6 across 5, which is the signature of shallow
+research, not of depth. Its per-page account now reads: the week page 26, common
+health problems 25 (one card per bullet, which is the edge of honest), symptoms
+you need help for 7, tiredness and sleep 7, vitamins 6, mental health 3, itching
+2. Two of those pages - itching and mental health - were only read properly
+after the count was questioned, and both had more to say than the week had taken.
+
+Weeks 1 and 2 have no baby group at all, because in week 1 the period is
+happening and in week 2 the egg has not been released. A week that has 17 cards
+ships with 17.
 
 ## The standing group
 
