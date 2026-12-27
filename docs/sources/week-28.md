@@ -9,6 +9,7 @@ Week 28 is the first week of the third trimester, the week of the RSV vaccine an
 Sources read for this pack: the NHS week 28 page, six NHS pages it points to or that the appointment schedule points to, the Tommy's week 28 page, Tommy's restless legs page, and five community threads.
 
 Entry format: the fact in one sentence, the page and its exact URL, the date read, and one line on the card it could become and who it is for.
+Where an entry gives a number, a phone number or a threshold, the source's own sentence is quoted under the Source line, so it can be checked in one glance rather than trusted.
 
 ---
 
@@ -53,6 +54,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **B4.** The ankles, feet and face can puff out a bit, particularly in hot weather; this is probably water retention, but it should be checked in case it is pre-eclampsia, which can feel like nothing at all while blood pressure gets dangerously high very quickly.
 - Source: NHS week 28 page, URL as B1.
+- Quote: "you may feel perfectly well, but then your blood pressure can get dangerously high, very quickly."
 - Read: 2026-12-27
 - Card: the "get the swelling looked at" card, and the sentence that makes it land is that pre-eclampsia can feel like nothing.
 
@@ -120,6 +122,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **C7.** The RSV vaccination can reduce the risk of severe bronchiolitis in the baby's first 6 months by 70%, and the immunity passes to the baby through the placenta.
 - Source: NHS week 28 page, URL as B1.
+- Quote: "The vaccination can reduce the risk of getting severe bronchiolitis by 70% in your baby's first 6 months of life."
 - Read: 2026-12-27
 - Card: the number card, for the woman deciding whether to have it.
 

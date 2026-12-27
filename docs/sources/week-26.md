@@ -7,6 +7,7 @@ Week 26 is the week the body starts to feel heavier and clumsier, the week Mater
 Sources read for this pack: the NHS week 26 page, six NHS pages it points to or that the appointment schedule points to, the Tommy's week 26 page, Tommy's restless legs page, Tommy's pelvic floor page, the RCOG page on movements, GOV.UK on Maternity Allowance, and four community threads.
 
 Entry format: the fact in one sentence, the page and its exact URL, the date read, and one line on the card it could become and who it is for.
+Where an entry gives a number, a phone number or a threshold, the source's own sentence is quoted under the Source line, so it can be checked in one glance rather than trusted.
 
 Note on repetition: the NHS week 26 page carries the same "action stations" block as weeks 25 and 27 (pelvic floor, antenatal classes, smoking, vitamin D, exercise, healthy eating, wellbeing, contraception). Those are already covered in the week 25 and 27 packs and in the app's shared sets, so they are not repeated here except where week 26 says something new.
 
@@ -105,6 +106,7 @@ Note on repetition: the NHS week 26 page carries the same "action stations" bloc
 
 **C3.** Maternity Allowance can be claimed as soon as you have been pregnant for 26 weeks, so this is the first week it can be applied for.
 - Source: GOV.UK, "Maternity Allowance" — https://www.gov.uk/maternity-allowance
+- Quote: "You can apply for Maternity Allowance as soon as you've been pregnant for 26 weeks."
 - Read: 2026-12-27
 - Card: the first-day card, for the self-employed reader and the one who does not qualify for Statutory Maternity Pay.
 
@@ -115,6 +117,7 @@ Note on repetition: the NHS week 26 page carries the same "action stations" bloc
 
 **C5.** It is paid for up to 39 weeks, and payments can start any time between the 11th week before the baby is due and the day after the baby is born.
 - Source: GOV.UK Maternity Allowance page, URL as C3.
+- Quote: "You can get Maternity Allowance for up to 39 weeks."
 - Read: 2026-12-27
 - Card: the numbers card, for anyone planning money.
 

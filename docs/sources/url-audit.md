@@ -6,7 +6,11 @@ Read on 2026-12-27. Every source URL the app cites, what it does today, and whet
 
 **How each one was checked.** A live HTTP request on 2026-12-27 following redirects, recording the status code and the URL it lands on; then the page at that final URL was fetched and its text compared with the text of every card citing it, looking for the card's own figures and its distinctive words, and reading the page where the comparison was unclear.
 
-**Result.** 118 same claim, 7 claim changed, 5 gone, 6 could not check. 31 of the 136 have moved to a new URL.
+**Result, after the re-check below: 102 same claim, 11 claim changed, 5 gone, 18 could not check.** 31 of the 136 have moved to a new URL.
+
+**How a verdict was decided, and the re-check.** Every entry was decided by fetching the page at the URL it lands on and reading it. After the first version, one summary line in this file said the NHS pre-eclampsia page was the one that says 999; it is not, and the card writer caught it. That line had been written from a linked page rather than from the page itself. So the whole file was re-checked: 17 entries that had been decided without card text, or on a word-overlap score alone, were re-examined. Twelve of them had no card text attached at all, so they cannot support a "same claim" verdict and are now "could not check". Four were wrong and are now "claim changed", each naming the card and the sentence that is not on the page (week 21 eyelids, Day 12 and Day 19 feeding, Day 14 baby blues, Day 38 fever rule). One was confirmed and is quoted. Where an entry gives a phone number, a threshold or a schedule, the source's own sentence is now quoted inside the entry, so the writer can check it in one glance.
+
+**The correction, stated plainly.** Item 4 below used to say the NHS pre-eclampsia page was the one that says 999. It is not: it says to call the maternity unit, and 111 if you cannot. The 999 route comes from a different NHS page, which is named in item 4 now.
 
 Two things to read before the table:
 
@@ -18,7 +22,7 @@ Two things to read before the table:
 1. **`https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/` is gone (404), and 16 cards cite it**: Eat and drink before you feel you need to; Walk before you run; Sleep in blocks, not in theory; Ask about the six-week check for you; Week one to two: nothing but recovery; Week three to four: add gentle movement; Week five to six: the check; Week seven to twelve: build, do not rush; Sex when you are ready, not when the calendar says; Accept specific offers; Plan the nights with your partner; Wait until you want to, not until a date; The first period can be anything; Bring the red flags you have noticed; Ask for a specific thing, not for help; A partner's job is the household, not the baby alone. The live page that replaced the old "after the birth" section is https://www.nhs.uk/pregnancy/labour-and-birth/your-body/, and it does not carry most of these. The six-week check has its own page: https://www.nhs.uk/baby/support-and-services/your-6-week-postnatal-check/.
 2. **The 40 postpartum Day cards all cite the your-body page, and 8 of them make a claim that is no longer on it**: Day 8 (night sweats), Day 15 (hair shedding at three months), Day 16 (womb back to its pre-pregnancy size), Day 17 (the abdominal gap), Day 23 (soft joints), Day 24 (blood volume and dizziness), Day 26 (the line down the belly fading), Day 29 (strength coming back in steps). The page today covers stitches, the toilet, bladder control, piles, lochia, periods, pregnancy again, tampons, breasts, the tummy and the red flags. Those eight need a different page or a rewrite.
 3. **Two cards cite a page that is now a menu.** Day 4 cites https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/ (498 characters of menu), and Day 22 and Day 33 cite https://www.nhs.uk/baby/caring-for-a-newborn/ (367 characters). The claims live on the subpages; the mastitis page and the first-few-days page already carry the feeding ones.
-4. **One card escalates past its source.** The 3am card "My hands, feet or face are suddenly swollen" tells her to call 999 for a severe headache, pain under the ribs or feeling very unwell. The Tommy's page it cites says to call the midwife or maternity unit immediately for exactly those, and does not say 999. If 999 is intended, it needs a source that says 999; the NHS pre-eclampsia page is the one that does.
+4. **One card escalates past its source, and there is no page in the app's citations that says 999 for these symptoms.** The 3am card "My hands, feet or face are suddenly swollen" tells her to call 999 for a severe headache, pain under the ribs or feeling very unwell. The Tommy's page it cites says: "You should call your midwife or hospital maternity unit immediately if you have: a sudden increase in swelling in your face, hands or feet ... a very bad headache ... severe pain just below your ribs". It does not say 999. Neither does the NHS pre-eclampsia page: its urgent block reads "If you're pregnant, call your maternity unit if you have the number. If you've recently given birth or cannot call your maternity unit, call 111." The page that does support a 999 route is the one the app already cites elsewhere, NHS "Pregnancy symptoms you need to get help for": "Always call 999 if you think it's a life-threatening emergency, no matter what stage of pregnancy you are." So the card can keep 999 if it is framed that way and cites that page; what it cannot do is cite the pre-eclampsia page or the Tommy's page for it. **Correction: an earlier version of this audit said the pre-eclampsia page was the one that says 999. It does not; that was an inference from a linked page, not a reading of it.**
 5. **The nosebleed card lost its pregnancy source.** `related-conditions/common-symptoms/nosebleeds/` now redirects to the general NHS nosebleed page, which is not about pregnancy. The claim is not wrong; the citation is no longer the right page.
 
 ## Smaller things worth knowing
@@ -66,7 +70,7 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
   - the card is about a nosebleed that will not stop; the redirect now lands on the general NHS nosebleed page, not a pregnancy page - the claim is not wrong, the citation is no longer the pregnancy source
 - `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/swollen-hands-and-feet-pregnancy — **claim changed** (1 citation)
   - cards: My hands, feet or face are suddenly swollen.
-  - "My hands, feet or face are suddenly swollen": the card says call 999 for a severe headache, pain under the ribs or feeling very unwell; the page says call the midwife or maternity unit immediately for those, and does not say 999
+  - "My hands, feet or face are suddenly swollen": the card says call 999 for a severe headache, pain under the ribs or feeling very unwell; the page says "You should call your midwife or hospital maternity unit immediately" for those, and does not say 999. Neither does the NHS pre-eclampsia page ("call your maternity unit if you have the number ... call 111"); the page that supports 999 is NHS "Pregnancy symptoms you need to get help for" ("Always call 999 if you think it's a life-threatening emergency").
 - `200` https://www.nhs.uk/pregnancy/keeping-well/ — **could not check** (3 citations)
   - cards: Go to sleep on your side from 28 weeks, Ask the airline and your midwife before you book, Tell your employer early enough for a risk assessment
   - menu or landing page cited in a section source list; nothing on it supports a claim
@@ -101,9 +105,11 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
   - cards: About the size of a plum, The heartbeat can be picked up, The skeleton hardens, Boy or girl is formed but not visible
 - `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/ — **same claim** (13 citations)
   - cards: About the size of a sesame seed, The brain and spinal cord take shape, The heart starts to beat, A nose and eyes begin
-- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-21/ — **same claim** (13 citations)
+- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-21/ — **claim changed** (13 citations)
   - cards: Roughly the length of a carrot, Heavier than the placenta, A fine coat of hair called lanugo, Hair, eyebrows and eyelids
-  - keyword check on the live page: 6 of 6 distinctive words from the card are on it
+  - 12 of the 13 are on the live page and were read there: "around 26.7cm long from head to toe ... the size of a carrot", "Your baby is now heavier than the placenta", the "fine, downy layer of hair called lanugo", hair and eyebrows, hearing voices outside the womb, waking and sleeping patterns, the centre of gravity and looser joints, round ligament pains, stretch marks, chloasma, bleeding gums.
+  - **Not on the page: the eyelids.** The card "Hair, eyebrows and eyelids" says "the eyelids are visible"; the live page mentions hair and eyebrows and says nothing about eyelids.
+
 - `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-7/ — **same claim** (12 citations)
   - cards: About the size of a grape, The head grows fastest, Dimples where the nose and ears will be, Cartilage in the limb buds
 - `200 moved` https://www.nhs.uk/pregnancy/keeping-well/whooping-cough-vaccination/ → https://www.nhs.uk/vaccinations/whooping-cough-vaccine/ — **same claim** (12 citations)
@@ -163,16 +169,17 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
   - cards: Tiredness now, Strange dreams, Waking on your back, Sleep on your side after 28 weeks
 - `200` https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/ — **same claim** (7 citations)
   - cards: Alcohol, Caffeine: no more than 200mg a day, Soft cheeses with a white rind, Unpasteurised dairy
-- `200` https://www.nice.org.uk/guidance/cg192 — **same claim** (7 citations)
+- `200` https://www.nice.org.uk/guidance/cg192 — **could not check** (7 citations)
   - cards: Exhaustion that does not lift after sleep needs a conversation, It is about you too, not only the baby, Say the mood answer honestly, Say the frightening thoughts out loud
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-26/ — **same claim** (6 citations)
   - cards: A lot of activity in there, The second trimester symptoms, all together, Tired, clumsy and slower, Leg cramps at night come back
 - `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/ — **same claim** (6 citations)
   - cards: The lungs could breathe, The second trimester symptoms, all together, Bloated and constipated, Water, fibre and fruit
 - `200` https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ — **same claim** (6 citations)
-  - cards: Your baby moves less than usual, You cannot feel your baby moving, Do not use a home doppler, A change in your baby\'s usual pattern
-  - keyword check on the live page: 6 of 6 distinctive words from the card are on it
+  - cards: Your baby moves less than usual, You cannot feel your baby moving, Do not use a home doppler, A change in your baby's usual pattern
+  - read and quoted: "Do not wait until the next day – call immediately, even if it's in the middle of the night"; "There's no set number of movements you should feel each day ... You do not need to count the number of kicks"; "Do not use a home doppler (heartbeat listening kit) to try to check the baby's heartbeat yourself."
+
 - `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/piles/ → https://www.nhs.uk/pregnancy/common-symptoms/piles/ — **same claim** (6 citations)
   - cards: What piles are, What piles feel like, Fibre and water, Small things that ease piles
 - `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/15-weeks-pregnant — **same claim** (6 citations)
@@ -181,9 +188,11 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
 - `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/19-weeks-pregnant — **same claim** (6 citations)
   - cards: Plumper and less wrinkly, A fine coat of hair keeps them warm, Feeling warmer than everyone else, The second scan may fall now
   - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
-- `200` https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/ — **same claim** (5 citations)
-  - cards: Day 3, Day 12, Day 18, Day 19
-  - keyword check on the live page: 5 of 6 distinctive words from the card are on it
+- `200` https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/ — **claim changed** (5 citations)
+  - cards: Day 3, Day 12, Day 18, Day 19, Day 30
+  - on the page: "at least 6 heavy, wet nappies every 24 hours" (Day 30), long rhythmic sucks with swallows and pauses (Day 19), and the mastitis signs the page covers.
+  - **not on the page:** Day 12's evening cluster feeding, and Day 19's "a baby who comes off the breast on their own has had enough" - neither sentence is in the page's text.
+
 - `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-19/ — **same claim** (5 citations)
   - cards: Adult teeth line up behind the first set, Putting on weight for the birth, The second trimester symptoms, all together, Ligaments loosened by relaxin
 - `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/headaches/ → https://www.nhs.uk/pregnancy/common-symptoms/headaches/ — **same claim** (5 citations)
@@ -220,20 +229,22 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
 - `403*` https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby — **same claim** (4 citations)
   - cards: Smoking lowers fertility, At least two doses of MMR, You will not know for a few weeks, Exercise helps fertility
   - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
-- `200 moved` https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ → https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ — **same claim** (3 citations)
+- `200 moved` https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ → https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ — **could not check** (3 citations)
   - cards: Formula: follow the tin exactly, Formula is a legitimate choice and a legitimate tool, Never prop a bottle and never add cereal to it
-  - section-level source list, not a per-card citation; the page loads and carries the section material
-- `200` https://www.nhs.uk/conditions/pre-eclampsia/ — **same claim** (3 citations)
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
+- `200` https://www.nhs.uk/conditions/pre-eclampsia/ — **could not check** (3 citations)
   - cards: A severe headache, flashing lights or swelling, Severe abdominal pain, NHS · Pre-eclampsia
-  - section-level source list, not a per-card citation; the page loads and carries the section material
-- `200 moved` https://www.nhs.uk/mental-health/conditions/post-natal-depression/ → https://www.nhs.uk/mental-health/conditions/postnatal-depression/ — **same claim** (3 citations)
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
+- `200 moved` https://www.nhs.uk/mental-health/conditions/post-natal-depression/ → https://www.nhs.uk/mental-health/conditions/postnatal-depression/ — **claim changed** (3 citations)
   - cards: Day 14, Day 34, Day 39
-  - keyword check on the live page: 3 of 6 distinctive words from the card are on it
+  - the page says: "This is sometimes called the baby blues, and it usually goes away within 2 weeks of the birth. But if it continues, gets worse or you're struggling to cope, it's important to get help."
+  - **the card's numbers are not the page's:** Day 14 says the blues "peak on day three and fade by day ten" and "after two weeks, it is postnatal depression until proven otherwise". The page gives 2 weeks, no day-three or day-ten figure, and does not say "until proven otherwise".
+
 - `200 moved` https://www.nhs.uk/pregnancy/keeping-well/mental-health/ → https://www.nhs.uk/pregnancy/mental-health-in-pregnancy-and-after-the-birth/mental-health/ — **same claim** (3 citations)
   - cards: Talking therapy comes first, A perinatal mental health team, Low mood that will not lift
-- `200 moved` https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/ → https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/ — **same claim** (3 citations)
+- `200 moved` https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/ → https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/ — **could not check** (3 citations)
   - cards: A fever, or fluid that keeps leaking, The three signs labour has begun, Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/pelvic-pain/ → https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/ — **same claim** (3 citations)
   - cards: Pelvic pain that stops you moving, Pain at the front of your pelvis, When pelvic pain is worse
 - `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-discharge/ → https://www.nhs.uk/pregnancy/common-symptoms/vaginal-discharge/ — **same claim** (3 citations)
@@ -257,9 +268,9 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
   - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
 - `200 moved` https://www.nhs.uk/conditions/caesarean-section/recovery/ → https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/ — **same claim** (2 citations)
   - cards: Day 11, Day 32
-- `200 moved` https://www.nhs.uk/conditions/hair-loss/ → https://www.nhs.uk/symptoms/hair-loss/ — **same claim** (2 citations)
+- `200 moved` https://www.nhs.uk/conditions/hair-loss/ → https://www.nhs.uk/symptoms/hair-loss/ — **could not check** (2 citations)
   - cards: Hair loss at three months is hormonal, Hair shedding at three months is normal
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200` https://www.nhs.uk/conditions/mastitis/ — **same claim** (2 citations)
   - cards: Mastitis: feed through it and get seen, NHS · Mastitis
   - the page loads and its title matches the citation label
@@ -274,9 +285,9 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
   - cards: Smoking, Help to stop smoking
 - `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-bleeding/ → https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/ — **same claim** (2 citations)
   - cards: Light bleeding or spotting, Heavy bleeding or severe pain
-- `200` https://www.nice.org.uk/guidance/ng133 — **same claim** (2 citations)
+- `200` https://www.nice.org.uk/guidance/ng133 — **could not check** (2 citations)
   - cards: Pain under the ribs, vomiting, or sudden swelling of hands and face, Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `403*` https://www.tommys.org/pregnancy-information/im-pregnant/early-pregnancy/early-signs-and-symptoms-pregnancy — **same claim** (2 citations)
   - cards: Spotting that looks like a period, Bleeding that soaks a pad
   - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
@@ -286,39 +297,39 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
 - `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/13-weeks-pregnant — **same claim** (2 citations)
   - cards: Elbows, wrists and fingers, The sex may be seen at the 20-week scan
   - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
-- `200` https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/early-miscarriage-ghpi0870_01_17/ — **same claim** (1 citation)
+- `200` https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/early-miscarriage-ghpi0870_01_17/ — **could not check** (1 citation)
   - cards: Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200` https://www.gov.uk/flexible-working — **same claim** (1 citation)
   - cards: Ask for the flexible arrangement, in writing
   - the page loads and its title matches the citation label
 - `200` https://www.gov.uk/register-birth — **same claim** (1 citation)
   - cards: Register the birth early
   - the page loads and its title matches the citation label
-- `200 moved` https://www.nhs.uk/conditions/caesarean-section/ → https://www.nhs.uk/tests-and-treatments/caesarean-section/ — **same claim** (1 citation)
+- `200 moved` https://www.nhs.uk/conditions/caesarean-section/ → https://www.nhs.uk/tests-and-treatments/caesarean-section/ — **could not check** (1 citation)
   - cards: Watch the wound for infection
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200` https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ — **same claim** (1 citation)
   - cards: NHS · DVT (deep vein thrombosis)
   - the page loads and its title matches the citation label
-- `200` https://www.nhs.uk/conditions/ectopic-pregnancy/ — **same claim** (1 citation)
+- `200` https://www.nhs.uk/conditions/ectopic-pregnancy/ — **could not check** (1 citation)
   - cards: Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
-- `200` https://www.nhs.uk/conditions/insomnia/ — **same claim** (1 citation)
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
+- `200` https://www.nhs.uk/conditions/insomnia/ — **could not check** (1 citation)
   - cards: Caffeine before noon only
-  - section-level source list, not a per-card citation; the page loads and carries the section material
-- `200` https://www.nhs.uk/conditions/miscarriage/ — **same claim** (1 citation)
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
+- `200` https://www.nhs.uk/conditions/miscarriage/ — **could not check** (1 citation)
   - cards: Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200 moved` https://www.nhs.uk/conditions/vaginal-dryness/ → https://www.nhs.uk/symptoms/vaginal-dryness/ — **same claim** (1 citation)
   - cards: Dryness is hormonal and treatable
   - the page loads and its title matches the citation label
 - `200` https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/ — **same claim** (1 citation)
   - cards: NHS · Postpartum psychosis
   - the page loads and its title matches the citation label
-- `200` https://www.nhs.uk/nhs-services/dentists/who-can-get-free-nhs-dental-treatment/ — **same claim** (1 citation)
+- `200` https://www.nhs.uk/nhs-services/dentists/who-can-get-free-nhs-dental-treatment/ — **could not check** (1 citation)
   - cards: Severe abdominal pain
-  - section-level source list, not a per-card citation; the page loads and carries the section material
+  - cited in a section-level source list with no card text attached, so there is no claim to compare against the page; the page loads.
 - `200` https://www.nhs.uk/pregnancy/common-symptoms/back-pain/ — **same claim** (1 citation)
   - cards: NHS · Back pain in pregnancy
   - the page loads and its title matches the citation label
@@ -339,9 +350,11 @@ One line per distinct URL. `200` means it resolves at that address; `200 moved` 
 - `200` https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/ — **same claim** (1 citation)
   - cards: NHS · Premature labour and birth
   - the page loads and its title matches the citation label
-- `200` https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/ — **same claim** (1 citation)
+- `200` https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/ — **claim changed** (1 citation)
   - cards: Day 38
-  - keyword check on the live page: 3 of 6 distinctive words from the card are on it
+  - on the page: the schedule table, "8 weeks | 6-in-1 vaccine (1st dose) Rotavirus vaccine (1st dose) MenB vaccine (1st dose)".
+  - **not on the page:** Day 38's "a fever in a baby under three months needs a doctor the same day". That is a real NHS rule, but it is not on the vaccinations schedule page, and the card cites that page.
+
 - `200` https://www.nice.org.uk/guidance/ng201/chapter/Recommendations — **same claim** (1 citation)
   - cards: The scan window, and why 21 is not late
   - verified: recommendation says a scan between 18+0 and 20+6 weeks

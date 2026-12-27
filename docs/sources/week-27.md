@@ -7,6 +7,7 @@ Week 27 is the last week of the second trimester. Tommy's puts the end of the se
 Sources read for this pack: the NHS week 27 page, nine NHS pages it or the appointment schedule points to, five Tommy's pages, one RCOG patient information page, one ACOG patient page, and five community threads.
 
 Entry format: the fact in one sentence, the page and its exact URL, the date read, and one line on the card it could become and who it is for.
+Where an entry gives a number, a phone number or a threshold, the source's own sentence is quoted under the Source line, so it can be checked in one glance rather than trusted.
 
 ---
 
@@ -128,6 +129,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **C8.** The latest you can tell your employer you are pregnant, to get maternity pay and leave, is 15 weeks before the baby is due, which fell around week 25; from week 27 that date has passed, and the NHS week 25 page is where that deadline is stated.
 - Source: NHS, "25 weeks pregnant guide" — https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-25/
+- Quote: "The latest you can leave it is 15 weeks before the baby is due, which is around now."
 - Read: 2026-12-27
 - Card: a catch-up card for the woman who has not told work yet: do it today and ask what happens to the pay date. Worth writing, because a woman reading week 27 is already past the deadline the app states at week 25.
 
@@ -242,6 +244,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **E1.** Call your midwife or maternity unit immediately if the baby is moving less than usual, if you cannot feel the baby moving at all, or if there is a change to the usual pattern, and do not wait until the next day even if it is the middle of the night.
 - Source: NHS, "Your baby's movements" — https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/
+- Quote: "Do not wait until the next day – call immediately, even if it's in the middle of the night."
 - Read: 2026-12-27
 - Card: the call-now card, for every reader; the most important sentence in the app.
 
@@ -312,6 +315,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **E15.** Tommy's runs a free midwives' helpline on 0800 0147 800, 9am to 5pm Monday to Friday, and answers questions by email at midwife@tommys.org, including about mental health.
 - Source: Tommy's week 27 page, URL as A4.
+- Quote: "The number is 0800 0147 800."
 - Read: 2026-12-27
 - Card: a number that is not triage, for the woman with a question that is not an emergency.
 

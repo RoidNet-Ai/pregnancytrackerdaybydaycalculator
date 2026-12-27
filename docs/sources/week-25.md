@@ -7,6 +7,7 @@ Week 25 is the week the employer deadline arrives and, for a first baby, the wee
 Sources read for this pack: the NHS week 25 page, seven NHS pages it points to or that the appointment schedule points to, the Tommy's week 25 page, one Tommy's pelvic floor page, one RCOG page, five community threads and the NHS page for single parents.
 
 Entry format: the fact in one sentence, the page and its exact URL, the date read, and one line on the card it could become and who it is for.
+Where an entry gives a number, a phone number or a threshold, the source's own sentence is quoted under the Source line, so it can be checked in one glance rather than trusted.
 
 ---
 
@@ -138,6 +139,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **C6.** The latest you can tell your employer you are pregnant, to get maternity pay and leave, is 15 weeks before the baby is due, which is around week 25.
 - Source: NHS week 25 page, URL as A1.
+- Quote: "The latest you can leave it is 15 weeks before the baby is due, which is around now."
 - Read: 2026-12-27
 - Card: the deadline card, for every working reader; it is the one card in this week with a date that costs money if missed.
 
@@ -242,6 +244,7 @@ Entry format: the fact in one sentence, the page and its exact URL, the date rea
 
 **E2.** From 24 weeks, if you are worried about movements, tell the maternity unit you are coming in; there are staff there 24 hours a day, and you can go to any maternity unit.
 - Source: Tommy's week 25 page, URL as A4.
+- Quote: "From 24 weeks' pregnant, tell them you are coming to get checked."
 - Read: 2026-12-27
 - Card: the permission card that names the week, for the woman who thinks 25 weeks is too early to be seen.
 
