@@ -18,6 +18,43 @@ void main() {
     expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23]));
   });
 
+  test('every pointer points at something that exists', () {
+    // A card may open a week, a set, a guide section or a line of the
+    // appointments list. Every one of those is a name typed into a data file,
+    // and a name that resolves to nothing is a blank screen with no error: the
+    // guide renders empty, the week opens with no cards. That is a silent wrong
+    // rather than a loud one, which is the kind this suite is for.
+    //
+    // The rule is the pointer guard one level up: a card may only point at
+    // something that exists, and the failure names the card and the missing id
+    // so the message says which card is broken rather than that something is.
+    final sectionIds = {for (final section in spec.sections) section.id};
+    final checkIds = {for (final item in prenatalChecklist) item.id};
+    final weeksWithCards = {
+      for (final week in spec.weeks)
+        if (week.cards.isNotEmpty) week.weekNumber,
+    };
+    for (final week in spec.weeks) {
+      for (final card in week.cards) {
+        final where = 'week ${week.weekNumber}, "${card.titleEn}"';
+        if (card.opensSection != null) {
+          expect(sectionIds, contains(card.opensSection),
+              reason: '$where opens the guide section '
+                  '"${card.opensSection}", which app_spec does not have');
+        }
+        if (card.opensCheck != null) {
+          expect(checkIds, contains(card.opensCheck),
+              reason: '$where opens the appointments line '
+                  '"${card.opensCheck}", which the checklist does not have');
+        }
+        if (card.opensWeek != null) {
+          expect(weeksWithCards, contains(card.opensWeek),
+              reason: '$where opens week ${card.opensWeek}, which has no cards');
+        }
+      }
+    }
+  });
+
   test('the standing cards exist once, and are sourced like any other', () {
     expect(standingCards, isNotEmpty);
     for (final card in standingCards) {
