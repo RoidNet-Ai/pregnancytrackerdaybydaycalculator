@@ -24,6 +24,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart'
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/onboarding/onboarding_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/week/encyclopedia_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_cards_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_page.dart';
 
@@ -445,6 +446,22 @@ void main() {
           await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
         });
       }
+    }
+  });
+
+  testWidgets('the encyclopedia has a front door', (tester) async {
+    // The cards used to be reachable only from inside a week. This page is the
+    // index of what has been written, and it opens any week rather than hers.
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale, weeksPregnantNow: 6);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app(state, EncyclopediaPage(state: state)));
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/encyclopedia_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
     }
   });
 

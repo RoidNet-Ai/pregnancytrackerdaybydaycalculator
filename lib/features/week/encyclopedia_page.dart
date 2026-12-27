@@ -1,0 +1,87 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/digits.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/theme/spacing.dart';
+import '../../core/state/app_state.dart';
+import '../../data/app_spec.dart';
+import '../../spec.dart';
+import 'week_cards_page.dart';
+
+/// The encyclopedia's own front door.
+///
+/// The cards used to be reachable only from inside a week, which meant the one
+/// thing worth reading was invisible unless you already knew it was there, and
+/// a reader in week 6 could not open week 22 at all. This page is the index of
+/// what has been written: every week that has cards, with its count, opening
+/// into that week's cards.
+///
+/// It takes no week from the reader's own position on purpose. Nothing here
+/// depends on where she is in her pregnancy.
+class EncyclopediaPage extends StatelessWidget {
+  const EncyclopediaPage({super.key, required this.state});
+  final AppState state;
+
+  /// The week's title without the "Week 12:" prefix, because the row already
+  /// says which week it is and the heading should say what the week holds.
+  String _what(String lang, Week week) {
+    final title = week.title(lang);
+    final colon = title.indexOf(':');
+    return colon == -1 ? title : title.substring(colon + 1).trim();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final theme = Theme.of(context);
+    final written = <int>[
+      for (var i = 0; i < spec.weeks.length; i++)
+        if (spec.weeks[i].cards.isNotEmpty) i,
+    ];
+
+    return Scaffold(
+      // A reading screen, like the week pages it opens into.
+      backgroundColor: Colors.white,
+      appBar: AppBar(title: Text(t('encyclopedia', lang))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
+        children: [
+          Text(
+            t('encyclopedia_note', lang),
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: gapM),
+          Card(
+            child: Column(
+              children: [
+                for (final index in written)
+                  ListTile(
+                    title: Text(
+                      lang == 'ar'
+                          ? 'الأسبوع ${lat(spec.weeks[index].weekNumber)}'
+                          : 'Week ${lat(spec.weeks[index].weekNumber)}',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    subtitle: Text(_what(lang, spec.weeks[index])),
+                    trailing: Text(
+                      '${lat(spec.weeks[index].cards.length)} '
+                      '${t('cards_unit', lang)}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            WeekCardsPage(state: state, index: index),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

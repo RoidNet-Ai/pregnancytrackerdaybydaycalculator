@@ -5,6 +5,7 @@ import 'foods.dart';
 import 'week_cards.dart';
 import 'week_cards_01.dart';
 import 'week_cards_02.dart';
+import 'week_cards_03.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -89,6 +90,7 @@ final AppSpec spec = AppSpec(
       bodyAr: 'ينتج الجسم الأصفر الذي خلّفته البويضة البروجسترون، فيثخّن البطانة ويحفظها في مكانها أثناء انغراس الجنين.',
       tipEn: 'Avoid alcohol and smoking from now: the first weeks are when the neural tube forms.',
       tipAr: 'تجنبي الكحول والتدخين من الآن: الأسابيع الأولى هي وقت تشكل الأنبوب العصبي.',
+      cards: week03Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

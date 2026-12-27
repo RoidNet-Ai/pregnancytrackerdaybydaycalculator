@@ -14,7 +14,7 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 21, 22, 23]));
+    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 21, 22, 23]));
   });
 
   test('the standing cards exist once, and are sourced like any other', () {
@@ -47,11 +47,11 @@ void main() {
       // week 21's avoidance advice is the same advice in every week - but a
       // week with nothing about the baby, her body or her appointments is a
       // week that was not written.
-      // Weeks 1 and 2 are the two weeks with no pregnancy in them yet - week 1
-      // is the period and week 2 is before ovulation - so they have no baby
-      // group. Every other week that has cards must have one.
+      // Weeks 1 to 3 have no pregnancy in them yet - week 1 is the period,
+      // week 2 is before ovulation, week 3 is the fertilisation window - so
+      // they have no baby group. Every other week must have one.
       final noBabyYet =
-          week.phase == WeekPhase.pregnancy && week.weekNumber <= 2;
+          week.phase == WeekPhase.pregnancy && week.weekNumber <= 3;
       for (final group in [
         if (!noBabyYet) CardGroup.baby,
         CardGroup.body,
