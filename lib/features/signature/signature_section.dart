@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import 'gestation.dart';
+import '../../core/widgets/illustrations.dart';
 import '../week/week_page.dart';
 
 /// Where the person is, from the one date the app needs.
@@ -278,49 +279,94 @@ class _SignatureSectionState extends State<SignatureSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                overdue
-                    ? (ar
-                        ? 'تجاوزتِ موعد الولادة بـ ${lat(-days)} يوماً'
-                        : 'You are ${lat(-days)} days past your due date')
-                    : (ar
-                        ? 'أنتِ في الأسبوع ${lat(weeks)}'
-                        : 'You are in week ${lat(weeks)}'),
-                style: Theme.of(context).textTheme.titleMedium,
+        // The week, drawn. One card carries the number, the arc and what is
+        // left of the forty-two weeks, because a person opening this app wants
+        // to know which week she is in before anything else, and a bar with
+        // "start" and "week 40" under it answered a question she did not ask.
+        SizedBox(
+          height: 190,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: BumpArcPainter(
+                    week: planWeek,
+                    primary: scheme.primary,
+                    secondary: scheme.tertiary,
+                    surface: scheme.surface,
+                  ),
+                ),
               ),
-            ),
-            Flexible(
-              child: Pill(
-                overdue
-                    ? (ar ? 'الموعد فات' : 'past due')
-                    : (ar
-                        ? '${lat(days)} يوماً متبقياً'
-                        : '${lat(days)} days to go'),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (overdue
+                                ? (ar ? 'تجاوزتِ الموعد' : 'PAST YOUR DATE')
+                                : (ar ? 'أنتِ في' : 'YOU ARE IN'))
+                            .toUpperCase(),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                              letterSpacing: 1.4,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.primary,
+                            ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            lat(weeks.clamp(0, 42)),
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                  fontSize: 52,
+                                  height: 1,
+                                  color: scheme.primary,
+                                ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            ar ? 'أسبوع' : (weeks == 1 ? 'week' : 'weeks'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          overdue
+                              ? (ar
+                                  ? 'الموعد فات بـ ${lat(-days)} يوماً'
+                                  : '${lat(-days)} days past your due date')
+                              : (ar
+                                  ? '${lat(days)} يوماً متبقياً'
+                                  : '${lat(days)} days to go'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: (weeks / 40).clamp(0.0, 1.0),
-            minHeight: 10,
-            backgroundColor: scheme.surfaceContainerHighest,
+            ],
           ),
-        ),
-        const SizedBox(height: 6),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(ar ? 'البداية' : 'start',
-                style: Theme.of(context).textTheme.bodySmall),
-            Text(ar ? 'الأسبوع 40' : 'week 40',
-                style: Theme.of(context).textTheme.bodySmall),
-          ],
         ),
         if (weekEntry != null) ...[
           const SizedBox(height: 12),
@@ -342,22 +388,33 @@ class _SignatureSectionState extends State<SignatureSection> {
               color: scheme.primary.withValues(alpha: 0.07),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
+                // Two even lines rather than a long line and one orphaned
+                // word, which is what the Arabic titles did.
+                BalancedHeading(
                   weekEntry.title(lang),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
+                // The title is the heading; the size is a fact about it. At
+                // the same weight and nearly the same size the two read as two
+                // titles, and the card looks like it cannot decide what it is
+                // called.
                 if (weekEntry.size(lang).isNotEmpty) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
                     ar
                         ? 'بحجم ${weekEntry.size(lang)} تقريباً'
                         : 'About the size of ${weekEntry.size(lang)}',
-                    style: Theme.of(context).textTheme.titleSmall,
+                    textAlign: TextAlign.start,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: scheme.onSurfaceVariant,
+                        ),
                   ),
                   Text(
                     t('size_illustration', lang),
+                    textAlign: TextAlign.start,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -400,25 +457,60 @@ class _SignatureSectionState extends State<SignatureSection> {
             ),
           ),
         ],
-        const SizedBox(height: 4),
+        const SizedBox(height: 12),
         // The birth can come before the due date, so the way into the recovery
         // half cannot live inside the "past due" box: it is offered on every
-        // pregnancy card.
-        Wrap(
-          alignment: WrapAlignment.end,
-          spacing: 4,
-          children: [
-            TextButton(
-              onPressed: _pickDueDate,
-              child: Text(ar ? 'تغيير موعد الولادة' : 'Change the due date'),
+        // pregnancy card. It is a row of two buttons in a frame, not two links
+        // at the end of the card: a link that floats there reads as text, and a
+        // person does not know it is the way to change her own dates.
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: scheme.primary.withValues(alpha: 0.18)),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: _pickDueDate,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 56),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    child: Text(
+                      ar ? 'تغيير موعد الولادة' : 'Change the due date',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14, height: 1.3),
+                    ),
+                  ),
+                ),
+                VerticalDivider(
+                  width: 1,
+                  thickness: 1,
+                  color: scheme.primary.withValues(alpha: 0.18),
+                ),
+                Expanded(
+                  child: TextButton(
+                    onPressed: _pickBirthDate,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 56),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    child: Text(
+                      ar
+                          ? 'إن وصل المولود فأدخلي تاريخ الولادة'
+                          : 'If the baby has arrived, set the birth date',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14, height: 1.3),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: _pickBirthDate,
-              child: Text(ar
-                  ? 'إن وصل المولود فأدخلي تاريخ الولادة'
-                  : 'If the baby has arrived, set the birth date'),
-            ),
-          ],
+          ),
         ),
       ],
     );

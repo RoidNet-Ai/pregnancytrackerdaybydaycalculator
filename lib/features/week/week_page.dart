@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/illustrations.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -82,13 +83,28 @@ class WeekPage extends StatelessWidget {
           field(t('week_baby', lang), week.development(lang)),
           field(t('week_feel', lang), week.symptoms(lang)),
           field(t('week_body', lang), week.body(lang)),
-          if (week.size(lang).isNotEmpty)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          if (week.size(lang).isNotEmpty) ...[
+            SectionLabel(t('week_size', lang)),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SectionLabel(t('week_size', lang)),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 0),
+                // The drawing grows with the week. It is not a picture of the
+                // fruit in the sentence beside it, on purpose: a painted lemon
+                // invites the reader to measure it, and the note under the
+                // sentence says this is not a measurement.
+                SizedBox(
+                  width: 96,
+                  height: 96,
+                  child: CustomPaint(
+                    painter: WeekGrowthPainter(
+                      week: week.weekNumber,
+                      primary: Theme.of(context).colorScheme.primary,
+                      secondary: Theme.of(context).colorScheme.tertiary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -96,7 +112,7 @@ class WeekPage extends StatelessWidget {
                         ar
                             ? 'بحجم ${week.size(lang)} تقريباً'
                             : 'About the size of ${week.size(lang)}',
-                        style: const TextStyle(fontSize: 18, height: 1.6),
+                        style: const TextStyle(fontSize: 20, height: 1.45),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -108,6 +124,7 @@ class WeekPage extends StatelessWidget {
                 ),
               ],
             ),
+          ],
           field(t('week_tip', lang), week.tip(lang)),
           if (week.steps.isNotEmpty) ...[
             SectionLabel(t('week_steps', lang)),

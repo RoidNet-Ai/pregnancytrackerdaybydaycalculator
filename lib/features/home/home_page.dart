@@ -80,11 +80,6 @@ class HomePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(spec.tagline(lang),
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
           // Today's date in the Hijri calendar, when that is the calendar the
           // person chose. Nothing is printed for the Gregorian choice: the phone
           // already shows that date, and a second copy of it is noise.
@@ -96,6 +91,13 @@ class HomePage extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 2, 4, 10),
+            child: Text(
+              spec.tagline(lang),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
           if (spec.hasSignature) ...[
             SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
                 ? spec.signatureTitleAr
@@ -112,22 +114,33 @@ class HomePage extends StatelessWidget {
             Card(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(t('example_title', lang),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 4),
+                    // The way out of the banner sits on its title line rather
+                    // than under the paragraph: a button under the last line is
+                    // what made this card tall enough to run into the bar at
+                    // the bottom of the screen.
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(t('example_title', lang),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700)),
+                        ),
+                        TextButton(
+                          onPressed: state.dismissExample,
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(0, 44),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                          ),
+                          child: Text(t('example_clear', lang)),
+                        ),
+                      ],
+                    ),
                     Text(t('example_body', lang),
                         style: Theme.of(context).textTheme.bodySmall),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton(
-                        onPressed: state.dismissExample,
-                        child: Text(t('example_clear', lang)),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -136,26 +149,46 @@ class HomePage extends StatelessWidget {
           // The appointments list and the kick counter, both one tap from the
           // home screen: they are reached for on a day that matters, not
           // browsed, so neither belongs behind a menu.
+          // One card, two destinations side by side. Two stacked rows read as
+          // the beginning of a list nobody finished; a pair of tiles reads as a
+          // designed home. The labels are the same words at the same size - a
+          // label that needs two lines in a tile gets two lines, and is never
+          // shrunk to fit one.
           Card(
-            child: ListTile(
-              leading: const Icon(Icons.fact_check_outlined),
-              title: Text(t('checklist_title', lang),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => ChecklistPage(state: state)),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.touch_app_outlined),
-              title: Text(t('kick_title', lang),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => KicksPage(state: state)),
+            clipBehavior: Clip.antiAlias,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _ToolTile(
+                      icon: Icons.fact_check_outlined,
+                      label: t('checklist_title', lang),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => ChecklistPage(state: state)),
+                      ),
+                    ),
+                  ),
+                  VerticalDivider(
+                    width: 1,
+                    thickness: 1,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .outlineVariant
+                        .withValues(alpha: 0.5),
+                  ),
+                  Expanded(
+                    child: _ToolTile(
+                      icon: Icons.touch_app_outlined,
+                      label: t('kick_title', lang),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => KicksPage(state: state)),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -173,42 +206,62 @@ class HomePage extends StatelessWidget {
             _WeekCard(state: state),
           ],
           if (spec.weeks.isNotEmpty) ...[
-            const SectionLabel(''),
+            const SizedBox(height: 8),
+            // One idea, one line: the count, the bar under it, and the whole
+            // card opening the programme. It used to be a pill, a bar and a
+            // tonal button for the same idea, and that button was the only
+            // pale pink surface in the app - which reads as a disabled field
+            // rather than as something to tap.
             Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(t('your_progress', lang),
-                              style: Theme.of(context).textTheme.titleMedium),
-                        ),
-                        // "6 / 27" reorders to "27 / 6" in a right-to-left
-                        // line, so Arabic gets a word instead of a slash.
-                        // The count names its unit: "9 / 36" alone leaves the
-                        // reader to work out what is being counted.
-                        Flexible(
-                          child: Pill(lang == 'ar'
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ProgramPage(state: state),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 8, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(t('your_progress', lang),
+                                style: Theme.of(context).textTheme.titleMedium),
+                          ),
+                          // "6 / 27" reorders to "27 / 6" in a right-to-left
+                          // line, so Arabic gets a word instead of a slash.
+                          // The count names its unit: "9 / 36" alone leaves
+                          // the reader to work out what is counted.
+                          Text(
+                            lang == 'ar'
                               ? '${lat(weeksDone)} من 42 ${t('weeks_word', lang)}'
-                              : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    ProgressLine(value: (weeksDone / 42).clamp(0.0, 1.0)),
-                    const SizedBox(height: 12),
-                    FilledButton.tonal(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => ProgramPage(state: state),
-                        ),
+                              : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                          ),
+                          Icon(Icons.chevron_right,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant),
+                        ],
                       ),
-                      child: Text(t('programme', lang)),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ProgressLine(
+                            value: (weeksDone / 42).clamp(0.0, 1.0)),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -264,24 +317,34 @@ class HomePage extends StatelessWidget {
             ),
           ),
           SectionLabel(t('start_here', lang)),
-          for (final section in spec.sections)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Card(
-                child: ListTile(
-                  title: Text(section.title(lang)),
-                  subtitle: Text(
-                    section.subtitle(lang).isEmpty
-                        ? '${lat(section.items.length)} ${t('items', lang)}'
-                        : section.subtitle(lang),
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => SectionPage(section: section, state: state),
+          // One card holding the whole list, not one card per row. Each of these
+          // used to be its own rounded card with a single line in it, so the
+          // bottom of the home screen was a stack of floating labels: more card
+          // than content, nineteen times over.
+          if (spec.sections.isNotEmpty)
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (var i = 0; i < spec.sections.length; i++) ...[
+                    if (i > 0) const Divider(height: 1),
+                    ListTile(
+                      title: Text(spec.sections[i].title(lang)),
+                      subtitle: Text(
+                        spec.sections[i].subtitle(lang).isEmpty
+                            ? '${lat(spec.sections[i].items.length)} ${t('items', lang)}'
+                            : spec.sections[i].subtitle(lang),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              SectionPage(section: spec.sections[i], state: state),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  ],
+                ],
               ),
             ),
           const SizedBox(height: 16),
@@ -438,6 +501,50 @@ class _WeekCard extends StatelessWidget {
                 title: Text(week.steps[nextIndex].title(lang)),
                 subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One of the home's two tools: an icon over its label, half a card wide.
+///
+/// The label is drawn at the size it has always been drawn at and is allowed to
+/// wrap, because the alternative - shrinking the Arabic label until it fits one
+/// line - is the same defect in a smaller font.
+class _ToolTile extends StatelessWidget {
+  const _ToolTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+        // Top-aligned, not centred: the two tiles share a row, and an English
+        // label that wraps to two lines next to one that does not would drop
+        // the shorter label half a line out of step with its neighbour.
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 30, color: theme.colorScheme.primary),
+            const SizedBox(height: 10),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w700, height: 1.25),
+            ),
           ],
         ),
       ),
