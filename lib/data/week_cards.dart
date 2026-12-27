@@ -244,4 +244,15 @@ const week21Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.body,
+    titleEn: 'The second trimester symptoms, all together',
+    titleAr: 'أعراض الثلث الثاني مجتمعة',
+    bodyEn: 'The symptoms that persist through the trimester are written once. Tap to open them.',
+    bodyAr: 'الأعراض التي تستمر في الثلث مكتوبة مرة واحدة. اضغطي لفتحها.',
+    source: Source('NHS · Week 21', 'https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/', labelAr: 'الصحة البريطانية · الأسبوع 21'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'second-trimester',
+  ),
 ];

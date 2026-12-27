@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/arabic.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/theme/spacing.dart';
@@ -29,6 +30,20 @@ class AllWeeksPage extends StatelessWidget {
     final colon = title.indexOf(':');
     return colon == -1 ? title : title.substring(colon + 1).trim();
   }
+
+  /// "8 بطاقات", not "8 بطاقة": a count from 3 to 10 takes the plural in
+  /// Arabic, and the row is the first place a reader sees a number next to a
+  /// noun. English needs only the singular at one.
+  String _count(int n, String lang) => countWithUnit(
+        n,
+        lang,
+        one: 'بطاقة واحدة',
+        two: 'بطاقتان',
+        few: 'بطاقات',
+        many: 'بطاقة',
+        singular: 'card',
+        plural: 'cards',
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +81,7 @@ class AllWeeksPage extends StatelessWidget {
                     ),
                     subtitle: Text(_what(lang, spec.weeks[index])),
                     trailing: Text(
-                      '${lat(spec.weeks[index].cards.length)} '
-                      '${t('cards_unit', lang)}',
+                      _count(spec.weeks[index].cards.length, lang),
                       style: theme.textTheme.bodySmall,
                     ),
                     onTap: () => Navigator.of(context).push(

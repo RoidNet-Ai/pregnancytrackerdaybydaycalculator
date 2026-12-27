@@ -470,6 +470,25 @@ void main() {
     }
   });
 
+  testWidgets('the whole list of written weeks, in one frame', (tester) async {
+    // The phone frame above holds about ten rows, so a week added at the bottom
+    // of the list leaves that picture byte-identical. That is how a stale shot
+    // went out once: the file was re-shot at the head and the pixels had not
+    // moved. This frame is tall enough for every row, so the picture changes
+    // when the list does, and the count on each row is readable in it.
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale, weeksPregnantNow: 6);
+      tester.view.physicalSize = const Size(390 * 2, 1700 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app(state, AllWeeksPage(state: state)));
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/all_weeks_full_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets('week 5 points at week 4 rather than repeating it', (tester) async {
     // The card that replaces twelve repeats. It has to look like a way in, so
     // it is shot as a reader would meet it.

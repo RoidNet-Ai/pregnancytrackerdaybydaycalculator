@@ -14,7 +14,7 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 22, 23]));
+    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23]));
   });
 
   test('the standing cards exist once, and are sourced like any other', () {
@@ -100,6 +100,20 @@ void main() {
         expect(card.bodyAr.contains('\n'), isFalse,
             reason: 'paragraph break inside the Arabic: ${card.titleEn}');
       }
+    });
+
+    test('week ${week.weekNumber}: the second trimester points at its set', () {
+      // Weeks 13 to 27 share one symptom set. Each of them carries a card that
+      // opens it, and the card opens the set rather than a week, so a woman in
+      // week 20 is not sent to week 13 as if that were a mistake.
+      final inSecondTrimester = week.phase == WeekPhase.pregnancy &&
+          week.weekNumber >= 13 &&
+          week.weekNumber <= 27;
+      if (!inSecondTrimester) return;
+      expect(cards.where((c) => c.opensSet == 'second-trimester'), isNotEmpty,
+          reason: 'week ${week.weekNumber} has no card opening the set');
+      expect(cards.where((c) => c.opensWeek != null), isEmpty,
+          reason: 'week ${week.weekNumber} still points at a week');
     });
 
     test('week ${week.weekNumber}: no appointment card types a schedule', () {

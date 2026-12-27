@@ -58,14 +58,14 @@ const week14Cards = <WeekCard>[
   // ---------------------------------------------------------------- her body
   WeekCard(
     group: CardGroup.body,
-    titleEn: 'The symptoms are in week 13 and week 4',
-    titleAr: 'الأعراض في الأسبوعين 13 و4',
-    bodyEn: 'This week\'s list is the week 13 one plus the early symptoms. Tap to open the set written once.',
-    bodyAr: 'قائمة هذا الأسبوع هي قائمة الأسبوع 13 مع الأعراض المبكرة. اضغطي لفتح القائمة المكتوبة مرة واحدة.',
+    titleEn: 'The second trimester symptoms, all together',
+    titleAr: 'أعراض الثلث الثاني مجتمعة',
+    bodyEn: 'This week\'s symptoms are the trimester\'s symptoms. Tap to open the set written once.',
+    bodyAr: 'أعراض هذا الأسبوع هي أعراض الثلث. اضغطي لفتح المجموعة المكتوبة مرة واحدة.',
     source: Source('NHS · Week 14', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-14/', labelAr: 'الصحة البريطانية · الأسبوع 14'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
-    opensWeek: 13,
+    opensSet: 'second-trimester',
   ),
   WeekCard(
     group: CardGroup.body,

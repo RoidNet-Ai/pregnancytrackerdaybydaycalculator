@@ -17,6 +17,9 @@ import 'week_cards_11.dart';
 import 'week_cards_12.dart';
 import 'week_cards_13.dart';
 import 'week_cards_14.dart';
+import 'week_cards_15.dart';
+import 'week_cards_16.dart';
+import 'week_cards_17.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -356,7 +359,7 @@ final AppSpec spec = AppSpec(
       steps: [
         PlanStep('Your baby does not need extra calories yet; the extra 200 a day starts in the third trimester', 'جنينك لا يحتاج سعرات إضافية الآن؛ الـ200 سعرة الإضافية تبدأ في الثلث الثالث'),
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
-        PlanStep('Ask about the detailed scan date, usually 18 to 21 weeks', 'اسألي عن موعد التصوير التفصيلي، عادة بين الأسبوع الثامن عشر والحادي والعشرين'),
+        PlanStep('Ask about the detailed scan date, usually 18 to 20 weeks', 'اسألي عن موعد التصوير التفصيلي، عادة بين الأسبوع الثامن عشر والعشرين'),
       ],
       cards: week14Cards,
     ),
@@ -383,6 +386,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/15-weeks/
         PlanStep('Thrush is common now; loose cotton underwear and unperfumed soap help, and it needs treating to clear', 'الالتهابات الفطرية شائعة الآن؛ الملابس القطنية الواسعة والصابون غير المعطر يساعدان، وهي تحتاج إلى علاج لتزول'),
       ],
+      cards: week15Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -404,6 +408,7 @@ final AppSpec spec = AppSpec(
         PlanStep('From now on, note the pattern of movements rather than counting to a number', 'من الآن، لاحظي نمط الحركة بدل العد إلى رقم محدد'),
         PlanStep('A midwife appointment usually happens between 16 and 18 weeks', 'موعد القابلة عادة بين الأسبوع السادس عشر والثامن عشر'),
       ],
+      cards: week16Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -428,6 +433,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/17-weeks/
         PlanStep('Stretch marks are common and fade; there is nothing you have to buy for them', 'علامات التمدد شائعة وتخف مع الوقت، ولا شيء يلزمك شراؤه لها'),
       ],
+      cards: week17Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1222,8 +1228,8 @@ final AppSpec spec = AppSpec(
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
         Item(
-          titleEn: 'The anomaly scan, 18 to 21 weeks',
-          titleAr: 'التصوير التفصيلي، الأسبوع الثامن عشر إلى الحادي والعشرين',
+          titleEn: 'The anomaly scan, 18 to 20 weeks',
+          titleAr: 'التصوير التفصيلي، الأسبوع الثامن عشر إلى العشرين',
           bodyEn: 'A detailed check of the baby\'s organs. It finds most, not all, problems, and the sonographer should say what it cannot see.',
           bodyAr: 'فحص مفصل لأعضاء الجنين. يكتشف معظم المشاكل لا كلها، وعلى المصوّر أن يوضح ما لا يمكن رؤيته.',
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),

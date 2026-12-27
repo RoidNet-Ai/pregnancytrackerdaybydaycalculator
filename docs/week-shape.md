@@ -8,12 +8,11 @@ for the rest of the app.
 
 | | Week 21 |
 |---|---|
-| Cards of its own | 23 |
-| Cards rendered (with the 15 standing) | 38 |
-| Groups | the baby 7, your body 8, appointments and tests 7, what to ask 4, what to avoid 7, when to call 5 |
-| English body words | 1,004 (26.4 a card) |
-| English with headings | 1,194 |
-| Arabic body words | 909 (20 a card) |
+| Cards of its own | 24 |
+| Cards rendered (with the 15 standing) | 39 |
+| Groups | the baby 7, your body 8, appointments and tests 7, what to ask 1, what to avoid 0, when to call 1 |
+| English body words | 624 (26.0 a card) |
+| Arabic body words | 443 (18.5 a card) |
 | Sources | 6 NHS pages, one per card, each read on 27 December 2026 |
 | Bodies outside the NHS | none this week |
 
@@ -81,27 +80,30 @@ flags expanded from 5 entries into about 20 cards.
 So the honest total for the settled target is 54 weeks at 88 cards plus about
 18,000 words of sections: about 143,000 words and 4,900 cards.
 
-## Five weeks, measured
+## The weeks measured
 
 | Week | Cards of its own | Groups (baby / body / appointments / ask / avoid / flags) | English body words | Arabic body words | Pages cited | Cards per page |
 |---|---|---|---|---|---|---|
-| 1 | 25 | 0 / 7 / 14 / 3 / 1 / 0 | 509 (20.4) | 375 (15.0) | 8 | 3.1 |
+| 1 | 25 | 0 / 7 / 14 / 3 / 1 / 0 | 520 (20.8) | 384 (15.4) | 8 | 3.1 |
 | 2 | 19 | 0 / 9 / 8 / 2 / 0 / 0 | 353 (18.6) | 260 (13.7) | 4 | 4.8 |
-| 3 | 8 | 0 / 5 / 3 / 0 / 0 / 0 | 152 (19.0) | 114 (14.3) | 4 | 2.0 |
-| 4 | 34 | 6 / 19 / 8 / 0 / 0 / 1 | 597 (17.6) | 447 (13.1) | 3 | 11.3 |
-| 5 | 19 | 6 / 9 / 2 / 0 / 0 / 2 | 401 (21.1) | 289 (15.2) | 3 | 6.3 |
-| 6 | 23 | 7 / 11 / 3 / 0 / 0 / 2 | 462 (20.1) | 336 (14.6) | 3 | 7.7 |
+| 3 | 8 | 0 / 5 / 3 / 0 / 0 / 0 | 152 (19.0) | 114 (14.2) | 4 | 2.0 |
+| 4 | 34 | 6 / 19 / 8 / 0 / 0 / 1 | 616 (18.1) | 457 (13.4) | 3 | 11.3 |
+| 5 | 19 | 6 / 9 / 2 / 0 / 0 / 2 | 399 (21.0) | 291 (15.3) | 3 | 6.3 |
+| 6 | 23 | 7 / 11 / 3 / 0 / 0 / 2 | 476 (20.7) | 345 (15.0) | 3 | 7.7 |
 | 7 | 16 | 6 / 8 / 1 / 0 / 0 / 1 | 336 (21.0) | 230 (14.4) | 2 | 8.0 |
-| 8 | 12 | 6 / 5 / 1 / 0 / 0 / 0 | 235 (19.6) | 157 (13.1) | 2 | 6.0 |
+| 8 | 12 | 6 / 5 / 1 / 0 / 0 / 0 | 238 (19.8) | 161 (13.4) | 2 | 6.0 |
 | 9 | 14 | 6 / 5 / 3 / 0 / 0 / 0 | 313 (22.4) | 225 (16.1) | 2 | 7.0 |
-| 10 | 14 | 5 / 7 / 1 / 0 / 0 / 1 | 293 (20.9) | 198 (14.1) | 3 | 4.7 |
+| 10 | 14 | 5 / 7 / 1 / 0 / 0 / 1 | 300 (21.4) | 204 (14.6) | 3 | 4.7 |
 | 11 | 12 | 5 / 5 / 2 / 0 / 0 / 0 | 241 (20.1) | 161 (13.4) | 2 | 6.0 |
 | 12 | 16 | 6 / 8 / 2 / 0 / 0 / 0 | 331 (20.7) | 241 (15.1) | 2 | 8.0 |
-| 13 | 17 | 6 / 7 / 2 / 0 / 0 / 2 | 341 (20.1) | 241 (14.2) | 2 | 8.5 |
-| 14 | 12 | 4 / 5 / 2 / 0 / 0 / 1 | 261 (21.8) | 195 (16.2) | 2 | 6.0 |
-| 21 | 23 | 7 / 7 / 7 / 1 / 0 / 1 | 610 (26.5) | 433 (18.8) | 5 | 4.6 |
-| 22 | 73 | 9 / 38 / 8 / 5 / 5 / 8 | 1,600 (21.9) | 1,207 (16.5) | 18 | 4.1 |
-| 23 | 76 | 9 / 39 / 10 / 5 / 5 / 8 | 1,462 (19.2) | 1,103 (14.5) | 7 | 10.9 |
+| 13 | 17 | 6 / 7 / 2 / 0 / 0 / 2 | 345 (20.3) | 245 (14.4) | 2 | 8.5 |
+| 14 | 12 | 4 / 5 / 2 / 0 / 0 / 1 | 256 (21.3) | 191 (15.9) | 2 | 6.0 |
+| 15 | 15 | 4 / 9 / 1 / 0 / 0 / 1 | 343 (22.9) | 258 (17.2) | 2 | 7.5 |
+| 16 | 21 | 4 / 5 / 8 / 1 / 2 / 1 | 515 (24.5) | 373 (17.8) | 2 | 10.5 |
+| 17 | 19 | 8 / 5 / 2 / 1 / 2 / 1 | 435 (22.9) | 325 (17.1) | 2 | 9.5 |
+| 21 | 24 | 7 / 8 / 7 / 1 / 0 / 1 | 624 (26.0) | 443 (18.5) | 5 | 4.8 |
+| 22 | 36 | 9 / 1 / 8 / 5 / 5 / 8 | 812 (22.6) | 630 (17.5) | 16 | 2.2 |
+| 23 | 47 | 9 / 10 / 10 / 5 / 5 / 8 | 891 (19.0) | 696 (14.8) | 7 | 6.7 |
 
 The approved sources are four and the list closes at four: the NHS, Tommy's,
 the RCOG and NICE. A card names the body it used, so a card sourced to NICE
@@ -128,9 +130,10 @@ without any of it being written to reach a number.
 ## Cards per page
 
 The other number that a slot-filler cannot fake is cards per page, excluding the
-week's own page. Week 22 ran at about 4.3 cards a page across 16 non-week pages.
-Week 23 as first written ran at 14.6 across 5, which is the signature of shallow
-research, not of depth. Its per-page account now reads: the week page 26, common
+week's own page. Week 22 as first written ran at about 4.3 cards a page across
+16 non-week pages, and it reads 2.2 now that its body cards live in the shared
+set. Week 23 as first written ran at 14.6 across 5, which is the signature of
+shallow research, not of depth. Its per-page account now reads: the week page 26, common
 health problems 25 (one card per bullet, which is the edge of honest), symptoms
 you need help for 7, tiredness and sleep 7, vitamins 6, mental health 3, itching
 2. Two of those pages - itching and mental health - were only read properly
@@ -143,6 +146,13 @@ have - indigestion, dizziness, spotty skin - so those get their own cards while
 the rest stays behind the pointer. Week 13 is where the list really changes:
 gums, dental care, infections, sex and sleep positions arrive, so week 13 writes
 those and points at week 4 for the rest; week 14 points at week 13.
+
+Weeks 13 to 27 share the second trimester's symptom set the same way, but the
+set is a named set rather than a week, so the card opens
+`shared-sets/second-trimester` and a woman in week 20 is not sent to week 13 as
+if that were a mistake. The 68 cards moved out of weeks 22 and 23 rather than
+being copied, which is why those two weeks now report 36 and 47 and the set
+reports 68 on its own page. The third trimester gets its own set at 28.
 
 Weeks 1 to 3 have no baby group at all, because in week 1 the period is
 happening, in week 2 the egg has not been released and in week 3 there is

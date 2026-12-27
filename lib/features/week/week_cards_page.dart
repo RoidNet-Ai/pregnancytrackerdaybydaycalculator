@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
+import 'shared_set_page.dart';
 import '../../data/standing_cards.dart';
 import '../../spec.dart';
 
@@ -276,7 +277,7 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
                   ),
                 ),
               ),
-              if (card.opensWeek != null)
+              if (card.opensWeek != null || card.opensSet != null)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(start: gapS),
                   child: Icon(
@@ -291,6 +292,18 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         ],
       ),
     );
+    final setId = card.opensSet;
+    if (setId != null) {
+      return InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => SharedSetPage(state: widget.state, setId: setId),
+          ),
+        ),
+        child: box,
+      );
+    }
     final opens = card.opensWeek;
     if (opens == null) return box;
     final target = spec.weeks.indexWhere(

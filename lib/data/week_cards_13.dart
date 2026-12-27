@@ -58,14 +58,14 @@ const week13Cards = <WeekCard>[
   // ---------------------------------------------------------------- her body
   WeekCard(
     group: CardGroup.body,
-    titleEn: 'The rest of the symptoms are in week 4',
-    titleAr: 'بقية الأعراض في الأسبوع 4',
-    bodyEn: 'Sore breasts, headaches, indigestion, dizziness, hot flushes and the rest are written once. Tap to open them.',
-    bodyAr: 'ألم الثديين والصداع وعسر الهضم والدوخة والحرّ وغيرها مكتوبة مرة واحدة. اضغطي لفتحها.',
+    titleEn: 'The second trimester symptoms, all together',
+    titleAr: 'أعراض الثلث الثاني مجتمعة',
+    bodyEn: 'Sore breasts, headaches, indigestion, dizziness, cramps, nosebleeds and the rest are written once for the whole trimester. Tap to open them.',
+    bodyAr: 'ألم الثديين والصداع وعسر الهضم والدوخة والتشنّج ونزيف الأنف وغيرها مكتوبة مرة واحدة لكل الثلث. اضغطي لفتحها.',
     source: Source('NHS · Week 13', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-13/', labelAr: 'الصحة البريطانية · الأسبوع 13'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
-    opensWeek: 4,
+    opensSet: 'second-trimester',
   ),
   WeekCard(
     group: CardGroup.body,

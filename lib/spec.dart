@@ -128,6 +128,7 @@ class WeekCard {
     required this.checkedEn,
     required this.checkedAr,
     this.opensWeek,
+    this.opensSet,
   });
 
   final CardGroup group;
@@ -148,6 +149,11 @@ class WeekCard {
   /// that opens the page is the navigation working, and at 3am that is the
   /// difference that matters.
   final int? opensWeek;
+
+  /// The shared set this card opens, when the card is a way in to a set that
+  /// spans many weeks rather than to one week. Weeks 13 to 27 point at
+  /// "second-trimester"; the third trimester gets its own.
+  final String? opensSet;
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
   String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
