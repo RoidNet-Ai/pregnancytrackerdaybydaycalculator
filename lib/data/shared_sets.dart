@@ -1092,6 +1092,7 @@ const lateFlagCards = <WeekCard>[
     bodyEn: 'A severe headache that does not go with simple painkillers, problems with your vision such as blurring or flashing, pain below the ribs, sudden swelling of the face, hands or feet, feeling very unwell, heartburn that does not go with heartburn medicine, or vomiting. Contact your maternity unit the same day, and call 999 if you feel very unwell or your vision changes suddenly.',
     bodyAr: 'صداع شديد لا يزول بالمسكن، أو مشكلة في النظر كالتشوش أو الوميض، أو ألم تحت الأضلاع، أو تورم مفاجئ في الوجه أو اليدين أو القدمين، أو إحساس شديد بالتوعك، أو حرقة معدة لا تزول بدوائها، أو تقيؤ. اتصلي بقسم الولادة في اليوم نفسه، واطلبي 999 إن شعرت بتوعك شديد أو تغيّر نظرك فجأة.',
     source: Source('NHS · Pre-eclampsia', 'https://www.nhs.uk/conditions/pre-eclampsia/', labelAr: 'الصحة البريطانية · ما قبل تسمم الحمل'),
+    alsoSource: Source('NHS · Symptoms you need to get help for', 'https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/', labelAr: 'الصحة البريطانية · أعراض تحتاج إلى مساعدة'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
