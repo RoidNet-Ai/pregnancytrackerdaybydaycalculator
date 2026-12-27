@@ -130,7 +130,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'calc_due_title': {'en': 'Due date', 'ar': 'موعد الولادة'},
   'calc_due_tile': {
     'en': 'From your period, from conception, or from a date you were given',
-    'ar': 'من دورتك، أو من يوم الحمل، أو من موعد وصلك',
+    'ar': 'من دورتك، أو من يوم الحمل، أو من موعد ولادتك',
   },
   'calc_age_title': {'en': 'Week and day', 'ar': 'الأسبوع واليوم'},
   'calc_age_tile': {
@@ -244,7 +244,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'wg_above': {'en': 'Above the range.', 'ar': 'أكثر من المدى.'},
   'wg_missing': {
     'en': 'Enter the three values to see the range for your week.',
-    'ar': 'أدخلي القيم الثلاث لترى المدى حتى أسبوعك.',
+    'ar': 'أدخلي القيم الثلاث لتري المدى حتى أسبوعك.',
   },
   'wg_missing_week': {
     'en': 'The range for your week needs your due date, which is set in the due date calculator.',
@@ -342,7 +342,7 @@ const Map<String, Map<String, String>> calcStrings = {
   },
   'ap_list_note': {
     'en': 'The weeks are the same weeks the appointments list gives, so the two cannot disagree.',
-    'ar': 'الأسابيع هي نفسها في قائمة المواعيد، فلا يمكن أن تختلفا.',
+    'ar': 'الأسابيع هي نفسها في قائمة المواعيد، فلا يمكن أن تختلف.',
   },
   'ap_where_bodies': {
     'en': 'NICE sets the booking appointment and the two scans. The NHS page sets the rest.',
