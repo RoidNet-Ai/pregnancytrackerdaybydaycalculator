@@ -42,10 +42,13 @@ jobs:
         run: flutter pub get
 
       - name: build debug apk
-        run: flutter build apk --debug
+        # arm64 only: the universal debug APK is 166 MB, over the 50 MB a
+        # Telegram document allows. One ABI, split per ABI, is the smallest
+        # debug build that still installs on a modern phone.
+        run: flutter build apk --debug --target-platform android-arm64 --split-per-abi
 
       - uses: actions/upload-artifact@v4
         with:
           name: pregnancytrackerdaybydaycalculator-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
           if-no-files-found: error
