@@ -19,6 +19,7 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/onboarding/onboarding_page.dart';
@@ -174,6 +175,20 @@ void main() {
       _app(state, WeekPage(state: state, index: index)),
       'week_21',
     );
+  });
+
+  testWidgets('an article page, English and Arabic', (tester) async {
+    // The white reading surface, on the page the encyclopedia will fill.
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      final section = spec.sections.firstWhere((s) => s.items.length >= 5);
+      await _shoot(
+        tester,
+        _app(state, SectionPage(section: section, state: state)),
+        'section_$locale',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('the log, one question per screen', (tester) async {

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
-import '../../core/widgets/illustrations.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -58,13 +58,17 @@ class WeekPage extends StatelessWidget {
     }
 
     return Scaffold(
+      // A page that is read for minutes rather than scanned gets white behind
+      // the text. The tint stays on the browsing screens, where the cards are
+      // what the eye moves between.
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text(
           ar ? 'الأسبوع ${lat(week.weekNumber)}' : 'Week ${lat(week.weekNumber)}',
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 0),
@@ -85,44 +89,25 @@ class WeekPage extends StatelessWidget {
           field(t('week_body', lang), week.body(lang)),
           if (week.size(lang).isNotEmpty) ...[
             SectionLabel(t('week_size', lang)),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // The drawing grows with the week. It is not a picture of the
-                // fruit in the sentence beside it, on purpose: a painted lemon
-                // invites the reader to measure it, and the note under the
-                // sentence says this is not a measurement.
-                SizedBox(
-                  width: 96,
-                  height: 96,
-                  child: CustomPaint(
-                    painter: WeekGrowthPainter(
-                      week: week.weekNumber,
-                      primary: Theme.of(context).colorScheme.primary,
-                      secondary: Theme.of(context).colorScheme.tertiary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        ar
-                            ? 'بحجم ${week.size(lang)} تقريباً'
-                            : 'About the size of ${week.size(lang)}',
-                        style: const TextStyle(fontSize: 20, height: 1.45),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        t('size_illustration', lang),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            // The words carry the size. There used to be a painted shape beside
+            // this line, a circle with a pebble in it: it grew with the week,
+            // and it was deliberately not a lemon because a painted lemon
+            // invites the reader to measure it. But a pebble beside "about the
+            // size of a carrot" reads as a carrot, and a wrong picture is worse
+            // than no picture. If pictures come back they will be recognisable
+            // silhouettes of the thing the sentence names, at 88 pixels.
+            Text(
+              ar
+                  ? 'بحجم ${week.size(lang)} تقريباً'
+                  : 'About the size of ${week.size(lang)}',
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: gapS),
+            Text(
+              t('size_illustration', lang),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
           field(t('week_tip', lang), week.tip(lang)),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -75,19 +76,22 @@ class SectionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     return Scaffold(
+      // A browsing screen, not an article: this is the list of what a section
+      // holds, so it keeps the tinted page and its cards. The white reading
+      // surface belongs to the entry a person opens, the way the week page is.
       appBar: AppBar(title: Text(section.title(lang))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           if (section.subtitle(lang).isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(bottom: gapM),
               child: Text(section.subtitle(lang),
                   style: Theme.of(context).textTheme.bodyMedium),
             ),
           for (final item in section.items)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: gapM),
               child: ItemCard(item: item, lang: lang),
             ),
         ],
