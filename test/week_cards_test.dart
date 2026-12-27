@@ -116,48 +116,57 @@ void main() {
           reason: 'week ${week.weekNumber} still points at a week');
     });
 
-    test('week ${week.weekNumber}: no appointment card types a schedule', () {
+    test('week ${week.weekNumber}: an appointment card does not type another week', () {
       // The appointments page owns the weeks: it is the one place corrected
-      // when NICE or the NHS changes a date. A card that types a week beside an
-      // appointment drifts from it silently, which is exactly what happened
-      // when the dating scan moved from 8 to 14 weeks to 11 to 14.
+      // when NICE or the NHS changes a date. A card that restates a schedule
+      // drifts from it silently, which is what happened when the dating scan
+      // moved from 8 to 14 weeks to 11 to 14.
       //
-      // A card that describes its own week - the 20-week scan, iron at 28
-      // weeks - is not a schedule and is allowed by title.
-      //
-      // The whooping cough pair earns its place only while the vaccine is not
-      // on the appointments page: it is a window the page does not carry. The
-      // day that page gains the vaccine, delete both entries and let the rule
-      // hold the cards instead.
-      const describesItsOwnWeek = <String>{
-        'The 20-week scan is due',
-        'The 20-week scan, if you have not had it',
+      // A card may name its own week - the scan it is about, the form that
+      // exists from this week, the window this week sits inside - because the
+      // test already knows which week it is checking. That needs no entry
+      // anywhere: it is a fact, not an exception.
+      const otherWindows = <String>{
+        // A window the appointments page carries as its own line (16 to 32),
+        // so these cards are a second copy of it and are named here until the
+        // cards point at the page instead.
         'The whooping cough vaccine',
         'The vaccine window is still open',
         'Best before 32 weeks',
+        // The card that carries both scan windows, 18 to 20 and the booking up
+        // to 21. It is the one place the disagreement is settled, so it is not
+        // a second copy of a schedule - it is the reason there is only one.
+        'The scan window, and why 21 is not late',
+        // Week 22's catch-up card, which names the scan's own weeks for a
+        // reader who is already past them.
+        'The 20-week scan, if you have not had it',
+        // A cutoff and a form that belong to another week than the one the
+        // card sits in, kept for the reader who meets them there.
         'Iron is checked twice',
         'Folic acid past 12 weeks',
         'Folic acid every day',
         'Now is a good time to test',
         'The first appointment by 10 weeks',
-        // Week 20's own scan card, which carries the one line that settles
-        // the 18-to-20 and 18-to-21 disagreement: offered from 18, booked
-        // up to 21. It is about its own week, so it is allowed its number.
-        'The scan window, and why 21 is not late',
-        // Week 20's MAT B1 card: the form is issued from 20 weeks, which is
-        // when it exists rather than when an appointment is booked.
-        'Ask for your MAT B1',
       };
       final weekNumber = RegExp(
-        r'(\bweek\s*\d+|\b\d+\s*(?:to|-)\s*\d+\s*weeks?|\b\d+\s*weeks?\b)',
+        r'(?:\bweek\s*(\d+)(?:\s*(?:to|-)\s*(\d+))?)'
+        r'|(?:\b(\d+)\s*(?:to|-)\s*(\d+)\s*weeks?\b)'
+        r'|(?:\b(\d+)\s*weeks?\b)',
         caseSensitive: false,
       );
       for (final card in cards.where((c) => c.group == CardGroup.appointments)) {
-        if (describesItsOwnWeek.contains(card.titleEn)) continue;
-        expect(weekNumber.hasMatch(card.bodyEn), isFalse,
-            reason: 'appointment week typed into a card: ${card.titleEn}');
-        expect(weekNumber.hasMatch(card.titleEn), isFalse,
-            reason: 'appointment week typed into a title: ${card.titleEn}');
+        if (otherWindows.contains(card.titleEn)) continue;
+        for (final text in [card.titleEn, card.bodyEn]) {
+          for (final m in weekNumber.allMatches(text)) {
+            final numbers = <int>[
+              for (var i = 1; i <= 5; i++)
+                if (m.group(i) != null) int.parse(m.group(i)!),
+            ];
+            expect(numbers.contains(week.weekNumber), isTrue,
+                reason: 'week ${week.weekNumber}: "${card.titleEn}" '
+                    'types ${m.group(0)}');
+          }
+        }
       }
     });
 

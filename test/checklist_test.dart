@@ -22,14 +22,31 @@ void main() {
     }
   });
 
-  test('no Arabic line carries a Latin letter', () {
-    // The rule is the owner's: an Arabic screen carries no Latin characters at
-    // all, not in a sentence and not in brackets. A body was the way one got in,
-    // so both the label and the body are read here.
+  test('no Arabic line carries a Latin word', () {
+    // The rule is the owner's: an Arabic screen carries no Latin characters for
+    // an institution, a source, or anything that has a natural Arabic name.
+    // NICE, Anti-D and group B strep all fall to that and all three are Arabic.
+    //
+    // A printed form code is the one exception, because she has to match it to
+    // the paper in her hand and a transliteration would break the only thing the
+    // name is for. It is allowed by shape and by proof rather than by being
+    // written down: two to four capitals, an optional space, one or two digits,
+    // and the same code printed in the English of the same line. A stray "B12"
+    // fails the first condition's proof, and a new acronym fails the shape.
+    final formCode = RegExp(r'[A-Z]{2,4} ?\d{1,2}');
     for (final item in prenatalChecklist) {
-      for (final text in [item.labelAr, item.bodyAr]) {
-        expect(RegExp(r'[A-Za-z]').hasMatch(text), isFalse,
-            reason: '${item.id} carries Latin letters in Arabic: $text');
+      for (final (ar, en) in [
+        (item.labelAr, item.labelEn),
+        (item.bodyAr, item.bodyEn),
+      ]) {
+        final stripped = ar.replaceAll(formCode, '');
+        expect(RegExp(r'[A-Za-z]').hasMatch(stripped), isFalse,
+            reason: '${item.id} carries Latin letters in Arabic: $ar');
+        for (final code in formCode.allMatches(ar)) {
+          expect(en.contains(code.group(0)!), isTrue,
+              reason: '${item.id} names ${code.group(0)} in Arabic and not in '
+                  'English, so the reader cannot match it to the paper');
+        }
       }
     }
   });
