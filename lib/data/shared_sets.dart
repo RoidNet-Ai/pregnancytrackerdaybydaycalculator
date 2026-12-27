@@ -692,3 +692,35 @@ const secondTrimesterCards = <WeekCard>[
     checkedAr: '27 ديسمبر 2026',
   ),
 ];
+
+/// One set of cards that belongs to a stretch of weeks rather than to a week.
+///
+/// The name, the title and the cards travel together so the page that renders a
+/// set reads it from here rather than switching on a string of its own: a
+/// second copy of a name is a second copy that drifts, and a card that points
+/// at a name nothing resolves fails silently.
+class SharedSet {
+  const SharedSet({
+    required this.id,
+    required this.titleEn,
+    required this.titleAr,
+    required this.cards,
+  });
+
+  final String id;
+  final String titleEn;
+  final String titleAr;
+  final List<WeekCard> cards;
+
+  String title(String lang) => lang == 'ar' ? titleAr : titleEn;
+}
+
+/// Every set, by the id a card's opensSet names.
+const Map<String, SharedSet> sharedSets = {
+  'second-trimester': SharedSet(
+    id: 'second-trimester',
+    titleEn: 'Second trimester symptoms',
+    titleAr: 'أعراض الثلث الثاني',
+    cards: secondTrimesterCards,
+  ),
+};

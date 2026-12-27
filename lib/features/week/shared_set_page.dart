@@ -18,17 +18,14 @@ class SharedSetPage extends StatelessWidget {
   final AppState state;
   final String setId;
 
-  List<WeekCard> get _cards => switch (setId) {
-        'second-trimester' => secondTrimesterCards,
-        _ => const <WeekCard>[],
-      };
+  /// The set this page shows, read from the data rather than switched on here.
+  /// An id that names nothing renders an empty page; a card can only reach
+  /// this screen with an id that exists, which a test asserts.
+  SharedSet? get _set => sharedSets[setId];
 
-  String _title(String lang) => switch (setId) {
-        'second-trimester' => lang == 'ar'
-            ? 'أعراض الثلث الثاني'
-            : 'Second trimester symptoms',
-        _ => '',
-      };
+  List<WeekCard> get _cards => _set?.cards ?? const <WeekCard>[];
+
+  String _title(String lang) => _set?.title(lang) ?? '';
 
   @override
   Widget build(BuildContext context) {

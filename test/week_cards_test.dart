@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/checklist.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/shared_sets.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/standing_cards.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 
@@ -30,6 +31,7 @@ void main() {
     // so the message says which card is broken rather than that something is.
     final sectionIds = {for (final section in spec.sections) section.id};
     final checkIds = {for (final item in prenatalChecklist) item.id};
+    final setIds = sharedSets.keys.toSet();
     final weeksWithCards = {
       for (final week in spec.weeks)
         if (week.cards.isNotEmpty) week.weekNumber,
@@ -46,6 +48,11 @@ void main() {
           expect(checkIds, contains(card.opensCheck),
               reason: '$where opens the appointments line '
                   '"${card.opensCheck}", which the checklist does not have');
+        }
+        if (card.opensSet != null) {
+          expect(setIds, contains(card.opensSet),
+              reason: '$where opens the set "${card.opensSet}", which '
+                  'shared_sets.dart does not have');
         }
         if (card.opensWeek != null) {
           expect(weeksWithCards, contains(card.opensWeek),
