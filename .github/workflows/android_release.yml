@@ -50,3 +50,15 @@ jobs:
       send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
     secrets: inherit
+
+  # The APK goes to his Telegram group, because that is how he asked to receive
+  # it. `send_telegram` used to be an input that nothing read - it is read here
+  # now, by a job that runs after the build and cannot fail it.
+  telegram:
+    needs: release
+    if: ${{ always() && inputs.send_telegram }}
+    uses: ./.github/workflows/send-apk-to-telegram.yml
+    with:
+      tag: v${{ inputs.version_name }}-${{ inputs.version_code }}
+      caption: 🚀 pregnancy v${{ inputs.version_name }} (${{ inputs.build_type }})
+    secrets: inherit
