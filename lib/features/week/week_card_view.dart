@@ -113,6 +113,8 @@ class WeekCardView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(sourceLabel(card.source, lang), style: style),
+        if (card.alsoSource != null)
+          Text(sourceLabel(card.alsoSource!, lang), style: style),
         Text(
           '${t('cards_checked', lang)} ${card.checked(lang)}',
           style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant),

@@ -35,6 +35,7 @@ import 'week_cards_29.dart';
 import 'week_cards_30.dart';
 import 'week_cards_31.dart';
 import 'week_cards_32.dart';
+import 'week_cards_33.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -855,6 +856,7 @@ final AppSpec spec = AppSpec(
         PlanStep('A heavy feeling low in the pelvis can mean the baby is head down and ready', 'ثقل في أسفل الحوض قد يعني أن الجنين نزل برأسه واستعد'),
         PlanStep('Ask about group B strep (GBS) if you want to know, and about who you phone when labour starts', 'اسألي عن المكورات العقدية من المجموعة ب (GBS) إن أردتِ المعرفة، وعن الأرقام التي ستتصلين بها عند بدء المخاض'),
       ],
+      cards: week33Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

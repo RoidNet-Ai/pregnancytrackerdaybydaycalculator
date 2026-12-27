@@ -146,6 +146,7 @@ class WeekCard {
     required this.source,
     required this.checkedEn,
     required this.checkedAr,
+    this.alsoSource,
     this.opensWeek,
     this.opensSet,
     this.opensSection,
@@ -159,6 +160,15 @@ class WeekCard {
   final String bodyEn;
   final String bodyAr;
   final Source source;
+
+  /// The second page behind a card, when one sentence comes from each.
+  ///
+  /// A card that gives a route to care can need two pages: the one that owns
+  /// the symptom and the one that owns the number. Printing only the first
+  /// leaves the number unsourced, and printing only the second loses the
+  /// symptom. Two sources is the honest shape, and it is the same rule the 3am
+  /// page follows.
+  final Source? alsoSource;
 
   /// The date the source above was read, printed on the card.
   final String checkedEn;
