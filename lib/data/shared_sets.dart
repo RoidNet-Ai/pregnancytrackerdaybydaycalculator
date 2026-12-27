@@ -743,6 +743,14 @@ const Map<String, SharedSet> sharedSets = {
     appliesEn: 'true from week 28 to week 42',
     appliesAr: 'تنطبق من الأسبوع 28 إلى 42',
   ),
+  'late-flags': SharedSet(
+    id: 'late-flags',
+    titleEn: 'The signs that need a call, from week 28 on',
+    titleAr: 'العلامات التي تستدعي اتصالاً، من الأسبوع 28',
+    cards: lateFlagCards,
+    appliesEn: 'true from week 28 to the birth',
+    appliesAr: 'تنطبق من الأسبوع 28 حتى الولادة',
+  ),
   'general-advice': SharedSet(
     id: 'general-advice',
     titleEn: 'Everyday advice',
@@ -1052,6 +1060,68 @@ const thirdTrimesterCards = <WeekCard>[
     bodyEn: 'Cramps in the calf are more common in the third trimester and they usually come at night. Pull your toes up towards you and rub the muscle; it eases in seconds.',
     bodyAr: 'يكثر تشنج الساق في الثلث الأخير، وغالباً يأتي ليلاً. اسحبي أصابع قدمك نحوك وادعكي العضلة؛ فيزول في ثوان.',
     source: Source('NHS · Week 29', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/', labelAr: 'الصحة البريطانية · الأسبوع 29'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+];
+
+/// The flags that are the same in every week from 28 to the birth, written
+/// once.
+///
+/// Seven weeks were each writing these out again, which is both a second copy
+/// to keep true and seven chances for one of them to soften. Two of them must
+/// never be softened. A change in movements is the symptom where waiting is
+/// the wrong answer, and it is the one this app once got wrong by explaining
+/// it away as the bump running out of room. And itching without a rash is the
+/// one women dismiss as a pregnancy nuisance when it is the liver condition.
+const lateFlagCards = <WeekCard>[
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'A change in the movements',
+    titleAr: 'تغيّر في الحركة',
+    bodyEn: 'You should feel your baby move right up to and during labour. If the movements slow down, change or stop, contact your midwife or the hospital straight away, do not wait until the next day, and do not use a home monitor instead of calling.',
+    bodyAr: 'يجب أن تشعري بحركة طفلك حتى موعد الولادة وأثناءها. فإن خفّت الحركة أو تغيّرت أو توقفت، اتصلي بقابلتك أو بالمستشفى فوراً، ولا تنتظري إلى الغد، ولا تستخدمي جهازاً منزلياً بدلاً من الاتصال.',
+    source: Source('NHS · Your baby\'s movements', 'https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/', labelAr: 'الصحة البريطانية · حركة طفلك'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'The pre-eclampsia signs',
+    titleAr: 'علامات ما قبل تسمم الحمل',
+    bodyEn: 'A severe headache that does not go with simple painkillers, problems with your vision such as blurring or flashing, pain below the ribs, sudden swelling of the face, hands or feet, feeling very unwell, heartburn that does not go with heartburn medicine, or vomiting. Contact your maternity unit the same day, and call 999 if you feel very unwell or your vision changes suddenly.',
+    bodyAr: 'صداع شديد لا يزول بالمسكن، أو مشكلة في النظر كالتشوش أو الوميض، أو ألم تحت الأضلاع، أو تورم مفاجئ في الوجه أو اليدين أو القدمين، أو إحساس شديد بالتوعك، أو حرقة معدة لا تزول بدوائها، أو تقيؤ. اتصلي بقسم الولادة في اليوم نفسه، واطلبي 999 إن شعرت بتوعك شديد أو تغيّر نظرك فجأة.',
+    source: Source('NHS · Pre-eclampsia', 'https://www.nhs.uk/conditions/pre-eclampsia/', labelAr: 'الصحة البريطانية · ما قبل تسمم الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'Itching with no rash, worst at night',
+    titleAr: 'حكة بلا طفح، أشدها في الليل',
+    bodyEn: 'Itching is common in pregnancy, but itching without a rash, especially on the hands and feet and worse at night, can be a liver condition called intrahepatic cholestasis. It needs urgent contact with your maternity unit even when it seems mild, because it can affect the baby.',
+    bodyAr: 'الحكة شائعة في الحمل، لكن الحكة بلا طفح، وخصوصاً في اليدين والقدمين وتشتد ليلاً، قد تكون حالة كبدية تسمى الركود الصفراوي. وهي تحتاج اتصالاً عاجلاً بقسم الولادة حتى إن بدت خفيفة، لأنها قد تؤثر على الطفل.',
+    source: Source('NHS · Itching in pregnancy', 'https://www.nhs.uk/pregnancy/complications/itching-and-intrahepatic-cholestasis/', labelAr: 'الصحة البريطانية · الحكة في الحمل'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'Waters breaking, or any bleeding',
+    titleAr: 'نزول الماء، أو أي نزيف',
+    bodyEn: 'Call your maternity unit straight away if you have a gush or a trickle of liquid, and tell them immediately if it is smelly or coloured, or if you are losing blood.',
+    bodyAr: 'اتصلي بقسم الولادة فوراً إن نزل سائل بدفعة أو بتقطير، وأخبريهم مباشرة إن كانت له رائحة أو لون، أو إن كنت تنزفين.',
+    source: Source('NHS · Premature labour and birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/', labelAr: 'الصحة البريطانية · المخاض والولادة المبكرة'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'The signs of labour before 37 weeks',
+    titleAr: 'علامات المخاض قبل الأسبوع 37',
+    bodyEn: 'Before 37 weeks, call your midwife or maternity unit if you have regular contractions or tightenings, period-type pains, a gush or trickle of fluid, or backache that is not usual for you.',
+    bodyAr: 'قبل الأسبوع 37، اتصلي بقابلتك أو بقسم الولادة إن جاءتك انقباضات منتظمة، أو آلام كآلام الدورة، أو نزول سائل بدفعة أو تقطير، أو ألم ظهر غير معتاد بالنسبة لك.',
+    source: Source('NHS · Premature labour and birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/', labelAr: 'الصحة البريطانية · المخاض والولادة المبكرة'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),

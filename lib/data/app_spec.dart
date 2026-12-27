@@ -904,8 +904,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 36,
-      titleEn: 'Week 36: the baby turns head down',
-      titleAr: 'الأسبوع السادس والثلاثون: الجنين يتجه للأسفل',
+      titleEn: 'Week 36: most babies are head down by now',
+      titleAr: 'الأسبوع السادس والثلاثون: معظم الأطفال رؤوسهم إلى الأسفل الآن',
       sizeEn: 'a romaine lettuce',
       sizeAr: 'رأس خس روماني',
       developmentEn: 'The baby sheds most of its lanugo and vernix and usually settles head-down.',

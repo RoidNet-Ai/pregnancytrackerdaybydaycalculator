@@ -238,4 +238,15 @@ const week28Cards = <WeekCard>[
     checkedAr: '27 ديسمبر 2026',
     opensSet: 'third-trimester',
   ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'The movements are the thing you learn from now',
+    titleAr: 'الحركة هي ما تتعلمينه من الآن',
+    bodyEn: 'From this trimester the movements are strong and regular, and what matters is the pattern rather than any number. The signs that need a call are written once, in one place.',
+    bodyAr: 'من هذا الثلث تصبح الحركة قوية ومنتظمة، والمهم هو النمط لا العدد. والعلامات التي تستدعي اتصالاً مكتوبة مرة واحدة في مكان واحد.',
+    source: Source('NHS · Week 28', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-28/', labelAr: 'الصحة البريطانية · الأسبوع 28'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'late-flags',
+  ),
 ];

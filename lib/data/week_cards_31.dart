@@ -158,4 +158,15 @@ const week31Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'Measured, felt, and still watching the movements',
+    titleAr: 'يُقاس ويُتحسس، والحركة ما زالت تحت المراقبة',
+    bodyEn: 'This week the bump is measured and the position is felt. What has not changed is that a change in the movements is a call, not a wait.',
+    bodyAr: 'هذا الأسبوع يُقاس البطن ويُتحسس الوضع. والذي لم يتغير أن تغيّر الحركة يعني اتصالاً لا انتظاراً.',
+    source: Source('NHS · Week 31', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/', labelAr: 'الصحة البريطانية · الأسبوع 31'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'late-flags',
+  ),
 ];

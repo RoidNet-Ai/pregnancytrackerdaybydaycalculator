@@ -166,4 +166,15 @@ const week32Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'Leaking fluid is not something to test at home',
+    titleAr: 'نزول السائل ليس شيئاً يُختبر في البيت',
+    bodyEn: 'If liquid is leaking or gushing, ring your maternity unit rather than deciding for yourself whether it is discharge. The other signs that need a call are written once, in one place.',
+    bodyAr: 'إن نزل سائل بتقطير أو بدفعة، اتصلي بقسم الولادة بدل أن تقرري بنفسك إن كان إفرازاً. وبقية العلامات التي تستدعي اتصالاً مكتوبة مرة واحدة في مكان واحد.',
+    source: Source('NHS · Week 32', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-32/', labelAr: 'الصحة البريطانية · الأسبوع 32'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'late-flags',
+  ),
 ];

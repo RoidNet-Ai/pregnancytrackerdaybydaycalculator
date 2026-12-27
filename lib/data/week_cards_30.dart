@@ -158,4 +158,15 @@ const week30Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
+  WeekCard(
+    group: CardGroup.flags,
+    titleEn: 'The itching that starts around now',
+    titleAr: 'الحكة التي تبدأ في هذا الوقت',
+    bodyEn: 'Itching without a rash, worst on the hands and feet and worse at night, usually starts from around this week. It is not a nuisance to put up with, and the full list of what needs a call is in one place.',
+    bodyAr: 'الحكة بلا طفح، وأشدها في اليدين والقدمين ليلاً، تبدأ عادة من نحو هذا الأسبوع. وليست إزعاجاً يُتحمل، والقائمة الكاملة لما يستدعي اتصالاً في مكان واحد.',
+    source: Source('NHS · Week 30', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-30/', labelAr: 'الصحة البريطانية · الأسبوع 30'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensSet: 'late-flags',
+  ),
 ];
