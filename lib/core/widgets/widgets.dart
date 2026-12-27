@@ -35,6 +35,57 @@ String sourceLabel(Source source, String lang) {
   return host.isEmpty ? 'مصدر رسمي' : 'مصدر رسمي · $host';
 }
 
+/// One kind of block on a reading page: a soft ground, a heading in the
+/// block's own colour, and the text in the page ink.
+///
+/// The tint identifies the kind of block. It is never the thing you read
+/// through, so the body ink and the body size are the same in every block.
+class TintBlock extends StatelessWidget {
+  const TintBlock({
+    super.key,
+    required this.label,
+    required this.child,
+    required this.accent,
+    this.tint,
+  });
+
+  final String label;
+  final Widget child;
+
+  /// The heading's colour, and the hue the ground is made from.
+  final Color accent;
+
+  /// Overrides the ground when the block should be quieter than its heading.
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final ground = tint ?? accent.withValues(alpha: 0.07);
+    return Container(
+      margin: const EdgeInsets.only(bottom: gapM),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
+      decoration: BoxDecoration(
+        color: ground,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: accent,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+          const SizedBox(height: gapS),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
 class SectionLabel extends StatelessWidget {
   const SectionLabel(this.text, {super.key});
   final String text;
@@ -131,12 +182,14 @@ class _ItemCardState extends State<ItemCard> {
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: () => setState(() => _open = !_open),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+    // A row, not a card. The screen that holds these puts them in one card
+    // with hairlines between them: six entries are a list of six, not six
+    // cards floating on a page, which is the same furniture the home screen
+    // was cleared of.
+    return InkWell(
+      onTap: () => setState(() => _open = !_open),
+      child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 14, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -169,7 +222,6 @@ class _ItemCardState extends State<ItemCard> {
             ],
           ),
         ),
-      ),
     );
   }
 }

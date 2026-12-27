@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
@@ -32,7 +31,7 @@ class _GuidePageState extends State<GuidePage> {
     return Scaffold(
       appBar: AppBar(title: Text(t('guide', lang))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           TextField(
             decoration: InputDecoration(
@@ -46,20 +45,22 @@ class _GuidePageState extends State<GuidePage> {
             SectionLabel(section.title(lang)),
             if (section.subtitle(lang).isNotEmpty)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8, left: 4, right: 4),
+                padding: const EdgeInsets.only(bottom: gapS),
                 child: Text(section.subtitle(lang),
                     style: Theme.of(context).textTheme.bodySmall),
               ),
-            for (final item in section.items)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: ItemCard(item: item, lang: lang),
+            if (section.items.isNotEmpty)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < section.items.length; i++) ...[
+                      if (i > 0) const Divider(height: 1),
+                      ItemCard(item: section.items[i], lang: lang),
+                    ],
+                  ],
+                ),
               ),
-            Padding(
-              padding: const EdgeInsets.only(left: 4, top: 2),
-              child: Text('${lat(section.items.length)} ${t('items', lang)}',
-                  style: Theme.of(context).textTheme.bodySmall),
-            ),
           ],
         ],
       ),
@@ -81,7 +82,7 @@ class SectionPage extends StatelessWidget {
       // surface belongs to the entry a person opens, the way the week page is.
       appBar: AppBar(title: Text(section.title(lang))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+        padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
         children: [
           if (section.subtitle(lang).isNotEmpty)
             Padding(
@@ -89,10 +90,21 @@ class SectionPage extends StatelessWidget {
               child: Text(section.subtitle(lang),
                   style: Theme.of(context).textTheme.bodyMedium),
             ),
-          for (final item in section.items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: gapM),
-              child: ItemCard(item: item, lang: lang),
+          // One card holding every entry in the section, with a hairline
+          // between the rows: a section of six entries is a list of six, not
+          // six cards that happen to be stacked. A row that needs two lines
+          // grows and its neighbours stay where they are.
+          if (section.items.isNotEmpty)
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (var i = 0; i < section.items.length; i++) ...[
+                    if (i > 0) const Divider(height: 1),
+                    ItemCard(item: section.items[i], lang: lang),
+                  ],
+                ],
+              ),
             ),
         ],
       ),
