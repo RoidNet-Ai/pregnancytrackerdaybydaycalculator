@@ -382,6 +382,19 @@ void main() {
       }
     });
   }
+
+  test('every week from 29 to 42 has cards attached', () {
+    // The silent failure this catches: a week file can exist, compile, and
+    // never be attached to its Week entry. The page then shows a week with no
+    // cards, every other test in this file passes because they loop over the
+    // cards that are attached, and the only sign is a thinner page.
+    for (final w in spec.weeks) {
+      if (w.phase != WeekPhase.pregnancy) continue;
+      if (w.weekNumber < 29 || w.weekNumber > 42) continue;
+      expect(w.cards, isNotEmpty,
+          reason: 'week ${w.weekNumber} has a file but no cards attached');
+    }
+  });
 }
 
 /// The week a checklist line names, as a closed range. "weeks 11 to 14",
@@ -429,17 +442,4 @@ String _firstWord(String text) {
       .replaceAll(RegExp(r'^[^A-Za-z\u0621-\u064A]+'), '')
       .replaceAll(RegExp(r'[^A-Za-z\u0621-\u064A]+$'), '')
       .toLowerCase();
-
-  test('every week from 29 to 42 has cards attached', () {
-    // The silent failure this catches: a week file can exist, compile, and
-    // never be attached to its Week entry. The page then shows a week with no
-    // cards, every other test in this file passes because they loop over the
-    // cards that are attached, and the only sign is a thinner page.
-    for (final w in spec.weeks) {
-      if (w.phase != WeekPhase.pregnancy) continue;
-      if (w.weekNumber < 29 || w.weekNumber > 42) continue;
-      expect(w.cards, isNotEmpty,
-          reason: 'week ${w.weekNumber} has a file but no cards attached');
-    }
-  });
 }
