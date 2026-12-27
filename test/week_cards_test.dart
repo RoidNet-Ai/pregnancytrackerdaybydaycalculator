@@ -7,6 +7,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/checklist.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/standing_cards.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 
@@ -116,59 +117,56 @@ void main() {
           reason: 'week ${week.weekNumber} still points at a week');
     });
 
-    test('week ${week.weekNumber}: an appointment card does not type another week', () {
+    test('week ${week.weekNumber}: no card restates a window the appointments page owns',
+        () {
       // The appointments page owns the weeks: it is the one place corrected
-      // when NICE or the NHS changes a date. A card that restates a schedule
-      // drifts from it silently, which is what happened when the dating scan
+      // when NICE or the NHS changes a date, and a card that restates a window
+      // drifts from it silently. That is what happened when the dating scan
       // moved from 8 to 14 weeks to 11 to 14.
       //
-      // A card may name its own week, because the test already knows which week
-      // it is checking. Precisely: every week number it writes, and every range
-      // it writes, must contain the week the card sits in. "18 to 20" in week
-      // 20 passes; "18 weeks" written on its own in week 20 does not, because
-      // the reader cannot tell from the number that the card is about now.
-      // That needs no entry anywhere: it is a fact, not an exception.
-      const otherWindows = <String>{
-        // A window the appointments page carries as its own line (16 to 32),
-        // so these cards are a second copy of it and are named here until the
-        // cards point at the page instead.
-        'The whooping cough vaccine',
-        'The vaccine window is still open',
-        'Best before 32 weeks',
-        // The card that carries both scan windows, 18 to 20 and the booking up
-        // to 21. It is the one place the disagreement is settled, so it is not
-        // a second copy of a schedule - it is the reason there is only one.
-        'The scan window, and why 21 is not late',
-        // Week 22's catch-up card, which names the scan's own weeks for a
-        // reader who is already past them.
-        'The 20-week scan, if you have not had it',
-        // A cutoff and a form that belong to another week than the one the
-        // card sits in, kept for the reader who meets them there.
-        'Iron is checked twice',
-        'Folic acid past 12 weeks',
-        'Folic acid every day',
-        'Now is a good time to test',
+      // What the rule measures is the window, not any number. A card that says
+      // "take folic acid to 12 weeks" is advice with a week attached and no
+      // appointment at all; a card that says the vaccine runs 16 to 32 is a
+      // second copy of a line the checklist already carries. The windows are
+      // read from the checklist, so the rule and the page cannot disagree about
+      // which windows exist.
+      // Three cards name a week that is not their own and are right to: they
+      // are the exceptions the rule cannot see, not a list to grow. If a fourth
+      // arrives, the card is usually the thing to change, not this set.
+      const namesAnotherWeek = <String>{
+        // The refer-yourself page's own line: the first appointment by 10
+        // weeks, said in week 1 where she has not referred herself yet.
         'The first appointment by 10 weeks',
+        // Week 22's catch-up card: the scan window has passed, and the card
+        // names it so she can tell whether hers was missed.
+        'The 20-week scan, if you have not had it',
+        // Iron is checked at booking and again around 28 weeks. The 28 is a
+        // test, not an appointment, and it collides with the appointment the
+        // checklist carries at the same week.
+        'Iron is checked twice',
       };
-      final weekNumber = RegExp(
-        r'(?:\bweek\s*(\d+)(?:\s*(?:to|-)\s*(\d+))?)'
-        r'|(?:\b(\d+)\s*(?:to|-)\s*(\d+)\s*weeks?\b)'
-        r'|(?:\b(\d+)\s*weeks?\b)',
-        caseSensitive: false,
-      );
+      final owned = <(int, int)>[
+        for (final item in prenatalChecklist)
+          if (_window('${item.labelEn} ${item.bodyEn}') != null)
+            _window('${item.labelEn} ${item.bodyEn}')!,
+      ];
       for (final card in cards.where((c) => c.group == CardGroup.appointments)) {
-        if (otherWindows.contains(card.titleEn)) continue;
-        for (final text in [card.titleEn, card.bodyEn]) {
-          for (final m in weekNumber.allMatches(text)) {
-            final numbers = <int>[
-              for (var i = 1; i <= 5; i++)
-                if (m.group(i) != null) int.parse(m.group(i)!),
-            ];
-            expect(numbers.contains(week.weekNumber), isTrue,
-                reason: 'week ${week.weekNumber}: "${card.titleEn}" '
-                    'types ${m.group(0)}');
-          }
-        }
+        if (namesAnotherWeek.contains(card.titleEn)) continue;
+        final text = '${card.titleEn} ${card.bodyEn}';
+        final numbers = _numbers(text);
+        final mentioned = <(int, int)>[
+          for (final (start, end) in owned)
+            if (numbers.contains(start) &&
+                (start == end || numbers.contains(end)))
+              (start, end),
+        ];
+        if (mentioned.isEmpty) continue;
+        final inside = mentioned.any(
+            (w) => week.weekNumber >= w.$1 && week.weekNumber <= w.$2);
+        expect(inside, isTrue,
+            reason: 'week ${week.weekNumber}: "${card.titleEn}" restates '
+                '${mentioned.map((w) => '${w.$1} to ${w.$2}').join(', ')}, '
+                'which does not cover this week');
       }
     });
 
@@ -208,4 +206,33 @@ void main() {
       }
     });
   }
+}
+
+/// The week a checklist line names, as a closed range. "weeks 11 to 14",
+/// "by week 10", "from 18 weeks", "around week 28" all read.
+(int, int)? _window(String line) {
+  final numbers = _numbers(line);
+  if (numbers.isEmpty) return null;
+  return (numbers.reduce((a, b) => a < b ? a : b),
+      numbers.reduce((a, b) => a > b ? a : b));
+}
+
+/// The week numbers a card actually writes, not every digit in it. "10
+/// appointments and 2 scans" carries no week; "by week 10" and "16 to 32
+/// weeks" do.
+Set<int> _numbers(String text) {
+  final out = <int>{};
+  final rx = RegExp(
+    r'weeks?\s*(\d+)\s*(?:to|-|and)\s*(\d+)'   // "weeks 16 to 32"
+    r'|(\d+)\s*(?:to|-|and)\s*(\d+)\s*weeks?'   // "16 to 32 weeks"
+    r'|weeks?\s*(\d+)'                            // "week 10"
+    r'|(\d+)\s*weeks?',                           // "10 weeks"
+    caseSensitive: false,
+  );
+  for (final m in rx.allMatches(text)) {
+    for (var i = 1; i <= 6; i++) {
+      if (m.group(i) != null) out.add(int.parse(m.group(i)!));
+    }
+  }
+  return out;
 }
