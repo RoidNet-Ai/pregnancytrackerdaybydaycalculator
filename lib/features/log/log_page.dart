@@ -4,6 +4,7 @@ import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
+import 'log_steps_page.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 
@@ -16,50 +17,18 @@ class LogPage extends StatefulWidget {
 }
 
 class _LogPageState extends State<LogPage> {
-  late final Map<String, Object?> _values = {
-    for (final field in spec.logFields)
-      field.key: field.kind == FieldKind.choice
-          ? (field.choices.isEmpty ? '' : field.choices.first.value)
-          : field.kind == FieldKind.text
-              ? ''
-              : field.min,
-  };
-  final TextEditingController _note = TextEditingController();
-
-  /// The form is behind a button until it is wanted. It used to sit open at the
-  /// top of the screen at full height, so the history - the reason the screen
-  /// exists - started below the fold, and a person opening the log at three in
-  /// the morning to check yesterday's reading had to scroll past a blank form
-  /// to find it.
-  bool _adding = false;
-
-  @override
-  void dispose() {
-    _note.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    final entry = LogEntry(
-      date: DateTime.now(),
-      values: Map<String, Object?>.from(_values),
-      note: _note.text.trim(),
+  /// One question per screen: the entry is its own page now, so this screen is
+  /// the history with a button on top of it. The eight controls that used to
+  /// unfold here were the same eight questions, asked all at once in a column.
+  Future<void> _openSteps() async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => LogStepsPage(state: widget.state)),
     );
-    await widget.state.addEntry(entry);
-    if (!mounted) return;
-    setState(() {
-      for (final field in spec.logFields) {
-        _values[field.key] = field.kind == FieldKind.choice
-            ? (field.choices.isEmpty ? '' : field.choices.first.value)
-            : field.kind == FieldKind.text
-                ? ''
-                : field.min;
-      }
-      _note.clear();
-      _adding = false;
-    });
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(t('saved', widget.state.lang))));
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(t('saved', widget.state.lang))),
+      );
+    }
   }
 
   @override
@@ -71,56 +40,10 @@ class _LogPageState extends State<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          if (!_adding)
-            FilledButton.tonalIcon(
-              onPressed: () => setState(() => _adding = true),
-              icon: const Icon(Icons.add),
-              label: Text(t('add_entry', lang)),
-            ),
-          if (_adding)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t('add_entry', lang),
-                      style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 12),
-                  for (final field in spec.logFields) ...[
-                    _FieldInput(
-                      field: field,
-                      lang: lang,
-                      value: _values[field.key],
-                      onChanged: (value) => setState(() => _values[field.key] = value),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
-                  TextField(
-                    controller: _note,
-                    minLines: 2,
-                    maxLines: 4,
-                    decoration: InputDecoration(
-                      labelText: '${t('notes', lang)} (${t('optional', lang)})',
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      FilledButton(
-                        onPressed: _save,
-                        child: Text(t('save', lang)),
-                      ),
-                      const SizedBox(width: 8),
-                      TextButton(
-                        onPressed: () => setState(() => _adding = false),
-                        child: Text(t('cancel', lang)),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+          FilledButton.tonalIcon(
+            onPressed: _openSteps,
+            icon: const Icon(Icons.add),
+            label: Text(t('add_entry', lang)),
           ),
           const SizedBox(height: 4),
           // The page title is already "السجل" in Arabic; a section heading
@@ -256,79 +179,5 @@ class _LogPageState extends State<LogPage> {
       cells.add(MapEntry(field.label(lang), shown));
     }
     return cells;
-  }
-}
-
-class _FieldInput extends StatelessWidget {
-  const _FieldInput({
-    required this.field,
-    required this.lang,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final LogField field;
-  final String lang;
-  final Object? value;
-  final ValueChanged<Object?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    switch (field.kind) {
-      case FieldKind.scale:
-        final current = (value as num?)?.toInt() ?? field.min;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(child: Text(field.label(lang))),
-                Pill(lat(current)),
-              ],
-            ),
-            Slider(
-              value: current.toDouble(),
-              min: field.min.toDouble(),
-              max: field.max.toDouble(),
-              divisions: field.max - field.min,
-              label: lat(current),
-              onChanged: (v) => onChanged(v.round()),
-            ),
-          ],
-        );
-      case FieldKind.number:
-        return TextFormField(
-          initialValue: lat((value as num?)?.toInt() ?? field.min),
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: field.label(lang)),
-          onChanged: (text) {
-            final parsed = int.tryParse(text.replaceAll(RegExp(r'[^0-9]'), ''));
-            onChanged(parsed ?? field.min);
-          },
-        );
-      case FieldKind.text:
-        return TextFormField(
-          initialValue: value?.toString() ?? '',
-          decoration: InputDecoration(labelText: field.label(lang)),
-          onChanged: onChanged,
-        );
-      case FieldKind.choice:
-        final current = field.choices.any((c) => c.value == value)
-            ? value
-            : (field.choices.isEmpty ? null : field.choices.first.value);
-        return DropdownButtonFormField<String>(
-          // Without this the dropdown's own row cannot shrink: at 320 dp with
-          // the system text at 1.3 the label plus the arrow overflowed the
-          // field and drew the overflow stripes over the form.
-          isExpanded: true,
-          initialValue: current as String?,
-          decoration: InputDecoration(labelText: field.label(lang)),
-          items: [
-            for (final choice in field.choices)
-              DropdownMenuItem(value: choice.value, child: Text(choice.label(lang))),
-          ],
-          onChanged: onChanged,
-        );
-    }
   }
 }
