@@ -94,13 +94,13 @@ List<DatedAppointment> datedAppointments(DateTime dueDate) {
       item: item,
       schedule: entry,
       first: startWeek == null ? null : weekStartDate(dueDate, startWeek),
+      // Every week keeps its own seven days, including the last one. Clamping
+      // week 41 to the due date used to collapse its window to a single day
+      // that week 40 already covered, so the list promised a visit at 41 weeks
+      // and the page could never mention it.
       last: endWeek == null
           ? null
-          // The last week of the list is the week of the birth, so its end is
-          // the due date itself rather than six days past it.
-          : endWeek >= pregnancyDays ~/ 7
-              ? DateTime(dueDate.year, dueDate.month, dueDate.day)
-              : weekStartDate(dueDate, endWeek).add(const Duration(days: 6)),
+          : weekStartDate(dueDate, endWeek).add(const Duration(days: 6)),
     ));
   }
   return out;
@@ -114,17 +114,38 @@ CheckItem? checkItemFor(String id) {
   return null;
 }
 
-/// Whether she is inside this appointment's window on [today].
+/// Where today sits against an appointment's window.
 ///
 /// "Next" and "open now" are different facts, and the page used to print the
 /// first for both: the whooping cough vaccine, 16 to 32 weeks, was labelled
 /// "next" to a woman at week 21 who was already inside it.
-bool isOpenNow(DatedAppointment appointment, DateTime today) {
+///
+/// The last day is its own answer rather than a shade of "open", because it is
+/// the only day on which the sentence has to change: "you are inside the weeks"
+/// asks her to compare a date with her own calendar, and on the last day the
+/// app knows the answer. A woman reading it that morning should not have to
+/// work out that today is the day.
+enum WindowState {
+  /// The window has not opened yet.
+  before,
+
+  /// Today is inside the window, and there is at least one day after it.
+  open,
+
+  /// Today is the last day it can be had.
+  lastDay,
+
+  /// The window is behind her.
+  past,
+}
+
+WindowState windowState(DatedAppointment appointment, DateTime today) {
   final day = DateTime(today.year, today.month, today.day);
   final last = appointment.last;
-  if (last == null || last.isBefore(day)) return false;
+  if (last == null || last.isBefore(day)) return WindowState.past;
   final first = appointment.first;
-  return first == null || !first.isAfter(day);
+  if (first != null && first.isAfter(day)) return WindowState.before;
+  return last == day ? WindowState.lastDay : WindowState.open;
 }
 
 /// The appointment on the list that is next from [today], or null when they are
@@ -195,7 +216,8 @@ class AppointmentDatesPage extends StatelessWidget {
     final appointments = datedAppointments(due);
     final today = DateTime.now();
     final next = nextAppointment(appointments, today);
-    final dueNow = next != null && isOpenNow(next, today);
+    final where = next == null ? WindowState.past : windowState(next, today);
+    final dueNow = where == WindowState.open || where == WindowState.lastDay;
 
     return CalcScaffold(
       title: ct('calc_appointments_title', lang),
@@ -231,7 +253,11 @@ class AppointmentDatesPage extends StatelessWidget {
               ),
               if (dueNow) ...[
                 const SizedBox(height: gapS),
-                Text(ct('ap_due_now_note', lang),
+                Text(
+                    ct(where == WindowState.lastDay
+                        ? 'ap_due_last_day_note'
+                        : 'ap_due_now_note',
+                        lang),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     )),

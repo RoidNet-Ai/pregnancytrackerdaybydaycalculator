@@ -160,11 +160,18 @@ void main() {
       expect(rhogam.last, DateTime(2026, 7, 15));
     });
 
-    test('the week of the birth ends on the due date', () {
+    test('the last two weeks each keep their own seven days', () {
+      // Week 41 used to be clamped to the due date, which collapsed it onto a
+      // day week 40 already covered: the list promised a visit at 41 weeks and
+      // the page could never show it. Both weeks now run their own course, and
+      // 41 opens on the due date.
       final dated = datedAppointments(due);
       final week40 = dated.firstWhere((row) => row.schedule.id == 'visit40');
+      final week41 = dated.firstWhere((row) => row.schedule.id == 'visit41');
       expect(week40.first, DateTime(2026, 10, 1));
-      expect(week40.last, due);
+      expect(week40.last, DateTime(2026, 10, 7));
+      expect(week41.first, due);
+      expect(week41.last, DateTime(2026, 10, 14));
     });
 
     test('a due date in a leap year does not shift the schedule', () {
@@ -188,6 +195,44 @@ void main() {
         expect(row.first, isNull);
         expect(row.last, isNull);
       }
+    });
+  });
+
+  group('where today sits in a window', () {
+    final due = DateTime(2026, 10, 8);
+    final dated = datedAppointments(due);
+    DatedAppointment byId(String id) =>
+        dated.firstWhere((entry) => entry.schedule.id == id);
+
+    test('both ends are inside, and the day either side is not', () {
+      final tdap = byId('tdap');
+      expect(windowState(tdap, tdap.first!.subtract(const Duration(days: 1))),
+          WindowState.before);
+      expect(windowState(tdap, tdap.first!), WindowState.open);
+      expect(windowState(tdap, tdap.last!.subtract(const Duration(days: 1))),
+          WindowState.open);
+      expect(windowState(tdap, tdap.last!), WindowState.lastDay);
+      expect(windowState(tdap, tdap.last!.add(const Duration(days: 1))),
+          WindowState.past);
+    });
+
+    test('the last day is the last day, and it is still the next one', () {
+      final tdap = byId('tdap');
+      expect(nextAppointment(dated, tdap.last!)!.schedule.id, 'tdap',
+          reason: 'on the last day she is inside it, not past it');
+    });
+
+    test('week 41 keeps its own week instead of collapsing onto the birth', () {
+      final v40 = byId('visit40');
+      final v41 = byId('visit41');
+      expect(v41.first, v40.last!.add(const Duration(days: 1)),
+          reason: 'the two weeks sit next to each other, not on top');
+      expect(v41.last!.difference(v41.first!).inDays, 6,
+          reason: 'a week is seven days, including the last one in the list');
+      // At 41 weeks the line is reachable rather than lost behind week 40.
+      final at41 = v41.first!.add(const Duration(days: 3));
+      expect(nextAppointment(dated, at41)!.schedule.id, 'visit41');
+      expect(windowState(v41, at41), WindowState.open);
     });
   });
 

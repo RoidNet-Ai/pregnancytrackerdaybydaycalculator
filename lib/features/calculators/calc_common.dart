@@ -344,6 +344,13 @@ const Map<String, Map<String, String>> calcStrings = {
     'en': 'You are inside the weeks for this now. The last date above is the last day it can be given, so ask about it at your next visit.',
     'ar': 'أنت داخل أسابيعه الآن. والتاريخ الأخير أعلاه هو آخر يوم يمكن الحصول عليه فيه، فاسألي عنه في أقرب زيارة.',
   },
+  // The last day is the one morning on which "you are inside the weeks" is the
+  // wrong sentence: it leaves her to compare a date with her own calendar when
+  // the app already knows the answer.
+  'ap_due_last_day_note': {
+    'en': 'Today is the last day for this one. Ask about it today, not at the next visit.',
+    'ar': 'اليوم آخر يوم لهذا، فاسألي عنه اليوم لا في الزيارة القادمة.',
+  },
   'ap_no_week': {
     'en': 'No week is given in the appointments list. Ask your midwife when this happens where you live.',
     'ar': 'لا يوجد أسبوع في قائمة المواعيد. اسألي قابلتك متى يكون هذا حيث تسكنين.',

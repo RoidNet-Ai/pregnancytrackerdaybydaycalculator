@@ -175,6 +175,42 @@ void main() {
     });
   }
 
+  testWidgets('on the last day the card says so, and the day after it does not',
+      (tester) async {
+    // The whooping cough window runs 16 to 32 weeks, and its last day is 57
+    // days before the due date. Both due dates here are set from today so the
+    // test means the same thing whenever it runs; the assertion is about the
+    // sentence, not the date.
+    String dueFrom(Duration away) {
+      final d = DateTime.now().add(away);
+      return DateTime(d.year, d.month, d.day).toIso8601String();
+    }
+
+    final lastDay = await stateWith({
+      'locale': 'en',
+      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 57))}),
+    });
+    await pumpPage(tester, lastDay, AppointmentDatesPage(state: lastDay));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Due now'), findsOneWidget);
+    expect(
+        find.text(
+            'Today is the last day for this one. Ask about it today, not at the next visit.'),
+        findsOneWidget,
+        reason: 'on the last day the app knows the answer and should say it');
+
+    final dayAfter = await stateWith({
+      'locale': 'en',
+      'flags': jsonEncode({'due_date': dueFrom(const Duration(days: 56))}),
+    });
+    await pumpPage(tester, dayAfter, AppointmentDatesPage(state: dayAfter));
+    expect(find.text('Due now'), findsNothing);
+    expect(find.text('Next'), findsOneWidget);
+    expect(
+        find.textContaining('Today is the last day'), findsNothing,
+        reason: 'the sentence is for the last day only');
+  });
+
   testWidgets('a screen with no due date says what is missing, and offers the '
       'calculator that sets it', (tester) async {
     final state = await stateWith({'locale': 'en'});
