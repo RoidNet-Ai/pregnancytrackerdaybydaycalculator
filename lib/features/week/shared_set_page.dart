@@ -103,11 +103,11 @@ class SharedSetPage extends StatelessWidget {
                       Text(card.body(lang),
                           style: theme.textTheme.bodyLarge),
                       const SizedBox(height: gapS),
+                      Text(sourceLabel(card.source, lang),
+                          style: theme.textTheme.bodySmall),
                       if (card.alsoSource != null)
                         Text(sourceLabel(card.alsoSource!, lang),
                             style: Theme.of(context).textTheme.bodySmall),
-                      Text(sourceLabel(card.source, lang),
-                          style: theme.textTheme.bodySmall),
                       Text(
                         '${t('cards_checked', lang)} ${card.checked(lang)}',
                         style: theme.textTheme.bodySmall?.copyWith(
