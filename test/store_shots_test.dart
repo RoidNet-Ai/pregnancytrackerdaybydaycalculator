@@ -188,6 +188,12 @@ Future<AppState> _boot({required bool arabic}) async {
   // check that fails daily for a reason that has nothing to do with the art.
   // The log rows below are pinned because they are dates the app prints, not
   // dates it counts from.
+  //
+  // What this argument is not: a test. There is no faketime on the build box,
+  // so nobody has moved this frame's clock a day forward and watched it come
+  // out identical. If that ever becomes possible, do it here - the argument
+  // above says the frame cannot drift, and only a shifted clock can show that
+  // it does not.
   final today = DateTime.now();
   SharedPreferences.setMockInitialValues({
     'locale': arabic ? 'ar' : 'en',

@@ -68,7 +68,9 @@ class PpHomePage extends StatelessWidget {
             const SizedBox(height: gapM),
             _where(dayNumber!, days!, lang, theme, context),
           ],
-          SectionLabel(pp('first_forty', lang)),
+          // No section label here: the first row of the card is the same three
+          // words six pixels lower, and a page that says its title twice reads
+          // as a mistake rather than as a heading.
           Card(
             clipBehavior: Clip.antiAlias,
             child: Column(

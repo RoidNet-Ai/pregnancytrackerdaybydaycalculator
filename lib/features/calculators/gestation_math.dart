@@ -98,9 +98,16 @@ GestationNow gestationAt({required DateTime dueDate, required DateTime now}) {
 ///
 /// Every date on the appointment screen is this function with a different week,
 /// so the schedule and the week pages cannot be a day apart.
+/// The first day of pregnancy week [week].
+///
+/// Week N is N completed weeks, so week 1 opens at 1+0 and week 40 opens on the
+/// due date. This was seven days early: it treated week 1 as the first day of
+/// the last period, which put every appointment window a week before the weeks
+/// the rest of the app prints. A scan offered at "weeks 11 to 14" was dated
+/// 10+0 to 13+6, which is the direction that has her turned away at the desk.
 DateTime weekStartDate(DateTime dueDate, int week) {
   final due = DateTime(dueDate.year, dueDate.month, dueDate.day);
-  return due.subtract(Duration(days: pregnancyDays - (week - 1) * 7));
+  return due.subtract(Duration(days: pregnancyDays - week * 7));
 }
 
 /// One trimester with the days it runs between.

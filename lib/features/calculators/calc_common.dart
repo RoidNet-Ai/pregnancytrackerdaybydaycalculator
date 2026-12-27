@@ -332,6 +332,25 @@ const Map<String, Map<String, String>> calcStrings = {
     'ar': 'كل تاريخ يُحسب رجوعاً من موعد الولادة، فلا بد من تحديد الموعد أولاً.',
   },
   'ap_next': {'en': 'Next', 'ar': 'التالي'},
+  // A window she is inside is not "next". A woman at week 21 who reads "next"
+  // decides she has time and does not ask at the appointment she is already in,
+  // which is the opposite of what this card is for.
+  'ap_due_now': {'en': 'Due now', 'ar': 'حان موعده'},
+  // The note carries the ask, because the home screen already makes it: at week
+  // 21 the home says "ask your midwife or GP for the whooping cough vaccine
+  // around now" while this card said "next". Two answers to one question, one
+  // tap apart. The card now says the same thing the home does.
+  'ap_due_now_note': {
+    'en': 'You are inside the weeks for this now. The last date above is the last day it can be given, so ask about it at your next visit.',
+    'ar': 'أنت داخل أسابيعه الآن. والتاريخ الأخير أعلاه هو آخر يوم يمكن الحصول عليه فيه، فاسألي عنه في أقرب زيارة.',
+  },
+  // The last day is the one morning on which "you are inside the weeks" is the
+  // wrong sentence: it leaves her to compare a date with her own calendar when
+  // the app already knows the answer.
+  'ap_due_last_day_note': {
+    'en': 'Today is the last day for this one. Ask about it today, not at the next visit.',
+    'ar': 'اليوم آخر يوم لهذا، فاسألي عنه اليوم لا في الزيارة القادمة.',
+  },
   'ap_no_week': {
     'en': 'No week is given in the appointments list. Ask your midwife when this happens where you live.',
     'ar': 'لا يوجد أسبوع في قائمة المواعيد. اسألي قابلتك متى يكون هذا حيث تسكنين.',

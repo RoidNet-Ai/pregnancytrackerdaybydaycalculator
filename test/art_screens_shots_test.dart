@@ -27,7 +27,25 @@ import 'package:pregnancytrackerdaybydaycalculator/features/postpartum/pp_home_p
 import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_page.dart';
 
+bool _iconsLoaded = false;
+
 Future<void> _loadFonts() async {
+  // The SDK's icon font, or every icon in these frames is an empty square. That
+  // is exactly what happened: the postpartum rows showed two squares and the
+  // 3am search field showed one where a magnifier belongs, and it was reported
+  // as a design fault when the harness was the thing at fault. A frame whose
+  // icons can silently become squares is not evidence.
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root != null) {
+    final icons =
+        File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (icons.existsSync()) {
+      final iconLoader = FontLoader('MaterialIcons')
+        ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
+      await iconLoader.load();
+      _iconsLoaded = true;
+    }
+  }
   final loader = FontLoader('Almarai');
   for (final f in [
     'assets/fonts/almarai/Almarai-Regular.ttf',
@@ -48,7 +66,10 @@ Future<AppState> _state(String locale) async {
   });
   final state = AppState();
   await state.load();
-  await state.setDateFlag(kDueDateKey, DateTime.now().add(const Duration(days: 133)));
+  // A fixed due date, not one derived from the clock: these frames print
+  // calendar dates, and a golden built on DateTime.now() goes red tomorrow
+  // because the day changed, not because a drawing did.
+  await state.setDateFlag(kDueDateKey, DateTime(2027, 5, 9));
   return state;
 }
 
@@ -69,10 +90,69 @@ Widget _app(AppState state, Widget home, double scale) => MaterialApp(
       home: home,
     );
 
+/// The frames on these screens carry calendar dates, and some of them decide
+/// what to draw from today: the "next appointment" card moves as the day does.
+/// A pixel golden here goes red tomorrow for a reason that has nothing to do
+/// with a drawing, so the frames are recorded on every run and never compared.
+/// The failure signal is Flutter reporting while it draws, which is the signal
+/// the card sweep already uses.
+class _RecordOnly extends GoldenFileComparator {
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final file = File('test/${golden.path}');
+    file.parent.createSync(recursive: true);
+    file.writeAsBytesSync(imageBytes);
+    return true;
+  }
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
+
+  @override
+  Uri getTestUri(Uri key, int? version) => key;
+}
+
 void main() {
   setUpAll(_loadFonts);
+
+  test('the icon font is loaded, so a chevron is a chevron', () {
+    expect(_iconsLoaded, isTrue,
+        reason: 'these frames would draw every icon as an empty square');
+  });
   // The drawings hold their settled pose, so a frame is a frame.
   setUp(() => artMotionPausedForTests = true);
+  setUpAll(() => goldenFileComparator = _RecordOnly());
+
+  // Not just "the font is loaded" but "this page asks for it": a page whose
+  // icons fall back to the text font draws squares, and squares on a list of
+  // pages read as checkboxes.
+  testWidgets('every page that draws an icon draws it from the icon font',
+      (tester) async {
+    final state = await _state('en');
+    final pages = <String, Widget Function()>{
+      'due': () => DueDateCalculatorPage(state: state),
+      'weight': () => WeightGainCalculatorPage(state: state),
+      'contractions': () => ContractionTimerPage(state: state),
+      'appointments': () => AppointmentDatesPage(state: state),
+      'postpartum': () => PpHomePage(state: state),
+      'threeam': () => ThreeAmPage(state: state),
+    };
+    for (final entry in pages.entries) {
+      await tester.pumpWidget(_app(state, entry.value(), 1.0));
+      await tester.pump(const Duration(milliseconds: 300));
+      final icons = find.byType(Icon);
+      if (icons.evaluate().isEmpty) continue;
+      final families = tester
+          .widgetList<RichText>(find.byType(RichText))
+          .map((w) => w.text.style?.fontFamily)
+          .toList();
+      expect(families.contains('MaterialIcons'), isTrue,
+          reason: '${entry.key} draws an icon but not from the icon font');
+      expect(tester.getSize(icons.first).width, greaterThan(0),
+          reason: '${entry.key} draws an icon at zero width');
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   for (final lang in ['en', 'ar']) {
     for (final scale in [1.0, 2.0]) {

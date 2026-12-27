@@ -168,8 +168,22 @@ class CalendarFigure extends CustomPainter {
     }
     canvas.drawCircle(sunCentre, s * 0.036, Paint()..color = feel);
 
-    // The page.
-    final page = Rect.fromLTWH(size.width * 0.09, size.height * 0.26, size.width * 0.60, size.height * 0.60);
+    // The page, and the sheet under it: a page lying on a desk rather than a
+    // rectangle floating in a wash. One sheet alone in a wide panel was the
+    // thing he called under-drawn, and he is right.
+    final page = Rect.fromLTWH(size.width * 0.11, size.height * 0.24, size.width * 0.56, size.height * 0.58);
+    final under = RRect.fromRectAndRadius(
+      page.shift(Offset(s * 0.040, s * 0.036)),
+      Radius.circular(s * 0.05),
+    );
+    canvas.drawRRect(under, Paint()..color = primary.withValues(alpha: 0.10));
+    canvas.drawRRect(
+      under,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.005
+        ..color = primary.withValues(alpha: 0.20),
+    );
     final rr = RRect.fromRectAndRadius(page, Radius.circular(s * 0.05));
     canvas.drawRRect(rr, Paint()..color = Colors.white.withValues(alpha: 0.92));
     canvas.drawRRect(
@@ -219,6 +233,43 @@ class CalendarFigure extends CustomPainter {
     );
     canvas.drawRRect(cell, Paint()..color = feel);
     canvas.drawPath(_heart(ringed, s * 0.062), Paint()..color = Colors.white.withValues(alpha: 0.96));
+
+    // The pencil, lying under the page's foot: the second thing on a desk where
+    // someone is counting days.
+    canvas.save();
+    canvas.translate(size.width * 0.20, size.height * 0.93);
+    canvas.rotate(-0.05);
+    final barrel = Rect.fromCenter(center: Offset.zero, width: s * 0.30, height: s * 0.046);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(barrel, Radius.circular(s * 0.018)),
+      Paint()..color = feel.withValues(alpha: 0.75),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(barrel.left, barrel.top, barrel.left + barrel.width * 0.22, barrel.bottom),
+        Radius.circular(s * 0.018),
+      ),
+      Paint()..color = feel.withValues(alpha: 0.95),
+    );
+    // The wood and the lead at the point.
+    final tip = Path()
+      ..moveTo(barrel.right - s * 0.004, barrel.top)
+      ..lineTo(barrel.right + s * 0.040, 0)
+      ..lineTo(barrel.right - s * 0.004, barrel.bottom)
+      ..close();
+    canvas.drawPath(tip, Paint()..color = const Color(0xFFF0DCC6));
+    canvas.drawCircle(
+      Offset(barrel.right + s * 0.024, 0),
+      s * 0.007,
+      Paint()..color = const Color(0xFF5A4A44),
+    );
+    canvas.restore();
+
+    // Two small marks in the open corner, so the frame has air and not emptiness.
+    canvas.drawCircle(Offset(size.width * 0.16, size.height * 0.14), s * 0.010,
+        Paint()..color = primary.withValues(alpha: 0.18));
+    canvas.drawCircle(Offset(size.width * 0.26, size.height * 0.10), s * 0.006,
+        Paint()..color = primary.withValues(alpha: 0.12));
   }
 
   @override
@@ -265,9 +316,23 @@ class KickFigure extends CustomPainter {
     final press = 0.5 - 0.5 * math.cos(t * 2 * math.pi);
     final w = size.width;
     final h = size.height;
-    final bellyC = Offset(w * 0.36, h * 0.54);
-    final rx = w * 0.21;
-    final ry = h * 0.37;
+    // Left of centre and smaller than the panel, because the strip on the
+    // right is now half the drawing: the belly at its first size ran into it
+    // and the foot landed on the paper.
+    final bellyC = Offset(w * 0.28, h * 0.55);
+    final rx = w * 0.165;
+    final ry = h * 0.30;
+
+    // The body the bump sits on, so the drawing is a person and not a peach
+    // floating in a wash: a soft mass under the bump, reaching the panel's foot.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(bellyC.dx + rx * 0.05, h * 0.98),
+        width: rx * 2.9,
+        height: h * 0.52,
+      ),
+      Paint()..color = const Color(0xFFF1D6C1).withValues(alpha: 0.85),
+    );
 
     // Not a plain ellipse: fuller at the bottom than at the top, the way a
     // bump sits on a body. An ellipse at this size reads as an egg.
@@ -342,6 +407,75 @@ class KickFigure extends CustomPainter {
     );
     canvas.restore();
 
+    // The strip on the right: the other half of what a contraction is. The
+    // belly is the feeling; the timing is the thing she is asked to write
+    // down. Drawn as a paper trace with peaks on it, with a marker walking
+    // across it once a cycle, so the panel holds two things instead of a
+    // figure in an empty wash.
+    final stripRect = Rect.fromLTRB(w * 0.615, h * 0.235, w * 0.955, h * 0.795);
+    final strip = RRect.fromRectAndRadius(stripRect, Radius.circular(s * 0.030));
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(stripRect.center.dx, stripRect.bottom + s * 0.020),
+        width: stripRect.width * 1.05,
+        height: s * 0.045,
+      ),
+      Paint()
+        ..color = primary.withValues(alpha: 0.12)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.016),
+    );
+    canvas.drawRRect(strip, Paint()..color = Colors.white.withValues(alpha: 0.94));
+    canvas.drawRRect(
+      strip,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.005
+        ..color = primary.withValues(alpha: 0.30),
+    );
+    // A tab along the top edge, the way a monitor strip is headed.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(stripRect.left, stripRect.top, stripRect.right,
+            stripRect.top + s * 0.055),
+        Radius.circular(s * 0.030),
+      ),
+      Paint()..color = primary.withValues(alpha: 0.55),
+    );
+    // The trace: a baseline with four peaks on it, spaced unevenly the way real
+    // ones are, so it reads as a record rather than as a saw blade.
+    final baseY = stripRect.bottom - s * 0.075;
+    final trace = Path()..moveTo(stripRect.left + s * 0.030, baseY);
+    const peaks = [0.16, 0.40, 0.66, 0.88];
+    const heights = [0.62, 0.86, 0.70, 0.50];
+    for (var i = 0; i < peaks.length; i++) {
+      final px = stripRect.left + stripRect.width * peaks[i];
+      final py = baseY - stripRect.height * 0.46 * heights[i];
+      final half = stripRect.width * 0.075;
+      trace.cubicTo(px - half, baseY, px - half * 0.45, py, px, py);
+      trace.cubicTo(px + half * 0.45, py, px + half, baseY, px + half, baseY);
+    }
+    trace.lineTo(stripRect.right - s * 0.030, baseY);
+    canvas.drawPath(
+      trace,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.010
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = primary.withValues(alpha: 0.85),
+    );
+    // The marker, walking the strip: where she is on it right now.
+    final walk = t % 1.0;
+    final mx = stripRect.left + s * 0.030 + (stripRect.width - s * 0.060) * walk;
+    canvas.drawLine(
+      Offset(mx, stripRect.top + s * 0.075),
+      Offset(mx, stripRect.bottom - s * 0.030),
+      Paint()
+        ..strokeWidth = s * 0.007
+        ..strokeCap = StrokeCap.round
+        ..color = feel.withValues(alpha: 0.55),
+    );
+
     // Two short arcs outside the foot, in the section colour: the push, not a
     // ripple and not a target.
     for (var i = 0; i < 2; i++) {
@@ -349,8 +483,8 @@ class KickFigure extends CustomPainter {
       canvas.drawArc(
         Rect.fromCenter(
           center: edge + normal * s * 0.030,
-          width: s * (0.22 + 0.30 * phase),
-          height: s * (0.22 + 0.30 * phase),
+          width: s * (0.18 + 0.16 * phase),
+          height: s * (0.18 + 0.16 * phase),
         ),
         angle - 0.55,
         1.10,
@@ -392,40 +526,112 @@ class WeightFigure extends CustomPainter {
 
   void _draw(Canvas canvas, Size size) {
     final s = math.min(size.width, size.height);
-    final plot = Rect.fromLTWH(size.width * 0.14, size.height * 0.18, size.width * 0.72, size.height * 0.62);
+    final w = size.width;
+    final h = size.height;
 
-    // The normal band, then the grid, then the curve: the band is the thing she
-    // is looking for and the grid is only there to read it against.
-    // The band is drawn wide enough that the curve cannot leave it. The first
-    // version had the line climbing out of the top of the band at the right
-    // hand end, which on a weight calculator is a picture telling a pregnant
-    // woman she has gone over. A neutral drawing has to stay neutral.
-    final bandTop = plot.top + plot.height * 0.16;
-    final bandBottom = plot.top + plot.height * 0.84;
+    // A chart on a board, not a chart in a wash. The first version floated a
+    // grid and a curve in the panel and it read as a diagram dropped on a
+    // background; the night room, which is the density everything is held to,
+    // has a room in it. This has a board, a clip holding the sheet, an axis
+    // with ticks to read the curve against, and a pencil at the foot, because
+    // this is the page she writes a number on.
+    final board = RRect.fromRectAndRadius(
+      Rect.fromLTRB(w * 0.055, h * 0.105, w * 0.945, h * 0.845),
+      Radius.circular(s * 0.030),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(board.center.dx, board.bottom + s * 0.018),
+        width: board.width * 0.94,
+        height: s * 0.050,
+      ),
+      Paint()
+        ..color = primary.withValues(alpha: 0.14)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.018),
+    );
+    canvas.drawRRect(
+      board,
+      Paint()..color = Color.alphaBlend(primary.withValues(alpha: 0.55), const Color(0xFFF7E9DE)),
+    );
+    final sheet = RRect.fromRectAndRadius(
+      Rect.fromLTRB(board.left + s * 0.018, board.top + s * 0.030,
+          board.right - s * 0.018, board.bottom - s * 0.018),
+      Radius.circular(s * 0.016),
+    );
+    canvas.drawRRect(sheet, Paint()..color = Colors.white.withValues(alpha: 0.95));
+    // The clip at the top, straddling the board's edge.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(board.center.dx, board.top + s * 0.012),
+          width: s * 0.150,
+          height: s * 0.062,
+        ),
+        Radius.circular(s * 0.020),
+      ),
+      Paint()..color = feel.withValues(alpha: 0.85),
+    );
+    canvas.drawCircle(
+      Offset(board.center.dx, board.top + s * 0.014),
+      s * 0.010,
+      Paint()..color = Colors.white.withValues(alpha: 0.75),
+    );
+
+    // The plot, inside the sheet, with room at the left and foot for the axis.
+    final plot = Rect.fromLTRB(sheet.left + s * 0.085, sheet.top + s * 0.055,
+        sheet.right - s * 0.035, sheet.bottom - s * 0.085);
+
+    // The band she is looking for, wide enough that the curve cannot leave it.
+    // A curve that climbs out of the top of the band on a weight calculator is
+    // a picture telling a pregnant woman she has gone over, and this drawing
+    // never gives a verdict.
+    final bandTop = plot.top + plot.height * 0.20;
+    final bandBottom = plot.top + plot.height * 0.82;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTRB(plot.left, bandTop, plot.right, bandBottom),
-        Radius.circular(s * 0.03),
+        Radius.circular(s * 0.030),
       ),
       Paint()..color = primary.withValues(alpha: 0.16),
     );
-    final grid = Paint()
+
+    // The axis, with ticks: a chart has an axis, and the ticks are what make it
+    // read as measured rather than as decorative.
+    final axis = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.004
-      ..color = primary.withValues(alpha: 0.18);
+      ..strokeWidth = s * 0.006
+      ..strokeCap = StrokeCap.round
+      ..color = primary.withValues(alpha: 0.45);
+    canvas.drawLine(Offset(plot.left, plot.top), Offset(plot.left, plot.bottom), axis);
+    canvas.drawLine(Offset(plot.left, plot.bottom), Offset(plot.right, plot.bottom), axis);
     for (var i = 0; i <= 4; i++) {
       final y = plot.top + plot.height * i / 4;
-      canvas.drawLine(Offset(plot.left, y), Offset(plot.right, y), grid);
+      canvas.drawLine(
+        Offset(plot.left - s * 0.018, y),
+        Offset(plot.left, y),
+        axis,
+      );
     }
     for (var i = 0; i <= 4; i++) {
       final x = plot.left + plot.width * i / 4;
-      canvas.drawLine(Offset(x, plot.top), Offset(x, plot.bottom), grid);
+      canvas.drawLine(
+        Offset(x, plot.bottom),
+        Offset(x, plot.bottom + s * 0.016),
+        axis,
+      );
+    }
+    // Two faint rules inside the plot, so the band has something to sit on.
+    final grid = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s * 0.004
+      ..color = primary.withValues(alpha: 0.14);
+    for (var i = 1; i < 4; i++) {
+      final y = plot.top + plot.height * i / 4;
+      canvas.drawLine(Offset(plot.left, y), Offset(plot.right, y), grid);
     }
 
-    // The curve: kilograms gained, rising and then flattening.
-    // The curve runs from the lower part of the band to the upper part and
-    // stops inside it, flattening as it goes: weight gain is fastest in the
-    // middle trimester and slows at the end.
+    // The curve: kilograms gained, rising and then flattening, the way gain
+    // goes, and staying inside the band the whole way.
     double curveY(double f) =>
         bandBottom - (bandBottom - bandTop) * (0.12 + 0.70 * (1 - math.pow(1 - f, 1.7)).toDouble());
     final curve = Path()..moveTo(plot.left, curveY(0));
@@ -437,20 +643,50 @@ class WeightFigure extends CustomPainter {
       curve,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.018
+        ..strokeWidth = s * 0.016
         ..strokeCap = StrokeCap.round
         ..color = primary,
     );
 
-    // The point she is at: it travels along the curve once a cycle, slowly, so
-    // the drawing shows the direction the number is going.
+    // The point she is at, travelling along the curve once a cycle: a filled
+    // point with a white collar, never a ring, because a ring on a chart reads
+    // as a target and a target on a weight chart is a verdict.
     final f = 0.35 + 0.30 * (0.5 - 0.5 * math.cos(t * 2 * math.pi));
     final dot = Offset(plot.left + plot.width * f, curveY(f));
-    // A point on a chart is a filled point with a white collar around it. It
-    // was a ring with a dot inside, which on a chart reads as a target, and a
-    // target on a weight chart is a verdict.
-    canvas.drawCircle(dot, s * 0.046, Paint()..color = Colors.white.withValues(alpha: 0.95));
-    canvas.drawCircle(dot, s * 0.030, Paint()..color = feel);
+    canvas.drawCircle(dot, s * 0.042, Paint()..color = Colors.white.withValues(alpha: 0.95));
+    canvas.drawCircle(dot, s * 0.027, Paint()..color = feel);
+
+    // The pencil at the foot, lying on the board's lower edge.
+    // On the paper, not under its edge: at the first position the pencil sat
+    // half over the sheet's border and read as a yellow smudge on the frame.
+    final pencilCentre = Offset(sheet.right - s * 0.170, sheet.bottom - s * 0.040);
+    canvas.save();
+    canvas.translate(pencilCentre.dx, pencilCentre.dy);
+    canvas.rotate(-0.10);
+    final barrel = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset.zero, width: s * 0.230, height: s * 0.034),
+      Radius.circular(s * 0.008),
+    );
+    canvas.drawRRect(barrel, Paint()..color = const Color(0xFFF2C879));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(barrel.left, barrel.top, barrel.left + s * 0.030, barrel.bottom),
+        Radius.circular(s * 0.008),
+      ),
+      Paint()..color = const Color(0xFFE6A9A0),
+    );
+    final tip = Path()
+      ..moveTo(barrel.right - s * 0.004, barrel.top)
+      ..lineTo(barrel.right + s * 0.040, 0)
+      ..lineTo(barrel.right - s * 0.004, barrel.bottom)
+      ..close();
+    canvas.drawPath(tip, Paint()..color = const Color(0xFFF6E3C8));
+    canvas.drawCircle(
+      Offset(barrel.right + s * 0.030, 0),
+      s * 0.007,
+      Paint()..color = const Color(0xFF5A4A44),
+    );
+    canvas.restore();
   }
 
   @override
@@ -460,6 +696,17 @@ class WeightFigure extends CustomPainter {
 /// The appointments page: a clock with a heart where the twelve would be, and a
 /// sweep hand that goes round once a cycle. The movement is the hand, which is
 /// the one thing on the screen that is actually about time.
+/// A heart centred on [c], [size] wide. Used wherever a heart is the mark.
+void _heartAt(Canvas canvas, Offset c, double size, Color color) {
+  final w = size / 2;
+  final path = Path()
+    ..moveTo(c.dx, c.dy + w * 0.85)
+    ..cubicTo(c.dx - w * 1.45, c.dy + w * 0.05, c.dx - w * 0.75, c.dy - w * 1.05, c.dx, c.dy - w * 0.30)
+    ..cubicTo(c.dx + w * 0.75, c.dy - w * 1.05, c.dx + w * 1.45, c.dy + w * 0.05, c.dx, c.dy + w * 0.85)
+    ..close();
+  canvas.drawPath(path, Paint()..color = color);
+}
+
 class AppointmentFigure extends CustomPainter {
   const AppointmentFigure({
     required this.t,
@@ -481,8 +728,10 @@ class AppointmentFigure extends CustomPainter {
 
   void _draw(Canvas canvas, Size size) {
     final s = math.min(size.width, size.height);
-    final centre = Offset(size.width * 0.5, size.height * 0.50);
-    final r = s * 0.40;
+    // Off to the right, because the frame now holds two things: the clock and
+    // the appointment slip it is counting down to.
+    final centre = Offset(size.width * 0.60, size.height * 0.46);
+    final r = s * 0.36;
 
     canvas.drawCircle(centre, r, Paint()..color = Colors.white.withValues(alpha: 0.90));
     canvas.drawCircle(
@@ -508,28 +757,86 @@ class AppointmentFigure extends CustomPainter {
           ..color = primary.withValues(alpha: long ? 0.65 : 0.35),
       );
     }
-    // The hand: a slow sweep, and a pin at the centre.
-    final angle = t * 2 * math.pi - math.pi / 2;
-    canvas.drawLine(
-      centre,
-      centre + Offset(math.cos(angle), math.sin(angle)) * r * 0.70,
-      Paint()
-        ..strokeWidth = s * 0.014
-        ..strokeCap = StrokeCap.round
-        ..color = feel,
-    );
-    canvas.drawCircle(centre, s * 0.018, Paint()..color = feel);
+    // No hand. It used to sweep, and at the moment the frame was taken it
+    // pointed at six, which means nothing on a page about dates: an arbitrary
+    // hand is worse than no hand, because it invites her to read a time. Nor is
+    // there a pin left where the hand turned, because a dot in the middle with
+    // a mark above it is a hand pointing at twelve however it is drawn. The
+    // face keeps its ticks and a heart where the pivot was, and the movement on
+    // this drawing is the heart on the slip beating.
+    _heartAt(canvas, centre, s * 0.105, feel.withValues(alpha: 0.90));
 
-    // The heart, inside the face at the twelve. The first version floated it
-    // above the dial, outside the clock, where it read as a decoration dropped
-    // on the frame rather than as the twelve.
-    final hc = centre + Offset(0, -r * 0.58);
-    final heart = Path()
-      ..moveTo(hc.dx, hc.dy + s * 0.030)
-      ..cubicTo(hc.dx - s * 0.050, hc.dy + 0, hc.dx - s * 0.026, hc.dy - s * 0.030, hc.dx, hc.dy - s * 0.010)
-      ..cubicTo(hc.dx + s * 0.026, hc.dy - s * 0.030, hc.dx + s * 0.050, hc.dy + 0, hc.dx, hc.dy + s * 0.030)
-      ..close();
-    canvas.drawPath(heart, Paint()..color = feel.withValues(alpha: 0.90));
+    // A soft shadow under each object, so they stand on something instead of
+    // floating in the wash, and the panel reads as a desk with two things on it.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(centre.dx, centre.dy + r * 1.02),
+        width: r * 1.7,
+        height: s * 0.055,
+      ),
+      Paint()
+        ..color = primary.withValues(alpha: 0.13)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.020),
+    );
+
+    // The slip: a card with three lines and a heart punched in it, tucked under
+    // the clock. The clock alone in a 320 wide panel was one figure in a wash;
+    // a clock and the thing it is counting to is a scene.
+    final slip = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.05, size.height * 0.26, s * 0.40, s * 0.66),
+      Radius.circular(s * 0.035),
+    );
+    canvas.drawRRect(slip, Paint()..color = Colors.white.withValues(alpha: 0.94));
+    canvas.drawRRect(
+      slip,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.006
+        ..color = primary.withValues(alpha: 0.35),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(slip.left, slip.top, slip.right, slip.top + s * 0.10),
+        Radius.circular(s * 0.035),
+      ),
+      Paint()..color = primary.withValues(alpha: 0.80),
+    );
+    for (var i = 0; i < 3; i++) {
+      final y = slip.top + s * 0.20 + i * s * 0.10;
+      canvas.drawLine(
+        Offset(slip.left + s * 0.040, y),
+        Offset(slip.right - s * (i == 2 ? 0.16 : 0.040), y),
+        Paint()
+          ..strokeWidth = s * 0.016
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.24),
+      );
+    }
+    // A clip over the top edge, so the slip is pinned to something.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(slip.left + s * 0.040, slip.top - s * 0.020, s * 0.055, s * 0.070),
+        Radius.circular(s * 0.020),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.011
+        ..color = feel.withValues(alpha: 0.70),
+    );
+    // The heart on the slip beats, twice a cycle, gently. It is the one thing
+    // on this drawing that moves now, and it means something: the appointment
+    // is a date her body is counting to.
+    final beat = heartbeat(t);
+    final heartCentre = Offset(slip.left + s * 0.075, slip.bottom - s * 0.075);
+    canvas.drawCircle(
+      heartCentre,
+      s * (0.085 + 0.014 * beat),
+      Paint()..color = feel.withValues(alpha: 0.10 + 0.10 * beat),
+    );
+    canvas.drawPath(
+      _heart(heartCentre, s * (0.070 + 0.008 * beat)),
+      Paint()..color = feel.withValues(alpha: 0.90),
+    );
   }
 
   @override
@@ -628,8 +935,8 @@ class CotFigure extends CustomPainter {
         ..color = primary.withValues(alpha: 0.20),
     );
 
-    // The baby: a head on the pillow, a curl of hair, one shut eye, a cheek,
-    // and the shoulder going under the blanket. The first version was a circle
+    // The baby: a head on the pillow, one shut eye, a cheek, and the shoulder
+    // going under the blanket. The first version was a circle
     // with a dot on a beige tube, and it read as a lollipop.
     final headR = s * 0.082;
     final head = Offset(
@@ -637,19 +944,9 @@ class CotFigure extends CustomPainter {
       pillow.center.dy - size.height * 0.020 + breath,
     );
     canvas.drawCircle(head, headR, Paint()..color = const Color(0xFFF4D8C3));
-    canvas.drawPath(
-      Path()
-        ..moveTo(head.dx - headR * 0.20, head.dy - headR * 0.94)
-        ..quadraticBezierTo(
-          head.dx + headR * 0.30, head.dy - headR * 1.40,
-          head.dx + headR * 0.78, head.dy - headR * 0.80,
-        ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.010
-        ..strokeCap = StrokeCap.round
-        ..color = const Color(0xFF8A5A4A).withValues(alpha: 0.70),
-    );
+    // No hair. A tuft at this size is three pixels above the skull, and three
+    // pixels above a skull is a smudge rather than hair: at forty pixels it read
+    // as a hook floating over the head.
     canvas.drawPath(
       Path()
         ..moveTo(head.dx - headR * 0.56, head.dy + headR * 0.02)
@@ -684,17 +981,32 @@ class CotFigure extends CustomPainter {
       blanket,
       Paint()..color = Color.alphaBlend(feel.withValues(alpha: 0.30), const Color(0xFFF7E7D6)),
     );
+    // The sheet turned down over the blanket: a cream band across the head end,
+    // with a shadow line under it and a soft shadow at its edge. The first
+    // version drew the fold in white at 85% on a pale blanket, which at the size
+    // this is actually seen at was no fold at all, and the blanket read as a
+    // length of timber.
+    final fold = Rect.fromLTRB(
+      blanket.left + s * 0.006,
+      blanket.top + s * 0.002,
+      blanket.right - s * 0.014,
+      blanket.top + s * 0.042,
+    );
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(
-          blanket.left + s * 0.008,
-          blanket.top - s * 0.002,
-          blanket.right - s * 0.010,
-          blanket.top + s * 0.020,
-        ),
-        Radius.circular(s * 0.010),
+      RRect.fromRectAndCorners(
+        fold,
+        topLeft: Radius.circular(s * 0.060),
+        topRight: Radius.circular(s * 0.030),
       ),
-      Paint()..color = Colors.white.withValues(alpha: 0.85),
+      Paint()..color = const Color(0xFFFFFCF6),
+    );
+    canvas.drawLine(
+      Offset(fold.left + s * 0.020, fold.bottom),
+      Offset(fold.right, fold.bottom),
+      Paint()
+        ..strokeWidth = s * 0.006
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFFD9A88D).withValues(alpha: 0.50),
     );
   }
 
