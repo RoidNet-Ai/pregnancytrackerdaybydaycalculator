@@ -122,10 +122,12 @@ void main() {
       // drifts from it silently, which is what happened when the dating scan
       // moved from 8 to 14 weeks to 11 to 14.
       //
-      // A card may name its own week - the scan it is about, the form that
-      // exists from this week, the window this week sits inside - because the
-      // test already knows which week it is checking. That needs no entry
-      // anywhere: it is a fact, not an exception.
+      // A card may name its own week, because the test already knows which week
+      // it is checking. Precisely: every week number it writes, and every range
+      // it writes, must contain the week the card sits in. "18 to 20" in week
+      // 20 passes; "18 weeks" written on its own in week 20 does not, because
+      // the reader cannot tell from the number that the card is about now.
+      // That needs no entry anywhere: it is a fact, not an exception.
       const otherWindows = <String>{
         // A window the appointments page carries as its own line (16 to 32),
         // so these cards are a second copy of it and are named here until the
