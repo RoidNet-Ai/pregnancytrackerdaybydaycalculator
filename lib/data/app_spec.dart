@@ -36,6 +36,7 @@ import 'week_cards_30.dart';
 import 'week_cards_31.dart';
 import 'week_cards_32.dart';
 import 'week_cards_33.dart';
+import 'week_cards_34.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -878,6 +879,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Ask where you would give birth if you went into labour tonight', 'اسألي أين ستلدين لو بدأ المخاض الليلة'),
         PlanStep('Pack the bag this week, not at 39 weeks', 'احزمي الحقيبة هذا الأسبوع لا في الأسبوع التاسع والثلاثين'),
       ],
+      cards: week34Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

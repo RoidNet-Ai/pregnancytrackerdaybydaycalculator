@@ -120,7 +120,7 @@ const week33Cards = <WeekCard>[
     group: CardGroup.appointments,
     titleEn: 'Group B strep, in plain words',
     titleAr: 'البكتيريا العقدية ب، بكلام واضح',
-    bodyEn: 'Group B strep is a common bacterium that up to 2 in 5 people carry without noticing. If you carry it in pregnancy there is a small risk it could make the baby seriously ill, and most group B strep infections in newborn babies can be prevented.',
+    bodyEn: 'Group B strep is a common bacteria, which up to 2 in 5 people have living in their body. If you carry it in pregnancy there is a small risk it could make the baby seriously ill, and most group B strep infections in newborn babies can be prevented.',
     bodyAr: 'المكورات العقدية من المجموعة ب بكتيريا شائعة يحملها ما يصل إلى شخصين من كل خمسة دون أن يشعروا. وإن حملتها في الحمل فهناك خطر صغير بأن تُمرض الطفل مرضاً خطيراً، ومعظم إصابات المولودين بها يمكن الوقاية منها.',
     source: Source('NHS · Week 33', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-33/', labelAr: 'الصحة البريطانية · الأسبوع 33'),
     checkedEn: '27 Dec 2026',
