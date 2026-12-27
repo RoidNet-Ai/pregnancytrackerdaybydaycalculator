@@ -334,9 +334,13 @@ void main() {
       // carry one card that opens it rather than twelve that repeat it, and
       // that the card is navigation rather than a sentence telling her to go
       // and find week 4.
-      final sharesWeekFour = week.phase == WeekPhase.pregnancy &&
-          week.weekNumber >= 5 &&
-          week.weekNumber <= 12;
+      // It lives in week 5 alone. Eight copies of "the symptoms are the same
+      // as week 4" across weeks 5 to 12 said one thing eight times, and a
+      // reader going week by week met the same paragraph again with nothing
+      // to tell her she had read it. One card, in the week it starts to be
+      // true, naming the weeks it covers.
+      final sharesWeekFour =
+          week.phase == WeekPhase.pregnancy && week.weekNumber == 5;
       if (!sharesWeekFour) return;
       expect(cards.where((c) => c.opensWeek == 4), isNotEmpty,
           reason: 'week ${week.weekNumber} has no card opening the week 4 set');

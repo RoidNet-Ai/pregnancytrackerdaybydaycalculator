@@ -76,17 +76,7 @@ const week09Cards = <WeekCard>[
   ),
 
   // ---------------------------------------------------------------- her body
-  WeekCard(
-    group: CardGroup.body,
-    titleEn: 'The symptoms are the same as week 4',
-    titleAr: 'الأعراض هي نفسها كما في الأسبوع 4',
-    bodyEn: 'The early symptoms have not changed. Tap to open the full set from week 4.',
-    bodyAr: 'الأعراض المبكرة لم تتغير. اضغطي لفتح القائمة الكاملة من الأسبوع 4.',
-    source: Source('NHS · Week 9', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-9/', labelAr: 'الصحة البريطانية · الأسبوع 9'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-    opensWeek: 4,
-  ),
+
   WeekCard(
     group: CardGroup.body,
     titleEn: 'The pregnancy hormone is at its peak',
