@@ -352,7 +352,12 @@ class ThreeAmTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     final theme = Theme.of(context);
-    final alert = theme.colorScheme.error;
+    // The section's own night accent, the colour the entry pages use for the
+    // tonight block. It was the emergency red, which told her the room was on
+    // fire before she opened the door, and spent the one colour that has to
+    // still mean something at the call block two taps later. Red belongs to
+    // the call block's line and the 999 button, and nowhere else.
+    final night = theme.colorScheme.tertiary;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -366,10 +371,10 @@ class ThreeAmTile extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: alert.withValues(alpha: 0.10),
+                  color: night.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(Icons.nightlight_round, color: alert),
+                child: Icon(Icons.nightlight_round, color: night),
               ),
               const SizedBox(width: gapM),
               Expanded(
