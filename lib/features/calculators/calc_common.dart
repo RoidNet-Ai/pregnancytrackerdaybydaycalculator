@@ -135,7 +135,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'calc_age_title': {'en': 'Week and day', 'ar': 'الأسبوع واليوم'},
   'calc_age_tile': {
     'en': 'Where you are today, the days left, and the three trimesters',
-    'ar': 'أين أنت اليوم، والأيام المتبقية، والأثلاث الثلاثة',
+    'ar': 'أين أنت اليوم، والأيام المتبقية، وأثلاث الحمل',
   },
   'calc_weight_title': {'en': 'Weight gain', 'ar': 'زيادة الوزن'},
   'calc_weight_tile': {
@@ -205,7 +205,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'age_today_title': {'en': 'Today', 'ar': 'اليوم'},
   'age_left_title': {'en': 'Left', 'ar': 'الباقي'},
   'age_past_title': {'en': 'Past the date', 'ar': 'بعد الموعد'},
-  'age_bounds_title': {'en': 'The three trimesters', 'ar': 'الأثلاث الثلاثة'},
+  'age_bounds_title': {'en': 'The three trimesters', 'ar': 'أثلاث الحمل'},
   'age_now': {'en': 'you are here', 'ar': 'أنت هنا'},
   'age_first_range': {'en': 'to the end of week 12', 'ar': 'إلى نهاية الأسبوع 12'},
   'age_second_range': {'en': 'weeks 13 to 27', 'ar': 'من الأسبوع 13 إلى 27'},
@@ -213,7 +213,7 @@ const Map<String, Map<String, String>> calcStrings = {
   'age_no_due': {'en': 'This needs your due date', 'ar': 'هذه تحتاج موعد الولادة'},
   'age_no_due_body': {
     'en': 'Set the due date once, and this screen reads it. It is the same date the rest of the app counts with.',
-    'ar': 'حددي موعد الولادة مرة واحدة، وتقرأه هذه الشاشة. وهو الموعد نفسه الذي يعد به باقي التطبيق.',
+    'ar': 'حددي موعد الولادة مرة واحدة، وتقرأه هذه الشاشة. وهو الموعد نفسه الذي يحسب به باقي التطبيق.',
   },
   'age_open_due': {'en': 'Open the due date calculator', 'ar': 'افتحي حاسبة موعد الولادة'},
   'age_note': {
