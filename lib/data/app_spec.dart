@@ -33,6 +33,7 @@ import 'week_cards_27.dart';
 import 'week_cards_28.dart';
 import 'week_cards_29.dart';
 import 'week_cards_30.dart';
+import 'week_cards_31.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -789,8 +790,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 31,
-      titleEn: 'Week 31: all five senses working',
-      titleAr: 'الأسبوع الحادي والثلاثون: الحواس الخمس تعمل',
+      titleEn: 'Week 31: the skin smooths as the fat goes on',
+      titleAr: 'الأسبوع الحادي والثلاثون: الجلد ينبسط مع تراكم الدهون',
       sizeEn: 'a coconut',
       sizeAr: 'حبة جوز هند',
       developmentEn: 'All five senses are now working, including taste and smell through the amniotic fluid.',
@@ -809,6 +810,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/
         PlanStep('If the whooping cough vaccine is still outstanding, speak to your midwife or a GP this week', 'إن لم تكوني أخذت لقاح السعال الديكي بعد فتحدثي مع قابلتك أو طبيبة عامة هذا الأسبوع'),
       ],
+      cards: week31Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

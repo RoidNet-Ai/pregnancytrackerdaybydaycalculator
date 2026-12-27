@@ -83,8 +83,8 @@ void main() {
     final written = spec.weeks
         .where((w) => w.phase == WeekPhase.pregnancy && w.cards.isNotEmpty)
         .toList();
-    expect(written.length, 30,
-        reason: 'thirty weeks are written; when a week is written, add '
+    expect(written.length, 31,
+        reason: 'thirty-one weeks are written; when a week is written, add '
             'it here and this guard covers it');
 
     for (final week in written) {
