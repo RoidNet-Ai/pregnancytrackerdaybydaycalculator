@@ -64,26 +64,4 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            set +e
-            APK=$(find apk -name '*.apk' | head -1)
-            echo "== installing $APK"
-            adb install -r "$APK"
-            echo "== installed packages:"
-            adb shell pm list packages | grep roidnet
-            adb logcat -c
-            echo "== launching"
-            adb shell am start -W -n com.roidnet.pregnancytrackerdaybydaycalculator/.MainActivity
-            sleep 20
-            echo "== is the process alive?"
-            PID=$(adb shell pidof com.roidnet.pregnancytrackerdaybydaycalculator)
-            echo "pid=[${PID}]"
-            adb logcat -d > logcat.txt
-            echo "== FATAL EXCEPTION and ten lines around it"
-            grep -n -A 10 -B 2 "FATAL EXCEPTION" logcat.txt || echo "no FATAL EXCEPTION in logcat"
-            echo "== AndroidRuntime and anything naming the package"
-            grep -n -i -E "AndroidRuntime|roidnet|flutter|UnsatisfiedLink|ClassNotFound|dlopen" logcat.txt | tail -120
-            echo "== process record"
-            adb shell dumpsys activity processes | grep -i -A 3 roidnet | head -40
-            echo "== activity manager start result"
-            adb shell dumpsys activity activities | grep -i -B 2 -A 6 roidnet | head -60
+          script: bash tools/emulator-crash.sh
