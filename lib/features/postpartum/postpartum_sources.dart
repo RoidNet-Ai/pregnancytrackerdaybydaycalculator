@@ -35,6 +35,17 @@ const Source ppPostPregnancyBodySource = Source(
   labelAr: 'الصحة البريطانية · جسمك بعد الحمل',
 );
 
+/// The page that says the opposite of what the weight card used to say:
+/// losing weight by healthy eating and moderate exercise "will not affect the
+/// quality or quantity of your breast milk". The card told her restricting
+/// food lowers her milk, which is not what the source says and is the sort of
+/// sentence that makes an app feel like it is scolding her.
+const Source ppFitSource = Source(
+  'NHS · Keeping fit and healthy with a baby',
+  'https://www.nhs.uk/baby/support-and-services/keeping-fit-and-healthy-with-a-baby/',
+  labelAr: 'الصحة البريطانية · اللياقة والصحة مع طفل',
+);
+
 /// Tommy's first six weeks, read for the things the NHS body page does not
 /// carry. It gives the night sweats a number - up to 1 in 3 - and names the
 /// hormone as the cause rather than the fluid of pregnancy.

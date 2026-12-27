@@ -14,8 +14,8 @@ const List<PpCard> ppDangerCards = [
   PpCard(
     titleEn: 'Heavy bleeding',
     titleAr: 'نزيف غزير',
-    bodyEn: 'Soaking a pad in an hour, clots bigger than a plum, or feeling faint, cold and fast-hearted. Call an ambulance. This is a haemorrhage until someone says it is not.',
-    bodyAr: 'تبليل فوطة في ساعة، أو جلطات أكبر من حبة برقوق، أو دوار وبرد وتسارع في القلب. اطلبي الإسعاف. هذا نزيف خطر حتى يقول طبيب غير ذلك.',
+    bodyEn: 'Soaking more than one pad an hour, large clots, or feeling faint, cold and fast-hearted. Call an ambulance. This is a haemorrhage until someone says it is not.',
+    bodyAr: 'تبليل أكثر من فوطة في الساعة، أو جلطات كبيرة، أو دوار وبرد وتسارع في القلب. اطلبي الإسعاف. هذا نزيف خطر حتى يقول طبيب غير ذلك.',
     source: ppBodySource,
     urgency: PpUrgency.now,
   ),

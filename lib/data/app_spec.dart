@@ -1411,7 +1411,7 @@ final AppSpec spec = AppSpec(
         Item(
           titleEn: 'Bleeding after birth is expected, and it changes',
           titleAr: 'النزيف بعد الولادة متوقع ويتغير',
-          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking a pad an hour, or clots the size of a plum, means call.',
+          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking more than one pad an hour, or large clots, means call.',
           bodyAr: 'يكون غزيراً وأحمر في البداية ثم يميل للبني ويخف عبر أسابيع. تشبيع فوطة كل ساعة أو خثرات بحجم البرقوق تعني اتصلي.',
           source: Source('NHS: your body after the birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
@@ -1455,8 +1455,8 @@ final AppSpec spec = AppSpec(
         Item(
           titleEn: 'Bleeding should get lighter, not heavier',
           titleAr: 'يجب أن يخف النزيف لا أن يزداد',
-          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking a pad an hour, or passing clots larger than a plum, needs a call.',
-          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. امتلاء الفوطة في ساعة أو خروج قطع أكبر من البرقوقة يحتاج اتصالاً.',
+          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking more than one pad an hour, or passing large clots, needs a call.',
+          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. تبليل أكثر من فوطة في الساعة أو خروج قطع كبيرة يحتاج اتصالاً.',
           source: Source('NHS: bleeding after birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
         Item(
