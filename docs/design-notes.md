@@ -61,3 +61,37 @@ later pass that "fixes" it is a regression.
 The card rule applies to everything else, including a size block: a heading, a
 sentence and a caveat is three registers for two facts, so the size block has
 no heading and its sentence and caveat sit tight together beside the drawing.
+
+## Writing the Arabic
+
+The Arabic is written from the fact, not from the English sentence. That
+distinction is the whole method and it was learned the hard way: the first
+version of week 21's cards was correct Arabic built by rendering each English
+sentence, and the owner read it and said it was hard to understand. A rendered
+sentence keeps the English sentence's shape however good the grammar is, which
+is the same defect as machine translation with better grammar.
+
+So, for every card: read the source page's fact again, decide what a person
+would say to a pregnant woman sitting in front of her, write that in Arabic,
+and only then put the English beside it to check that the same facts survived.
+Those are two different processes and only the second produces Arabic that
+reads like Arabic.
+
+Two habits come out of that and they carry every card:
+
+1. **A waw-joined second clause is usually two sentences.** Arabic tolerates
+   long coordination; a reader does not. "…وساقاه ممدودتان" became its own
+   sentence because it is its own thought.
+2. **A passive becomes someone doing something.** "يقاس ممدوداً لا منحنياً" is
+   a sentence about a measurement; "نقيسه من أعلى رأسه إلى كعبه" is a person
+   explaining one. Where the English is passive and abstract, the Arabic names
+   who acts.
+
+Common words only. مشيمة and رحم are right because they are the words her
+midwife uses; a word the reader has to pause over is the wrong word, however
+correct. Name the thing she would actually buy or ask for: "جهاز لسماع نبض
+الجنين في البيت", not "جهاز نبض منزلياً", which is an English adverb order in
+Arabic letters.
+
+The test is reading it aloud. If it would not be said to a pregnant woman
+sitting in the room, it is rewritten.

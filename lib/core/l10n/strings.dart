@@ -170,6 +170,7 @@ const Map<String, Map<String, String>> appStrings = {
   },
   'cards_unit': {'en': 'cards', 'ar': 'بطاقة'},
   'cards_checked': {'en': 'checked', 'ar': 'آخر مراجعة:'},
+  'cards_index': {'en': 'In this week', 'ar': 'في هذا الأسبوع'},
   // Weeks 1 to 3 have no steps on purpose: the period, the days before
   // ovulation, fertilisation. The page says so rather than showing an empty
   // list, which would read as content that failed to load.

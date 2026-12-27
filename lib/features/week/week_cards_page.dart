@@ -12,7 +12,7 @@ import '../../spec.dart';
 ///
 /// The week page is the surface and it stays the surface. This is where the
 /// rest of the week lives, and the reader reaches it in one tap rather than
-/// walking past forty cards to find the size. A card here is one thought with
+/// walking past eighty cards to find the size. A card here is one thought with
 /// its own heading, its own source and the date that source was read, because
 /// a card that cannot say where it came from is a claim this app cannot keep.
 ///
@@ -21,18 +21,55 @@ import '../../spec.dart';
 /// another kind of card: they keep the alert tint and the dot the red flag
 /// page uses, so the one part of this page that must be found in a hurry is
 /// found by colour rather than by scrolling.
-class WeekCardsPage extends StatelessWidget {
+class WeekCardsPage extends StatefulWidget {
   const WeekCardsPage({super.key, required this.state, required this.index});
 
   final AppState state;
   final int index;
 
   @override
+  State<WeekCardsPage> createState() => _WeekCardsPageState();
+}
+
+class _WeekCardsPageState extends State<WeekCardsPage> {
+  /// One key per card, so the index can put a card at the top of the screen.
+  ///
+  /// The index is not a filter and not a second page: a week of eighty cards
+  /// cannot be read by scrolling until the right one appears, so the week's
+  /// cards are listed above them and a tap puts that card where the reader is
+  /// looking. The map is keyed by the card itself, because two cards may share
+  /// a title and only the object tells them apart.
+  final _keys = <WeekCard, GlobalKey>{};
+
+  GlobalKey _keyFor(WeekCard card) =>
+      _keys.putIfAbsent(card, () => GlobalKey());
+
+  void _jump(WeekCard card) {
+    final target = _keyFor(card).currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+      alignment: 0.02,
+    );
+  }
+
+  List<(CardGroup, String)> _groups(String lang) => [
+        (CardGroup.baby, t('cards_baby', lang)),
+        (CardGroup.body, t('cards_body', lang)),
+        (CardGroup.appointments, t('cards_appointments', lang)),
+        (CardGroup.ask, t('cards_ask', lang)),
+        (CardGroup.avoid, t('cards_avoid', lang)),
+        (CardGroup.flags, t('cards_flags', lang)),
+      ];
+
+  @override
   Widget build(BuildContext context) {
-    final lang = state.lang;
+    final lang = widget.state.lang;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final week = spec.weeks[index];
+    final week = spec.weeks[widget.index];
 
     return Scaffold(
       // A page that is read, like the week page it opens from, so it gets the
@@ -49,35 +86,68 @@ class WeekCardsPage extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
-        children: _children(theme, scheme, week, lang),
+        children: [
+          _index(week, lang, theme),
+          for (final (group, heading) in _groups(lang)) ...[
+            for (final card in week.cards.where((c) => c.group == group)) ...[
+              if (card == week.cards.firstWhere((c) => c.group == group))
+                SectionLabel(heading),
+              KeyedSubtree(
+                key: _keyFor(card),
+                child: _card(card, group, theme, scheme, lang),
+              ),
+            ],
+          ],
+        ],
       ),
     );
   }
 
-  List<Widget> _children(
-    ThemeData theme,
-    ColorScheme scheme,
-    Week week,
-    String lang,
-  ) {
-    final groups = <(CardGroup, String)>[
-      (CardGroup.baby, t('cards_baby', lang)),
-      (CardGroup.body, t('cards_body', lang)),
-      (CardGroup.appointments, t('cards_appointments', lang)),
-      (CardGroup.ask, t('cards_ask', lang)),
-      (CardGroup.avoid, t('cards_avoid', lang)),
-      (CardGroup.flags, t('cards_flags', lang)),
-    ];
-    final out = <Widget>[];
-    for (final (group, heading) in groups) {
-      final cards = week.cards.where((c) => c.group == group).toList();
-      if (cards.isEmpty) continue;
-      out.add(SectionLabel(heading));
-      for (final card in cards) {
-        out.add(_card(card, group, theme, scheme, lang));
-      }
-    }
-    return out;
+  /// The week's cards, listed above them.
+  ///
+  /// A week of eighty cards is a book, and a book with no contents page is
+  /// read by scrolling until the right page appears. Every card is one line
+  /// here, under its group's name, and a tap puts that card at the top of the
+  /// screen. It is the same list the page is built from, so a card cannot be
+  /// missing from the index.
+  Widget _index(Week week, String lang, ThemeData theme) {
+    final style = theme.textTheme.bodyLarge;
+    return _CardBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            t('cards_index', lang),
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          for (final (group, heading) in _groups(lang)) ...[
+            if (week.cards.any((c) => c.group == group)) ...[
+              const SizedBox(height: gapS + 4),
+              Text(
+                heading,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              for (final card in week.cards.where((c) => c.group == group))
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => _jump(card),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Text(card.title(lang), style: style),
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ],
+      ),
+    );
   }
 
   Widget _card(

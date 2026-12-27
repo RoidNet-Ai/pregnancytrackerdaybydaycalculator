@@ -260,6 +260,30 @@ void main() {
     }
   });
 
+  testWidgets('the week in full, the cards themselves', (tester) async {
+    // Past the contents page, where the cards are read: this is the shot the
+    // owner judges the Arabic on, because a contents page cannot show whether
+    // a card reads like a person explaining something.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(state, WeekCardsPage(state: state, index: index)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -1500));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/week_cards_body_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets('the week in full, scrolled to the flags', (tester) async {
     // The flags are the last group on the page and the only one that changes
     // its colour, so it is shot rather than assumed.
@@ -275,8 +299,12 @@ void main() {
         _app(state, WeekCardsPage(state: state, index: index)),
       );
       await tester.pump(const Duration(milliseconds: 400));
-      await tester.drag(find.byType(ListView).first, const Offset(0, -9000));
-      await tester.pumpAndSettle();
+      // The index sits above the cards, so the foot of a week is further down
+      // than it used to be: drag until the end rather than guess a distance.
+      for (var i = 0; i < 4; i++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -8000));
+        await tester.pumpAndSettle();
+      }
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('shots/week_cards_flags_$locale.png'));
       await tester.pumpWidget(const SizedBox.shrink());
