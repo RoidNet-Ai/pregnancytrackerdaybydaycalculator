@@ -231,12 +231,21 @@ class CalendarFigure extends CustomPainter {
     required this.primary,
     required this.feel,
     required this.surface,
+    this.set = true,
   });
 
   final double t;
   final Color primary;
   final Color feel;
   final Color surface;
+
+  /// Whether the date is already chosen. The page with no due date set drew the
+  /// same picture as the page that has one: a ringed day with a heart in it and
+  /// a sun up in the sky, on a screen whose whole job was to ask her for a
+  /// date. Unset, the day is an empty cell waiting for one, the sun has not
+  /// risen, and the pencil is on the page because someone is about to write on
+  /// it.
+  final bool set;
 
   @override
   void paint(Canvas canvas, Size canvasSize) {
@@ -251,8 +260,13 @@ class CalendarFigure extends CustomPainter {
     // It used to sit behind the page's corner, where it read as a blob stuck to
     // the card rather than as a sun.
     final rise = math.sin(t * 2 * math.pi);
-    final sunCentre = Offset(size.width * 0.80, size.height * (0.17 - 0.035 * rise));
-    canvas.drawCircle(sunCentre, s * 0.072, Paint()..color = feel.withValues(alpha: 0.13));
+    final sunCentre = Offset(
+      size.width * 0.80,
+      size.height * ((set ? 0.17 : 0.29) - 0.035 * rise),
+    );
+    final sunAlpha = set ? 1.0 : 0.45;
+    canvas.drawCircle(sunCentre, s * 0.072,
+        Paint()..color = feel.withValues(alpha: 0.13 * sunAlpha));
     // Rays, because a disc inside a soft disc is a coin, and a coin above a
     // calendar says nothing.
     for (var i = 0; i < 8; i++) {
@@ -263,10 +277,11 @@ class CalendarFigure extends CustomPainter {
         Paint()
           ..strokeWidth = s * 0.008
           ..strokeCap = StrokeCap.round
-          ..color = feel.withValues(alpha: 0.55),
+          ..color = feel.withValues(alpha: 0.55 * sunAlpha),
       );
     }
-    canvas.drawCircle(sunCentre, s * 0.036, Paint()..color = feel);
+    canvas.drawCircle(sunCentre, s * 0.036,
+        Paint()..color = feel.withValues(alpha: sunAlpha));
 
     // The page, and the sheet under it: a page lying on a desk rather than a
     // rectangle floating in a wash. One sheet alone in a wide panel was the
@@ -298,7 +313,10 @@ class CalendarFigure extends CustomPainter {
     canvas.clipRRect(rr);
     canvas.drawRect(
       Rect.fromLTWH(page.left, page.top, page.width, page.height * 0.22),
-      Paint()..color = primary.withValues(alpha: 0.85),
+      Paint()
+        ..color = primary.withValues(alpha: set ? 0.85 : 0.0)
+        ..style = set ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = s * 0.006,
     );
     canvas.restore();
     for (var i = 0; i < 2; i++) {
@@ -326,16 +344,46 @@ class CalendarFigure extends CustomPainter {
     // a heart in it. It used to be a ring inside a ring, which is a bullseye,
     // and a bullseye on a calendar says nothing about a baby.
     final pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
-    canvas.drawCircle(ringed, s * (0.070 + 0.012 * pulse), Paint()..color = feel.withValues(alpha: 0.14));
-    final cell = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
-      Radius.circular(s * 0.026),
-    );
-    canvas.drawRRect(cell, Paint()..color = feel);
-    canvas.drawPath(_heart(ringed, s * 0.062), Paint()..color = Colors.white.withValues(alpha: 0.96));
+    if (set) {
+      canvas.drawCircle(ringed, s * (0.070 + 0.012 * pulse),
+          Paint()..color = feel.withValues(alpha: 0.14));
+      final cell = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
+        Radius.circular(s * 0.026),
+      );
+      canvas.drawRRect(cell, Paint()..color = feel);
+      canvas.drawPath(_heart(ringed, s * 0.062),
+          Paint()..color = Colors.white.withValues(alpha: 0.96));
+    } else {
+      // The day she has not chosen yet: a dashed cell, breathing, with nothing
+      // in it. Not a question mark - a question mark is a font, and this has to
+      // read the same in Arabic.
+      // A dashed cell the same shape as the marked one, not a dashed ring: a
+      // ring of dashes turning in place is a loading spinner, and this page is
+      // not loading anything.
+      final cellPath = Path()
+        ..addRRect(RRect.fromRectAndRadius(
+          Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
+          Radius.circular(s * 0.026),
+        ));
+      final stroke = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.010
+        ..strokeCap = StrokeCap.round
+        ..color = primary.withValues(alpha: 0.45 + 0.20 * pulse);
+      for (final metric in cellPath.computeMetrics()) {
+        var d = 0.0;
+        while (d < metric.length) {
+          canvas.drawPath(metric.extractPath(d, d + s * 0.026), stroke);
+          d += s * 0.026 + s * 0.017;
+        }
+      }
+    }
 
-    // The pencil, lying under the page's foot: the second thing on a desk where
-    // someone is counting days.
+    // The pencil, lying under the page's foot: on the page that still needs a
+    // date, because someone is about to write one. On the page that has it, the
+    // pencil has done its work and is gone.
+    if (set) return;
     canvas.save();
     canvas.translate(size.width * 0.20, size.height * 0.93);
     canvas.rotate(-0.05);
