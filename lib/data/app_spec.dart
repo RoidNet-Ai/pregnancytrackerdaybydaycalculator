@@ -37,6 +37,7 @@ import 'week_cards_31.dart';
 import 'week_cards_32.dart';
 import 'week_cards_33.dart';
 import 'week_cards_34.dart';
+import 'week_cards_35.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -884,8 +885,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 35,
-      titleEn: 'Week 35: the kidneys are fully formed',
-      titleAr: 'الأسبوع الخامس والثلاثون: الكليتان مكتملتان',
+      titleEn: 'Week 35: nearly ready, and putting on fat',
+      titleAr: 'الأسبوع الخامس والثلاثون: قريب من الجاهزية، ويكتسب الدهون',
       sizeEn: 'a large courgette',
       sizeAr: 'كوسا كبيرة',
       developmentEn: 'The kidneys are fully developed and the liver starts processing waste.',
@@ -904,6 +905,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/
         PlanStep('Any yellow stains in your bra are colostrum, the first milk, and it is what your baby needs first', 'أي بقع صفراء في حمالتك هي اللبأ، الحليب الأول، وهو ما يحتاجه طفلك أولاً'),
       ],
+      cards: week35Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
