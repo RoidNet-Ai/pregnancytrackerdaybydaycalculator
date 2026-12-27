@@ -10,6 +10,7 @@ import '../../data/app_spec.dart';
 import '../about/about_page.dart';
 import '../foods/foods_page.dart';
 import '../guide/guide_page.dart';
+import '../kicks/kicks_page.dart';
 import '../log/log_page.dart';
 import '../program/program_page.dart';
 import '../report/report_page.dart';
@@ -109,6 +110,20 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
+          // The kick counter is one tap from the home screen, beside the red
+          // flags, because the moment it is needed is not a moment to go
+          // looking through a menu.
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.touch_app_outlined),
+              title: Text(t('kick_title', lang),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => KicksPage(state: state)),
+              ),
+            ),
+          ),
           if (spec.redFlags.isNotEmpty) ...[
             const SizedBox(height: 12),
             Card(

@@ -26,6 +26,32 @@ class LogEntry {
       );
 }
 
+/// One completed kick-count session: when it ended, and how long it took.
+///
+/// Stored as one string per session so the history is a plain string list in
+/// shared_preferences and a corrupted entry can be dropped on its own rather
+/// than taking the whole record with it.
+class KickSession {
+  const KickSession({required this.endedAt, required this.minutes});
+
+  final DateTime endedAt;
+  final int minutes;
+
+  String encode() => '${endedAt.millisecondsSinceEpoch}|$minutes';
+
+  static KickSession? decode(String raw) {
+    final parts = raw.split('|');
+    if (parts.length != 2) return null;
+    final ms = int.tryParse(parts[0]);
+    final minutes = int.tryParse(parts[1]);
+    if (ms == null || minutes == null) return null;
+    return KickSession(
+      endedAt: DateTime.fromMillisecondsSinceEpoch(ms),
+      minutes: minutes,
+    );
+  }
+}
+
 class AppState extends ChangeNotifier {
   static const _localeKey = 'locale';
   static const _entriesKey = 'entries';
@@ -33,6 +59,12 @@ class AppState extends ChangeNotifier {
   static const _onboardedKey = 'onboarded';
   static const _flagsKey = 'flags';
   static const _exampleKey = 'example_cleared';
+  static const _kicksKey = 'kick_sessions';
+
+  /// How many sessions are kept. A kick count is a record of the last few
+  /// weeks, not an archive: fifty sessions is months of counting, and beyond
+  /// that the oldest one is not worth the storage it takes.
+  static const int kickHistoryLimit = 50;
 
   SharedPreferences? _prefs;
   String _locale = 'en';
@@ -41,11 +73,13 @@ class AppState extends ChangeNotifier {
   bool _onboarded = false;
   Map<String, String> _flags = {};
   bool _exampleCleared = false;
+  List<KickSession> _kicks = [];
 
   String get localeCode => _locale;
   Locale get locale => Locale(_locale);
   String get lang => _locale;
   List<LogEntry> get entries => List.unmodifiable(_entries);
+  List<KickSession> get kickSessions => List.unmodifiable(_kicks);
   Set<String> get doneSteps => Set.unmodifiable(_doneSteps);
   bool get onboarded => _onboarded;
 
@@ -80,6 +114,11 @@ class AppState extends ChangeNotifier {
     _doneSteps = rawSteps == null ? <String>{} : rawSteps.toSet();
     _onboarded = _prefs?.getBool(_onboardedKey) ?? false;
     _exampleCleared = _prefs?.getBool(_exampleKey) ?? false;
+    final rawKicks = _prefs?.getStringList(_kicksKey) ?? const <String>[];
+    _kicks = rawKicks
+        .map(KickSession.decode)
+        .whereType<KickSession>()
+        .toList();
     final rawFlags = _prefs?.getString(_flagsKey);
     if (rawFlags != null && rawFlags.isNotEmpty) {
       _flags = Map<String, String>.from(jsonDecode(rawFlags) as Map);
@@ -150,6 +189,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> addKickSession(KickSession session) async {
+    _kicks = [session, ..._kicks].take(kickHistoryLimit).toList();
+    await _prefs?.setStringList(
+        _kicksKey, _kicks.map((k) => k.encode()).toList());
+    notifyListeners();
+  }
+
   Future<void> toggleStep(String stepKey) async {
     if (_doneSteps.contains(stepKey)) {
       _doneSteps.remove(stepKey);
@@ -169,6 +215,8 @@ class AppState extends ChangeNotifier {
     await _prefs?.remove(_stepsKey);
     _flags = {};
     await _prefs?.remove(_flagsKey);
+    _kicks = [];
+    await _prefs?.remove(_kicksKey);
     notifyListeners();
   }
 
