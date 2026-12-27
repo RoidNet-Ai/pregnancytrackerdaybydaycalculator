@@ -49,5 +49,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pregnancytrackerdaybydaycalculator-debug-apk
-          path: build/app/outputs/flutter-apk/app-profile-arm64-v8a.apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-profile.apk
           if-no-files-found: error
