@@ -114,6 +114,19 @@ CheckItem? checkItemFor(String id) {
   return null;
 }
 
+/// Whether she is inside this appointment's window on [today].
+///
+/// "Next" and "open now" are different facts, and the page used to print the
+/// first for both: the whooping cough vaccine, 16 to 32 weeks, was labelled
+/// "next" to a woman at week 21 who was already inside it.
+bool isOpenNow(DatedAppointment appointment, DateTime today) {
+  final day = DateTime(today.year, today.month, today.day);
+  final last = appointment.last;
+  if (last == null || last.isBefore(day)) return false;
+  final first = appointment.first;
+  return first == null || !first.isAfter(day);
+}
+
 /// The appointment on the list that is next from [today], or null when they are
 /// all behind.
 DatedAppointment? nextAppointment(
@@ -180,7 +193,9 @@ class AppointmentDatesPage extends StatelessWidget {
     }
 
     final appointments = datedAppointments(due);
-    final next = nextAppointment(appointments, DateTime.now());
+    final today = DateTime.now();
+    final next = nextAppointment(appointments, today);
+    final dueNow = next != null && isOpenNow(next, today);
 
     return CalcScaffold(
       title: ct('calc_appointments_title', lang),
@@ -203,7 +218,10 @@ class AppointmentDatesPage extends StatelessWidget {
         const SizedBox(height: gapM),
         if (next != null)
           CalcCard(
-            title: ct('ap_next', lang),
+            // The heading is the fact, not a label that happens to sit above
+            // one: "due now" when she is inside the window, "next" when the
+            // window has not opened yet.
+            title: ct(dueNow ? 'ap_due_now' : 'ap_next', lang),
             children: [
               CalcFact(
                 label: next.item.label(lang),
@@ -211,6 +229,13 @@ class AppointmentDatesPage extends StatelessWidget {
                 tone: theme.colorScheme.primary,
                 valueStyle: theme.textTheme.titleMedium,
               ),
+              if (dueNow) ...[
+                const SizedBox(height: gapS),
+                Text(ct('ap_due_now_note', lang),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    )),
+              ],
             ],
           ),
         if (next != null) const SizedBox(height: gapM),

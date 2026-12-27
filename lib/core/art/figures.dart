@@ -168,8 +168,22 @@ class CalendarFigure extends CustomPainter {
     }
     canvas.drawCircle(sunCentre, s * 0.036, Paint()..color = feel);
 
-    // The page.
-    final page = Rect.fromLTWH(size.width * 0.09, size.height * 0.26, size.width * 0.60, size.height * 0.60);
+    // The page, and the sheet under it: a page lying on a desk rather than a
+    // rectangle floating in a wash. One sheet alone in a wide panel was the
+    // thing he called under-drawn, and he is right.
+    final page = Rect.fromLTWH(size.width * 0.11, size.height * 0.24, size.width * 0.56, size.height * 0.58);
+    final under = RRect.fromRectAndRadius(
+      page.shift(Offset(s * 0.040, s * 0.036)),
+      Radius.circular(s * 0.05),
+    );
+    canvas.drawRRect(under, Paint()..color = primary.withValues(alpha: 0.10));
+    canvas.drawRRect(
+      under,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.005
+        ..color = primary.withValues(alpha: 0.20),
+    );
     final rr = RRect.fromRectAndRadius(page, Radius.circular(s * 0.05));
     canvas.drawRRect(rr, Paint()..color = Colors.white.withValues(alpha: 0.92));
     canvas.drawRRect(
@@ -219,6 +233,43 @@ class CalendarFigure extends CustomPainter {
     );
     canvas.drawRRect(cell, Paint()..color = feel);
     canvas.drawPath(_heart(ringed, s * 0.062), Paint()..color = Colors.white.withValues(alpha: 0.96));
+
+    // The pencil, lying under the page's foot: the second thing on a desk where
+    // someone is counting days.
+    canvas.save();
+    canvas.translate(size.width * 0.20, size.height * 0.93);
+    canvas.rotate(-0.05);
+    final barrel = Rect.fromCenter(center: Offset.zero, width: s * 0.30, height: s * 0.046);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(barrel, Radius.circular(s * 0.018)),
+      Paint()..color = feel.withValues(alpha: 0.75),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(barrel.left, barrel.top, barrel.left + barrel.width * 0.22, barrel.bottom),
+        Radius.circular(s * 0.018),
+      ),
+      Paint()..color = feel.withValues(alpha: 0.95),
+    );
+    // The wood and the lead at the point.
+    final tip = Path()
+      ..moveTo(barrel.right - s * 0.004, barrel.top)
+      ..lineTo(barrel.right + s * 0.040, 0)
+      ..lineTo(barrel.right - s * 0.004, barrel.bottom)
+      ..close();
+    canvas.drawPath(tip, Paint()..color = const Color(0xFFF0DCC6));
+    canvas.drawCircle(
+      Offset(barrel.right + s * 0.024, 0),
+      s * 0.007,
+      Paint()..color = const Color(0xFF5A4A44),
+    );
+    canvas.restore();
+
+    // Two small marks in the open corner, so the frame has air and not emptiness.
+    canvas.drawCircle(Offset(size.width * 0.16, size.height * 0.14), s * 0.010,
+        Paint()..color = primary.withValues(alpha: 0.18));
+    canvas.drawCircle(Offset(size.width * 0.26, size.height * 0.10), s * 0.006,
+        Paint()..color = primary.withValues(alpha: 0.12));
   }
 
   @override
@@ -460,6 +511,17 @@ class WeightFigure extends CustomPainter {
 /// The appointments page: a clock with a heart where the twelve would be, and a
 /// sweep hand that goes round once a cycle. The movement is the hand, which is
 /// the one thing on the screen that is actually about time.
+/// A heart centred on [c], [size] wide. Used wherever a heart is the mark.
+void _heartAt(Canvas canvas, Offset c, double size, Color color) {
+  final w = size / 2;
+  final path = Path()
+    ..moveTo(c.dx, c.dy + w * 0.85)
+    ..cubicTo(c.dx - w * 1.45, c.dy + w * 0.05, c.dx - w * 0.75, c.dy - w * 1.05, c.dx, c.dy - w * 0.30)
+    ..cubicTo(c.dx + w * 0.75, c.dy - w * 1.05, c.dx + w * 1.45, c.dy + w * 0.05, c.dx, c.dy + w * 0.85)
+    ..close();
+  canvas.drawPath(path, Paint()..color = color);
+}
+
 class AppointmentFigure extends CustomPainter {
   const AppointmentFigure({
     required this.t,
@@ -481,8 +543,10 @@ class AppointmentFigure extends CustomPainter {
 
   void _draw(Canvas canvas, Size size) {
     final s = math.min(size.width, size.height);
-    final centre = Offset(size.width * 0.5, size.height * 0.50);
-    final r = s * 0.40;
+    // Off to the right, because the frame now holds two things: the clock and
+    // the appointment slip it is counting down to.
+    final centre = Offset(size.width * 0.60, size.height * 0.46);
+    final r = s * 0.36;
 
     canvas.drawCircle(centre, r, Paint()..color = Colors.white.withValues(alpha: 0.90));
     canvas.drawCircle(
@@ -508,28 +572,86 @@ class AppointmentFigure extends CustomPainter {
           ..color = primary.withValues(alpha: long ? 0.65 : 0.35),
       );
     }
-    // The hand: a slow sweep, and a pin at the centre.
-    final angle = t * 2 * math.pi - math.pi / 2;
-    canvas.drawLine(
-      centre,
-      centre + Offset(math.cos(angle), math.sin(angle)) * r * 0.70,
-      Paint()
-        ..strokeWidth = s * 0.014
-        ..strokeCap = StrokeCap.round
-        ..color = feel,
-    );
-    canvas.drawCircle(centre, s * 0.018, Paint()..color = feel);
+    // No hand. It used to sweep, and at the moment the frame was taken it
+    // pointed at six, which means nothing on a page about dates: an arbitrary
+    // hand is worse than no hand, because it invites her to read a time. Nor is
+    // there a pin left where the hand turned, because a dot in the middle with
+    // a mark above it is a hand pointing at twelve however it is drawn. The
+    // face keeps its ticks and a heart where the pivot was, and the movement on
+    // this drawing is the heart on the slip beating.
+    _heartAt(canvas, centre, s * 0.105, feel.withValues(alpha: 0.90));
 
-    // The heart, inside the face at the twelve. The first version floated it
-    // above the dial, outside the clock, where it read as a decoration dropped
-    // on the frame rather than as the twelve.
-    final hc = centre + Offset(0, -r * 0.58);
-    final heart = Path()
-      ..moveTo(hc.dx, hc.dy + s * 0.030)
-      ..cubicTo(hc.dx - s * 0.050, hc.dy + 0, hc.dx - s * 0.026, hc.dy - s * 0.030, hc.dx, hc.dy - s * 0.010)
-      ..cubicTo(hc.dx + s * 0.026, hc.dy - s * 0.030, hc.dx + s * 0.050, hc.dy + 0, hc.dx, hc.dy + s * 0.030)
-      ..close();
-    canvas.drawPath(heart, Paint()..color = feel.withValues(alpha: 0.90));
+    // A soft shadow under each object, so they stand on something instead of
+    // floating in the wash, and the panel reads as a desk with two things on it.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(centre.dx, centre.dy + r * 1.02),
+        width: r * 1.7,
+        height: s * 0.055,
+      ),
+      Paint()
+        ..color = primary.withValues(alpha: 0.13)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.020),
+    );
+
+    // The slip: a card with three lines and a heart punched in it, tucked under
+    // the clock. The clock alone in a 320 wide panel was one figure in a wash;
+    // a clock and the thing it is counting to is a scene.
+    final slip = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.05, size.height * 0.26, s * 0.40, s * 0.66),
+      Radius.circular(s * 0.035),
+    );
+    canvas.drawRRect(slip, Paint()..color = Colors.white.withValues(alpha: 0.94));
+    canvas.drawRRect(
+      slip,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.006
+        ..color = primary.withValues(alpha: 0.35),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(slip.left, slip.top, slip.right, slip.top + s * 0.10),
+        Radius.circular(s * 0.035),
+      ),
+      Paint()..color = primary.withValues(alpha: 0.80),
+    );
+    for (var i = 0; i < 3; i++) {
+      final y = slip.top + s * 0.20 + i * s * 0.10;
+      canvas.drawLine(
+        Offset(slip.left + s * 0.040, y),
+        Offset(slip.right - s * (i == 2 ? 0.16 : 0.040), y),
+        Paint()
+          ..strokeWidth = s * 0.016
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.24),
+      );
+    }
+    // A clip over the top edge, so the slip is pinned to something.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(slip.left + s * 0.040, slip.top - s * 0.020, s * 0.055, s * 0.070),
+        Radius.circular(s * 0.020),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.011
+        ..color = feel.withValues(alpha: 0.70),
+    );
+    // The heart on the slip beats, twice a cycle, gently. It is the one thing
+    // on this drawing that moves now, and it means something: the appointment
+    // is a date her body is counting to.
+    final beat = heartbeat(t);
+    final heartCentre = Offset(slip.left + s * 0.075, slip.bottom - s * 0.075);
+    canvas.drawCircle(
+      heartCentre,
+      s * (0.085 + 0.014 * beat),
+      Paint()..color = feel.withValues(alpha: 0.10 + 0.10 * beat),
+    );
+    canvas.drawPath(
+      _heart(heartCentre, s * (0.070 + 0.008 * beat)),
+      Paint()..color = feel.withValues(alpha: 0.90),
+    );
   }
 
   @override
