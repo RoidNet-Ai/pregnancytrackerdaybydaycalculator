@@ -10,6 +10,8 @@ import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../about/about_page.dart';
+import '../calculators/calc_common.dart';
+import '../calculators/calculators_index.dart';
 import '../checklist/checklist_page.dart';
 import '../foods/foods_page.dart';
 import '../week/all_weeks_page.dart';
@@ -303,6 +305,17 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                   ),
+                ListTile(
+                  leading: const Icon(Icons.calculate_outlined),
+                  title: Text(ct('calc_index_title', lang)),
+                  subtitle: Text(ct('calc_index_note', lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => CalculatorsIndexPage(state: state),
+                    ),
+                  ),
+                ),
                 ListTile(
                   leading: const Icon(Icons.menu_book_outlined),
                   title: Text(t('guide', lang)),

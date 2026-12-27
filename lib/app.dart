@@ -3,6 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'core/state/app_state.dart';
 import 'data/app_spec.dart';
 import 'core/theme/app_theme.dart';
+import 'features/calculators/appointment_dates.dart';
+import 'features/calculators/calculators_index.dart';
+import 'features/calculators/contraction_timer.dart';
+import 'features/calculators/due_date_calculator.dart';
+import 'features/calculators/gestation_reference.dart';
+import 'features/calculators/weight_gain_calculator.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 
@@ -35,6 +41,23 @@ class AppRoot extends StatelessWidget {
                   locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
               child: child ?? const SizedBox.shrink(),
             );
+          },
+          // The calculators export their route names rather than registering
+          // them, so the one place that knows about every screen is here. An
+          // unknown name returns null and the framework falls through to its
+          // own handling rather than showing a blank page.
+          onGenerateRoute: (settings) {
+            final WidgetBuilder? builder = switch (settings.name) {
+              calculatorsIndexRoute => (_) => CalculatorsIndexPage(state: state),
+              dueDateCalculatorRoute => (_) => DueDateCalculatorPage(state: state),
+              gestationReferenceRoute => (_) => GestationReferencePage(state: state),
+              weightGainCalculatorRoute => (_) => WeightGainCalculatorPage(state: state),
+              contractionTimerRoute => (_) => ContractionTimerPage(state: state),
+              appointmentDatesRoute => (_) => AppointmentDatesPage(state: state),
+              _ => null,
+            };
+            if (builder == null) return null;
+            return MaterialPageRoute<void>(builder: builder, settings: settings);
           },
           home: _FirstRunGate(state: state),
         );

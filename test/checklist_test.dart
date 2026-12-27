@@ -19,13 +19,15 @@ void main() {
   });
 
   test('the three trimesters hold the list the page shows', () {
-    // Counts as carried from the old app: four in the first, four in the
-    // second, five in the third. A line moving between trimesters should fail
-    // here rather than quietly leave a section short.
+    // The counts follow the corrected list: four in the first trimester, nine
+    // in the second (the appointments the old list folded into "every two
+    // weeks" are now their own lines), seven in the third. A line moving
+    // between trimesters should fail here rather than quietly leave a section
+    // short.
     expect(checkItemsFor(Trimester.first).length, 4);
-    expect(checkItemsFor(Trimester.second).length, 4);
-    expect(checkItemsFor(Trimester.third).length, 5);
-    expect(prenatalChecklist.length, 13);
+    expect(checkItemsFor(Trimester.second).length, 9);
+    expect(checkItemsFor(Trimester.third).length, 7);
+    expect(prenatalChecklist.length, 20);
     expect(
       checkItemsFor(Trimester.first).length +
           checkItemsFor(Trimester.second).length +

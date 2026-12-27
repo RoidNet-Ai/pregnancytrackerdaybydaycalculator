@@ -19,6 +19,12 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/appointment_dates.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/calculators_index.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/contraction_timer.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/due_date_calculator.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/gestation_reference.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/weight_gain_calculator.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
@@ -492,6 +498,41 @@ void main() {
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('shots/week05_pointer_$locale.png'));
       await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the calculators, and the two that ask for a date first',
+      (tester) async {
+    // Four of these carry a week and a range computed from the due date, and
+    // the due date is set relative to today, so the frame says week 21
+    // tomorrow as well as today.
+    //
+    // The due-date and appointments screens print an absolute date, and the
+    // calculators read the clock directly with no seam, so a frame with a date
+    // in it would go red the next morning. They are shot in the state a reader
+    // meets first - no due date stored, the screen asking for one - and the
+    // day they can be shot with real values is the day those two screens take
+    // a `now` the way the report frame takes `preparedAt`.
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale, weeksPregnantNow: 21);
+      final empty = await _state(locale: locale, weeksPregnantNow: 0);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      for (final (name, page) in <(String, Widget)>[
+        ('calc_index', CalculatorsIndexPage(state: state)),
+        ('calc_week_day', GestationReferencePage(state: state)),
+        ('calc_weight', WeightGainCalculatorPage(state: state)),
+        ('calc_contractions', ContractionTimerPage(state: state)),
+        ('calc_due_date', DueDateCalculatorPage(state: empty)),
+        ('calc_appointments', AppointmentDatesPage(state: empty)),
+      ]) {
+        await tester.pumpWidget(_app(state, page));
+        await tester.pump(const Duration(milliseconds: 300));
+        await expectLater(find.byType(MaterialApp),
+            matchesGoldenFile('shots/${name}_$locale.png'));
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
     }
   });
 
