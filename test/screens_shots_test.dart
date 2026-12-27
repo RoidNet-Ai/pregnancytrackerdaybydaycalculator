@@ -216,6 +216,22 @@ void main() {
     }
   });
 
+  testWidgets('the red flags page, the one screen allowed to shout',
+      (tester) async {
+    // The palette moved; this page must not. It is the only place in the app
+    // where colour is a warning, so it is shot on its own to be looked at.
+    final state = await _state(locale: 'en');
+    tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(state, HomePage(state: state)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byIcon(Icons.health_and_safety_outlined));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('shots/red_flags_en.png'));
+  });
+
   testWidgets('the log, one question per screen', (tester) async {
     final state = await _state(locale: 'en');
     await _shoot(tester, _app(state, LogStepsPage(state: state)), 'log_step_1');
