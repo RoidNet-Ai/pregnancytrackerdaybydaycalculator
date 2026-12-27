@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -108,89 +107,6 @@ class BumpArcPainter extends CustomPainter {
   bool shouldRepaint(BumpArcPainter old) => old.week != week || old.primary != primary;
 }
 
-/// The week's illustration: one organic shape whose size grows with the week.
-///
-/// It is deliberately not a drawing of the fruit named in the line beside it. A
-/// painted lemon would be a second, worse version of a thing the words already
-/// say, and it would invite the reader to measure it. This is a form that grows
-/// and a ring that fills: the change, not the vegetable.
-class WeekGrowthPainter extends CustomPainter {
-  const WeekGrowthPainter({
-    required this.week,
-    required this.primary,
-    required this.secondary,
-  });
-
-  final int week;
-  final Color primary;
-  final Color secondary;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centre = Offset(size.width / 2, size.height / 2);
-    final maxR = math.min(size.width, size.height) / 2;
-    // Weeks 4 to 42 map to a shape that fills the box by the end. The minimum
-    // is not zero: a shape that starts as a dot reads as a rendering fault.
-    final progress = ((week.clamp(4, 42) - 4) / 38).clamp(0.0, 1.0);
-    final radius = maxR * (0.34 + 0.52 * progress);
-
-    canvas.drawCircle(
-      centre,
-      maxR,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = primary.withValues(alpha: 0.18),
-    );
-
-    final blob = Path();
-    const points = 96;
-    for (var i = 0; i <= points; i++) {
-      final a = (i / points) * math.pi * 2;
-      // A gentle three-lobed swell, fixed rather than random: the same week
-      // must draw the same shape on every phone and in every capture.
-      final swell = 1 + 0.055 * math.sin(a * 3 + 0.6) + 0.03 * math.sin(a * 5 - 1.1);
-      final p = centre + Offset(math.cos(a), math.sin(a)) * radius * swell;
-      if (i == 0) {
-        blob.moveTo(p.dx, p.dy);
-      } else {
-        blob.lineTo(p.dx, p.dy);
-      }
-    }
-    blob.close();
-
-    canvas.drawPath(
-      blob,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.4, -0.5),
-          radius: 1.1,
-          colors: [
-            Color.lerp(primary, Colors.white, 0.45)!,
-            primary,
-            Color.lerp(primary, secondary, 0.35)!,
-          ],
-          stops: const [0.0, 0.55, 1.0],
-        ).createShader(Rect.fromCircle(center: centre, radius: radius)),
-    );
-
-    // One soft highlight, high and to the side, so the shape reads as a volume
-    // with light on it rather than a flat cut-out with a white smear.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: centre + Offset(-radius * 0.30, -radius * 0.34),
-        width: radius * 0.62,
-        height: radius * 0.40,
-      ),
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.22)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.10),
-    );
-  }
-
-  @override
-  bool shouldRepaint(WeekGrowthPainter old) => old.week != week;
-}
 
 /// The one picture on the log's step screens: where you are in the steps.
 class StepProgressPainter extends CustomPainter {

@@ -9,10 +9,30 @@ import '../../spec.dart';
 /// draw Arabic shows empty boxes where the labels should be. Each style is
 /// derived from the base text theme, which keeps the platform's own family and
 /// adds named Arabic families to the fallback chain.
-ThemeData buildTheme(AppSpec spec) {
+ThemeData buildTheme(AppSpec spec, {String lang = 'en'}) {
+  // Arabic at the same point size reads smaller and tighter than Latin: its
+  // letters carry their height in the joins, not in the x-height, and its
+  // diacritics need room above the line. So Arabic gets its own size and
+  // leading rather than sharing the Latin scale, and the page is not set at
+  // one size that is comfortable in English and cramped in Arabic.
+  final arabic = lang == 'ar';
+  double size(double latin, double arabicSize) =>
+      arabic ? arabicSize : latin;
+  double lead(double latin, double arabicLead) =>
+      arabic ? arabicLead : latin;
+
   final scheme = ColorScheme.fromSeed(
     seedColor: spec.seedColor,
     brightness: Brightness.light,
+  ).copyWith(
+    // Two inks, and they are far enough apart to see. The generated pair sits
+    // close enough that a heading, a subtitle and a paragraph all read at the
+    // same weight of grey, which is what makes a page feel flat rather than
+    // quiet.
+    onSurface: const Color(0xFF241A1F),
+    onSurfaceVariant: const Color(0xFF564A50),
+    outlineVariant: const Color(0xFFD6C6CD),
+    surface: Colors.white,
   );
   // The family is named and shipped rather than left to the platform: a device
   // whose system font cannot draw Arabic shows empty boxes, and a capture can
@@ -30,46 +50,49 @@ ThemeData buildTheme(AppSpec spec) {
   final text = base.textTheme
       .copyWith(
         displaySmall: base.textTheme.displaySmall?.copyWith(
-          fontSize: 34,
-          height: 1.15,
+          fontSize: size(35, 36),
+          height: lead(1.15, 1.25),
           fontWeight: FontWeight.w700,
         ),
         headlineMedium: base.textTheme.headlineMedium?.copyWith(
-          fontSize: 30,
-          height: 1.2,
+          fontSize: size(30, 31),
+          height: lead(1.2, 1.3),
           fontWeight: FontWeight.w700,
         ),
         headlineSmall: base.textTheme.headlineSmall?.copyWith(
-          fontSize: 26,
-          height: 1.22,
+          fontSize: size(26, 27),
+          height: lead(1.24, 1.34),
           fontWeight: FontWeight.w700,
         ),
         titleLarge: base.textTheme.titleLarge?.copyWith(
-          fontSize: 22,
-          height: 1.3,
+          fontSize: size(22, 23),
+          height: lead(1.3, 1.4),
           fontWeight: FontWeight.w700,
         ),
         titleMedium: base.textTheme.titleMedium?.copyWith(
-          fontSize: 18,
-          height: 1.35,
+          fontSize: size(18, 19),
+          height: lead(1.35, 1.45),
           fontWeight: FontWeight.w600,
         ),
         titleSmall: base.textTheme.titleSmall?.copyWith(
-          fontSize: 16,
-          height: 1.35,
+          fontSize: size(16, 17),
+          height: lead(1.35, 1.45),
           fontWeight: FontWeight.w600,
         ),
+        // The body is the page. It is set for a long read: a generous size, a
+        // lead of 1.68 in Latin and 1.8 in Arabic, and no line of it asked to
+        // fit where it does not.
         bodyLarge: base.textTheme.bodyLarge?.copyWith(
-          fontSize: 17,
-          height: 1.6,
+          fontSize: size(17.5, 18.5),
+          height: lead(1.68, 1.8),
         ),
         bodyMedium: base.textTheme.bodyMedium?.copyWith(
-          fontSize: 15.5,
-          height: 1.55,
+          fontSize: size(15.5, 16.5),
+          height: lead(1.6, 1.72),
         ),
         bodySmall: base.textTheme.bodySmall?.copyWith(
-          fontSize: 13.5,
-          height: 1.5,
+          fontSize: size(13.5, 14.5),
+          height: lead(1.55, 1.65),
         ),
         labelLarge: base.textTheme.labelLarge?.copyWith(
           fontSize: 16,
@@ -79,9 +102,11 @@ ThemeData buildTheme(AppSpec spec) {
       .apply(fontFamilyFallback: const ['Noto Sans Arabic', 'Noto Naskh Arabic']);
 
   return base.copyWith(
-    // A warm off-white rather than a blue-grey: the card colour is white, and
-    // against a cool grey every card edge reads as a seam.
-    scaffoldBackgroundColor: const Color(0xFFFAF7F8),
+    // The page is tinted and the cards are white, and the gap between the two
+    // is wide enough that a card reads as a sheet on a page rather than a
+    // slightly different white. It used to be 0xFFFAF7F8, which is the same
+    // value as the card to the eye.
+    scaffoldBackgroundColor: const Color(0xFFF2EAEE),
     textTheme: text,
     cardTheme: CardThemeData(
       elevation: 0,
@@ -89,7 +114,7 @@ ThemeData buildTheme(AppSpec spec) {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(

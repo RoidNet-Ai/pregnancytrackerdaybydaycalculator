@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import 'gestation.dart';
@@ -381,51 +382,51 @@ class _SignatureSectionState extends State<SignatureSection> {
                 builder: (_) => WeekPage(state: widget.state, index: index),
               ),
             ),
-            child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: scheme.primary.withValues(alpha: 0.07),
-            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Two even lines rather than a long line and one orphaned
-                // word, which is what the Arabic titles did.
-                BalancedHeading(
-                  weekEntry.title(lang),
-                  style: Theme.of(context).textTheme.titleLarge,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Two even lines rather than a long line and one orphaned
+              // word, which is what the Arabic titles did.
+              BalancedHeading(
+                weekEntry.title(lang),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              // Three registers in this card, not four: the title, one
+              // subordinate line, and the body. The size and the caveat about
+              // the size are the same thought, so they share a line - four
+              // stacked styles in two hundred pixels is what "uncomfortable"
+              // feels like when the reader cannot name it.
+              if (weekEntry.size(lang).isNotEmpty) ...[
+                const SizedBox(height: gapS),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: ar
+                            ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                            : 'About the size of ${weekEntry.size(lang)}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      // One register, two weights: the fact, then the caveat
+                      // that belongs to it, separated rather than run together
+                      // into a sentence neither of them says.
+                      TextSpan(text: ' · ${t('size_illustration', lang)}'),
+                    ],
+                  ),
+                  textAlign: TextAlign.start,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                 ),
-                // The title is the heading; the size is a fact about it. At
-                // the same weight and nearly the same size the two read as two
-                // titles, and the card looks like it cannot decide what it is
-                // called.
-                if (weekEntry.size(lang).isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    ar
-                        ? 'بحجم ${weekEntry.size(lang)} تقريباً'
-                        : 'About the size of ${weekEntry.size(lang)}',
-                    textAlign: TextAlign.start,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                  ),
-                  Text(
-                    t('size_illustration', lang),
-                    textAlign: TextAlign.start,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-                const SizedBox(height: 4),
-                if (weekEntry.steps.isNotEmpty)
-                  Text(
-                    weekEntry.steps.first.title(lang),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
               ],
-            ),
+              if (weekEntry.steps.isNotEmpty) ...[
+                const SizedBox(height: gapS),
+                Text(
+                  weekEntry.steps.first.title(lang),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ],
           ),
           ),
         ],
@@ -471,7 +472,12 @@ class _SignatureSectionState extends State<SignatureSection> {
           child: IntrinsicHeight(
             child: Row(
               children: [
+                // The two actions do not get half the row each: the left one
+                // is two short words and the right one is a sentence, and an
+                // even split made the sentence wrap to three lines while the
+                // other sat in two.
                 Expanded(
+                  flex: 4,
                   child: TextButton(
                     onPressed: _pickDueDate,
                     style: TextButton.styleFrom(
@@ -482,7 +488,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                     child: Text(
                       ar ? 'تغيير موعد الولادة' : 'Change the due date',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 14, height: 1.3),
+                      style: const TextStyle(fontSize: 15, height: 1.35),
                     ),
                   ),
                 ),
@@ -492,6 +498,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                   color: scheme.primary.withValues(alpha: 0.18),
                 ),
                 Expanded(
+                  flex: 6,
                   child: TextButton(
                     onPressed: _pickBirthDate,
                     style: TextButton.styleFrom(
@@ -504,7 +511,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                           ? 'إن وصل المولود فأدخلي تاريخ الولادة'
                           : 'If the baby has arrived, set the birth date',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 14, height: 1.3),
+                      style: const TextStyle(fontSize: 15, height: 1.35),
                     ),
                   ),
                 ),

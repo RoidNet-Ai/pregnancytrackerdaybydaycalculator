@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/spacing.dart';
+
 import '../../spec.dart';
 
 /// What to call a source on screen. In Arabic an English source title would be
@@ -39,8 +41,12 @@ class SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The section heading carries the rhythm itself: a large gap above it,
+    // where the previous subject ended, and a small one below, where its own
+    // content starts. A page that spaces these by hand gets a different
+    // number every time.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+      padding: const EdgeInsets.fromLTRB(0, gapL, 0, gapS),
       child: Text(
         text,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(

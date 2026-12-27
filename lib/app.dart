@@ -20,7 +20,7 @@ class AppRoot extends StatelessWidget {
         return MaterialApp(
           title: spec.name(locale.languageCode),
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(spec),
+          theme: buildTheme(spec, lang: state.lang),
           locale: locale,
           supportedLocales: const [Locale('en'), Locale('ar')],
           // The plural: the list includes the widgets and cupertino delegates

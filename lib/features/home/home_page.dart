@@ -5,6 +5,7 @@ import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -78,25 +79,28 @@ class HomePage extends StatelessWidget {
       // reserves a grey box or shifts the screen.
       bottomNavigationBar: const AdBanner(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        // A wider margin than the usual 16: text that starts almost at the
+        // glass is the other half of why a dense page reads as uncomfortable.
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           // Today's date in the Hijri calendar, when that is the calendar the
           // person chose. Nothing is printed for the Gregorian choice: the phone
           // already shows that date, and a second copy of it is noise.
           if (state.calendar == 'hijri')
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              padding: const EdgeInsets.only(bottom: gapS),
               child: Text(
                 '${t('today', lang)}: ${hijriLabel(DateTime.now(), lang)}',
-                style: Theme.of(context).textTheme.bodySmall,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 2, 4, 10),
-            child: Text(
-              spec.tagline(lang),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+          Text(
+            spec.tagline(lang),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
           ),
           if (spec.hasSignature) ...[
             SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
@@ -104,17 +108,17 @@ class HomePage extends StatelessWidget {
                 : spec.signatureTitleEn),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(20),
                 child: SignatureSection(state: state),
               ),
             ),
           ],
           if (state.showExample) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: gapM),
             Card(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 12),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 12, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -146,6 +150,7 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: gapM),
           // The appointments list and the kick counter, both one tap from the
           // home screen: they are reached for on a day that matters, not
           // browsed, so neither belongs behind a menu.
@@ -206,7 +211,7 @@ class HomePage extends StatelessWidget {
             _WeekCard(state: state),
           ],
           if (spec.weeks.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: gapM),
             // One idea, one line: the count, the bar under it, and the whole
             // card opening the programme. It used to be a pill, a bar and a
             // tonal button for the same idea, and that button was the only
@@ -221,7 +226,7 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 16, 8, 16),
+                  padding: const EdgeInsets.fromLTRB(20, 18, 10, 18),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -347,7 +352,7 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-          const SizedBox(height: 16),
+          const SizedBox(height: gapL),
           Text(
             t('offline_note', lang),
             textAlign: TextAlign.center,
@@ -530,7 +535,7 @@ class _ToolTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
         // Top-aligned, not centred: the two tiles share a row, and an English
         // label that wraps to two lines next to one that does not would drop
         // the shorter label half a line out of step with its neighbour.
