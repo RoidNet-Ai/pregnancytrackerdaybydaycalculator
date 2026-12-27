@@ -87,7 +87,10 @@ class Week {
   const Week({
     required this.titleEn,
     required this.titleAr,
-    required this.steps,
+    // A week may carry no steps: the 42-week content has weeks whose steps are
+    // still being written, and tools/gen.py writes no `steps:` line for them
+    // rather than an empty one, so the field has to accept its absence.
+    this.steps = const [],
     this.phase = WeekPhase.pregnancy,
     this.weekNumber = 0,
     this.sizeEn = '',
@@ -96,6 +99,8 @@ class Week {
     this.developmentAr = '',
     this.symptomsEn = '',
     this.symptomsAr = '',
+    this.bodyEn = '',
+    this.bodyAr = '',
     this.tipEn = '',
     this.tipAr = '',
   });
@@ -127,6 +132,15 @@ class Week {
   final String developmentAr;
   final String symptomsEn;
   final String symptomsAr;
+
+  /// What is happening in the body this week, in the content file's own words.
+  ///
+  /// The 42-week content carries this beside `development` (what is happening to
+  /// the baby) and `symptoms` (what she may feel); tools/gen.py writes all three
+  /// into the week list, so the class has to accept it. Empty means the week
+  /// says nothing about it and the screens show nothing.
+  final String bodyEn;
+  final String bodyAr;
   final String tipEn;
   final String tipAr;
 
@@ -141,6 +155,8 @@ class Week {
 
   /// What is developing, in this language.
   String development(String lang) => lang == 'ar' ? developmentAr : developmentEn;
+
+  String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
 
   /// What she may feel this week, in this language.
   String symptoms(String lang) => lang == 'ar' ? symptomsAr : symptomsEn;
