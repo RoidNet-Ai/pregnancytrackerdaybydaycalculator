@@ -522,8 +522,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.scrollUntilVisible(
         find.text(locale == 'en'
-            ? 'The symptoms are the same as week 4'
-            : 'الأعراض هي نفسها كما في الأسبوع 4'),
+            ? 'These symptoms carry on for a few weeks'
+            : 'هذه الأعراض تستمر أسابيع قليلة'),
         500,
         maxScrolls: 200,
       );
