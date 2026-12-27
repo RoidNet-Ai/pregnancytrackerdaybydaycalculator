@@ -153,6 +153,23 @@ const Map<String, Map<String, String>> appStrings = {
   'week_size': {'en': 'The size this week', 'ar': 'الحجم هذا الأسبوع'},
   'week_tip': {'en': 'A tip for this week', 'ar': 'نصيحة لهذا الأسبوع'},
   'week_steps': {'en': "This week's steps", 'ar': 'خطوات هذا الأسبوع'},
+  // The week in full: the cards behind the week page's short fields. The
+  // headings are the reading order, and the flags are last because they are
+  // the part nobody wants to read first and are found by their colour when
+  // they are needed.
+  'cards_baby': {'en': 'The baby', 'ar': 'الطفل'},
+  'cards_body': {'en': 'Your body', 'ar': 'جسمك'},
+  'cards_appointments': {'en': 'Appointments and tests', 'ar': 'المواعيد والفحوص'},
+  'cards_ask': {'en': 'What to ask', 'ar': 'ما تسألين عنه'},
+  'cards_avoid': {'en': 'What to avoid', 'ar': 'ما تتجنبينه'},
+  'cards_flags': {'en': 'When to call', 'ar': 'متى تتصلين'},
+  'cards_entry': {'en': 'The week in full', 'ar': 'الأسبوع بالتفصيل'},
+  'cards_entry_note': {
+    'en': 'one idea each, with its source',
+    'ar': 'فكرة واحدة، ومعها مصدرها',
+  },
+  'cards_unit': {'en': 'cards', 'ar': 'بطاقة'},
+  'cards_checked': {'en': 'checked', 'ar': 'آخر مراجعة:'},
   // Weeks 1 to 3 have no steps on purpose: the period, the days before
   // ovulation, fertilisation. The page says so rather than showing an empty
   // list, which would read as content that failed to load.

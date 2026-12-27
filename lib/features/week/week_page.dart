@@ -7,6 +7,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
+import 'week_cards_page.dart';
 
 /// One week of the plan, on a page of its own.
 ///
@@ -150,6 +151,54 @@ class WeekPage extends StatelessWidget {
               child: Text(
                 t('week_no_steps', lang),
                 style: const TextStyle(fontSize: 17, height: 1.6),
+              ),
+            ),
+          // The week in full. The surface above is the week at a glance, and
+          // this is the depth behind it: one tap, and no card is between her
+          // and the week she was reading. A week the encyclopedia has not
+          // reached yet has no entry at all, rather than an empty one.
+          if (week.cards.isNotEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(0, gapM, 0, 0),
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          WeekCardsPage(state: state, index: index),
+                    ),
+                  ),
+                  child: Padding(
+                    padding:
+                        const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                t('cards_entry', lang),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${week.cards.length} '
+                                '${t('cards_unit', lang)} · '
+                                '${t('cards_entry_note', lang)}',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(ar ? Icons.chevron_left : Icons.chevron_right),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           // The card used to print the disclaimer under the fields it showed.

@@ -93,6 +93,52 @@ class PlanStep {
 /// break the first time a title was reworded.
 enum WeekPhase { pregnancy, afterBirth }
 
+/// The groups a week's cards are read in, in the order they are read.
+///
+/// The order is the one the owner set: the baby, her body, the appointments,
+/// what to ask, what to avoid, and then the flags for that week. It is a
+/// reading order, not a ranking: the flags are last because they are the part
+/// nobody wants to read first, and they are tinted so they are found in one
+/// glance when they are needed.
+enum CardGroup { baby, body, appointments, ask, avoid, flags }
+
+/// One idea, with its own heading, its own source and the date that source was
+/// checked.
+///
+/// The card is the unit of the encyclopedia, not the chapter: a week with
+/// forty things worth knowing gets forty cards, and the reader still meets one
+/// idea at a time. Nothing goes in without a source, and the source travels
+/// with the card rather than sitting in a bibliography at the foot of a
+/// section, because a card that cannot name where it came from is a claim this
+/// app cannot keep.
+class WeekCard {
+  const WeekCard({
+    required this.group,
+    required this.titleEn,
+    required this.titleAr,
+    required this.bodyEn,
+    required this.bodyAr,
+    required this.source,
+    required this.checkedEn,
+    required this.checkedAr,
+  });
+
+  final CardGroup group;
+  final String titleEn;
+  final String titleAr;
+  final String bodyEn;
+  final String bodyAr;
+  final Source source;
+
+  /// The date the source above was read, printed on the card.
+  final String checkedEn;
+  final String checkedAr;
+
+  String title(String lang) => lang == 'ar' ? titleAr : titleEn;
+  String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
+  String checked(String lang) => lang == 'ar' ? checkedAr : checkedEn;
+}
+
 class Week {
   const Week({
     required this.titleEn,
@@ -114,6 +160,7 @@ class Week {
     this.tipAr = '',
     this.bodyEn = '',
     this.bodyAr = '',
+    this.cards = const [],
   });
   final String titleEn;
   final String titleAr;
@@ -155,6 +202,14 @@ class Week {
   /// is the point of the fifth field.
   final String bodyEn;
   final String bodyAr;
+
+  /// The week in full, one idea per card.
+  ///
+  /// Empty on the weeks the encyclopedia has not reached yet. The week page
+  /// keeps its short fields either way: the cards are the depth behind the
+  /// surface, not a replacement for it, so a reader who wants the week at a
+  /// glance never has to walk through forty cards to get it.
+  final List<WeekCard> cards;
 
   /// The week's own number: the gestational week for a pregnancy week, the
   /// recovery week (1 to 12) for a week after the birth.

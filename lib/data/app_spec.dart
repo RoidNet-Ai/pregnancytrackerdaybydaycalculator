@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../spec.dart';
 import 'foods.dart';
+import 'week_cards.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -487,6 +488,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
         PlanStep('On public transport, a baby-on-board badge makes it easier to ask for a seat', 'في المواصلات العامة تسهّل شارة الحمل عليك طلب مقعد'),
       ],
+      cards: week21Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

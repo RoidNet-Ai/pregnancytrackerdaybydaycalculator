@@ -24,6 +24,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart'
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/onboarding/onboarding_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/week/week_cards_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_page.dart';
 
 Future<void> _loadFonts() async {
@@ -214,6 +215,70 @@ void main() {
       await tester.pumpAndSettle();
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('shots/week_size_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the week page, the entry to the full week', (tester) async {
+    // The door to the encyclopedia, at the foot of the week page: the week at a
+    // glance stays the surface, and the depth is one tap below it.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(state, WeekPage(state: state, index: index)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -1400));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/week_entry_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the week in full, the cards', (tester) async {
+    // The encyclopedia's first week, at the size it is read: the card is one
+    // idea with its own source line, and the flags keep the alert tint so the
+    // part that must be found in a hurry is found by colour.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      await _shoot(
+        tester,
+        _app(state, WeekCardsPage(state: state, index: index)),
+        'week_cards_$locale',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the week in full, scrolled to the flags', (tester) async {
+    // The flags are the last group on the page and the only one that changes
+    // its colour, so it is shot rather than assumed.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(state, WeekCardsPage(state: state, index: index)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -9000));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/week_cards_flags_$locale.png'));
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });
