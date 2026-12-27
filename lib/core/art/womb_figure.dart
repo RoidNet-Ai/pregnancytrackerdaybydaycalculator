@@ -116,19 +116,6 @@ class WombFigure extends CustomPainter {
     // saturated placenta takes the eye off the baby every time.
     _placenta(canvas, centre, d, s);
 
-    // Water: a few bubbles on their own slow paths, so the sac reads as fluid.
-    for (var i = 0; i < 6; i++) {
-      final phase = i / 6;
-      final drift = (t + phase) % 1.0;
-      final x = centre.dx + math.sin((phase * 6.28) + t * 6.28) * s * 0.15;
-      final y = centre.dy + s * (0.26 - 0.52 * drift);
-      canvas.drawCircle(
-        Offset(x, y),
-        s * (0.0035 + 0.003 * phase),
-        Paint()..color = Colors.white.withValues(alpha: 0.6),
-      );
-    }
-
     canvas.save();
     canvas.translate(centre.dx, centre.dy + d * 0.10);
     // The curl: a fetus at this age is flexed, chin toward the chest, knees up,
@@ -187,6 +174,16 @@ class WombFigure extends CustomPainter {
   }
 
   void _baby(Canvas canvas, double d, FetalProportion p) {
+    // Before about twelve weeks there is no torso to draw. An embryo is a
+    // curled comma with a head on it: the head is close to half the whole
+    // length, the body tapers into a tail, and the limbs are paddles on the
+    // flanks rather than arms and legs. Drawing the term figure at this size
+    // was a small doll, and a small doll at eight weeks is a claim the
+    // measurements do not support.
+    if (week <= 11) {
+      _embryo(canvas, d, p);
+      return;
+    }
     final skin = Paint()..color = _skin;
     final limbWidth = d * (0.12 + 0.04 * (week / 40));
 
@@ -367,6 +364,101 @@ class WombFigure extends CustomPainter {
     );
   }
 
+
+  /// The early figure: a head, a comma, buds, and the cord.
+  ///
+  /// Proportions are the first-trimester ones the table already carries: the
+  /// head is one head width across and the crown-to-rump length is a little
+  /// over one and a half head widths, because at eight weeks the head is close
+  /// to half the length of the whole embryo. The limb buds are placed where the
+  /// limbs will be, at the flanks, and drawn as paddles with no joints, because
+  /// at this age there are no joints to draw.
+  void _embryo(Canvas canvas, double d, FetalProportion p) {
+    // The comma: from behind the head, down the back, round the rump and up the
+    // belly to under the chin. Wider at the head, tapering to a tail, and curled
+    // so it reads as a thing in fluid rather than a shape lying flat.
+    final body = Path()
+      ..moveTo(-d * 0.30, -d * 0.24)
+      ..cubicTo(d * 0.34, -d * 0.30, d * 0.52, d * 0.34, d * 0.34, d * 0.86)
+      ..cubicTo(d * 0.24, d * 1.18, -d * 0.02, d * 1.30, -d * 0.16, d * 1.06)
+      ..cubicTo(-d * 0.30, d * 0.82, -d * 0.30, d * 0.30, -d * 0.30, -d * 0.24)
+      ..close();
+    canvas.drawPath(
+      body,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [_skin, _skinShade],
+        ).createShader(body.getBounds()),
+    );
+
+    // The tail, a taper rather than a line.
+    canvas.drawPath(
+      Path()
+        ..moveTo(-d * 0.10, d * 1.14)
+        ..quadraticBezierTo(d * 0.02, d * 1.34, d * 0.22, d * 1.30)
+        ..quadraticBezierTo(d * 0.06, d * 1.22, -d * 0.02, d * 1.08)
+        ..close(),
+      Paint()..color = _skinShade,
+    );
+
+    // The limb buds: four paddles, the far pair in shade, no elbows or knees.
+    void bud(Offset at, double radius, Color colour) {
+      canvas.drawOval(
+        Rect.fromCenter(center: at, width: radius * 2.1, height: radius * 1.6),
+        Paint()..color = colour,
+      );
+    }
+
+    bud(Offset(d * 0.26, d * 0.08), d * 0.085, _skinShade);
+    bud(Offset(d * 0.24, d * 0.74), d * 0.085, _skinShade);
+    bud(Offset(d * 0.34, d * 0.12), d * 0.095, _skin);
+    bud(Offset(d * 0.32, d * 0.80), d * 0.095, _skin);
+
+    // The head: one ball, no jaw, no ear, no face. At this age the head is
+    // half the embryo and the face is not yet a face.
+    final headCentre = Offset(-d * 0.20, -d * 0.66);
+    final headR = d * 0.54;
+    canvas.drawCircle(
+      headCentre,
+      headR,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-0.3, -0.4),
+          colors: [_skin, _skinShade],
+        ).createShader(Rect.fromCircle(center: headCentre, radius: headR)),
+    );
+
+    // The cord, from the belly to the placenta, swaying behind the body.
+    final sway = math.sin((t - 0.15) * 2 * math.pi) * d * 0.10;
+    final cord = Path()
+      ..moveTo(d * 0.20, d * 0.66)
+      ..cubicTo(d * 1.00, d * 0.70 + sway, d * 0.40, -d * 0.50 - sway, d * 1.16, -d * 1.00);
+    canvas.drawPath(
+      cord,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = d * 0.07
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFFE9C9B7),
+    );
+    canvas.drawCircle(Offset(d * 0.20, d * 0.66), d * 0.045, Paint()..color = _skinShade);
+
+    // The heart, which at this age is the thing that is unmistakably there.
+    final beat = heartbeat(t);
+    canvas.drawCircle(
+      Offset(d * 0.02, d * 0.40),
+      d * (0.20 + 0.14 * beat),
+      Paint()..color = _blush.withValues(alpha: 0.08 + 0.14 * beat),
+    );
+    canvas.drawCircle(
+      Offset(d * 0.02, d * 0.40),
+      d * (0.05 + 0.03 * beat),
+      Paint()..color = const Color(0xFFD8706A).withValues(alpha: 0.40 + 0.35 * beat),
+    );
+  }
+
   /// The face: two shut lids before 26 weeks, open eyes after, and a small nose
   /// and mouth either way. One long lid across the head reads as a scar, which
   /// is the fault this replaces.
@@ -395,6 +487,11 @@ class WombFigure extends CustomPainter {
         );
       }
     }
+
+    // Below fourteen weeks the face is not drawn: a nose and a mouth at that
+    // size are two marks on a ball, and the head is the whole of what there is
+    // to see.
+    if (week < 14) return;
 
     // The nose: a small hook, and the mouth: a short line with a lip.
     canvas.drawPath(

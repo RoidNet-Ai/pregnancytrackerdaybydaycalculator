@@ -8,6 +8,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 import 'week_cards_page.dart';
+import '../../core/art/week_head.dart';
 
 /// One week of the plan, on a page of its own.
 ///
@@ -66,6 +67,7 @@ class WeekPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
+          WeekHeadArt(week: week.weekNumber),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 0),
             child: Text(week.title(lang), style: theme.textTheme.headlineSmall),
