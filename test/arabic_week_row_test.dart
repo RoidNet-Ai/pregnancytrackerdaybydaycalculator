@@ -23,43 +23,44 @@ void main() {
       addTearDown(tester.view.reset);
 
       final failures = <String>[];
-      for (final scale in [1.0, 1.3, 1.5])
-      for (var week = 0; week < spec.weeks.length; week++) {
-        final start = DateTime.now().subtract(Duration(days: 7 * week));
-        SharedPreferences.setMockInitialValues({
-          'onboarded': true,
-          'locale': lang,
-          'flags': '{"programme_start":"${start.toIso8601String()}"}',
-        });
-        final state = AppState();
-        await state.load();
-        await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(spec),
-          home: MediaQuery(
-            data: MediaQueryData(size: size, textScaler: TextScaler.linear(scale)),
-            child: Directionality(
-              textDirection:
-                  lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-              child: HomePage(state: state),
+      for (final scale in [1.0, 1.3, 1.5]) {
+        for (var week = 0; week < spec.weeks.length; week++) {
+          final start = DateTime.now().subtract(Duration(days: 7 * week));
+          SharedPreferences.setMockInitialValues({
+            'onboarded': true,
+            'locale': lang,
+            'flags': '{"programme_start":"${start.toIso8601String()}"}',
+          });
+          final state = AppState();
+          await state.load();
+          await tester.pumpWidget(MaterialApp(
+            theme: buildTheme(spec),
+            home: MediaQuery(
+              data: MediaQueryData(size: size, textScaler: TextScaler.linear(scale)),
+              child: Directionality(
+                textDirection:
+                    lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+                child: HomePage(state: state),
+              ),
             ),
-          ),
-        ));
-        await tester.pump(const Duration(milliseconds: 200));
-        // The week card is behind `!spec.hasSignature`, and this app has a
-        // signature section, so the card is never built. Asserted rather than
-        // assumed: if the card comes back, this test starts covering it again
-        // instead of quietly passing on a screen that does not have it.
-        // The card's own title is "<week> N · <title>", so the middle dot is
-        // what identifies it; the bare word "week" appears in other copy.
-        expect(find.textContaining(' · '), findsNothing,
-            reason: 'the week card is back on screen for week ${week + 1} - '
-                'this test now covers it');
-        Object? error;
-        while ((error = tester.takeException()) != null) {
-          failures.add('week ${week + 1} @x$scale: ${'$error'.split('\n').first}');
+          ));
+          await tester.pump(const Duration(milliseconds: 200));
+          // The week card is behind `!spec.hasSignature`, and this app has a
+          // signature section, so the card is never built. Asserted rather than
+          // assumed: if the card comes back, this test starts covering it again
+          // instead of quietly passing on a screen that does not have it.
+          // The card's own title is "<week> N · <title>", so the middle dot is
+          // what identifies it; the bare word "week" appears in other copy.
+          expect(find.textContaining(' · '), findsNothing,
+              reason: 'the week card is back on screen for week ${week + 1} - '
+                  'this test now covers it');
+          Object? error;
+          while ((error = tester.takeException()) != null) {
+            failures.add('week ${week + 1} @x$scale: ${'$error'.split('\n').first}');
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump();
         }
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump();
       }
       expect(failures, isEmpty, reason: failures.join('\n'));
     });
