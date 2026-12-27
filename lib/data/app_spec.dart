@@ -38,6 +38,13 @@ import 'week_cards_32.dart';
 import 'week_cards_33.dart';
 import 'week_cards_34.dart';
 import 'week_cards_35.dart';
+import 'week_cards_36.dart';
+import 'week_cards_37.dart';
+import 'week_cards_38.dart';
+import 'week_cards_39.dart';
+import 'week_cards_40.dart';
+import 'week_cards_41.dart';
+import 'week_cards_42.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -927,6 +934,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Your midwife will discuss position, and what happens if it stays breech', 'ستناقش القابلة الوضع وماذا يحدث إن بقي الجنين مقعدياً'),
         PlanStep('Antenatal appointments become weekly from around now', 'مواعيد ما قبل الولادة تصبح أسبوعية من الآن تقريباً'),
       ],
+      cards: week36Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -951,6 +959,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
         PlanStep('The nesting urge is real; use it to pack the bag and finish the small jobs now', 'غريزة الترتيب حقيقية؛ استخدميها لتجهيز الحقيبة وإنجاز المهام الصغيرة الآن'),
       ],
+      cards: week37Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -972,6 +981,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Waters breaking means call the hospital, and note the time and colour', 'نزول الماء يعني الاتصال بالمستشفى، وسجلي الوقت واللون'),
         PlanStep('Contractions that get longer, stronger and closer together are the real thing', 'الانقباضات التي تطول وتشتد وتتقارب هي المخاض الحقيقي'),
       ],
+      cards: week38Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -995,6 +1005,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Go in sooner for bleeding, reduced movements, a bad headache or blurred vision', 'اذهبي أسرع عند النزيف أو قلة الحركة أو صداع شديد أو تشوش الرؤية'),
         PlanStep('Eat and rest while you can: early labour is often long', 'كلي واستريحي ما استطعت: المخاض المبكر غالباً طويل'),
       ],
+      cards: week39Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1016,6 +1027,7 @@ final AppSpec spec = AppSpec(
         PlanStep('You will be offered a membrane sweep, and a discussion about induction', 'سيُعرض عليك مسح الأغشية ومناقشة التحفيز'),
         PlanStep('Keep noting movements every day until the baby is here', 'واصلي ملاحظة الحركة يومياً حتى يصل الطفل'),
       ],
+      cards: week40Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1040,6 +1052,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-41/
         PlanStep('If an induction is offered, ask as many questions as you need before deciding; the decision is yours', 'إن عُرض عليك تحريض الولادة فاسألي ما تحتاجينه من أسئلة قبل القرار؛ والقرار قرارك'),
       ],
+      cards: week41Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1064,6 +1077,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/
         PlanStep('Call the maternity unit the same day if the movements change or your waters break', 'اتصلي بوحدة الولادة في اليوم نفسه إن تغيرت الحركة أو نزل الماء'),
       ],
+      cards: week42Cards,
     ),
     Week(
       phase: WeekPhase.afterBirth,
