@@ -24,10 +24,10 @@ const week28Cards = <WeekCard>[
   // ---------------------------------------------------------------- the baby
   WeekCard(
     group: CardGroup.baby,
-    titleEn: '37.6cm from head to heel',
-    titleAr: 'نحو 37.6 سنتيمتراً من الرأس إلى الكعب',
-    bodyEn: 'Your baby is about 37.6cm from head to heel this week, roughly the length of an aubergine. From now on the length matters less than the weight going on.',
-    bodyAr: 'طول طفلك الآن نحو 37.6 سنتيمتراً من الرأس إلى الكعب، أي بطول حبة باذنجان تقريباً. ومن الآن يهم الوزن الذي يكتسبه أكثر من الطول.',
+    titleEn: 'About the length of an aubergine',
+    titleAr: 'بطول حبة باذنجان تقريباً',
+    bodyEn: 'Your baby is about 37.6cm from head to heel this week. From now on the length matters less than the weight going on.',
+    bodyAr: 'طول طفلك الآن نحو 37.6 سنتيمتراً من الرأس إلى الكعب. ومن الآن يهم الوزن الذي يكتسبه أكثر من الطول.',
     source: Source('NHS · Week 28', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-28/', labelAr: 'الصحة البريطانية · الأسبوع 28'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',

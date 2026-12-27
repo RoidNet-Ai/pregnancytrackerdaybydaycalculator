@@ -71,51 +71,151 @@ class JourneyFigure extends CustomPainter {
 
   void _draw(Canvas canvas, Size size) {
     final s = math.min(size.width, size.height);
-    // It starts inside the panel rather than at its edge: a dot sliced by the
-    // rounded corner reads as a clipped drawing, not as a path that begins.
-    final path = Path()
-      ..moveTo(size.width * 0.16, size.height * 0.80)
-      ..cubicTo(
-        size.width * 0.34, size.height * 0.94,
-        size.width * 0.30, size.height * 0.58,
-        size.width * 0.56, size.height * 0.50,
-      )
-      ..cubicTo(
-        size.width * 0.80, size.height * 0.42,
-        size.width * 0.80, size.height * 0.18,
-        size.width * 0.92, size.height * 0.14,
+    final w = size.width;
+    final h = size.height;
+    final breathe = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
+
+    // A road over two hills, with the sun going down behind them, instead of a
+    // line of dots. The dots were the whole drawing once, and a line of dots
+    // tapering to nothing reads as a carrot on a screen somebody judges in one
+    // look. A journey needs somewhere to be.
+
+    // The sun, low on the right, with rays that breathe slowly.
+    final sun = Offset(w * 0.845, h * 0.235);
+    final sunR = s * 0.072;
+    canvas.drawCircle(sun, sunR * 1.42, Paint()..color = primary.withValues(alpha: 0.10));
+    for (var i = 0; i < 6; i++) {
+      final a = i * math.pi / 3 + t * 0.12;
+      final len = sunR * (1.34 + 0.14 * breathe);
+      canvas.drawLine(
+        sun + Offset(math.cos(a), math.sin(a)) * sunR * 1.22,
+        sun + Offset(math.cos(a), math.sin(a)) * len,
+        Paint()
+          ..strokeWidth = s * 0.008
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.30),
       );
+    }
+    canvas.drawCircle(sun, sunR, Paint()..color = primary.withValues(alpha: 0.78));
+
+    // Two clouds, drifting a little, away from the sun so they never cover it.
+    for (var i = 0; i < 2; i++) {
+      final drift = math.sin(t * 2 * math.pi + i * 1.7) * w * 0.012;
+      final c = Offset(w * (0.30 + i * 0.18) + drift, h * (0.19 + i * 0.11));
+      final cloud = Paint()..color = Colors.white.withValues(alpha: 0.88);
+      canvas.drawCircle(c, s * 0.042, cloud);
+      canvas.drawCircle(c + Offset(s * 0.050, s * 0.008), s * 0.032, cloud);
+      canvas.drawCircle(c + Offset(-s * 0.046, s * 0.010), s * 0.028, cloud);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(
+              c.dx - s * 0.062, c.dy + s * 0.004, c.dx + s * 0.074, c.dy + s * 0.040),
+          Radius.circular(s * 0.018),
+        ),
+        cloud,
+      );
+    }
+
+    // The hills: two rounded backs, the far one paler, both meeting the panel's
+    // foot so the drawing is a place rather than a background.
+    final far = Path()
+      ..moveTo(w * 0.26, h)
+      ..cubicTo(w * 0.44, h * 0.60, w * 0.70, h * 0.52, w * 1.02, h * 0.66)
+      ..lineTo(w * 1.02, h)
+      ..close();
+    canvas.drawPath(far, Paint()..color = primary.withValues(alpha: 0.10));
+    final near = Path()
+      ..moveTo(w * 0.42, h)
+      ..cubicTo(w * 0.60, h * 0.74, w * 0.82, h * 0.70, w * 1.02, h * 0.80)
+      ..lineTo(w * 1.02, h)
+      ..close();
+    canvas.drawPath(near, Paint()..color = primary.withValues(alpha: 0.16));
+
+    // The road: a pale ribbon rising from the foot of the panel toward the far
+    // hill, with lane marks on it, so the thing the dots sat on is visible as a
+    // way rather than implied.
+    final road = Path()
+      ..moveTo(w * 0.10, h * 1.04)
+      ..cubicTo(w * 0.34, h * 0.92, w * 0.52, h * 0.80, w * 0.74, h * 0.66)
+      ..cubicTo(w * 0.84, h * 0.60, w * 0.92, h * 0.56, w * 0.99, h * 0.53);
     canvas.drawPath(
-      path,
+      road,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.030
+        ..strokeWidth = s * 0.070
         ..strokeCap = StrokeCap.round
-        ..color = primary.withValues(alpha: 0.14),
+        ..color = Colors.white.withValues(alpha: 0.85),
     );
-
-    final metric = path.computeMetrics().first;
-    final beat = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
-    for (var i = 1; i <= 42; i++) {
-      final at = metric.getTangentForOffset(metric.length * (i / 42));
+    final metric = road.computeMetrics().first;
+    for (var i = 0; i < 14; i++) {
+      final at = metric.getTangentForOffset(metric.length * (i + 0.5) / 14);
       if (at == null) continue;
-      final point = at.position;
-      final isNow = i == week;
-      if (isNow) {
-        canvas.drawCircle(point, s * (0.055 + 0.012 * beat), Paint()..color = primary.withValues(alpha: 0.16));
-        canvas.drawCircle(point, s * 0.030, Paint()..color = primary);
-      } else if (i < week) {
-        canvas.drawCircle(point, s * 0.016, Paint()..color = primary.withValues(alpha: 0.62));
-      } else {
-        canvas.drawCircle(
-          point,
-          s * 0.014,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = s * 0.008
-            ..color = primary.withValues(alpha: 0.35),
-        );
-      }
+      canvas.drawLine(
+        at.position - at.vector * s * 0.014,
+        at.position + at.vector * s * 0.014,
+        Paint()
+          ..strokeWidth = s * 0.008
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.22),
+      );
+    }
+
+    // Where she is on it: the week out of forty-two, kept off the very ends so
+    // the marker is never sliced by the panel's edge.
+    final fraction = week.clamp(1, 42) / 42;
+    final f = 0.06 + 0.88 * fraction;
+    final here = metric.getTangentForOffset(metric.length * f);
+    if (here != null) {
+      final p = here.position;
+      canvas.drawCircle(p, s * (0.052 + 0.014 * breathe),
+          Paint()..color = primary.withValues(alpha: 0.18));
+      canvas.drawCircle(p, s * 0.028, Paint()..color = primary);
+      // A small flag on the spot, waving: the one mark that says "here", so the
+      // marker is not just another dot on a road.
+      final stemTop = p - Offset(0, s * 0.105);
+      canvas.drawLine(
+        p,
+        stemTop,
+        Paint()
+          ..strokeWidth = s * 0.009
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.85),
+      );
+      // A flag, not a note: a straight top edge, a square corner and a body
+      // under it, waving from the far edge.
+      final wave = math.sin(t * 2 * math.pi) * s * 0.008;
+      final flag = Path()
+        ..moveTo(stemTop.dx, stemTop.dy)
+        ..lineTo(stemTop.dx + s * 0.070, stemTop.dy + s * 0.006 + wave)
+        ..lineTo(stemTop.dx + s * 0.070, stemTop.dy + s * 0.052 + wave)
+        ..lineTo(stemTop.dx, stemTop.dy + s * 0.046)
+        ..close();
+      canvas.drawPath(flag, Paint()..color = primary);
+    }
+
+    // A tree on the near hill and grass along the foot: two small things that
+    // stop the hills reading as two pieces of paper.
+    final treeBase = Offset(w * 0.94, h * 0.90);
+    canvas.drawRect(
+      Rect.fromLTRB(treeBase.dx - s * 0.008, treeBase.dy - s * 0.075,
+          treeBase.dx + s * 0.008, treeBase.dy),
+      Paint()..color = primary.withValues(alpha: 0.45),
+    );
+    canvas.drawCircle(Offset(treeBase.dx, treeBase.dy - s * 0.095), s * 0.045,
+        Paint()..color = primary.withValues(alpha: 0.30));
+    canvas.drawCircle(Offset(treeBase.dx - s * 0.026, treeBase.dy - s * 0.070),
+        s * 0.030, Paint()..color = primary.withValues(alpha: 0.24));
+    for (var i = 0; i < 7; i++) {
+      final gx = w * (0.50 + i * 0.070);
+      final gy = h * (0.955 + 0.012 * (i % 2));
+      canvas.drawLine(
+        Offset(gx, gy),
+        Offset(gx + s * 0.010, gy - s * 0.030),
+        Paint()
+          ..strokeWidth = s * 0.006
+          ..strokeCap = StrokeCap.round
+          ..color = primary.withValues(alpha: 0.28),
+      );
     }
   }
 
@@ -131,12 +231,21 @@ class CalendarFigure extends CustomPainter {
     required this.primary,
     required this.feel,
     required this.surface,
+    this.set = true,
   });
 
   final double t;
   final Color primary;
   final Color feel;
   final Color surface;
+
+  /// Whether the date is already chosen. The page with no due date set drew the
+  /// same picture as the page that has one: a ringed day with a heart in it and
+  /// a sun up in the sky, on a screen whose whole job was to ask her for a
+  /// date. Unset, the day is an empty cell waiting for one, the sun has not
+  /// risen, and the pencil is on the page because someone is about to write on
+  /// it.
+  final bool set;
 
   @override
   void paint(Canvas canvas, Size canvasSize) {
@@ -151,8 +260,13 @@ class CalendarFigure extends CustomPainter {
     // It used to sit behind the page's corner, where it read as a blob stuck to
     // the card rather than as a sun.
     final rise = math.sin(t * 2 * math.pi);
-    final sunCentre = Offset(size.width * 0.80, size.height * (0.17 - 0.035 * rise));
-    canvas.drawCircle(sunCentre, s * 0.072, Paint()..color = feel.withValues(alpha: 0.13));
+    final sunCentre = Offset(
+      size.width * 0.80,
+      size.height * ((set ? 0.17 : 0.29) - 0.035 * rise),
+    );
+    final sunAlpha = set ? 1.0 : 0.45;
+    canvas.drawCircle(sunCentre, s * 0.072,
+        Paint()..color = feel.withValues(alpha: 0.13 * sunAlpha));
     // Rays, because a disc inside a soft disc is a coin, and a coin above a
     // calendar says nothing.
     for (var i = 0; i < 8; i++) {
@@ -163,10 +277,11 @@ class CalendarFigure extends CustomPainter {
         Paint()
           ..strokeWidth = s * 0.008
           ..strokeCap = StrokeCap.round
-          ..color = feel.withValues(alpha: 0.55),
+          ..color = feel.withValues(alpha: 0.55 * sunAlpha),
       );
     }
-    canvas.drawCircle(sunCentre, s * 0.036, Paint()..color = feel);
+    canvas.drawCircle(sunCentre, s * 0.036,
+        Paint()..color = feel.withValues(alpha: sunAlpha));
 
     // The page, and the sheet under it: a page lying on a desk rather than a
     // rectangle floating in a wash. One sheet alone in a wide panel was the
@@ -198,7 +313,10 @@ class CalendarFigure extends CustomPainter {
     canvas.clipRRect(rr);
     canvas.drawRect(
       Rect.fromLTWH(page.left, page.top, page.width, page.height * 0.22),
-      Paint()..color = primary.withValues(alpha: 0.85),
+      Paint()
+        ..color = primary.withValues(alpha: set ? 0.85 : 0.0)
+        ..style = set ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = s * 0.006,
     );
     canvas.restore();
     for (var i = 0; i < 2; i++) {
@@ -213,29 +331,64 @@ class CalendarFigure extends CustomPainter {
     }
     // The days: five rows of dots, with one of them marked.
     final ringed = Offset(page.left + page.width * 0.50, page.top + page.height * 0.47);
+    // The days. On a page that has a date they are dots she can read the marked
+    // one against. On a page that has none they are nearly gone: a full grid of
+    // dots says the month is already written, and the only thing that should
+    // look written on the unset page is nothing at all.
+    final dayAlpha = set ? 0.28 : 0.10;
     for (var row = 0; row < 5; row++) {
       for (var col = 0; col < 5; col++) {
         final p = Offset(
           page.left + page.width * (0.16 + 0.17 * col),
           page.top + page.height * (0.34 + 0.13 * row),
         );
-        canvas.drawCircle(p, s * 0.011, Paint()..color = primary.withValues(alpha: 0.28));
+        canvas.drawCircle(p, s * 0.011, Paint()..color = primary.withValues(alpha: dayAlpha));
       }
     }
     // The date she is counting to: a page cell turned over in the accent, with
     // a heart in it. It used to be a ring inside a ring, which is a bullseye,
     // and a bullseye on a calendar says nothing about a baby.
     final pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
-    canvas.drawCircle(ringed, s * (0.070 + 0.012 * pulse), Paint()..color = feel.withValues(alpha: 0.14));
-    final cell = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
-      Radius.circular(s * 0.026),
-    );
-    canvas.drawRRect(cell, Paint()..color = feel);
-    canvas.drawPath(_heart(ringed, s * 0.062), Paint()..color = Colors.white.withValues(alpha: 0.96));
+    if (set) {
+      canvas.drawCircle(ringed, s * (0.070 + 0.012 * pulse),
+          Paint()..color = feel.withValues(alpha: 0.14));
+      final cell = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
+        Radius.circular(s * 0.026),
+      );
+      canvas.drawRRect(cell, Paint()..color = feel);
+      canvas.drawPath(_heart(ringed, s * 0.062),
+          Paint()..color = Colors.white.withValues(alpha: 0.96));
+    } else {
+      // The day she has not chosen yet: a dashed cell, breathing, with nothing
+      // in it. Not a question mark - a question mark is a font, and this has to
+      // read the same in Arabic.
+      // A dashed cell the same shape as the marked one, not a dashed ring: a
+      // ring of dashes turning in place is a loading spinner, and this page is
+      // not loading anything.
+      final cellPath = Path()
+        ..addRRect(RRect.fromRectAndRadius(
+          Rect.fromCenter(center: ringed, width: s * 0.098, height: s * 0.092),
+          Radius.circular(s * 0.026),
+        ));
+      final stroke = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.010
+        ..strokeCap = StrokeCap.round
+        ..color = primary.withValues(alpha: 0.45 + 0.20 * pulse);
+      for (final metric in cellPath.computeMetrics()) {
+        var d = 0.0;
+        while (d < metric.length) {
+          canvas.drawPath(metric.extractPath(d, d + s * 0.026), stroke);
+          d += s * 0.026 + s * 0.017;
+        }
+      }
+    }
 
-    // The pencil, lying under the page's foot: the second thing on a desk where
-    // someone is counting days.
+    // The pencil, lying under the page's foot: on the page that still needs a
+    // date, because someone is about to write one. On the page that has it, the
+    // pencil has done its work and is gone.
+    if (set) return;
     canvas.save();
     canvas.translate(size.width * 0.20, size.height * 0.93);
     canvas.rotate(-0.05);
@@ -323,15 +476,24 @@ class KickFigure extends CustomPainter {
     final rx = w * 0.165;
     final ry = h * 0.30;
 
-    // The body the bump sits on, so the drawing is a person and not a peach
-    // floating in a wash: a soft mass under the bump, reaching the panel's foot.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(bellyC.dx + rx * 0.05, h * 0.98),
-        width: rx * 2.9,
-        height: h * 0.52,
-      ),
-      Paint()..color = const Color(0xFFF1D6C1).withValues(alpha: 0.85),
+    // The body the bump sits on. A soft mass filling the foot of the frame was a
+    // plinth: it had no change of direction anywhere in it. This one goes in at
+    // the waist, out at the hips, and up over a shoulder line, so the eye reads
+    // a person leaning rather than a shape filling the bottom of the panel.
+    final body = Path()
+      ..moveTo(bellyC.dx - rx * 1.46, h * 1.04)
+      ..cubicTo(bellyC.dx - rx * 1.42, h * 0.945, bellyC.dx - rx * 1.14, h * 0.94,
+          bellyC.dx - rx * 1.06, h * 0.865)
+      ..cubicTo(bellyC.dx - rx * 0.99, h * 0.805, bellyC.dx - rx * 0.60, h * 0.78,
+          bellyC.dx, h * 0.78)
+      ..cubicTo(bellyC.dx + rx * 0.60, h * 0.78, bellyC.dx + rx * 0.99, h * 0.805,
+          bellyC.dx + rx * 1.06, h * 0.865)
+      ..cubicTo(bellyC.dx + rx * 1.14, h * 0.94, bellyC.dx + rx * 1.42, h * 0.945,
+          bellyC.dx + rx * 1.46, h * 1.04)
+      ..close();
+    canvas.drawPath(
+      body,
+      Paint()..color = const Color(0xFFF1D6C1).withValues(alpha: 0.90),
     );
 
     // Not a plain ellipse: fuller at the bottom than at the top, the way a
@@ -656,37 +818,8 @@ class WeightFigure extends CustomPainter {
     canvas.drawCircle(dot, s * 0.042, Paint()..color = Colors.white.withValues(alpha: 0.95));
     canvas.drawCircle(dot, s * 0.027, Paint()..color = feel);
 
-    // The pencil at the foot, lying on the board's lower edge.
-    // On the paper, not under its edge: at the first position the pencil sat
-    // half over the sheet's border and read as a yellow smudge on the frame.
-    final pencilCentre = Offset(sheet.right - s * 0.170, sheet.bottom - s * 0.040);
-    canvas.save();
-    canvas.translate(pencilCentre.dx, pencilCentre.dy);
-    canvas.rotate(-0.10);
-    final barrel = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset.zero, width: s * 0.230, height: s * 0.034),
-      Radius.circular(s * 0.008),
-    );
-    canvas.drawRRect(barrel, Paint()..color = const Color(0xFFF2C879));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(barrel.left, barrel.top, barrel.left + s * 0.030, barrel.bottom),
-        Radius.circular(s * 0.008),
-      ),
-      Paint()..color = const Color(0xFFE6A9A0),
-    );
-    final tip = Path()
-      ..moveTo(barrel.right - s * 0.004, barrel.top)
-      ..lineTo(barrel.right + s * 0.040, 0)
-      ..lineTo(barrel.right - s * 0.004, barrel.bottom)
-      ..close();
-    canvas.drawPath(tip, Paint()..color = const Color(0xFFF6E3C8));
-    canvas.drawCircle(
-      Offset(barrel.right + s * 0.030, 0),
-      s * 0.007,
-      Paint()..color = const Color(0xFF5A4A44),
-    );
-    canvas.restore();
+    // No pencil. It was decoration that cost a reader a half-second of "what
+    // is that", and the clip on the board already says this is a sheet of paper.
   }
 
   @override
@@ -873,6 +1006,98 @@ class CotFigure extends CustomPainter {
   void _draw(Canvas canvas, Size size) {
     final s = math.min(size.width, size.height);
     final breath = math.sin(t * 2 * math.pi) * s * 0.004;
+
+    // The wall and the floor, so the cot stands in a room. A cot floating in a
+    // wash is the same fault as a chart floating in a wash: one object, no
+    // place.
+    final floorY = size.height * 0.885;
+    canvas.drawLine(
+      Offset(0, floorY),
+      Offset(size.width, floorY),
+      Paint()
+        ..strokeWidth = s * 0.006
+        ..color = primary.withValues(alpha: 0.16),
+    );
+    // A rug under the cot, with two stripes, because a bare floor is a diagram
+    // of a floor.
+    final rug = Rect.fromCenter(
+      center: Offset(size.width * 0.50, floorY + size.height * 0.055),
+      width: size.width * 0.62,
+      height: size.height * 0.105,
+    );
+    canvas.drawOval(rug, Paint()..color = feel.withValues(alpha: 0.30));
+    for (var i = 0; i < 2; i++) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: rug.center,
+          width: rug.width * (0.72 - i * 0.26),
+          height: rug.height * (0.62 - i * 0.22),
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = s * 0.006
+          ..color = feel.withValues(alpha: 0.45),
+      );
+    }
+
+    // A mobile over the cot: an arm, three threads and three small shapes, the
+    // whole thing swaying slowly. It is the motion on this panel now, and it is
+    // the one thing on a nursery wall that is meant to move.
+    final sway = math.sin(t * 2 * math.pi) * 0.10;
+    canvas.save();
+    canvas.translate(size.width * 0.42, size.height * 0.02);
+    canvas.rotate(sway);
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(size.width * 0.10, -size.height * 0.03,
+            size.width * 0.26, size.height * 0.045),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.010
+        ..strokeCap = StrokeCap.round
+        ..color = primary.withValues(alpha: 0.55),
+    );
+    final hangY = size.height * 0.045;
+    for (var i = 0; i < 3; i++) {
+      final x = size.width * (0.05 + i * 0.075);
+      final drop = size.height * (0.075 + 0.010 * math.sin(t * 2 * math.pi + i));
+      canvas.drawLine(
+        Offset(x, hangY),
+        Offset(x, hangY + drop),
+        Paint()
+          ..strokeWidth = s * 0.005
+          ..color = primary.withValues(alpha: 0.35),
+      );
+      final c = Offset(x, hangY + drop + s * 0.030);
+      if (i == 0) {
+        // A star.
+        final star = Path();
+        for (var k = 0; k < 10; k++) {
+          final a = -math.pi / 2 + k * math.pi / 5;
+          final r = k.isEven ? s * 0.030 : s * 0.013;
+          final pt = c + Offset(math.cos(a), math.sin(a)) * r;
+          k == 0 ? star.moveTo(pt.dx, pt.dy) : star.lineTo(pt.dx, pt.dy);
+        }
+        star.close();
+        canvas.drawPath(star, Paint()..color = feel.withValues(alpha: 0.85));
+      } else if (i == 1) {
+        // A moon.
+        canvas.drawPath(
+          Path.combine(
+            PathOperation.difference,
+            Path()..addOval(Rect.fromCircle(center: c, radius: s * 0.030)),
+            Path()
+              ..addOval(Rect.fromCircle(
+                  center: c + Offset(s * 0.014, -s * 0.010), radius: s * 0.026)),
+          ),
+          Paint()..color = primary.withValues(alpha: 0.70),
+        );
+      } else {
+        canvas.drawCircle(c, s * 0.022, Paint()..color = feel.withValues(alpha: 0.55));
+      }
+    }
+    canvas.restore();
 
     final wood = Paint()
       ..style = PaintingStyle.stroke

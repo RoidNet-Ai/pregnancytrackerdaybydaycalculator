@@ -131,6 +131,7 @@ class _DueDateCalculatorPageState extends State<DueDateCalculatorPage> {
               primary: theme.colorScheme.primary,
               feel: theme.colorScheme.secondary,
               surface: theme.colorScheme.surface,
+              set: due != null,
             ),
           ),
         ),

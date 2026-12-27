@@ -318,14 +318,22 @@ class _SignatureSectionState extends State<SignatureSection> {
                           ),
                         ),
                       )
-                    : DrawnArt(
-                        settle: 0.5,
-                        period: const Duration(seconds: 8),
-                        build: (t) => JourneyFigure(
-                          t: t,
-                          week: planWeek,
-                          primary: scheme.primary,
-                          surface: scheme.surface,
+                    : Transform.flip(
+                        // Flipped as a widget, not inside the painter: the
+                        // painter is rebuilt per frame and a cached layer kept
+                        // the unflipped picture, which put the sun behind the
+                        // week number on the Arabic card. Flipping here flips
+                        // whatever is painted.
+                        flipX: ar,
+                        child: DrawnArt(
+                          settle: 0.5,
+                          period: const Duration(seconds: 8),
+                          build: (t) => JourneyFigure(
+                            t: t,
+                            week: planWeek,
+                            primary: scheme.primary,
+                            surface: scheme.surface,
+                          ),
                         ),
                       ),
               ),

@@ -56,7 +56,7 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
-Future<AppState> _state(String locale) async {
+Future<AppState> _state(String locale, {bool due = true}) async {
   SharedPreferences.setMockInitialValues({
     'onboarded': true,
     'locale': locale,
@@ -69,7 +69,7 @@ Future<AppState> _state(String locale) async {
   // A fixed due date, not one derived from the clock: these frames print
   // calendar dates, and a golden built on DateTime.now() goes red tomorrow
   // because the day changed, not because a drawing did.
-  await state.setDateFlag(kDueDateKey, DateTime(2027, 5, 9));
+  if (due) await state.setDateFlag(kDueDateKey, DateTime(2027, 5, 9));
   return state;
 }
 
@@ -158,8 +158,13 @@ void main() {
     for (final scale in [1.0, 2.0]) {
       testWidgets('$lang at ${scale}x: the drawn screens', (tester) async {
         final state = await _state(lang);
+        // The same page before the date exists, because it drew the same
+        // picture as the page with a date on it, and that page's whole job is
+        // to ask her for one.
+        final noDate = await _state(lang, due: false);
         final pages = <String, Widget Function()>{
           'due': () => DueDateCalculatorPage(state: state),
+          'due_none': () => DueDateCalculatorPage(state: noDate),
           'weight': () => WeightGainCalculatorPage(state: state),
           'contractions': () => ContractionTimerPage(state: state),
           'appointments': () => AppointmentDatesPage(state: state),
