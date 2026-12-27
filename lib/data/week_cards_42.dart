@@ -11,12 +11,14 @@
 // last, each with its source's own caveat inside the same card. It reads as
 // what is happening now, not as a deadline that has gone by.
 //
-// 18 cards of its own, plus the 15 standing cards. Groups: the baby 1, her
-// body 1, appointments 9, what to ask 3, what to avoid 2, when to call 2.
+// 16 cards of its own, plus the 15 standing cards. Groups: the baby 1, her
+// body 1, appointments 9, what to ask 2, what to avoid 2, when to call 1.
 //
-// "Why the offer was made" sits in what to ask rather than in appointments:
-// it names the 41-week point, and a card that names another week's appointment
-// is exactly what the window guard exists to stop.
+// Two cards that were here have gone: the 24-hour waters card and the card
+// explaining why the offer is made. Both are week 41's, word for word, and a
+// second copy is the copy that drifts. Week 42 keeps what only 42 has - the
+// choice restated at the week it is hardest to hold, the monitoring, and the
+// induction risks the ACOG names.
 
 import '../spec.dart';
 
@@ -52,16 +54,6 @@ const week42Cards = <WeekCard>[
     titleAr: 'القرار ما زال قرارك',
     bodyEn: 'It is your choice whether to have your labour induced or not. That does not change because the week number has.',
     bodyAr: 'القرار قرارك في تحريض مخاضك أو عدمه. وهذا لا يتغير لأن رقم الأسبوع كبر.',
-    source: Source('NHS · Inducing labour', 'https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/', labelAr: 'الصحة البريطانية · تحريض المخاض'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
-  WeekCard(
-    group: CardGroup.ask,
-    titleEn: 'Why the offer was made',
-    titleAr: 'لماذا قُدّم العرض',
-    bodyEn: 'Induction is offered if labour has not started by 41 weeks, because there is a higher risk of stillbirth or problems for the baby.',
-    bodyAr: 'يُعرض التحريض إن لم يبدأ المخاض بحلول الأسبوع 41، لأن خطر وفاة الجنين أو مشكلات للطفل أعلى.',
     source: Source('NHS · Inducing labour', 'https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/', labelAr: 'الصحة البريطانية · تحريض المخاض'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
@@ -192,16 +184,6 @@ const week42Cards = <WeekCard>[
   ),
 
   // ------------------------------------------------------------ when to call
-  WeekCard(
-    group: CardGroup.flags,
-    titleEn: 'Waters broken for more than 24 hours',
-    titleAr: 'ماء نزل قبل أكثر من 24 ساعة',
-    bodyEn: 'If your waters break more than 24 hours before labour starts, there is an increased risk of infection for you and your baby.',
-    bodyAr: 'إن نزل ماؤك قبل بدء المخاض بأكثر من 24 ساعة، فالخطر على الأم والطفل أعلى.',
-    source: Source('NHS · Inducing labour', 'https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/', labelAr: 'الصحة البريطانية · تحريض المخاض'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
   WeekCard(
     group: CardGroup.flags,
     titleEn: 'The risks induction adds, named',
