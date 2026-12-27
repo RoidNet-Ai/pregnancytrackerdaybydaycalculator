@@ -382,7 +382,6 @@ void main() {
       }
     });
   }
-
   test('every week from 29 to 42 has cards attached', () {
     // The silent failure this catches: a week file can exist, compile, and
     // never be attached to its Week entry. The page then shows a week with no

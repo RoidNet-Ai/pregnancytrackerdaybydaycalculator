@@ -870,8 +870,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 34,
-      titleEn: 'Week 34: the birth plan conversation',
-      titleAr: 'الأسبوع الرابع والثلاثون: حديث خطة الولادة',
+      titleEn: 'Week 34: the head drops and the breath comes easier',
+      titleAr: 'الأسبوع الرابع والثلاثون: ينزل الرأس فيخف النفس',
       sizeEn: 'a honeydew melon',
       sizeAr: 'شمام عسلي',
       developmentEn: 'The central nervous system and lungs keep maturing, and the vernix coating thickens.',
@@ -917,8 +917,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 36,
-      titleEn: 'Week 36: most babies are head down by now',
-      titleAr: 'الأسبوع السادس والثلاثون: معظم الأطفال رؤوسهم إلى الأسفل الآن',
+      titleEn: 'Week 36: the baby is usually head down now',
+      titleAr: 'الأسبوع السادس والثلاثون: رأس الطفل غالباً إلى الأسفل الآن',
       sizeEn: 'a romaine lettuce',
       sizeAr: 'رأس خس روماني',
       developmentEn: 'The baby sheds most of its lanugo and vernix and usually settles head-down.',
