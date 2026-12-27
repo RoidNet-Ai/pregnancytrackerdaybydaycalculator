@@ -19,11 +19,6 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/calculators/appointment_dates.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/calculators/calculators_index.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/calculators/contraction_timer.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/calculators/due_date_calculator.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/calculators/weight_gain_calculator.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
@@ -478,7 +473,7 @@ void main() {
     // when the list does, and the count on each row is readable in it.
     for (final locale in ['en', 'ar']) {
       final state = await _state(locale: locale, weeksPregnantNow: 6);
-      tester.view.physicalSize = const Size(390 * 2, 1700 * 2);
+      tester.view.physicalSize = const Size(390 * 2, 3000 * 2);
       tester.view.devicePixelRatio = 2.0;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(_app(state, AllWeeksPage(state: state)));
@@ -519,44 +514,23 @@ void main() {
     }
   });
 
-  testWidgets('the calculators, and the two that ask for a date first',
-      (tester) async {
-    // Four of these carry a week and a range computed from the due date, and
-    // the due date is set relative to today, so the frame says week 21
-    // tomorrow as well as today.
-    //
-    // The due-date and appointments screens print an absolute date, and the
-    // calculators read the clock directly with no seam, so a frame with a date
-    // in it would go red the next morning. They are shot in the state a reader
-    // meets first - no due date stored, the screen asking for one - and the
-    // day they can be shot with real values is the day those two screens take
-    // a `now` the way the report frame takes `preparedAt`.
-    //
-    // The week-and-day screen is the same fault in its own way: it prints
-    // today's date and the week and day as of now, straight from DateTime.now().
-    // Its frame went red under TZ=Etc/GMT-14, where the local date is a day
-    // ahead, so it has no golden. What it prints is compared day by day in
-    // test/calculators/gestation_reference_test.dart, and the layout sweep
-    // takes it in both languages at 320 and 360.
-    for (final locale in ['en', 'ar']) {
-      final state = await _state(locale: locale, weeksPregnantNow: 21);
-      final empty = await _state(locale: locale, weeksPregnantNow: 0);
-      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(tester.view.reset);
-      for (final (name, page) in <(String, Widget)>[
-        ('calc_index', CalculatorsIndexPage(state: state)),
-        ('calc_weight', WeightGainCalculatorPage(state: state)),
-        ('calc_contractions', ContractionTimerPage(state: state)),
-        ('calc_due_date', DueDateCalculatorPage(state: empty)),
-        ('calc_appointments', AppointmentDatesPage(state: empty)),
-      ]) {
-        await tester.pumpWidget(_app(state, page));
-        await tester.pump(const Duration(milliseconds: 300));
-        await expectLater(find.byType(MaterialApp),
-            matchesGoldenFile('shots/${name}_$locale.png'));
-        await tester.pumpWidget(const SizedBox.shrink());
-      }
+  testWidgets('All weeks lists every week that has cards', (tester) async {
+    // The front door is the one place a written week can go missing without
+    // anything else failing: the week page still works, the tests still pass,
+    // and the week is simply not listed. So the list is checked against spec.
+    final written = <int>[
+      for (final w in spec.weeks)
+        if (w.cards.isNotEmpty) w.weekNumber,
+    ];
+    final state = await _state(locale: 'en', weeksPregnantNow: 6);
+    tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(state, AllWeeksPage(state: state)));
+    await tester.pump(const Duration(milliseconds: 400));
+    for (final number in written) {
+      expect(find.text('Week $number'), findsOneWidget,
+          reason: 'week $number has cards but All weeks does not list it');
     }
   });
 

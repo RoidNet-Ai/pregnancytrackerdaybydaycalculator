@@ -129,6 +129,7 @@ class WeekCard {
     required this.checkedAr,
     this.opensWeek,
     this.opensSet,
+    this.hiddenIn = const [],
   });
 
   final CardGroup group;
@@ -154,6 +155,19 @@ class WeekCard {
   /// spans many weeks rather than to one week. Weeks 13 to 27 point at
   /// "second-trimester"; the third trimester gets its own.
   final String? opensSet;
+
+  /// Language codes this card must not appear in.
+  ///
+  /// One reason so far, and it is a legal one rather than a taste one: India's
+  /// PCPNDT Act restricts prenatal sex determination, so the card that tells
+  /// her the scan can reveal the sex is not written into the Hindi build. The
+  /// English and Arabic builds keep it, because the card is true and useful
+  /// where it is lawful. A card is hidden by name here rather than the whole
+  /// file being written down to the strictest market.
+  final List<String> hiddenIn;
+
+  /// Whether this card belongs in the screen the reader has open.
+  bool visibleIn(String lang) => !hiddenIn.contains(lang);
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
   String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;

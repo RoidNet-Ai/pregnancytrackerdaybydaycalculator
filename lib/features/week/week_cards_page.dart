@@ -98,8 +98,8 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         children: [
           _index(week, lang, theme),
           for (final (group, heading) in _groups(lang)) ...[
-            for (final card in week.cards.where((c) => c.group == group)) ...[
-              if (card == week.cards.firstWhere((c) => c.group == group))
+            for (final card in week.cards.where((c) => c.group == group && c.visibleIn(lang))) ...[
+              if (card == week.cards.firstWhere((c) => c.group == group && c.visibleIn(lang)))
                 SectionLabel(heading),
               KeyedSubtree(
                 key: _keyFor(card),
@@ -151,7 +151,7 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
           ),
           const SizedBox(height: 2),
           for (final (group, heading) in _groups(lang))
-            if (week.cards.any((c) => c.group == group))
+            if (week.cards.any((c) => c.group == group && c.visibleIn(lang)))
               _indexGroup(group, heading, week, lang, theme, style),
           if (_standing().isNotEmpty)
             _indexGroup(
@@ -179,7 +179,7 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
   }) {
     final cards = group == CardGroup.standing
         ? _standing()
-        : week.cards.where((c) => c.group == group).toList();
+        : week.cards.where((c) => c.group == group && c.visibleIn(lang)).toList();
     final open = _open == group;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

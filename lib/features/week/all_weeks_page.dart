@@ -49,9 +49,12 @@ class AllWeeksPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     final theme = Theme.of(context);
-    final written = <int>[
+    // Every pregnancy week, written or not. A list that leaves out the weeks
+    // nobody has written yet reads as an app with nothing for them, and the
+    // gap is the honest thing to show: greyed, named, and not tappable.
+    final rows = <int>[
       for (var i = 0; i < spec.weeks.length; i++)
-        if (spec.weeks[i].cards.isNotEmpty) i,
+        if (spec.weeks[i].phase == WeekPhase.pregnancy) i,
     ];
 
     return Scaffold(
@@ -65,32 +68,60 @@ class AllWeeksPage extends StatelessWidget {
             t('all_weeks_note', lang),
             style: theme.textTheme.bodyMedium,
           ),
+          const SizedBox(height: gapS),
+          Text(
+            t('all_weeks_rest', lang),
+            style: theme.textTheme.bodySmall,
+          ),
           const SizedBox(height: gapM),
           Card(
             child: Column(
               children: [
-                for (final index in written)
-                  ListTile(
-                    title: Text(
-                      lang == 'ar'
-                          ? 'الأسبوع ${lat(spec.weeks[index].weekNumber)}'
-                          : 'Week ${lat(spec.weeks[index].weekNumber)}',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                for (final index in rows)
+                  if (spec.weeks[index].cards.isEmpty)
+                    ListTile(
+                      enabled: false,
+                      title: Text(
+                        lang == 'ar'
+                            ? 'الأسبوع ${lat(spec.weeks[index].weekNumber)}'
+                            : 'Week ${lat(spec.weeks[index].weekNumber)}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: theme.disabledColor,
+                        ),
+                      ),
+                      subtitle: Text(
+                        _what(lang, spec.weeks[index]),
+                        style: TextStyle(color: theme.disabledColor),
+                      ),
+                      trailing: Text(
+                        t('week_pending', lang),
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: theme.disabledColor),
+                      ),
+                    )
+                  else
+                    ListTile(
+                      title: Text(
+                        lang == 'ar'
+                            ? 'الأسبوع ${lat(spec.weeks[index].weekNumber)}'
+                            : 'Week ${lat(spec.weeks[index].weekNumber)}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(_what(lang, spec.weeks[index])),
+                      trailing: Text(
+                        _count(spec.weeks[index].cards.length, lang),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              WeekCardsPage(state: state, index: index),
+                        ),
                       ),
                     ),
-                    subtitle: Text(_what(lang, spec.weeks[index])),
-                    trailing: Text(
-                      _count(spec.weeks[index].cards.length, lang),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            WeekCardsPage(state: state, index: index),
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),

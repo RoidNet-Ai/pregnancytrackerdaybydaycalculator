@@ -174,6 +174,11 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'فكرة واحدة، ومعها مصدرها',
   },
   'cards_unit': {'en': 'cards', 'ar': 'بطاقة'},
+  'all_weeks_rest': {
+    'en': 'The rest of the weeks are being written. Greyed weeks are not ready yet.',
+    'ar': 'بقية الأسابيع قيد الكتابة. الأسابيع الباهتة لم تجهز بعد.',
+  },
+  'week_pending': {'en': 'being written', 'ar': 'قيد الكتابة'},
   'cards_checked': {'en': 'checked', 'ar': 'آخر مراجعة:'},
   'cards_index': {'en': 'In this week', 'ar': 'في هذا الأسبوع'},
   // The cards that are true whatever week she is in. They sit at the foot of

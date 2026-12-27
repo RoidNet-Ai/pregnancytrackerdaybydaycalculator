@@ -140,6 +140,13 @@ void main() {
         'Folic acid every day',
         'Now is a good time to test',
         'The first appointment by 10 weeks',
+        // Week 20's own scan card, which carries the one line that settles
+        // the 18-to-20 and 18-to-21 disagreement: offered from 18, booked
+        // up to 21. It is about its own week, so it is allowed its number.
+        'The scan window, and why 21 is not late',
+        // Week 20's MAT B1 card: the form is issued from 20 weeks, which is
+        // when it exists rather than when an appointment is booked.
+        'Ask for your MAT B1',
       };
       final weekNumber = RegExp(
         r'(\bweek\s*\d+|\b\d+\s*(?:to|-)\s*\d+\s*weeks?|\b\d+\s*weeks?\b)',

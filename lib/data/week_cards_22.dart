@@ -153,7 +153,7 @@ const week22Cards = <WeekCard>[
     titleEn: 'The 20-week scan, if you have not had it',
     titleAr: 'تصوير الأسبوع العشرين إن لم تجريه',
     bodyEn: 'The anomaly scan is usually done between 18 and 20 weeks. If you are past that and have not had it, ask your midwife.',
-    bodyAr: 'يكون تصوير التشوهات عادة بين الأسبوع 18 و20. وإن تجاوزتِ ذلك ولم تجريه، فاسألي قابلاتك.',
+    bodyAr: 'يكون تصوير التشوهات عادة بين الأسبوع 18 و21. وإن تجاوزتِ ذلك ولم تجريه، فاسألي قابلاتك.',
     source: Source('NHS · 20-week scan', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/20-week-scan/', labelAr: 'الصحة البريطانية · تصوير الأسبوع 20'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',

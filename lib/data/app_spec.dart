@@ -20,6 +20,9 @@ import 'week_cards_14.dart';
 import 'week_cards_15.dart';
 import 'week_cards_16.dart';
 import 'week_cards_17.dart';
+import 'week_cards_18.dart';
+import 'week_cards_19.dart';
+import 'week_cards_20.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -359,7 +362,7 @@ final AppSpec spec = AppSpec(
       steps: [
         PlanStep('Your baby does not need extra calories yet; the extra 200 a day starts in the third trimester', 'جنينك لا يحتاج سعرات إضافية الآن؛ الـ200 سعرة الإضافية تبدأ في الثلث الثالث'),
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
-        PlanStep('Ask about the detailed scan date, usually 18 to 20 weeks', 'اسألي عن موعد التصوير التفصيلي، عادة بين الأسبوع الثامن عشر والعشرين'),
+        PlanStep('Ask about the detailed scan date: offered from 18 weeks, and the NHS books up to 21, so a 21-week date is not late', 'اسألي عن موعد التصوير التفصيلي: يُعرض من الأسبوع 18، وتحجز هيئة الصحة البريطانية حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً'),
       ],
       cards: week14Cards,
     ),
@@ -455,6 +458,7 @@ final AppSpec spec = AppSpec(
         PlanStep('The detailed scan is offered at around 18 to 20 weeks, and it looks at your baby in detail', 'التصوير التفصيلي يُعرض عادة بين الأسبوع الثامن عشر والعشرين، وينظر إلى الجنين بالتفصيل'),
         PlanStep('If you do not want to be told the sex, say so before the scan starts', 'إن لم ترغبي بمعرفة جنس الجنين، قولي ذلك قبل أن يبدأ التصوير'),
       ],
+      cards: week18Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -479,6 +483,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/19-weeks/
         PlanStep('Keep up the pelvic floor exercises; they help prevent leaking when you laugh, sneeze or cough', 'واصلي تمارين قاع الحوض؛ فهي تساعد على منع تسرب البول عند الضحك أو العطس أو الكحة'),
       ],
+      cards: week19Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -500,6 +505,7 @@ final AppSpec spec = AppSpec(
         PlanStep('It is screening, not a guarantee: some conditions can be seen more clearly than others, so the scan may not find everything', 'هو فحص لا ضمان: بعض الحالات تُرى أوضح من غيرها، وقد لا يجد التصوير كل شيء'),
         PlanStep('Ask whether the placenta is low, and what that would mean for later scans', 'اسألي هل المشيمة منخفضة، وماذا يعني ذلك للتصوير اللاحق'),
       ],
+      cards: week20Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1228,10 +1234,10 @@ final AppSpec spec = AppSpec(
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
         Item(
-          titleEn: 'The anomaly scan, 18 to 20 weeks',
-          titleAr: 'التصوير التفصيلي، الأسبوع الثامن عشر إلى العشرين',
-          bodyEn: 'A detailed check of the baby\'s organs. It finds most, not all, problems, and the sonographer should say what it cannot see.',
-          bodyAr: 'فحص مفصل لأعضاء الجنين. يكتشف معظم المشاكل لا كلها، وعلى المصوّر أن يوضح ما لا يمكن رؤيته.',
+          titleEn: 'The anomaly scan, from 18 weeks',
+          titleAr: 'التصوير التفصيلي، من الأسبوع الثامن عشر',
+          bodyEn: 'Offered from 18 weeks: NICE sets the window at 18 weeks and 0 days to 20 weeks and 6 days, and the NHS books up to 21, so a 21-week date is not late. A detailed check of the organs that finds most, not all, problems.',
+          bodyAr: 'يُعرض من الأسبوع 18: تحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، وهيئة الصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً. وهو فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها.',
           source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
         Item(
