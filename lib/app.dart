@@ -12,6 +12,7 @@ import 'features/calculators/weight_gain_calculator.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/postpartum/pp_routes.dart';
+import 'features/threeam/threeam_widgets.dart';
 
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key, required this.state});
@@ -48,6 +49,12 @@ class AppRoot extends StatelessWidget {
           // unknown name returns null and the framework falls through to its
           // own handling rather than showing a blank page.
           onGenerateRoute: (settings) {
+            // The 3am answer owns a family of routes (/threeam and
+            // /threeam/<id>) rather than a fixed list, so it resolves its own
+            // and returns null for anything else. Asked first, because its
+            // names are a prefix rather than a constant.
+            final threeAm = threeAmRouteFor(settings, state);
+            if (threeAm != null) return threeAm;
             final WidgetBuilder? builder = switch (settings.name) {
               calculatorsIndexRoute => (_) => CalculatorsIndexPage(state: state),
               dueDateCalculatorRoute => (_) => DueDateCalculatorPage(state: state),

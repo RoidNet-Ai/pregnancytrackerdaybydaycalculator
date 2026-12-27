@@ -24,6 +24,7 @@ import '../program/program_page.dart';
 import '../report/report_page.dart';
 import '../settings/settings_page.dart';
 import '../signature/signature_section.dart';
+import '../threeam/threeam_widgets.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.state});
@@ -291,6 +292,11 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
+          // The questions she is holding at three in the morning sit with the
+          // week and the progress - what she needs during the pregnancy - and
+          // not in the list of utilities at the foot of the page.
+          const SizedBox(height: gapM),
+          ThreeAmTile(state: state),
           SectionLabel(t('quick_actions', lang)),
           Card(
             child: Column(
