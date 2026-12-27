@@ -65,17 +65,7 @@ const week12Cards = <WeekCard>[
   ),
 
   // ---------------------------------------------------------------- her body
-  WeekCard(
-    group: CardGroup.body,
-    titleEn: 'The symptoms are the same as week 4',
-    titleAr: 'الأعراض هي نفسها كما في الأسبوع 4',
-    bodyEn: 'They have not changed much. Tap to open the full set.',
-    bodyAr: 'لم تتغير كثيراً. اضغطي لفتح القائمة الكاملة.',
-    source: Source('NHS · Week 12', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/', labelAr: 'الصحة البريطانية · الأسبوع 12'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-    opensWeek: 4,
-  ),
+
   WeekCard(
     group: CardGroup.body,
     titleEn: 'The placenta is feeding the baby',

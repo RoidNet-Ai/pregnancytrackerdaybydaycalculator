@@ -31,6 +31,9 @@ import 'week_cards_25.dart';
 import 'week_cards_26.dart';
 import 'week_cards_27.dart';
 import 'week_cards_28.dart';
+import 'week_cards_29.dart';
+import 'week_cards_30.dart';
+import 'week_cards_31.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -748,8 +751,8 @@ final AppSpec spec = AppSpec(
       developmentAr: 'تستمر العضلات والعظام بالتقوى وتصبح الحركات أقوى وأوضح.',
       symptomsEn: 'Shortness of breath is common as the uterus presses the diaphragm.',
       symptomsAr: 'ضيق التنفس شائع مع ضغط الرحم على الحجاب الحاجز.',
-      bodyEn: 'The hormone relaxin loosens every joint in the body, not only the pelvis, which is why knees and hips feel less stable and the lower back aches by the evening.',
-      bodyAr: 'هرمون الريلاكسين يرخي كل مفاصل الجسم لا الحوض وحده، ولهذا تشعرين بعدم ثبات في الركبتين والوركين وألم في أسفل الظهر مساءً.',
+      bodyEn: 'Your sense of balance can be all over the place now as your centre of gravity changes, which is why you may feel awkward and uncoordinated rather than because you have become clumsy.',
+      bodyAr: 'قد يضطرب توازنك الآن مع تغيّر مركز ثقل جسمك، ولهذا قد تشعرين بالثقل وعدم التناسق، لا لأنك صرت كثيرة التعثر.',
       tipEn: 'Keep track of daily movement patterns and call your provider if they slow clearly.',
       tipAr: 'تابعي أنماط الحركة اليومية واتصلي بطبيبتك إذا تباطأت بوضوح.',
       steps: [
@@ -760,12 +763,13 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/
         PlanStep('Support your bump with a pillow and keep one between your knees; sleep on your side', 'ادعمي بطنك بوسادة وضعي أخرى بين ركبتيك، ونامي على جانبك'),
       ],
+      cards: week29Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 30,
-      titleEn: 'Week 30: the vaccines and the breathlessness',
-      titleAr: 'الأسبوع الثلاثون: اللقاحات وضيق النفس',
+      titleEn: 'Week 30: the eyes can focus now',
+      titleAr: 'الأسبوع الثلاثون: العينان تستطيعان التركيز الآن',
       sizeEn: 'a cabbage',
       sizeAr: 'رأس ملفوف',
       developmentEn: 'The brain develops its grooves and folds, and the baby begins regulating some of its own temperature.',
@@ -781,12 +785,13 @@ final AppSpec spec = AppSpec(
         PlanStep('Whooping cough vaccine this week, if you have not had it', 'لقاح السعال الديكي هذا الأسبوع، إن لم تأخذيه'),
         PlanStep('Breathlessness on the stairs is the baby pressing on your lungs; if you are under stress, say so to your midwife or doctor', 'ضيق النفس عند صعود الدرج سببه ضغط الجنين على رئتيك؛ وإن كنت تحت ضغط نفسي فقولي ذلك للقابلة أو الطبيبة'),
       ],
+      cards: week30Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 31,
-      titleEn: 'Week 31: all five senses working',
-      titleAr: 'الأسبوع الحادي والثلاثون: الحواس الخمس تعمل',
+      titleEn: 'Week 31: the skin smooths as the fat goes on',
+      titleAr: 'الأسبوع الحادي والثلاثون: الجلد ينبسط مع تراكم الدهون',
       sizeEn: 'a coconut',
       sizeAr: 'حبة جوز هند',
       developmentEn: 'All five senses are now working, including taste and smell through the amniotic fluid.',
@@ -805,6 +810,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/
         PlanStep('If the whooping cough vaccine is still outstanding, speak to your midwife or a GP this week', 'إن لم تكوني أخذت لقاح السعال الديكي بعد فتحدثي مع قابلتك أو طبيبة عامة هذا الأسبوع'),
       ],
+      cards: week31Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -1411,7 +1417,7 @@ final AppSpec spec = AppSpec(
         Item(
           titleEn: 'Bleeding after birth is expected, and it changes',
           titleAr: 'النزيف بعد الولادة متوقع ويتغير',
-          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking a pad an hour, or clots the size of a plum, means call.',
+          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking more than one pad an hour, or large clots, means call.',
           bodyAr: 'يكون غزيراً وأحمر في البداية ثم يميل للبني ويخف عبر أسابيع. تشبيع فوطة كل ساعة أو خثرات بحجم البرقوق تعني اتصلي.',
           source: Source('NHS: your body after the birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
@@ -1455,8 +1461,8 @@ final AppSpec spec = AppSpec(
         Item(
           titleEn: 'Bleeding should get lighter, not heavier',
           titleAr: 'يجب أن يخف النزيف لا أن يزداد',
-          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking a pad an hour, or passing clots larger than a plum, needs a call.',
-          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. امتلاء الفوطة في ساعة أو خروج قطع أكبر من البرقوقة يحتاج اتصالاً.',
+          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking more than one pad an hour, or passing large clots, needs a call.',
+          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. تبليل أكثر من فوطة في الساعة أو خروج قطع كبيرة يحتاج اتصالاً.',
           source: Source('NHS: bleeding after birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
         Item(

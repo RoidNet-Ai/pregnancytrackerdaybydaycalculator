@@ -16,10 +16,43 @@ const String ppCheckedAr = '27 ديسمبر 2026';
 /// The English guidance this track follows. It is England's, and the screens
 /// say so where it matters: the appointments, the vaccinations and the number
 /// to call.
+/// The body page moved. It used to sit under after-the-birth/, which now
+/// returns not found; the same page with the same sections - stitches, bladder
+/// control, piles, bleeding, breasts, tummy, the serious-signs table - lives one
+/// level up. Re-citing is the whole change for the cards whose claims are on it.
 const Source ppBodySource = Source(
   'NHS · Your body after the birth',
-  'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/',
+  'https://www.nhs.uk/pregnancy/labour-and-birth/your-body/',
   labelAr: 'الصحة البريطانية · جسمك بعد الولادة',
+);
+
+/// The other half of the same subject: the separated stomach muscles, the
+/// pelvic floor, and the back. It is where the two-finger gap is written down
+/// in the source's own numbers.
+const Source ppPostPregnancyBodySource = Source(
+  'NHS · Your post-pregnancy body',
+  'https://www.nhs.uk/baby/support-and-services/your-post-pregnancy-body/',
+  labelAr: 'الصحة البريطانية · جسمك بعد الحمل',
+);
+
+/// The page that says the opposite of what the weight card used to say:
+/// losing weight by healthy eating and moderate exercise "will not affect the
+/// quality or quantity of your breast milk". The card told her restricting
+/// food lowers her milk, which is not what the source says and is the sort of
+/// sentence that makes an app feel like it is scolding her.
+const Source ppFitSource = Source(
+  'NHS · Keeping fit and healthy with a baby',
+  'https://www.nhs.uk/baby/support-and-services/keeping-fit-and-healthy-with-a-baby/',
+  labelAr: 'الصحة البريطانية · اللياقة والصحة مع طفل',
+);
+
+/// Tommy's first six weeks, read for the things the NHS body page does not
+/// carry. It gives the night sweats a number - up to 1 in 3 - and names the
+/// hormone as the cause rather than the fluid of pregnancy.
+const Source ppTommysBodySource = Source(
+  'Tommy\'s · Your body after the birth',
+  'https://www.tommys.org/pregnancy-information/after-birth/your-body-after-birth',
+  labelAr: 'توميز · جسمك بعد الولادة',
 );
 
 const Source ppCaesareanSource = Source(

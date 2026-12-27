@@ -76,17 +76,7 @@ const week05Cards = <WeekCard>[
   ),
 
   // ---------------------------------------------------------------- her body
-  WeekCard(
-    group: CardGroup.body,
-    titleEn: 'The symptoms are the same as week 4',
-    titleAr: 'الأعراض هي نفسها كما في الأسبوع 4',
-    bodyEn: 'Early pregnancy symptoms are the same for the next few weeks. Tap to open the full set from week 4.',
-    bodyAr: 'أعراض الحمل المبكر هي نفسها في الأسابيع القادمة. اضغطي لفتح القائمة الكاملة من الأسبوع 4.',
-    source: Source('NHS · Week 5', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/', labelAr: 'الصحة البريطانية · الأسبوع 5'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-    opensWeek: 4,
-  ),
+
   WeekCard(
     group: CardGroup.body,
     titleEn: 'Most people find out now',
@@ -210,5 +200,16 @@ const week05Cards = <WeekCard>[
     source: Source('Tommy\'s · Morning sickness', 'https://www.tommys.org/pregnancy-information/im-pregnant/early-pregnancy/morning-sickness', labelAr: 'توميز · غثيان الحمل'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
+  ),
+  WeekCard(
+    group: CardGroup.body,
+    titleEn: 'These symptoms carry on for a few weeks',
+    titleAr: 'هذه الأعراض تستمر أسابيع قليلة',
+    bodyEn: 'From week 4 the early symptoms usually stay much the same until about week 12. Tap to open the full set.',
+    bodyAr: 'من الأسبوع 4 تبقى الأعراض المبكرة على حالها تقريباً حتى نحو الأسبوع 12. اضغطي لفتح القائمة الكاملة.',
+    source: Source('NHS · Week 5', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/', labelAr: 'الصحة البريطانية · الأسبوع 5'),
+    checkedEn: '27 Dec 2026',
+    checkedAr: '27 ديسمبر 2026',
+    opensWeek: 4,
   ),
 ];
