@@ -8,7 +8,7 @@ Where an entry gives a number, a phone number or a threshold, the source's own s
 
 URLs here are the live ones; where the app cites an older NHS path for the same page, `url-audit.md` gives the redirect.
 
-Sources read: the NHS week 41 page, the NHS induction page, the NHS overdue page, the ACOG patient FAQ on labour induction, and the NHS antenatal appointments page.
+Sources read: the NHS week 41 page, the NHS induction page, the NHS overdue page, the ACOG patient FAQ on labour induction, the NHS antenatal appointments page, and NICE NG207 (Inducing labour) with its appendix A, which is where every figure in section G comes from.
 
 ---
 
@@ -199,11 +199,81 @@ Sources read: the NHS week 41 page, the NHS induction page, the NHS overdue page
 
 ---
 
+## G. The numbers, from NICE NG207
+
+The NHS page says the risks increase and gives no figures. The figures are in NICE guideline NG207 (Inducing labour, 2021), which the RCOG leaflet points to. Read on 2026-12-27. These are the numbers a card may use, and they are the only ones it may use.
+
+**G1.** NICE's own table of when labour starts, from the 2019-20 NHS data, shows that of labours that started on their own, 82.8% had started by 40+6 weeks, 99.0% by 41+6 weeks, and 0.9% started at 42 weeks or later.
+- Source: NICE NG207, Recommendations, table 1 — https://www.nice.org.uk/guidance/ng207/chapter/Recommendations
+- Read: 2026-12-27
+- Quote: table 1, "Gestational age at which labour started, as a proportion of labours which started spontaneously": "41+0 to 41+6 weeks | 16.2% | 99.0%" and "42+0 weeks and over | 0.9% | 100%". Data from NHS Hospital Episode Statistics / Maternity Services Data set 2019-20.
+- Card: the "where you are in the queue" card. About 1 in 100 labours that start on their own start at 42 weeks or later, and that is the sentence that makes a woman at 41+6 feel less like an outlier.
+
+**G2.** NICE tells clinicians to explain that labour usually starts naturally before 42+0 weeks, based on the gestational age estimated by the dating scan.
+- Source: NICE NG207, Recommendations 1.2.2, URL as G1.
+- Read: 2026-12-27
+- Quote: "Explain to women that labour usually starts naturally before 42+0 weeks, based on the gestational age estimated by their dating scan"
+- Card: the dating-scan card, which also settles which dates the whole conversation uses.
+
+**G3.** NICE names the risks that may increase as a pregnancy continues past 41 weeks: a caesarean birth, the baby needing admission to a neonatal intensive care unit, and stillbirth and neonatal death.
+- Source: NICE NG207, Recommendations 1.2.3, URL as G1.
+- Read: 2026-12-27
+- Quote: "some risks associated with a pregnancy continuing beyond 41+0 weeks may increase over time and these include: increased likelihood of caesarean birth ... increased likelihood of the baby needing admission to a neonatal intensive care unit ... increased likelihood of stillbirth and neonatal death."
+- Card: the risk list card, and it is three items, not a vague "risks".
+
+**G4.** Induction from 41+0 weeks may reduce those risks, but the effect on her birth experience has to be weighed with them.
+- Source: NICE NG207, Recommendations 1.2.4, URL as G1.
+- Read: 2026-12-27
+- Quote: "Discuss with women that induction of labour from 41+0 weeks may reduce these risks, but that they will also need to consider the impact of induction on their birth experience"
+- Card: the both-sides card, which is what makes the choice honest.
+
+**G5.** The absolute numbers: with induction at 41 weeks about 4 babies per 10,000 would be expected to die, and with induction at 42 weeks about 35 per 10,000, so about 31 more babies per 10,000; for about 9,969 babies in 10,000 the outcome is the same whichever timing is chosen.
+- Source: NICE NG207, Appendix A, table 2 (mixed parity) — https://www.nice.org.uk/guidance/ng207/resources/appendices-a-b-and-c-10883967373/chapter/Appendix-A-Risks-associated-with-different-induction-of-labour-timing-strategies
+- Read: 2026-12-27
+- Quote: "About 4 per 10,000 babies would be expected to die (so 9,996 would not)" at induction at 41 weeks, "About 35 per 10,000 babies would be expected to die (so 9,965 would not)" at induction at 42 weeks, "About 31 more babies per 10,000 whose mothers gave birth at 42 weeks would be expected to die; so for about 9,969 babies per 10,000 the outcome would be the same irrespective of the timing of induction".
+- Card: the risk card. Two things must travel with this number or it misleads: that it is a comparison of two induction timings from trials, not the rate of stillbirth at 41 weeks, and G6.
+
+**G6.** NICE's own comment on those figures: the committee agreed the risk of perinatal mortality, NICU admission and caesarean birth increases over time with a prolonged pregnancy, but the absolute risk remains low.
+- Source: NICE NG207, Appendix A, "Does this mean that continuing pregnancy beyond 41+0 weeks can cause these outcomes?", URL as G5.
+- Read: 2026-12-27
+- Quote: "while the committee agreed that the risk of perinatal mortality, NICU admission, and caesarean birth increases over time with a prolonged pregnancy, the absolute risk remains low."
+- Card: the "keep it in proportion" card, and it is NICE's sentence, not the writer's reassurance.
+
+**G7.** The same table's NICU figures: about 300 babies per 10,000 admitted to NICU with induction at 41 weeks, about 440 per 10,000 with induction at 42 weeks, so about 140 more.
+- Source: NICE NG207, Appendix A, table 2, URL as G5.
+- Read: 2026-12-27
+- Quote: "About 300 per 10,000 babies would be expected be admitted to NICU (so 9,700 would not)" at 41 weeks and "About 440 per 10,000 babies ... (so 9,560 would not)" at 42 weeks.
+- Card: the NICU card, for the woman who has heard "the baby might need special care" and wants to know how likely.
+
+**G8.** Between induction at 41 weeks and induction at 42 weeks, NICE expects these to be the same: maternal death, caesarean birth, instrumental vaginal birth, unassisted vaginal birth, meconium aspiration syndrome, and hypoxic-ischaemic encephalopathy.
+- Source: NICE NG207, Appendix A, table 5, URL as G5.
+- Read: 2026-12-27
+- Quote: table 5, "Outcomes for women that are likely to be the same with induction at 41 weeks and 42 weeks (mixed parity)".
+- Card: the "what does not change" card, and it is the one that stops a woman assuming every outcome gets worse.
+
+**G9.** If she chooses not to be induced, NICE says to discuss whether she wants additional fetal monitoring from 42 weeks, and that monitoring might consist of twice-weekly cardiotocography and an ultrasound estimate of the deepest pocket of amniotic fluid.
+- Source: NICE NG207, Recommendations 1.2.7, URL as G1.
+- Read: 2026-12-27
+- Quote: "fetal monitoring might consist of twice-weekly cardiotocography and ultrasound estimation of maximum amniotic pool depth."
+- Card: the "what the extra appointments are" card, which is what C4 promises and the NHS pages never describe.
+
+**G10.** The same recommendation says monitoring only gives a snapshot of how the baby is at that moment and cannot predict or prevent adverse effects including stillbirth.
+- Source: NICE NG207, Recommendations 1.2.7, URL as G1.
+- Read: 2026-12-27
+- Quote: "monitoring only gives a snapshot of the current situation, and cannot predict reliably any changes after monitoring ends" and "adverse effects on the baby (including stillbirth), and when these events might happen, cannot be predicted reliably or prevented even with monitoring".
+- Card: the honesty card. It is uncomfortable and it is the reason monitoring is not a substitute for the decision.
+
+**G11.** NICE says a woman who chooses to wait should be offered the chance to discuss the decision again at every subsequent review, and should contact her midwife or maternity unit if she changes her mind or is worried about the baby's movements.
+- Source: NICE NG207, Recommendations 1.2.8 and 1.2.9, URL as G1.
+- Read: 2026-12-27
+- Quote: "Offer women who choose to await the spontaneous onset of labour the opportunity to discuss their decision again at all subsequent reviews"
+- Card: the door-is-open card, and at 41 weeks it is the one that keeps the choice from feeling final.
+
 ## Left out, and why
 
-- **Numbers for the size of the risk at 41 and 42 weeks.** The NHS page says the risks increase and names them, and gives no figures; the figures live in NICE NG207, which the RCOG page points to but does not reproduce. A card must not invent them, and this pack does not.
-- **The NICE induction guidance itself.** Not read; the RCOG page is only a pointer to it.
-- **What increased monitoring consists of.** Not described on the pages read here; the week 42 pack needs a source for it before a card describes it.
+- **Numbers for the size of the risk at 41 and 42 weeks from any source other than NG207.** The appendix figures are estimates from randomised trials comparing induction timings, and NICE says so itself; the pack quotes NICE's caveat with them (G6) and adds no other figure.
+- **The 43-week figures** (table 3 of the appendix) — past the range any card in this app covers.
+- **What increased monitoring consists of beyond NICE's one sentence.** G9 is the whole of it; NICE does not give a schedule of appointments beyond twice-weekly, so no card should invent one.
 - **Home remedies for induction beyond the NHS's sentence.** The NHS names acupuncture, raspberry tea and spicy curries as the things people find, and says none is proven; it does not evaluate each.
 - **A recommendation for or against induction.** The sources give the choice, the reasons and the risks; the pack does not take a side.
 

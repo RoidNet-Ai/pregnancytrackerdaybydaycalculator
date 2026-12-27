@@ -98,6 +98,58 @@ Sources read: the NHS week 36 page, three NHS pages it points to, the Tommy's we
 - Read: 2026-12-27
 - Card: the catch-up card.
 
+**C12.** Towards the end of pregnancy only 3 to 4 in every 100 babies are breech; by 36 to 37 weeks most babies turn head-first, and if the baby stays breech it does not usually mean that you or the baby have any problems.
+- Source: RCOG, "Breech baby at the end of pregnancy" — https://www.rcog.org.uk/for-the-public/browse-our-patient-information/breech-baby-at-the-end-of-pregnancy/
+- Read: 2026-12-27
+- Quote: "Towards the end of pregnancy, only 3–4 in every 100 babies are in the breech position." and "If your baby remains breech, it does not usually mean that you or your baby have any problems."
+- Card: the commonness card, first in the breech set, because the number is what calms the appointment.
+
+**C13.** ECV is generally safe with a very low complication rate and most women go home the same day; but immediately after an ECV there is a 1 in 200 chance of needing an emergency caesarean birth because of bleeding from the placenta and/or changes in the baby's heartbeat.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "immediately after ECV, there is a 1 in 200 chance of you needing an emergency caesarean birth because of bleeding from the placenta and/or changes in your baby's heartbeat."
+- Card: the consent card; this is the number a woman is asked to weigh when she says yes, and it must be the leaflet's number, not a rounded one.
+
+**C14.** Overall there does not appear to be an increased risk to the baby from having ECV; when labour starts, the chance of needing an emergency caesarean, forceps or ventouse is slightly higher than if the baby had always been head-down, and the baby may be more likely to need care in the neonatal unit.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "Overall, there does not appear to be an increased risk to your baby from having ECV."
+- Card: the reassurance card that sits next to C13, and it needs both halves: no extra risk from the ECV itself, a slightly higher chance of help at the birth.
+
+**C15.** If the baby stays breech, the numbers on where to give birth are: planned caesarean birth is safer for the baby than planned vaginal breech birth, with the risk of a breech baby dying 1 per 2000 births at planned caesarean and 4 per 2000 at planned vaginal breech birth, compared with 2 per 2000 for a planned vaginal birth when the baby is head-first.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "The risk of a breech baby dying at planned caesarean birth is 1 per 2000 births and the risk of a breech baby dying at planned vaginal birth is 4 per 2000 births. This compares to a risk of 2 per 2000 for a planned vaginal birth when the baby is head-first."
+- Card: the comparison card, and the only place in the app where three absolute risks are put side by side. Every figure is the leaflet's.
+
+**C16.** Planned vaginal breech birth has not been shown to increase long-term problems in childhood or later life; but 4 in 10 women planning a vaginal breech birth end up needing a caesarean birth, it should happen in a hospital with a team trained in breech birth and an emergency caesarean available, and induction is not usually recommended.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "4 in 10 women planning a vaginal breech birth end up needing to have a caesarean birth. Induction of labour is not usually recommended."
+- Card: the what-it-involves card for the woman choosing it.
+
+**C17.** A caesarean birth can increase the chance of problems in future pregnancies: placental problems, difficulty with repeat caesarean surgery, and a small increase in stillbirth in later pregnancies.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "These may include placental problems, difficulty with repeat caesarean section surgery and a small increase in stillbirth in subsequent pregnancies."
+- Card: the other side of C15, which a woman choosing a caesarean needs to see on the same screen.
+
+**C18.** The team may advise against a vaginal breech birth if one or both of the baby's feet are below its bottom, the baby is larger or smaller than average, the neck is tilted back on ultrasound, there is a low-lying placenta, or there is pre-eclampsia or another pregnancy problem.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Card: the exceptions card.
+
+**C19.** There is no scientific evidence that lying or sitting in a particular position helps a baby turn; there is some evidence that burning a Chinese herb called mugwort (moxibustion) at 33 to 35 weeks may help the baby turn, and if you try it, it should be under a trained practitioner.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Quote: "There is no scientific evidence that lying down or sitting in a particular position can help your baby to turn."
+- Card: the positions card, in the leaflet's own words, and the one week the question peaks.
+
+**C20.** If you are having twins and the first baby is breech, the team will usually recommend a planned caesarean birth; if the first baby is head-first, the position of the second matters much less, because after the first is born the second has room to turn.
+- Source: RCOG breech leaflet, URL as C12.
+- Read: 2026-12-27
+- Card: the twins card, which belongs with the week 37 twins content.
+
 ## D. What to do this week
 
 **D1.** It is worth knowing how births divide up before the conversation about your own: around 6 out of 10 births in England are vaginal, nearly 3 out of 10 are by caesarean, and just over 1 in 10 are assisted with ventouse or forceps.
@@ -192,11 +244,13 @@ Sources read: the NHS week 36 page, three NHS pages it points to, the Tommy's we
 
 ## Left out, and why
 
-- **Risks of ECV, caesarean and vaginal breech birth.** The RCOG leaflet sets them out in sections this pack has not quoted; a card on risks must be written from those sections, not from the summary here.
-- **Breech vaginal birth in detail.** Same reason: the leaflet covers it and this pack only names the option.
-- **What to do to turn a baby without ECV.** The RCOG page addresses it in a section the pack has not read, so no card should imply an answer.
+- **The Green-top guidelines behind the leaflet** (No. 20a on ECV and 20b on management of breech presentation). The leaflet is the public summary and is what the numbers above come from; the guidelines themselves have not been read, so no card should go beyond the leaflet's figures.
+- **What happens if she goes into labour before 37 weeks with a breech baby.** The leaflet says the balance of benefits and risks changes and will be discussed with her, and gives no figures. A card must not supply them.
+- **The chance of a successful ECV beyond "about 1 in 2" and "more likely if you have had a vaginal birth before".** The leaflet gives no other predictor, so no card should imply one.
+- **Which women should not be offered ECV beyond the leaflet's list** (C18 covers the vaginal birth list; the leaflet's ECV contraindications are in the pack as part of the C7 line).
 - **Induction methods.** The NHS week 36 page mentions induction only as a possibility; the methods belong to the induction page, which is a week 40 to 42 read.
 - **Any percentage for a successful VBAC.** The NHS page says "very good" and gives no figure, so the pack does not add one.
+- **A recommendation between the three breech options.** The leaflet gives the numbers and says the choice is hers with her team; the pack does not take a side.
 
 ## Where the app and the sources disagree
 

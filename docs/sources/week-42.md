@@ -5,10 +5,9 @@ Read on 2026-12-27. Source material for a card writer, not cards. Every entry is
 **This week has no week-by-week page.** The NHS guide stops at week 41 and Tommy's stops at week 40, so this pack is built from the pages that own the subject instead: the NHS overdue page, the NHS induction page, the NHS week 41 page where it speaks to 42 weeks, and the ACOG patient pages on labour induction and on monitoring the baby's wellbeing. Nothing here comes from a forum, and no number in it comes from anywhere except those pages. That matters more at 42 weeks than at any other week, because a wrong number here frightens someone into a decision.
 
 **The tone the cards need.** Most babies come after their due date and a woman at 42 weeks is being watched, not neglected. The pack is written as what happens now, not as what should have happened.
-
 Where an entry gives a number, a phone number or a threshold, the source's own sentence is quoted under the Source line, so it can be checked in one glance rather than trusted.
 
-Sources read: NHS "Overdue – have you gone past your due date?", NHS "Inducing labour", NHS week 41, ACOG "Labor Induction", ACOG "Special Tests for Monitoring Fetal Well-Being".
+Sources read: NHS "Overdue – have you gone past your due date?", NHS "Inducing labour", NHS week 41, ACOG "Labor Induction", ACOG "Special Tests for Monitoring Fetal Well-Being", and NICE NG207 with its appendix A, which owns every figure in section H.
 
 ---
 
@@ -92,6 +91,12 @@ Sources read: NHS "Overdue – have you gone past your due date?", NHS "Inducing
 - Read: 2026-12-27
 - Quote: "Each of the five areas is given a score of 0 or 2 points, for a possible total of 10 points. A score of 8 to 10 is reassuring."
 - Card: the BPP card, with the score explained before she is handed one.
+
+**C7.** In England the extra monitoring NICE describes from 42 weeks is twice-weekly cardiotocography and an ultrasound estimate of the deepest pocket of amniotic fluid, and NICE says monitoring only gives a snapshot of how the baby is at that moment and cannot predict or prevent adverse effects including stillbirth.
+- Source: NICE NG207, Recommendations 1.2.7 — https://www.nice.org.uk/guidance/ng207/chapter/Recommendations
+- Read: 2026-12-27
+- Quote: "fetal monitoring might consist of twice-weekly cardiotocography and ultrasound estimation of maximum amniotic pool depth." and "adverse effects on the baby (including stillbirth), and when these events might happen, cannot be predicted reliably or prevented even with monitoring".
+- Card: the schedule card, and the one that keeps monitoring from being sold as safety. C2 to C6 give the tests from ACOG; this is the English answer to "what will actually happen to me".
 
 ## D. Induction, if she chooses it
 
@@ -204,10 +209,58 @@ Sources read: NHS "Overdue – have you gone past your due date?", NHS "Inducing
 
 ---
 
+## H. The numbers, from NICE NG207
+
+The pages above say the risks increase and give no figure. The figures are in NICE guideline NG207 (Inducing labour, 2021). Read on 2026-12-27. These are the numbers a card may use, and the only ones.
+
+**H1.** With induction at 41 weeks about 4 babies per 10,000 would be expected to die, and with induction at 42 weeks about 35 per 10,000, so about 31 more per 10,000; for about 9,969 babies in 10,000 the outcome is the same whichever timing is chosen.
+- Source: NICE NG207, Appendix A, table 2 (mixed parity) — https://www.nice.org.uk/guidance/ng207/resources/appendices-a-b-and-c-10883967373/chapter/Appendix-A-Risks-associated-with-different-induction-of-labour-timing-strategies
+- Read: 2026-12-27
+- Quote: "About 4 per 10,000 babies would be expected to die (so 9,996 would not)" at induction at 41 weeks, "About 35 per 10,000 babies would be expected to die (so 9,965 would not)" at induction at 42 weeks, and "for about 9,969 babies per 10,000 the outcome would be the same irrespective of the timing of induction".
+- Card: the risk card of the week. It is a comparison of two induction timings from trials, not the stillbirth rate at 42 weeks, and a card that drops that distinction misleads in the direction of fear.
+
+**H2.** NICE's comment on the same figures: the committee agreed the risk of perinatal mortality, NICU admission and caesarean birth increases over time with a prolonged pregnancy, but the absolute risk remains low.
+- Source: NICE NG207, Appendix A, "Does this mean that continuing pregnancy beyond 41+0 weeks can cause these outcomes?", URL as H1.
+- Read: 2026-12-27
+- Quote: "while the committee agreed that the risk of perinatal mortality, NICU admission, and caesarean birth increases over time with a prolonged pregnancy, the absolute risk remains low."
+- Card: the proportion card, and it belongs on the same screen as H1 or H1 should not be shown at all.
+
+**H3.** NICU: about 300 babies per 10,000 admitted with induction at 41 weeks, about 440 per 10,000 with induction at 42 weeks, so about 140 more.
+- Source: NICE NG207, Appendix A, table 2, URL as H1.
+- Read: 2026-12-27
+- Quote: "About 300 per 10,000 babies would be expected be admitted to NICU (so 9,700 would not)" and "About 440 per 10,000 babies ... (so 9,560 would not)".
+- Card: the special-care card, in numbers.
+
+**H4.** Between induction at 41 weeks and induction at 42 weeks, NICE expects these to be the same: maternal death, caesarean birth, instrumental vaginal birth, unassisted vaginal birth, meconium aspiration syndrome, and hypoxic-ischaemic encephalopathy.
+- Source: NICE NG207, Appendix A, table 5, URL as H1.
+- Read: 2026-12-27
+- Quote: table 5, "Outcomes for women that are likely to be the same with induction at 41 weeks and 42 weeks (mixed parity)".
+- Card: the "not everything gets worse" card.
+
+**H5.** NICE tells clinicians to explain that labour usually starts naturally before 42+0 weeks, and its table from 2019-20 NHS data shows 99.0% of spontaneous labours had started by 41+6 weeks and 0.9% started at 42 weeks or later.
+- Source: NICE NG207, Recommendations 1.2.2 and table 1, URL as C7.
+- Read: 2026-12-27
+- Quote: table 1: "41+0 to 41+6 weeks | 16.2% | 99.0%" and "42+0 weeks and over | 0.9% | 100%".
+- Card: the queue card. About 1 in 100 labours that start on their own start at 42 weeks or later.
+
+**H6.** NICE says a woman who chooses to wait should be offered the chance to discuss the decision again at every subsequent review, and should contact her midwife or maternity unit if she changes her mind or is worried about the baby's movements.
+- Source: NICE NG207, Recommendations 1.2.8 and 1.2.9, URL as C7.
+- Read: 2026-12-27
+- Quote: "Offer women who choose to await the spontaneous onset of labour the opportunity to discuss their decision again at all subsequent reviews"
+- Card: the door-is-open card, which at 42 weeks is the card that stops the week feeling like a verdict.
+
+**H7.** NICE also tells clinicians that women from some minority ethnic backgrounds, and women living in the most deprived areas, have a higher rate of stillbirth and may benefit from closer monitoring and additional support; across all births the stillbirth rate was 34 per 10,000 in white babies, 74 per 10,000 in black babies and 53 per 10,000 in Asian babies.
+- Source: NICE NG207, Recommendations 1.2.5, URL as C7, citing the 2020 MBRRACE-UK report.
+- Read: 2026-12-27
+- Quote: "compared with white babies (34/10,000), the stillbirth rate is more than twice as high in black babies (74/10,000) around 50% higher in Asian babies (53/10,000)".
+- Card: the "why am I being offered more" card, for the woman who notices she is seen more often and does not know why. It must be written as extra care offered, never as a label, and it is NICE's own recommendation rather than an inference.
+
 ## Left out, and why
 
-- **Any figure for the risk of stillbirth at 41 or 42 weeks.** Neither the NHS pages read here nor the ACOG pages give one; the figures sit in NICE NG207 and the RCOG leaflet that points to it, which this pack has not read. A card must not invent one, and this pack deliberately leaves the space empty rather than fill it.
-- **What the increased monitoring schedule actually is at 42 weeks in England.** The NHS says it should be offered and does not describe it; ACOG describes the tests and says some are weekly or twice weekly. A card should say "the tests" from ACOG and not claim an English schedule.
+- **Any risk figure not from NG207.** The NHS and ACOG pages give none; the numbers in section H are NICE's estimates from trials comparing induction timings, and NICE's own caveat travels with them (H2).
+- **The 43-week figures** in table 3 of the appendix: past the range any card in this app covers.
+- **A schedule of appointments beyond NICE's twice-weekly sentence.** C7 is the whole of it.
+- **Caesarean versus induction at 42 weeks.** Neither source makes that comparison for this week.
 - **Any induction method beyond those named.** No dosing, no timing of repeat doses, no protocol.
 - **Caesarean versus induction at 42 weeks.** Neither source makes that comparison for this week.
 - **Any claim that 42 weeks is dangerous in itself.** The sources say the risks increase from 41 and that a post-term pregnancy is monitored; that is the claim, and no stronger one.
