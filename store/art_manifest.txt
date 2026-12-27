@@ -3,7 +3,7 @@
 # The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
-store/captures/guide.png	b78b5bb58140fc99fb88833613a2bbbe088c996cea93d19ead8a45c8e671b4d1
+store/captures/guide.png	1cfabea9d9c98ac3307fd5a03c5f13e4895f3b2c02b86339a785cb28381ac958
 store/captures/guide_ar.png	2d852a38538dd7c9d207e68409e82f119962c6882208683c263fc21e2e523943
 store/captures/home.png	5c0c7009b379c400d7f67f7568585b725b043fea00f6f982f2dad55669b0e06d
 store/captures/home_ar.png	4fbe9da200318d183924e9703042e70b7c2f08df97567dc345f19c0a2b821130

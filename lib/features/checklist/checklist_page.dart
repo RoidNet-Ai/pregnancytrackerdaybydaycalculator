@@ -71,6 +71,13 @@ class _ChecklistPageState extends State<ChecklistPage> {
                       controlAffinity: ListTileControlAffinity.leading,
                       title: Text(item.label(lang),
                           style: const TextStyle(fontSize: 15)),
+                      // The line's own sentence, where it has one. It sits
+                      // under the label rather than in a note at the top,
+                      // because it belongs to this appointment and to no other.
+                      subtitle: item.body(lang).isEmpty
+                          ? null
+                          : Text(item.body(lang),
+                              style: Theme.of(context).textTheme.bodySmall),
                       onChanged: (_) async {
                         await widget.state.toggleCheck(item.id);
                         if (mounted) setState(() {});

@@ -222,6 +222,12 @@ class AppointmentDatesPage extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
+          if (item.body(lang).isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(item.body(lang),
+                  style: theme.textTheme.bodySmall),
+            ),
           Text(
             _dates(appointment, lang),
             style: theme.textTheme.bodyMedium,

@@ -15,6 +15,22 @@ void main() {
       expect(item.labelAr.trim(), isNotEmpty, reason: item.id);
       expect(RegExp(r'[\u0600-\u06FF]').hasMatch(item.labelAr), isTrue,
           reason: '${item.id} Arabic label is not Arabic');
+      // A line with a sentence has it in both languages, or the Arabic screen
+      // prints English.
+      expect(item.bodyAr.isEmpty, item.bodyEn.isEmpty,
+          reason: '${item.id} has a body in one language and not the other');
+    }
+  });
+
+  test('no Arabic line carries a Latin letter', () {
+    // The rule is the owner's: an Arabic screen carries no Latin characters at
+    // all, not in a sentence and not in brackets. A body was the way one got in,
+    // so both the label and the body are read here.
+    for (final item in prenatalChecklist) {
+      for (final text in [item.labelAr, item.bodyAr]) {
+        expect(RegExp(r'[A-Za-z]').hasMatch(text), isFalse,
+            reason: '${item.id} carries Latin letters in Arabic: $text');
+      }
     }
   });
 

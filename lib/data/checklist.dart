@@ -22,6 +22,8 @@ class CheckItem {
     required this.trimester,
     required this.labelEn,
     required this.labelAr,
+    this.bodyEn = '',
+    this.bodyAr = '',
   });
 
   final String id;
@@ -29,7 +31,15 @@ class CheckItem {
   final String labelEn;
   final String labelAr;
 
+  /// The sentence a line needs when its weeks are not the whole story: where
+  /// two sources set a window and one of them books later than the other, the
+  /// line says both and says why, rather than printing one of them and letting
+  /// a woman with the other decide she is late.
+  final String bodyEn;
+  final String bodyAr;
+
   String label(String lang) => lang == 'ar' ? labelAr : labelEn;
+  String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
 }
 
 const List<CheckItem> prenatalChecklist = [
@@ -52,8 +62,14 @@ const List<CheckItem> prenatalChecklist = [
       labelEn: 'Whooping cough vaccine, weeks 16 to 32',
       labelAr: 'لقاح السعال الديكي، من الأسبوع 16 إلى 32'),
   CheckItem(id: 'anatomyScan', trimester: Trimester.second,
-      labelEn: 'Anomaly scan, weeks 18 to 20',
-      labelAr: 'الفحص التشريحي، من الأسبوع 18 إلى 20'),
+      labelEn: 'The anomaly scan, from 18 weeks',
+      labelAr: 'الفحص التشريحي، من الأسبوع 18',
+      bodyEn: 'Offered from 18 weeks. NICE sets the window at 18 weeks and 0 '
+          'days to 20 weeks and 6 days. The NHS books up to 21, so a 21-week '
+          'date is not late.',
+      bodyAr: 'يُعرض الفحص من الأسبوع 18. ويحدد المعهد الوطني للصحة والرعاية '
+          'الممتازة نافذته من الأسبوع 18 إلى الأسبوع 20 و6 أيام. '
+          'وتحجز هيئة الصحة حتى الأسبوع 21. فموعد في الأسبوع 21 ليس متأخراً.'),
   CheckItem(id: 'glucose', trimester: Trimester.second,
       labelEn: 'Glucose test for gestational diabetes, weeks 24 to 28',
       labelAr: 'فحص سكري الحمل، من الأسبوع 24 إلى 28'),
@@ -62,7 +78,7 @@ const List<CheckItem> prenatalChecklist = [
       labelAr: 'موعد في الأسبوع 25، إن كان هذا حملك الأول'),
   CheckItem(id: 'rhogam', trimester: Trimester.second,
       labelEn: 'Anti-D injection if your blood is RhD negative, around week 28',
-      labelAr: 'حقنة الوقاية من عدم توافق العامل الريسوسي إن كان دمك سالباً، حول الأسبوع 28'),
+      labelAr: 'حقنة المضاد لعامل دي إن كان دمك سالب العامل الريسوسي، حول الأسبوع 28'),
   CheckItem(id: 'visit28', trimester: Trimester.second,
       labelEn: 'Appointment at 28 weeks: blood tests and a growth check',
       labelAr: 'موعد في الأسبوع 28: تحاليل دم وقياس نمو'),
@@ -71,7 +87,7 @@ const List<CheckItem> prenatalChecklist = [
       labelAr: 'موعد في الأسبوع 31، إن كان هذا حملك الأول'),
   CheckItem(id: 'gbs', trimester: Trimester.second,
       labelEn: 'Group B strep: ask your midwife whether it is offered where you live',
-      labelAr: 'بكتيريا المجموعة B: اسألي قابلتك إن كان الفحص متاحاً حيث تسكنين'),
+      labelAr: 'العقديات من المجموعة ب: اسألي قابلتك إن كان الفحص متاحاً حيث تسكنين'),
   CheckItem(id: 'visit34', trimester: Trimester.third,
       labelEn: 'Appointment at 34 weeks',
       labelAr: 'موعد في الأسبوع 34'),

@@ -52,24 +52,48 @@ void main() {
 
     test('the weeks in each line are the weeks the sources give', () {
       for (final item in prenatalChecklist) {
-        final numbers = numbersIn(item.labelEn);
+        // The label and its own sentence together: a line whose window needs
+        // explaining carries the window in the sentence rather than in a label
+        // too long to read.
+        final numbers = numbersIn('${item.labelEn} ${item.bodyEn}');
         if (undatedInSource.contains(item.id)) {
           expect(numbers, isEmpty,
               reason: '${item.id} names a week the source does not give');
           continue;
         }
         final sourced = sourcedWeeks[item.id]!;
-        expect(numbers, sourced.$1 == sourced.$2 ? {sourced.$1} : {sourced.$1, sourced.$2},
+        final wanted =
+            sourced.$1 == sourced.$2 ? {sourced.$1} : {sourced.$1, sourced.$2};
+        expect(numbers.containsAll(wanted), isTrue,
             reason: '${item.id} says ${numbers.toList()} and the source says '
                 '${sourced.$1} to ${sourced.$2}');
       }
     });
 
+    test('the anomaly scan says both windows and says why', () {
+      // The one line where two bodies disagree and both are right: NICE sets
+      // the window, the NHS books later, and a woman holding a 21-week letter
+      // must not read this list and think she is late.
+      final scan = checkItemFor('anatomyScan')!;
+      expect(scan.labelEn, 'The anomaly scan, from 18 weeks');
+      expect(numbersIn(scan.bodyEn), containsAll(<int>{18, 20, 6, 21}));
+      expect(scan.bodyEn.toLowerCase(), contains('not late'));
+      expect(numbersIn(scan.bodyAr), containsAll(<int>{18, 20, 6, 21}));
+      expect(scan.bodyAr, contains('ليس متأخراً'));
+    });
+
     test('the Arabic line carries the same weeks as the English one', () {
       for (final item in prenatalChecklist) {
-        expect(numbersIn(item.labelAr), numbersIn(item.labelEn),
-            reason: '${item.id} says one thing in English and another in '
-                'Arabic');
+        // A zero is the one number Arabic does not carry: "18 weeks and 0 days"
+        // is written as week 18, so the Arabic has every number the English has
+        // except the zero that phrase adds.
+        expect(
+          numbersIn('${item.labelAr} ${item.bodyAr}'),
+          numbersIn('${item.labelEn} ${item.bodyEn}')
+              .where((number) => number != 0)
+              .toSet(),
+          reason: '${item.id} says one thing in English and another in Arabic',
+        );
       }
     });
   });
@@ -86,7 +110,7 @@ void main() {
     test('the weeks in the schedule are the weeks written in each line', () {
       for (final entry in antenatalSchedule) {
         final item = checkItemFor(entry.id)!;
-        final numbers = numbersIn(item.labelEn);
+        final numbers = numbersIn('${item.labelEn} ${item.bodyEn}');
         if (entry.startWeek == null) {
           expect(numbers, isEmpty,
               reason: '${entry.id} is scheduled with no week, but its line '
