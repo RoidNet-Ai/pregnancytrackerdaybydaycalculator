@@ -40,3 +40,13 @@ adb shell dumpsys activity activities | grep -i -B 2 -A 6 roidnet | head -60
 
 echo "== crash buffers"
 adb logcat -d -b crash | tail -60
+
+# The verdict, so a workflow can act on it: green means the app was still alive
+# after the wait with nothing fatal in the log, red means it did not survive.
+echo "== verdict"
+if [ -n "${PID}" ] && ! grep -q "FATAL EXCEPTION" logcat.txt; then
+  echo "VERDICT: alive (pid ${PID}) 20s after launch, no FATAL EXCEPTION in logcat"
+  exit 0
+fi
+echo "VERDICT: the app did not survive launch - pid empty or a FATAL EXCEPTION in logcat"
+exit 1

@@ -114,6 +114,26 @@ jobs:
           fi
           echo "every ABI carries libflutter.so and libapp.so"
 
+      - name: Show what R8 removed from WorkManager's database
+        # The startup crash that closed the app on the owner's phone is R8
+        # dropping WorkDatabase_Impl's no-arg constructor, which Room calls by
+        # reflection. The keep rule in android/app/proguard-rules.pro is meant to
+        # stop that. This prints what R8 actually removed so the rule can be seen
+        # working rather than assumed - a report here, not a gate, until the
+        # format of usage.txt is confirmed on a real build.
+        run: |
+          set -euo pipefail
+          USAGE=$(find build/app/outputs -name 'usage.txt' -path '*release*' | head -1 || true)
+          echo "usage.txt: ${USAGE:-none produced}"
+          if [ -n "${USAGE}" ]; then
+            awk '/^androidx\.work\.impl\.WorkDatabase_Impl:/{f=1; print; next} f&&/^[^ \t]/{f=0} f' "$USAGE" | head -40
+            if awk '/^androidx\.work\.impl\.WorkDatabase_Impl:/{f=1; next} f&&/^[^ \t]/{f=0} f&&/<init>/{print; found=1} END{exit !found}' "$USAGE"; then
+              echo "::warning::R8 removed WorkDatabase_Impl.<init>() - this APK will close at startup"
+            else
+              echo "WorkDatabase_Impl.<init>() is not in the removed list"
+            fi
+          fi
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
