@@ -72,9 +72,10 @@ Future<AppState> _state({
   return state;
 }
 
-Widget _app(AppState state, Widget home) => MaterialApp(
+Widget _app(AppState state, Widget home, {AppPalette? palette}) => MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(spec),
+      theme: buildTheme(spec,
+          lang: state.locale.languageCode, palette: palette ?? AppPalette.plum),
       locale: state.locale,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -175,6 +176,27 @@ void main() {
       _app(state, WeekPage(state: state, index: index)),
       'week_21',
     );
+  });
+
+  testWidgets('the week page in three palettes', (tester) async {
+    // The same screen three times, so only the colour differs. He judges
+    // colour by looking, not by reading a description of it.
+    final state = await _state(locale: 'en');
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    for (final entry in [
+      ('rose', AppPalette.rose),
+      ('aqua', AppPalette.aqua),
+      ('plum', AppPalette.plum),
+    ]) {
+      await _shoot(
+        tester,
+        _app(state, WeekPage(state: state, index: index), palette: entry.$2),
+        'week_${entry.$1}',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('an article page, English and Arabic', (tester) async {

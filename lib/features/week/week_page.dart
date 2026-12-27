@@ -37,23 +37,18 @@ class WeekPage extends StatelessWidget {
     // looking for exactly that, and they have no size and no steps on purpose.
     final dating = week.phase == WeekPhase.pregnancy && week.weekNumber <= 3;
 
-    Widget field(String heading, String text) {
+    // Five kinds of block, and they do not look the same: the hue names the
+    // kind, the ground is a tint of it, and the text is the same ink on all of
+    // them. The neutral two are the reference blocks - the size and the tip are
+    // something to know, not something to feel.
+    final scheme = theme.colorScheme;
+    Widget field(String heading, String text, Color accent, {Color? tint}) {
       if (text.trim().isEmpty) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SectionLabel(heading),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 0),
-              child: Text(
-                text,
-                style: const TextStyle(fontSize: 18, height: 1.6),
-              ),
-            ),
-          ],
-        ),
+      return TintBlock(
+        label: heading,
+        accent: accent,
+        tint: tint,
+        child: Text(text, style: theme.textTheme.bodyLarge),
       );
     }
 
@@ -84,33 +79,40 @@ class WeekPage extends StatelessWidget {
               style: theme.textTheme.bodySmall,
             ),
           ),
-          field(t('week_baby', lang), week.development(lang)),
-          field(t('week_feel', lang), week.symptoms(lang)),
-          field(t('week_body', lang), week.body(lang)),
-          if (week.size(lang).isNotEmpty) ...[
-            SectionLabel(t('week_size', lang)),
-            // The words carry the size. There used to be a painted shape beside
-            // this line, a circle with a pebble in it: it grew with the week,
-            // and it was deliberately not a lemon because a painted lemon
-            // invites the reader to measure it. But a pebble beside "about the
-            // size of a carrot" reads as a carrot, and a wrong picture is worse
-            // than no picture. If pictures come back they will be recognisable
-            // silhouettes of the thing the sentence names, at 88 pixels.
-            Text(
-              ar
-                  ? 'بحجم ${week.size(lang)} تقريباً'
-                  : 'About the size of ${week.size(lang)}',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: gapS),
-            Text(
-              t('size_illustration', lang),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          const SizedBox(height: gapM),
+          field(t('week_baby', lang), week.development(lang), scheme.primary),
+          field(t('week_feel', lang), week.symptoms(lang), scheme.secondary),
+          field(t('week_body', lang), week.body(lang), scheme.tertiary),
+          if (week.size(lang).isNotEmpty)
+            TintBlock(
+              label: t('week_size', lang),
+              accent: scheme.onSurfaceVariant,
+              tint: const Color(0xFFF3F0F1),
+              // The words carry the size. There used to be a painted shape
+              // beside this line, a circle with a pebble in it, and a pebble
+              // beside "about the size of a carrot" reads as a carrot. A wrong
+              // picture is worse than no picture.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ar
+                        ? 'بحجم ${week.size(lang)} تقريباً'
+                        : 'About the size of ${week.size(lang)}',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: gapS),
+                  Text(
+                    t('size_illustration', lang),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-          field(t('week_tip', lang), week.tip(lang)),
+          field(t('week_tip', lang), week.tip(lang), scheme.primary,
+              tint: scheme.primary.withValues(alpha: 0.045)),
           if (week.steps.isNotEmpty) ...[
             SectionLabel(t('week_steps', lang)),
             for (var s = 0; s < week.steps.length; s++)

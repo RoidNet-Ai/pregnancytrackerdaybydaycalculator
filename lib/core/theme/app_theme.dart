@@ -2,6 +2,59 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../spec.dart';
 
+/// The colours the app is allowed, and what each one means.
+///
+/// Four hues at most, and the primary stays dominant. A block of the week page
+/// carries a tint of the hue that names its kind - the baby, what she may feel,
+/// what her body is doing - so the eye knows what kind of thing it is looking
+/// at before it reads a word. A tint is a ground: never a border, never a
+/// badge, never an icon, because a block with a tint and a border and an icon
+/// is decoration rather than a signal.
+///
+/// The red is the same in every palette. A warning colour that changes with
+/// the theme is not a warning colour.
+class AppPalette {
+  const AppPalette({
+    required this.primary,
+    required this.feel,
+    required this.body,
+  });
+
+  /// The app's own colour: buttons, the week arc, the block about the baby.
+  final Color primary;
+
+  /// What she may feel.
+  final Color feel;
+
+  /// What her body is doing.
+  final Color body;
+
+  /// The only colour allowed to shout, in every palette.
+  static const Color alert = Color(0xFFB3261E);
+
+  /// A warm rose, pulled towards coral so it sits with the peach illustrations
+  /// rather than fighting them.
+  static const AppPalette rose = AppPalette(
+    primary: Color(0xFFCE4A66),
+    feel: Color(0xFFB5762E),
+    body: Color(0xFF4C7A6B),
+  );
+
+  /// A clear teal, the complement of a peach ground.
+  static const AppPalette aqua = AppPalette(
+    primary: Color(0xFF0E7C74),
+    feel: Color(0xFFC4703A),
+    body: Color(0xFF3F5E8C),
+  );
+
+  /// The plum the app shipped with, lightened and slightly desaturated.
+  static const AppPalette plum = AppPalette(
+    primary: Color(0xFF9A5A85),
+    feel: Color(0xFFA9762F),
+    body: Color(0xFF56796B),
+  );
+}
+
 /// The one theme every app in the fleet builds from.
 ///
 /// No style here is a bare `TextStyle(...)`: a style built from nothing has no
@@ -9,7 +62,8 @@ import '../../spec.dart';
 /// draw Arabic shows empty boxes where the labels should be. Each style is
 /// derived from the base text theme, which keeps the platform's own family and
 /// adds named Arabic families to the fallback chain.
-ThemeData buildTheme(AppSpec spec, {String lang = 'en'}) {
+ThemeData buildTheme(AppSpec spec,
+    {String lang = 'en', AppPalette palette = AppPalette.plum}) {
   // Arabic at the same point size reads smaller and tighter than Latin: its
   // letters carry their height in the joins, not in the x-height, and its
   // diacritics need room above the line. So Arabic gets its own size and
@@ -25,11 +79,18 @@ ThemeData buildTheme(AppSpec spec, {String lang = 'en'}) {
     seedColor: spec.seedColor,
     brightness: Brightness.light,
   ).copyWith(
+    // The palette, not the seed: the seed is what the app was, and a colour
+    // that has to be told apart from grey needs to be set, not derived.
+    primary: palette.primary,
+    onPrimary: Colors.white,
+    secondary: palette.feel,
+    tertiary: palette.body,
+    error: AppPalette.alert,
     // Two inks, and they are far enough apart to see. The generated pair sits
     // close enough that a heading, a subtitle and a paragraph all read at the
     // same weight of grey, which is what makes a page feel flat rather than
     // quiet.
-    onSurface: const Color(0xFF241A1F),
+    onSurface: const Color(0xFF171013),
     onSurfaceVariant: const Color(0xFF564A50),
     outlineVariant: const Color(0xFFD6C6CD),
     surface: Colors.white,
@@ -83,8 +144,8 @@ ThemeData buildTheme(AppSpec spec, {String lang = 'en'}) {
         // lead of 1.68 in Latin and 1.8 in Arabic, and no line of it asked to
         // fit where it does not.
         bodyLarge: base.textTheme.bodyLarge?.copyWith(
-          fontSize: size(17.5, 18.5),
-          height: lead(1.68, 1.8),
+          fontSize: size(18, 19),
+          height: lead(1.7, 1.82),
         ),
         bodyMedium: base.textTheme.bodyMedium?.copyWith(
           fontSize: size(15.5, 16.5),

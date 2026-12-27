@@ -228,7 +228,7 @@ Widget _wrap(AppState state, Widget page, {required bool arabic}) {
     // that starts at row 0 carries it into the store. The app itself sets this in
     // lib/app.dart; the harness has to do the same for the pages it wraps.
     debugShowCheckedModeBanner: false,
-    theme: buildTheme(spec),
+    theme: buildTheme(spec, lang: arabic ? 'ar' : 'en'),
     locale: state.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
     // The plural list, the same one lib/app.dart declares: material, widgets
