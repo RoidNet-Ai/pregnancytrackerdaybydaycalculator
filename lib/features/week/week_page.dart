@@ -9,6 +9,7 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 import 'week_cards_page.dart';
 import '../../core/art/week_head.dart';
+import '../../core/art/size_bullet.dart';
 
 /// One week of the plan, on a page of its own.
 ///
@@ -98,6 +99,8 @@ class WeekPage extends StatelessWidget {
               tint: const Color(0xFFF3F0F1),
               child: Row(
                 children: [
+                  SizeBullet(sizeEn: week.sizeEn),
+                  const SizedBox(width: gapS),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,10 +128,6 @@ class WeekPage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (sizeArtAsset(week.sizeEn) case final art?) ...[
-                    const SizedBox(width: gapS),
-                    Image.asset(art, width: 64, height: 64),
-                  ],
                 ],
               ),
             ),
