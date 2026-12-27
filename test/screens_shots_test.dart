@@ -75,7 +75,7 @@ Future<AppState> _state({
 Widget _app(AppState state, Widget home, {AppPalette? palette}) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(spec,
-          lang: state.locale.languageCode, palette: palette ?? AppPalette.plum),
+          lang: state.locale.languageCode, palette: palette ?? AppPalette.aqua),
       locale: state.locale,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -167,15 +167,18 @@ void main() {
   });
 
   testWidgets('the week page, all six fields', (tester) async {
-    final state = await _state(locale: 'en');
     final index = spec.weeks.indexWhere(
       (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
     );
-    await _shoot(
-      tester,
-      _app(state, WeekPage(state: state, index: index)),
-      'week_21',
-    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      await _shoot(
+        tester,
+        _app(state, WeekPage(state: state, index: index)),
+        locale == 'en' ? 'week_21' : 'week_21_ar',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('the week page in three palettes', (tester) async {

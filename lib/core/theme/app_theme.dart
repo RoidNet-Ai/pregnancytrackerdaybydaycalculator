@@ -40,11 +40,12 @@ class AppPalette {
     body: Color(0xFF4C7A6B),
   );
 
-  /// A clear teal, the complement of a peach ground.
+  /// A clear teal, the complement of a peach ground, pushed bright enough to
+  /// read as light rather than as ink. This is the app's colour.
   static const AppPalette aqua = AppPalette(
-    primary: Color(0xFF0E7C74),
-    feel: Color(0xFFC4703A),
-    body: Color(0xFF3F5E8C),
+    primary: Color(0xFF0F9C8E),
+    feel: Color(0xFFC96A38),
+    body: Color(0xFF3B6499),
   );
 
   /// The plum the app shipped with, lightened and slightly desaturated.
@@ -63,7 +64,7 @@ class AppPalette {
 /// derived from the base text theme, which keeps the platform's own family and
 /// adds named Arabic families to the fallback chain.
 ThemeData buildTheme(AppSpec spec,
-    {String lang = 'en', AppPalette palette = AppPalette.plum}) {
+    {String lang = 'en', AppPalette palette = AppPalette.aqua}) {
   // Arabic at the same point size reads smaller and tighter than Latin: its
   // letters carry their height in the joins, not in the x-height, and its
   // diacritics need room above the line. So Arabic gets its own size and
@@ -165,9 +166,9 @@ ThemeData buildTheme(AppSpec spec,
   return base.copyWith(
     // The page is tinted and the cards are white, and the gap between the two
     // is wide enough that a card reads as a sheet on a page rather than a
-    // slightly different white. It used to be 0xFFFAF7F8, which is the same
-    // value as the card to the eye.
-    scaffoldBackgroundColor: const Color(0xFFF2EAEE),
+    // slightly different white. The tint is cool now that the app is teal: a
+    // warm page under a cool primary reads as two apps sharing a screen.
+    scaffoldBackgroundColor: const Color(0xFFEDF3F2),
     textTheme: text,
     cardTheme: CardThemeData(
       elevation: 0,
@@ -188,12 +189,46 @@ ThemeData buildTheme(AppSpec spec,
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
-      ),
+      ).copyWith(backgroundBuilder: glossBackground),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+  );
+}
+
+/// A soft light from above, on the app's buttons and nothing else.
+///
+/// A control is a surface you press, so it catches the light: a gradient that
+/// is a shade lighter at the top, the colour itself through the middle, and a
+/// shade darker at the foot. It is deliberately small - a highlight that reads
+/// as a surface, not a shine - and it never touches text, a card ground or a
+/// page, because a glossy page is cheap and a glossy button is considered.
+Widget glossBackground(
+    BuildContext context, Set<WidgetState> states, Widget? child) {
+  if (states.contains(WidgetState.disabled)) return const SizedBox.shrink();
+  final base = Theme.of(context).colorScheme.primary;
+  // Clipped to the button's own shape: an unclipped gradient squares off the
+  // rounded corners, which is the tell that a decoration was laid over a
+  // control rather than built into it.
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.alphaBlend(Colors.white.withValues(alpha: 0.24), base),
+            base,
+            Color.alphaBlend(Colors.black.withValues(alpha: 0.10), base),
+          ],
+          stops: const [0.0, 0.52, 1.0],
+        ),
+      ),
+      child: child,
     ),
   );
 }

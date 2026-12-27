@@ -12,7 +12,7 @@ final AppSpec spec = AppSpec(
   nameAr: 'متابعة الحمل يوم بيوم | حملي',
   taglineEn: 'Your pregnancy week by week, and the twelve weeks after',
   taglineAr: 'حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تليه',
-  seedColor: Color(0xFF8A4F6D),
+  seedColor: Color(0xFF0F9C8E),
   foodTitleEn: 'Foods in pregnancy',
   foodTitleAr: 'الأطعمة في الحمل',
   foods: foodLibrary,
