@@ -102,6 +102,19 @@ void main() {
       }
     });
 
+    test('week ${week.weekNumber}: an early week points at week 4', () {
+      // Weeks 5, 6 and 7 share the week 4 symptom set. The rule is that they
+      // carry one card that opens it rather than twelve that repeat it, and
+      // that the card is navigation rather than a sentence telling her to go
+      // and find week 4.
+      final sharesWeekFour = week.phase == WeekPhase.pregnancy &&
+          week.weekNumber >= 5 &&
+          week.weekNumber <= 7;
+      if (!sharesWeekFour) return;
+      expect(cards.where((c) => c.opensWeek == 4), isNotEmpty,
+          reason: 'week ${week.weekNumber} has no card opening the week 4 set');
+    });
+
     test('week ${week.weekNumber}: no two cards say the same thing', () {
       final titles = cards.map((c) => c.titleEn).toList();
       expect(titles.toSet().length, titles.length);

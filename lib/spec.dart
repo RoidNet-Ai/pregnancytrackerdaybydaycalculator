@@ -127,6 +127,7 @@ class WeekCard {
     required this.source,
     required this.checkedEn,
     required this.checkedAr,
+    this.opensWeek,
   });
 
   final CardGroup group;
@@ -139,6 +140,14 @@ class WeekCard {
   /// The date the source above was read, printed on the card.
   final String checkedEn;
   final String checkedAr;
+
+  /// The week this card opens, when the card is a way in rather than a fact.
+  ///
+  /// One card in each early week points at the week 4 symptom set instead of
+  /// repeating it. A pointer that is only a sentence sends her looking; a card
+  /// that opens the page is the navigation working, and at 3am that is the
+  /// difference that matters.
+  final int? opensWeek;
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
   String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;

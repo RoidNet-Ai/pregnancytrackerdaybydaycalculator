@@ -261,20 +261,50 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         child: body,
       );
     }
-    return _CardBox(
+    final box = _CardBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            card.title(lang),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  card.title(lang),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (card.opensWeek != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: gapS),
+                  child: Icon(
+                    Icons.chevron_right,
+                    color: scheme.primary,
+                  ),
+                ),
+            ],
           ),
           const SizedBox(height: gapS),
           body,
         ],
       ),
+    );
+    final opens = card.opensWeek;
+    if (opens == null) return box;
+    final target = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == opens,
+    );
+    if (target == -1) return box;
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => WeekCardsPage(state: widget.state, index: target),
+        ),
+      ),
+      child: box,
     );
   }
 

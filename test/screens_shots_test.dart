@@ -465,6 +465,36 @@ void main() {
     }
   });
 
+  testWidgets('week 5 points at week 4 rather than repeating it', (tester) async {
+    // The card that replaces twelve repeats. It has to look like a way in, so
+    // it is shot as a reader would meet it.
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 5,
+    );
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale, weeksPregnantNow: 5);
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(state, WeekCardsPage(state: state, index: index)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.scrollUntilVisible(
+        find.text(locale == 'en'
+            ? 'The symptoms are the same as week 4'
+            : 'الأعراض هي نفسها كما في الأسبوع 4'),
+        500,
+        maxScrolls: 200,
+      );
+      await tester.drag(find.byType(ListView).first, const Offset(0, 140));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/week05_pointer_$locale.png'));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets('the week page in three palettes', (tester) async {
     // The same screen three times, so only the colour differs. He judges
     // colour by looking, not by reading a description of it.
