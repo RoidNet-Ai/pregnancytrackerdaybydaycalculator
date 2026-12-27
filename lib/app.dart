@@ -11,6 +11,7 @@ import 'features/calculators/gestation_reference.dart';
 import 'features/calculators/weight_gain_calculator.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/postpartum/pp_routes.dart';
 
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key, required this.state});
@@ -54,7 +55,10 @@ class AppRoot extends StatelessWidget {
               weightGainCalculatorRoute => (_) => WeightGainCalculatorPage(state: state),
               contractionTimerRoute => (_) => ContractionTimerPage(state: state),
               appointmentDatesRoute => (_) => AppointmentDatesPage(state: state),
-              _ => null,
+              // The postpartum half exports its table rather than nine names
+              // to repeat, so the two halves of the app meet here and nowhere
+              // else. An unknown name still returns null.
+              _ => ppRouteTable(state)[settings.name],
             };
             if (builder == null) return null;
             return MaterialPageRoute<void>(builder: builder, settings: settings);

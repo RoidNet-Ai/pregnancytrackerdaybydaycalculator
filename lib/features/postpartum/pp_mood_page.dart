@@ -1,0 +1,275 @@
+/// The mood checks: what they are, what they are not, and the route to help.
+library;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/digits.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
+import '../../core/widgets/widgets.dart';
+import 'postpartum_strings.dart';
+import 'pp_mood.dart';
+import 'pp_widgets.dart';
+
+class PpMoodPage extends StatefulWidget {
+  const PpMoodPage({super.key, required this.state});
+
+  final AppState state;
+
+  @override
+  State<PpMoodPage> createState() => _PpMoodPageState();
+}
+
+class _PpMoodPageState extends State<PpMoodPage> {
+  final PpMoodStore _store = PpMoodStore();
+  List<PpMoodRecord> _records = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final records = await _store.load();
+    if (!mounted) return;
+    setState(() => _records = records);
+  }
+
+  Future<void> _start({required bool full, required String kind}) async {
+    final result = await Navigator.of(context).push<PpMoodResult>(
+      MaterialPageRoute<PpMoodResult>(
+        builder: (_) => PpMoodCheckPage(
+          state: widget.state,
+          questions: full ? ppMoodCheck : ppMoodDaily,
+          full: full,
+        ),
+      ),
+    );
+    if (result == null || !mounted) return;
+    await _store.add(PpMoodRecord(
+      at: DateTime.now(),
+      kind: kind,
+      total: result.total,
+      band: result.band,
+      harm: result.harm,
+    ));
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.state.lang;
+    final theme = Theme.of(context);
+    final last = _records.isEmpty ? null : _records.first;
+    return Scaffold(
+      appBar: AppBar(title: Text(pp('mood', lang))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+        children: [
+          Text(pp('mood_note', lang),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  )),
+          const SizedBox(height: gapM),
+          // Named plainly, both of them, before any question is asked. A woman
+          // who has heard these words from someone else can find herself here;
+          // one who has not learns that they exist and are treatable.
+          PpBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pp('pnd_name', lang),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 2),
+                Text(
+                  lang == 'ar'
+                      ? 'شائع، وعلاجه ممكن. يبدأ في الحمل أو بعد الولادة أو حتى سنة بعدها.'
+                      : 'Common, and treatable. It can begin in pregnancy, after the birth, or up to a year later.',
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: gapS),
+                Text(pp('psychosis_name', lang),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 2),
+                Text(
+                  lang == 'ar'
+                      ? 'أندر بكثير، ويبدأ عادة في الأسبوعين الأولين. إنه طارئ طبي: اطلبي الإسعاف.'
+                      : 'Much rarer, and it usually starts in the first two weeks. It is a medical emergency: call an ambulance.',
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: gapS),
+                Text(pp('call_gp', lang), style: theme.textTheme.bodySmall),
+                Text(pp('call_111', lang), style: theme.textTheme.bodySmall),
+                Text(pp('call_samaritans', lang), style: theme.textTheme.bodySmall),
+                Text(pp('call_999', lang), style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          SectionLabel(pp('mood_check_2w', lang)),
+          FilledButton(
+            onPressed: () => _start(full: true, kind: 'two_week'),
+            child: Text(pp('start_check', lang)),
+          ),
+          const SizedBox(height: gapM),
+          SectionLabel(pp('mood_check_6w', lang)),
+          FilledButton(
+            onPressed: () => _start(full: true, kind: 'six_week'),
+            child: Text(pp('start_check', lang)),
+          ),
+          const SizedBox(height: gapM),
+          SectionLabel(pp('mood_check_any', lang)),
+          Text(pp('mood_check_any_note', lang), style: theme.textTheme.bodySmall),
+          const SizedBox(height: gapS),
+          FilledButton.tonal(
+            onPressed: () => _start(full: false, kind: 'daily'),
+            child: Text(pp('start_check', lang)),
+          ),
+          const SizedBox(height: gapM),
+          if (last != null)
+            PpBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(pp('mood_last', lang), style: theme.textTheme.bodySmall),
+                  Text(
+                    '${readableDate(last.at, lang)} · ${lat(last.total)}',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ],
+              ),
+            )
+          else
+            Text(pp('mood_none_saved', lang), style: theme.textTheme.bodySmall),
+          const SizedBox(height: gapS),
+          Text(pp('mood_not_diagnosis', lang), style: theme.textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+
+/// One check, one question at a time.
+class PpMoodCheckPage extends StatefulWidget {
+  const PpMoodCheckPage({
+    super.key,
+    required this.state,
+    required this.questions,
+    required this.full,
+  });
+
+  final AppState state;
+  final List<PpMoodQuestion> questions;
+  final bool full;
+
+  @override
+  State<PpMoodCheckPage> createState() => _PpMoodCheckPageState();
+}
+
+class _PpMoodCheckPageState extends State<PpMoodCheckPage> {
+  final List<int> _answers = [];
+  PpMoodResult? _result;
+
+  void _answer(int value) {
+    setState(() {
+      _answers.add(value);
+      if (_answers.length == widget.questions.length) {
+        _result = widget.full ? ppScoreMood(_answers) : ppScoreDailyMood(_answers);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.state.lang;
+    final theme = Theme.of(context);
+    final result = _result;
+    if (result != null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(pp('mood', lang))),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+          children: [
+            PpBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(pp('mood_result', lang),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: gapS),
+                  Text(
+                    result.harm
+                        ? pp('mood_harm', lang)
+                        : switch (result.band) {
+                            PpMoodBand.none => pp('mood_none', lang),
+                            PpMoodBand.soon => pp('mood_soon', lang),
+                            PpMoodBand.today => pp('mood_today', lang),
+                          },
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: gapS),
+                  Text(pp('mood_not_diagnosis', lang),
+                      style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+            if (result.band != PpMoodBand.none || result.harm)
+              PpBox(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(pp('call_gp', lang), style: theme.textTheme.bodyLarge),
+                    const SizedBox(height: 2),
+                    Text(pp('call_111', lang), style: theme.textTheme.bodyLarge),
+                    const SizedBox(height: 2),
+                    Text(pp('call_samaritans', lang), style: theme.textTheme.bodyLarge),
+                    const SizedBox(height: 2),
+                    Text(pp('call_999', lang), style: theme.textTheme.bodyLarge),
+                    const SizedBox(height: gapS),
+                    Text(pp('outside_england', lang), style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(result),
+              child: Text(t('save', lang)),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final index = _answers.length;
+    final question = widget.questions[index];
+    return Scaffold(
+      appBar: AppBar(title: Text('${index + 1} ${pp('of_word', lang)} ${widget.questions.length}')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+        children: [
+          Text(question.text(lang), style: theme.textTheme.headlineSmall),
+          const SizedBox(height: gapM),
+          for (var value = 0; value < 4; value++) ...[
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => _answer(value),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Text(
+                    pp('answer_$value', lang),
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: gapS),
+          ],
+        ],
+      ),
+    );
+  }
+}

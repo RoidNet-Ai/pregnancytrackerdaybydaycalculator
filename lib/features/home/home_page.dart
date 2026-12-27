@@ -18,6 +18,8 @@ import '../week/all_weeks_page.dart';
 import '../guide/guide_page.dart';
 import '../kicks/kicks_page.dart';
 import '../log/log_page.dart';
+import '../postpartum/postpartum_strings.dart';
+import '../postpartum/pp_routes.dart';
 import '../program/program_page.dart';
 import '../report/report_page.dart';
 import '../settings/settings_page.dart';
@@ -315,6 +317,13 @@ class HomePage extends StatelessWidget {
                       builder: (_) => CalculatorsIndexPage(state: state),
                     ),
                   ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.child_friendly_outlined),
+                  title: Text(pp('title', lang)),
+                  subtitle: Text(pp('hub_note', lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).pushNamed(PpRoutes.home),
                 ),
                 ListTile(
                   leading: const Icon(Icons.menu_book_outlined),

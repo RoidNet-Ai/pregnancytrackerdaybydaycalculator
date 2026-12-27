@@ -1,0 +1,55 @@
+/// The page that has to work at three in the morning: what to do, and how fast.
+library;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
+import 'postpartum_strings.dart';
+import 'pp_danger.dart';
+import 'pp_widgets.dart';
+
+class PpDangerPage extends StatelessWidget {
+  const PpDangerPage({super.key, required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final theme = Theme.of(context);
+    final alert = theme.colorScheme.error;
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Text(pp('danger', lang)),
+        foregroundColor: alert,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+        children: [
+          Text(pp('danger_note', lang), style: theme.textTheme.bodyMedium),
+          const SizedBox(height: gapS),
+          // The two numbers, before the cards: a woman who is bleeding does not
+          // need to read nine cards to find the telephone.
+          PpBox(
+            onWhite: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pp('call_999', lang), style: theme.textTheme.bodyLarge),
+                const SizedBox(height: gapS),
+                Text(pp('call_111', lang), style: theme.textTheme.bodyLarge),
+                const SizedBox(height: gapS),
+                Text(pp('call_samaritans', lang), style: theme.textTheme.bodyLarge),
+                const SizedBox(height: gapS),
+                Text(pp('outside_england', lang), style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          for (final card in ppDangerCards) PpCardView(card: card, lang: lang, onWhite: true),
+        ],
+      ),
+    );
+  }
+}
