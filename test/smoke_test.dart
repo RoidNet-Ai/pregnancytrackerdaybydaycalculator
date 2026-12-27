@@ -5,12 +5,34 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 
 void main() {
-  testWidgets('home renders the app name and the guide entry', (tester) async {
+  // The first run used to be the home screen with a disclaimer dialog over it.
+  // It is three panels now, so this checks the two things that matter about the
+  // change: a fresh install opens on the intro, and the intro leads to the home
+  // screen rather than to a dead end.
+  testWidgets('a fresh install opens on the intro, and the intro leads home',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final state = AppState();
     await state.load();
     await tester.pumpWidget(AppRoot(state: state));
     await tester.pumpAndSettle();
+
+    expect(state.onboarded, isFalse);
+    expect(find.text('Your week, in one page'), findsOneWidget);
+    expect(find.text(spec.nameEn), findsNothing,
+        reason: 'the home screen is behind the intro, not under a dialog');
+
+    // Three panels, then the home screen.
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Know what is coming'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('The signs that mean call today'), findsOneWidget);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+
+    expect(state.onboarded, isTrue);
     expect(find.text(spec.nameEn), findsOneWidget);
     expect(find.text(spec.taglineEn), findsOneWidget);
   });

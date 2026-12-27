@@ -117,14 +117,29 @@ void main() {
     expect(find.widgetWithText(TextField, 'Notes (optional)'), findsNothing,
         reason: 'the form is open before the button is tapped');
 
+    // The entry is a page of its own now, one question per screen, so the
+    // form is not on this screen and Save is not reachable until the last
+    // step. What has to stay true: tapping the button starts the flow, the
+    // first question is the first field, and leaving puts the history back.
     await tester.tap(find.text('Add entry'));
     await tester.pumpAndSettle();
+    expect(find.text('Step 1 of 9'), findsOneWidget);
+    expect(find.text('Weight (kg)'), findsOneWidget);
+    expect(find.text('Save'), findsNothing,
+        reason: 'Save is offered before the questions have been asked');
+    // Eight questions, then the note, and Save is only on the last screen.
+    for (var i = 0; i < 8; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Step 9 of 9'), findsOneWidget);
     expect(find.text('Save'), findsOneWidget);
-    await tester.ensureVisible(find.text('Cancel'));
+
+    // The close button leaves the flow and puts the history back.
+    await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(find.text('Save'), findsNothing);
+    expect(find.text('Step 9 of 9'), findsNothing);
+    expect(find.text('19 December 2026'), findsOneWidget);
     expect(find.textContaining('2026-12-19'), findsNothing,
         reason: 'the log still prints a stored ISO date');
     expect(find.byType(PopupMenuButton<String>), findsWidgets);

@@ -1,0 +1,190 @@
+// The frames this app is judged by.
+//
+// Every screenshot that reaches a person - the store set, the report to the
+// owner, the review of a redesign - is produced here rather than by hand, so the
+// picture is the app and not a mock of it. Run:
+//
+//   flutter test --update-goldens test/screens_shots_test.dart
+//
+// and the PNGs land in test/shots/. They are written at 2x on a 390x844 logical
+// screen, which is the size of the phone most of these are read on.
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/log/log_steps_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/onboarding/onboarding_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/week/week_page.dart';
+
+Future<void> _loadFonts() async {
+  final loader = FontLoader('Almarai');
+  for (final f in [
+    'assets/fonts/almarai/Almarai-Regular.ttf',
+    'assets/fonts/almarai/Almarai-Bold.ttf',
+  ]) {
+    loader.addFont(Future.value(ByteData.view(File(f).readAsBytesSync().buffer)));
+  }
+  await loader.load();
+
+  // The icon font lives in the SDK rather than in the app, so a capture run
+  // does not get it for free and every icon draws as an empty square. It is
+  // loaded from FLUTTER_ROOT when that is set, and skipped when it is not,
+  // because a missing icon font must not fail the frames.
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root == null) return;
+  final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (!icons.existsSync()) return;
+  final iconLoader = FontLoader('MaterialIcons')
+    ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
+  await iconLoader.load();
+}
+
+Future<AppState> _state({
+  required String locale,
+  bool onboarded = true,
+  int weeksPregnantNow = 21,
+}) async {
+  SharedPreferences.setMockInitialValues({
+    'onboarded': onboarded,
+    'locale': locale,
+    'flags': '{}',
+    'steps': <String>[],
+    'entries': '[]',
+  });
+  final state = AppState();
+  await state.load();
+  if (weeksPregnantNow > 0) {
+    // A due date that puts her in the week asked for, counted the way the app
+    // counts: the due date is 280 days from the first day of the last period.
+    final due = DateTime.now().add(Duration(days: 280 - weeksPregnantNow * 7));
+    await state.setDateFlag(kDueDateKey, due);
+  }
+  return state;
+}
+
+Widget _app(AppState state, Widget home) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(spec),
+      locale: state.locale,
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => Directionality(
+        textDirection:
+            state.locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        child: child ?? const SizedBox.shrink(),
+      ),
+      home: home,
+    );
+
+Future<void> _shoot(WidgetTester tester, Widget app, String name) async {
+  tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+  tester.view.devicePixelRatio = 2.0;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(app);
+  // A golden is painted in the frame it is captured in, and an asset image
+  // decodes on a later one. Without this the intro panels capture as empty
+  // rounded boxes, which is the one thing a capture of this screen must never
+  // do. precacheImage fills the same cache the Image widget reads from.
+  await tester.runAsync(() async {
+    final context = tester.element(find.byType(MaterialApp));
+    for (final asset in const [
+      'assets/onboarding/mother.webp',
+      'assets/onboarding/growth.webp',
+      'assets/onboarding/safety.webp',
+    ]) {
+      await precacheImage(AssetImage(asset), context);
+    }
+  });
+  await tester.pump(const Duration(milliseconds: 400));
+  await expectLater(
+    find.byType(MaterialApp),
+    matchesGoldenFile('shots/$name.png'),
+  );
+}
+
+/// Scroll the screen that is already on the tester and capture what came up.
+Future<void> _shootLower(WidgetTester tester, String name) async {
+  await tester.drag(find.byType(ListView).first, const Offset(0, -620));
+  await tester.pumpAndSettle();
+  await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/$name.png'));
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await _loadFonts();
+  });
+
+  testWidgets('onboarding, the three panels', (tester) async {
+    final state = await _state(locale: 'en', onboarded: false, weeksPregnantNow: 0);
+    await _shoot(tester, _app(state, OnboardingPage(state: state)), 'onb_1');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/onb_2.png'));
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/onb_3.png'));
+  });
+
+  testWidgets('the intro in Arabic', (tester) async {
+    final state = await _state(locale: 'ar', onboarded: false, weeksPregnantNow: 0);
+    await _shoot(tester, _app(state, OnboardingPage(state: state)), 'onb_ar_1');
+  });
+
+  testWidgets('home, English and Arabic', (tester) async {
+    final en = await _state(locale: 'en');
+    await _shoot(tester, _app(en, HomePage(state: en)), 'home_en');
+    final ar = await _state(locale: 'ar');
+    await _shoot(tester, _app(ar, HomePage(state: ar)), 'home_ar');
+  });
+
+  // The part of a home screen a person judges last is the list under the fold:
+  // this is where nineteen separate cards became one, and a capture of the top
+  // of the screen cannot show it. A fresh pump per language, because a scroll
+  // offset survives the next pumpWidget and would leak into the frame above.
+  testWidgets('the home below the fold, English and Arabic', (tester) async {
+    for (final entry in const [('en', 'home_en_lower'), ('ar', 'home_ar_lower')]) {
+      final state = await _state(locale: entry.$1);
+      await tester.pumpWidget(_app(state, HomePage(state: state)));
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pump(const Duration(milliseconds: 200));
+      await _shootLower(tester, entry.$2);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the week page, all six fields', (tester) async {
+    final state = await _state(locale: 'en');
+    final index = spec.weeks.indexWhere(
+      (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+    );
+    await _shoot(
+      tester,
+      _app(state, WeekPage(state: state, index: index)),
+      'week_21',
+    );
+  });
+
+  testWidgets('the log, one question per screen', (tester) async {
+    final state = await _state(locale: 'en');
+    await _shoot(tester, _app(state, LogStepsPage(state: state)), 'log_step_1');
+    // The movements question is a choice, which is the step shape that replaced
+    // the most controls: three full-width rows instead of a dropdown.
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/log_step_5.png'));
+  });
+}
