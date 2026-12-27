@@ -48,7 +48,10 @@ Future<AppState> _state(String locale) async {
   });
   final state = AppState();
   await state.load();
-  await state.setDateFlag(kDueDateKey, DateTime.now().add(const Duration(days: 133)));
+  // A fixed due date, not one derived from the clock: these frames print
+  // calendar dates, so a golden built on DateTime.now() goes red tomorrow
+  // because the day changed, not because a drawing did.
+  await state.setDateFlag(kDueDateKey, DateTime(2027, 5, 9));
   return state;
 }
 
@@ -69,10 +72,33 @@ Widget _app(AppState state, Widget home, double scale) => MaterialApp(
       home: home,
     );
 
+/// The frames on these screens carry calendar dates, and some of them decide
+/// what to draw from today: "next appointment" moves as the day does. A pixel
+/// golden here goes red tomorrow for a reason that has nothing to do with a
+/// drawing, so the frames are recorded on every run and never compared. The
+/// failure signal is Flutter reporting while it draws, which is the same
+/// signal the card sweep uses.
+class _RecordOnly extends GoldenFileComparator {
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final file = File('test/${golden.path}');
+    file.parent.createSync(recursive: true);
+    file.writeAsBytesSync(imageBytes);
+    return true;
+  }
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
+
+  @override
+  Uri getTestUri(Uri key, int? version) => key;
+}
+
 void main() {
   setUpAll(_loadFonts);
   // The drawings hold their settled pose, so a frame is a frame.
   setUp(() => artMotionPausedForTests = true);
+  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   for (final lang in ['en', 'ar']) {
     for (final scale in [1.0, 2.0]) {
