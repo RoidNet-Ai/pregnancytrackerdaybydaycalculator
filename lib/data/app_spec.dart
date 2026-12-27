@@ -14,6 +14,9 @@ import 'week_cards_08.dart';
 import 'week_cards_09.dart';
 import 'week_cards_10.dart';
 import 'week_cards_11.dart';
+import 'week_cards_12.dart';
+import 'week_cards_13.dart';
+import 'week_cards_14.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -190,7 +193,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
         PlanStep('Keep taking folic acid every day; it lowers the risk of defects in your baby\'s development', 'واصلي تناول حمض الفوليك يومياً؛ فهو يقلل خطر عيوب نمو طفلك'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
-        PlanStep('A dating scan between 8 and 14 weeks gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر بين الأسبوع الثامن والرابع عشر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
+        PlanStep('A dating scan between 11 and 14 weeks gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر بين الأسبوع الحادي عشر والرابع عشر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
       ],
       cards: week07Cards,
     ),
@@ -284,7 +287,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
         PlanStep('Your body is pumping up to 50% more blood, which can make you hot, sweaty and dizzy; stand up slowly', 'جسمك يضخ حتى خمسين في المئة دماً أكثر، وهذا قد يجعلك تشعرين بالحرارة والتعرق والدوخة؛ قفي ببطء'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
-        PlanStep('The dating scan is offered between 8 and 14 weeks; ask at your appointment which day yours falls on', 'يُعرض تصوير تحديد العمر بين الأسبوع الثامن والرابع عشر؛ اسألي في موعدك عن يوم تصويرك'),
+        PlanStep('The dating scan is offered between 11 and 14 weeks; ask at your appointment which day yours falls on', 'يُعرض تصوير تحديد العمر بين الأسبوع الحادي عشر والرابع عشر؛ اسألي في موعدك عن يوم تصويرك'),
       ],
       cards: week11Cards,
     ),
@@ -308,6 +311,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Nausea usually eases between 12 and 16 weeks, though not for everyone', 'الغثيان عادة يخف بين الأسبوع الثاني عشر والسادس عشر، وليس عند الجميع'),
         PlanStep('Keep taking folic acid until 12 weeks, then switch to vitamin D', 'واصلي حمض الفوليك حتى الأسبوع الثاني عشر ثم انتقلي إلى فيتامين د'),
       ],
+      cards: week12Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -332,6 +336,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/13-weeks/
         PlanStep('Avoid contact with chickenpox or rubella; if you think you have been exposed, call your midwife the same day', 'تجنبي مخالطة المصابين بالجدري المائي أو الحصبة الألمانية؛ وإن ظننت أنك تعرضت لها اتصلي بقابلتك في اليوم نفسه'),
       ],
+      cards: week13Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -353,6 +358,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
         PlanStep('Ask about the detailed scan date, usually 18 to 21 weeks', 'اسألي عن موعد التصوير التفصيلي، عادة بين الأسبوع الثامن عشر والحادي والعشرين'),
       ],
+      cards: week14Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

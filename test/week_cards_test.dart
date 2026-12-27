@@ -14,7 +14,7 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 21, 22, 23]));
+    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 22, 23]));
   });
 
   test('the standing cards exist once, and are sourced like any other', () {
@@ -102,14 +102,52 @@ void main() {
       }
     });
 
+    test('week ${week.weekNumber}: no appointment card types a schedule', () {
+      // The appointments page owns the weeks: it is the one place corrected
+      // when NICE or the NHS changes a date. A card that types a week beside an
+      // appointment drifts from it silently, which is exactly what happened
+      // when the dating scan moved from 8 to 14 weeks to 11 to 14.
+      //
+      // A card that describes its own week - the 20-week scan, iron at 28
+      // weeks - is not a schedule and is allowed by title.
+      //
+      // The whooping cough pair earns its place only while the vaccine is not
+      // on the appointments page: it is a window the page does not carry. The
+      // day that page gains the vaccine, delete both entries and let the rule
+      // hold the cards instead.
+      const describesItsOwnWeek = <String>{
+        'The 20-week scan is due',
+        'The 20-week scan, if you have not had it',
+        'The whooping cough vaccine',
+        'The vaccine window is still open',
+        'Best before 32 weeks',
+        'Iron is checked twice',
+        'Folic acid past 12 weeks',
+        'Folic acid every day',
+        'Now is a good time to test',
+        'The first appointment by 10 weeks',
+      };
+      final weekNumber = RegExp(
+        r'(\bweek\s*\d+|\b\d+\s*(?:to|-)\s*\d+\s*weeks?|\b\d+\s*weeks?\b)',
+        caseSensitive: false,
+      );
+      for (final card in cards.where((c) => c.group == CardGroup.appointments)) {
+        if (describesItsOwnWeek.contains(card.titleEn)) continue;
+        expect(weekNumber.hasMatch(card.bodyEn), isFalse,
+            reason: 'appointment week typed into a card: ${card.titleEn}');
+        expect(weekNumber.hasMatch(card.titleEn), isFalse,
+            reason: 'appointment week typed into a title: ${card.titleEn}');
+      }
+    });
+
     test('week ${week.weekNumber}: an early week points at week 4', () {
-      // Weeks 5 to 11 share the week 4 symptom set. The rule is that they
+      // Weeks 5 to 12 share the week 4 symptom set. The rule is that they
       // carry one card that opens it rather than twelve that repeat it, and
       // that the card is navigation rather than a sentence telling her to go
       // and find week 4.
       final sharesWeekFour = week.phase == WeekPhase.pregnancy &&
           week.weekNumber >= 5 &&
-          week.weekNumber <= 11;
+          week.weekNumber <= 12;
       if (!sharesWeekFour) return;
       expect(cards.where((c) => c.opensWeek == 4), isNotEmpty,
           reason: 'week ${week.weekNumber} has no card opening the week 4 set');

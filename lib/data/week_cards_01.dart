@@ -91,7 +91,11 @@ const week01Cards = <WeekCard>[
     checkedAr: '27 ديسمبر 2026',
   ),
   WeekCard(
-    group: CardGroup.appointments,
+    // Not an appointment: this is how long a pregnancy lasts. It sat in the
+    // appointments group and had to be named on the allowlist of cards allowed
+    // to write a week, which is the wrong way round - a card that is not about
+    // an appointment should not need permission to mention a week.
+    group: CardGroup.baby,
     titleEn: '37 to 42 weeks',
     titleAr: 'من 37 إلى 42 أسبوعاً',
     bodyEn: 'Pregnancy normally lasts from 37 to 42 weeks from the first day of your last period.',
@@ -102,10 +106,10 @@ const week01Cards = <WeekCard>[
   ),
   WeekCard(
     group: CardGroup.appointments,
-    titleEn: 'The 12-week scan dates it better',
-    titleAr: 'تصوير الأسبوع 12 يحدد الموعد بدقة',
-    bodyEn: 'Your midwife will offer a scan at around 12 weeks. That scan estimates how many weeks pregnant you are more accurately.',
-    bodyAr: 'ستعرض عليك قابلتك تصويراً في الأسبوع 12 تقريباً، وهو يقدّر عمر حملك بدقة أكبر.',
+    titleEn: 'The dating scan dates it better',
+    titleAr: 'تصوير تحديد الموعد أدق',
+    bodyEn: 'Your midwife will offer a dating scan, and that scan estimates how many weeks pregnant you are more accurately. The appointments page carries the weeks it is offered in.',
+    bodyAr: 'ستعرض عليك قابلتك تصويراً لتحديد الموعد، وهو يقدّر عمر حملك بدقة أكبر. وصفحة المواعيد تحمل الأسابيع التي يُعرض فيها.',
     source: Source('NHS · Due date calculator', 'https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/', labelAr: 'الصحة البريطانية · حاسبة موعد الولادة'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',

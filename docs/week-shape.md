@@ -96,6 +96,9 @@ So the honest total for the settled target is 54 weeks at 88 cards plus about
 | 9 | 14 | 6 / 5 / 3 / 0 / 0 / 0 | 313 (22.4) | 225 (16.1) | 2 | 7.0 |
 | 10 | 14 | 5 / 7 / 1 / 0 / 0 / 1 | 293 (20.9) | 198 (14.1) | 3 | 4.7 |
 | 11 | 12 | 5 / 5 / 2 / 0 / 0 / 0 | 241 (20.1) | 161 (13.4) | 2 | 6.0 |
+| 12 | 16 | 6 / 8 / 2 / 0 / 0 / 0 | 331 (20.7) | 241 (15.1) | 2 | 8.0 |
+| 13 | 17 | 6 / 7 / 2 / 0 / 0 / 2 | 341 (20.1) | 241 (14.2) | 2 | 8.5 |
+| 14 | 12 | 4 / 5 / 2 / 0 / 0 / 1 | 261 (21.8) | 195 (16.2) | 2 | 6.0 |
 | 21 | 23 | 7 / 7 / 7 / 1 / 0 / 1 | 610 (26.5) | 433 (18.8) | 5 | 4.6 |
 | 22 | 73 | 9 / 38 / 8 / 5 / 5 / 8 | 1,600 (21.9) | 1,207 (16.5) | 18 | 4.1 |
 | 23 | 76 | 9 / 39 / 10 / 5 / 5 / 8 | 1,462 (19.2) | 1,103 (14.5) | 7 | 10.9 |
@@ -133,11 +136,13 @@ you need help for 7, tiredness and sleep 7, vitamins 6, mental health 3, itching
 2. Two of those pages - itching and mental health - were only read properly
 after the count was questioned, and both had more to say than the week had taken.
 
-Weeks 5 to 11 carry one card that opens the week 4 symptom set rather than
+Weeks 5 to 12 carry one card that opens the week 4 symptom set rather than
 repeating it: a card with a chevron that opens the page, because a reader at 3am
 will not go looking. From week 10 the lists gain items the early weeks did not
 have - indigestion, dizziness, spotty skin - so those get their own cards while
-the rest stays behind the pointer.
+the rest stays behind the pointer. Week 13 is where the list really changes:
+gums, dental care, infections, sex and sleep positions arrive, so week 13 writes
+those and points at week 4 for the rest; week 14 points at week 13.
 
 Weeks 1 to 3 have no baby group at all, because in week 1 the period is
 happening, in week 2 the egg has not been released and in week 3 there is
