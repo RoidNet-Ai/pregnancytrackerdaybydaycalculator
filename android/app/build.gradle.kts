@@ -109,6 +109,12 @@ android {
 
     buildTypes {
         release {
+            // DIAGNOSTIC BUILD: the shrinker is off on purpose, and written out
+            // explicitly so the build log proves it rather than relying on a
+            // default. If this build opens, R8 was the cause and the fix is
+            // keep rules, not code.
+            isMinifyEnabled = false
+            isShrinkResources = false
             // Release key comes from CI secrets only; falls back to debug signing for test builds.
             signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
