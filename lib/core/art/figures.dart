@@ -232,6 +232,7 @@ class CalendarFigure extends CustomPainter {
     required this.feel,
     required this.surface,
     this.set = true,
+    this.mirrored = false,
   });
 
   final double t;
@@ -247,6 +248,12 @@ class CalendarFigure extends CustomPainter {
   /// it.
   final bool set;
 
+  /// Right-to-left: the sun and the pencil change sides, because they are
+  /// loose objects on a desk and the desk is read from the other end. The page
+  /// itself does not mirror: a calendar has an orientation of its own, and a
+  /// mirrored calendar is a picture of a calendar in a mirror.
+  final bool mirrored;
+
   @override
   void paint(Canvas canvas, Size canvasSize) {
     _wash(canvas, canvasSize, primary);
@@ -261,7 +268,7 @@ class CalendarFigure extends CustomPainter {
     // the card rather than as a sun.
     final rise = math.sin(t * 2 * math.pi);
     final sunCentre = Offset(
-      size.width * 0.80,
+      size.width * (mirrored ? 0.20 : 0.80),
       size.height * ((set ? 0.17 : 0.29) - 0.035 * rise),
     );
     final sunAlpha = set ? 1.0 : 0.45;
@@ -286,9 +293,17 @@ class CalendarFigure extends CustomPainter {
     // The page, and the sheet under it: a page lying on a desk rather than a
     // rectangle floating in a wash. One sheet alone in a wide panel was the
     // thing he called under-drawn, and he is right.
-    final page = Rect.fromLTWH(size.width * 0.11, size.height * 0.24, size.width * 0.56, size.height * 0.58);
+    // The page moves to the other side of the panel for right-to-left, so the
+    // sun has open sky to sit in rather than the page's corner: mirroring the
+    // sun alone put it behind the page.
+    final page = Rect.fromLTWH(
+      size.width * (mirrored ? 0.33 : 0.11),
+      size.height * 0.24,
+      size.width * 0.56,
+      size.height * 0.58,
+    );
     final under = RRect.fromRectAndRadius(
-      page.shift(Offset(s * 0.040, s * 0.036)),
+      page.shift(Offset(s * (mirrored ? -0.040 : 0.040), s * 0.036)),
       Radius.circular(s * 0.05),
     );
     canvas.drawRRect(under, Paint()..color = primary.withValues(alpha: 0.10));
@@ -390,7 +405,7 @@ class CalendarFigure extends CustomPainter {
     // pencil has done its work and is gone.
     if (set) return;
     canvas.save();
-    canvas.translate(size.width * 0.20, size.height * 0.93);
+    canvas.translate(size.width * (mirrored ? 0.80 : 0.20), size.height * 0.93);
     canvas.rotate(-0.05);
     final barrel = Rect.fromCenter(center: Offset.zero, width: s * 0.30, height: s * 0.046);
     canvas.drawRRect(
