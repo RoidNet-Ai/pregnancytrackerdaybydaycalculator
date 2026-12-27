@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/l10n/digits.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 
@@ -47,6 +48,21 @@ void main() {
         .toList();
   }
 
+  // The pipe rule is about rows, not about the brand. The live Play listing's
+  // Arabic name is "متابعة الحمل يوم بيوم | حملي", and it carries a pipe on
+  // purpose - it is the name ten thousand people already have on their phone.
+  // A page that printed it was failing a rule written for the old report, which
+  // joined every value to its date with " | ". The rule is worth keeping, so it
+  // is aimed at what it was aimed at: no text on the page may carry a pipe
+  // except the app's own name.
+  void expectNoPipeRows(List<String> texts, String lang) {
+    final offenders = texts
+        .where((text) => text.contains('|') && text != spec.name(lang))
+        .toList();
+    expect(offenders, isEmpty,
+        reason: 'the report still joins a row with pipes: $offenders');
+  }
+
   testWidgets('the English report is a table with written-out dates',
       (tester) async {
     final state = await seeded('en');
@@ -55,8 +71,7 @@ void main() {
     expect(page, contains('19 Dec'));
     expect(page, isNot(contains('2026-12-19')),
         reason: 'the report still prints a stored ISO date');
-    expect(page, isNot(contains('|')),
-        reason: 'the report still joins a row with pipes');
+    expectNoPipeRows(texts, 'en');
     // A column per measure, one heading per card and not a label repeated on
     // every row. Sleep and Mood have the same short heading and long label, so
     // a heading that equals the long label is only wrong when it is not the
@@ -85,7 +100,9 @@ void main() {
     final page = texts.join('\n');
     expect(page, contains('19 ديسمبر'));
     expect(page, isNot(contains('2026-12-19')));
-    expect(page, isNot(contains('|')));
+    // The Arabic name carries a pipe of its own, so the check is scoped to
+    // everything that is not the name rather than dropped.
+    expectNoPipeRows(texts, 'ar');
     expect(page, contains('المتوسط'));
   });
 

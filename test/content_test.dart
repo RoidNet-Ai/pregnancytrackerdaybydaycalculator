@@ -78,14 +78,32 @@ void main() {
     }
   });
 
-  test('the programme is a real multi-week plan when present', () {
+  test('the programme is a real plan, and the dating weeks say why they are thin', () {
     if (spec.weeks.isEmpty) return;
     expect(spec.weeks.length, greaterThanOrEqualTo(8));
     for (final week in spec.weeks) {
-      expect(week.steps.length, greaterThanOrEqualTo(3));
+      // Weeks 1 to 3 are the dating weeks: the period, the days before
+      // ovulation, fertilisation. There is no appointment to book, no test to
+      // take and nothing to avoid that the first card has not already said. An
+      // action written to fill the card would be the one thing this plan must
+      // not do, so those three weeks carry none and this test says so out loud
+      // rather than letting a rule about every week be quietly ignored.
+      final dating = week.phase == WeekPhase.pregnancy && week.weekNumber <= 3;
+      if (dating) {
+        expect(week.steps, isEmpty,
+            reason: 'dating week ${week.weekNumber} carries an action it does not have');
+        continue;
+      }
+      // Every other week, pregnancy and recovery alike, has at least three
+      // things in it. A week that carries fewer is a week where the plan has
+      // nothing to say, which is the state this app was rebuilt to leave.
+      expect(week.steps.length, greaterThanOrEqualTo(3),
+          reason: 'week ${week.weekNumber} has only ${week.steps.length} step(s)');
       for (final step in week.steps) {
         expect(step.titleEn.trim(), isNotEmpty);
         expect(step.titleAr.trim(), isNotEmpty);
+        expect(RegExp(r'[\u0600-\u06FF]').hasMatch(step.titleAr), isTrue,
+            reason: 'week ${week.weekNumber} has a step whose Arabic is not Arabic');
       }
     }
   });
@@ -117,6 +135,23 @@ void main() {
     for (final section in spec.sections) {
       for (final item in section.items) {
         expect(digits.hasMatch(item.bodyAr), isFalse, reason: item.titleEn);
+      }
+    }
+    // The week content follows the same rule as everything else: the number is
+    // formatted by the format module, so a digit typed into Arabic copy is a
+    // second, competing way to write a number. It is easy to do without
+    // noticing - a count written straight into an Arabic sentence looks
+    // correct on the screen and is the wrong digit everywhere else.
+    for (final week in spec.weeks) {
+      expect(digits.hasMatch(week.titleAr), isFalse,
+          reason: 'week ${week.weekNumber} title carries an Arabic-Indic digit');
+      expect(digits.hasMatch(week.bodyAr), isFalse,
+          reason: 'week ${week.weekNumber} body carries an Arabic-Indic digit');
+      expect(digits.hasMatch(week.sizeAr), isFalse,
+          reason: 'week ${week.weekNumber} size carries an Arabic-Indic digit');
+      for (final step in week.steps) {
+        expect(digits.hasMatch(step.titleAr), isFalse,
+            reason: 'week ${week.weekNumber} step carries an Arabic-Indic digit');
       }
     }
   });

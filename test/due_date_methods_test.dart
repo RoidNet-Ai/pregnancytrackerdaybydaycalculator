@@ -63,12 +63,18 @@ void main() {
 
   test('four ways in, one due date and one week number', () {
     // One pregnancy, described four ways: period on 1 January, ovulation and
-    // conception on 15 January, a day-5 transfer on 10 January, a day-3
-    // transfer on 12 January.
+    // conception on 15 January, a day-5 transfer on 20 January, a day-3
+    // transfer on 18 January.
+    //
+    // The transfer dates are AFTER fertilisation, not before it: the embryo is
+    // already five days old when it is put back, so the transfer is 15 January
+    // plus five. The first version of this fixture had them ten days early,
+    // which made the test fail on arithmetic that was right - a fixture is a
+    // claim about the world and this one was wrong about the protocol.
     final lastPeriod = DateTime(2026, 1, 1);
     final conception = DateTime(2026, 1, 15);
-    final day5 = DateTime(2026, 1, 10);
-    final day3 = DateTime(2026, 1, 12);
+    final day5 = DateTime(2026, 1, 20);
+    final day3 = DateTime(2026, 1, 18);
 
     final due = dueDateFromLastPeriod(lastPeriod);
     expect(dueDateFromConception(conception), due);

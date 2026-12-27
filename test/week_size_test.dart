@@ -15,17 +15,27 @@ import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 
 void main() {
-  test('every pregnancy week has a size, and no recovery week invents one', () {
+  test('every week from 4 has a size, and no recovery week invents one', () {
     var pregnancyWeeks = 0;
     for (final week in spec.weeks) {
       if (week.phase == WeekPhase.pregnancy) {
         pregnancyWeeks++;
-        expect(week.sizeEn.trim(), isNotEmpty,
-            reason: 'week ${week.weekNumber} has no English size');
-        expect(week.sizeAr.trim(), isNotEmpty,
-            reason: 'week ${week.weekNumber} has no Arabic size');
-        expect(RegExp(r'[\u0600-\u06FF]').hasMatch(week.sizeAr), isTrue,
-            reason: 'week ${week.weekNumber} Arabic size is not Arabic');
+        // Weeks 1 to 3 are the dating weeks: the period, the days before
+        // ovulation, fertilisation. There is no baby to compare to a fruit yet,
+        // so a size on those weeks would be the one false claim in the plan.
+        if (week.weekNumber < 4) {
+          expect(week.sizeEn.trim(), isEmpty,
+              reason: 'week ${week.weekNumber} claims a size before there is a baby');
+          expect(week.sizeAr.trim(), isEmpty,
+              reason: 'week ${week.weekNumber} claims a size before there is a baby');
+        } else {
+          expect(week.sizeEn.trim(), isNotEmpty,
+              reason: 'week ${week.weekNumber} has no English size');
+          expect(week.sizeAr.trim(), isNotEmpty,
+              reason: 'week ${week.weekNumber} has no Arabic size');
+          expect(RegExp(r'[\u0600-\u06FF]').hasMatch(week.sizeAr), isTrue,
+              reason: 'week ${week.weekNumber} Arabic size is not Arabic');
+        }
       } else {
         expect(week.sizeEn.trim(), isEmpty,
             reason: 'recovery week ${week.weekNumber} carries a size');
@@ -33,13 +43,13 @@ void main() {
             reason: 'recovery week ${week.weekNumber} carries a size');
       }
     }
-    // The plan's pregnancy half is 21 weeks; a count that falls over means a
-    // week was lost rather than that this test is out of date.
-    expect(pregnancyWeeks, 21);
+    // The plan's pregnancy half is 42 weeks, every one of them: a count that
+    // falls over means a week was lost rather than that this test is out of date.
+    expect(pregnancyWeeks, 42);
   });
 
   test('the size is called an illustration in both languages', () {
-    final row = uiStrings['size_illustration'];
+    final row = appStrings['size_illustration'];
     expect(row, isNotNull, reason: 'the size note is missing');
     expect(row!['en']!.toLowerCase(), contains('not a measurement'));
     expect(row['ar']!, contains('ليست قياساً'));
