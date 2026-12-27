@@ -22,7 +22,7 @@ const Map<String, Map<String, String>> ppStrings = {
   'set_birth_date': {'en': 'Set the birth date', 'ar': 'حددي تاريخ الولادة'},
   'birth_date_is': {'en': 'Birth date', 'ar': 'تاريخ الولادة'},
   'day_of_forty': {'en': 'Day of the first forty', 'ar': 'اليوم من الأربعين'},
-  'week_after_birth': {'en': 'Week after the birth', 'ar': 'الأسبوع بعد الولادة'},
+  'week_after_birth': {'en': 'Week {n} after the birth', 'ar': 'الأسبوع {n} بعد الولادة'},
   'before_birth': {
     'en': 'This date is still ahead. The forty days begin on the day of the birth.',
     'ar': 'هذا التاريخ لم يأت بعد. تبدأ الأربعون يوماً يوم الولادة.',

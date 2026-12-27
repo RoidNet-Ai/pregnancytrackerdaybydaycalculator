@@ -161,7 +161,7 @@ class PpHomePage extends StatelessWidget {
                     style: theme.textTheme.headlineSmall,
                   ),
                 ),
-                Pill('${pp('week_after_birth', lang)} ${lat(week)}'),
+                Pill(pp('week_after_birth', lang).replaceAll('{n}', lat(week))),
               ],
             ),
             const SizedBox(height: 4),
