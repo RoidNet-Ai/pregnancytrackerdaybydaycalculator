@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'data/app_spec.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_page.dart';
+import 'features/onboarding/onboarding_page.dart';
 
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key, required this.state});
@@ -52,33 +52,13 @@ class _FirstRunGate extends StatefulWidget {
 }
 
 class _FirstRunGateState extends State<_FirstRunGate> {
+  // The first run used to be the home screen with a disclaimer dialog laid over
+  // it: a person was asked to agree to something before being told what the app
+  // was, and the first thing she saw was a warning about a screen she could not
+  // read yet. It is three panels now, the disclaimer on the last of them, and
+  // the home screen appears when she says she is ready.
   @override
-  void initState() {
-    super.initState();
-    if (!widget.state.onboarded) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _show());
-    }
-  }
-
-  Future<void> _show() async {
-    final lang = widget.state.lang;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(t('disclaimer', lang)),
-        content: SingleChildScrollView(child: Text(spec.disclaimer(lang))),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(t('understood', lang)),
-          ),
-        ],
-      ),
-    );
-    await widget.state.completeOnboarding();
-  }
-
-  @override
-  Widget build(BuildContext context) => HomePage(state: widget.state);
+  Widget build(BuildContext context) => widget.state.onboarded
+      ? HomePage(state: widget.state)
+      : OnboardingPage(state: widget.state);
 }

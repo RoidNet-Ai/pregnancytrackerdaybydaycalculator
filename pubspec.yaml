@@ -22,6 +22,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # The two onboarding illustrations. WebP at 1254px, about 30 KB each,
+  # so they are sharp at 3x on a large phone without being a download.
+  assets:
+    - assets/onboarding/
   # The typeface ships with the app rather than being asked for by name: a
   # device whose system font cannot draw Arabic draws empty boxes, and a capture
   # can only load a family the app actually carries.
