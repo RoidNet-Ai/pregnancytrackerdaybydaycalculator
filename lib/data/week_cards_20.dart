@@ -77,16 +77,6 @@ const week20Cards = <WeekCard>[
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
-  WeekCard(
-    group: CardGroup.body,
-    titleEn: 'You are halfway',
-    titleAr: 'أنت في منتصف الطريق',
-    bodyEn: 'You are halfway through the 40 weeks.',
-    bodyAr: 'أنت في منتصف الأسابيع الأربعين.',
-    source: Source('NHS · Week 20', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-20/', labelAr: 'الصحة البريطانية · الأسبوع 20'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
 
   // ---------------------------------------------------------- appointments
   WeekCard(
