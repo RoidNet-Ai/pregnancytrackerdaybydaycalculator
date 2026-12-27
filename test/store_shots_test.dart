@@ -30,6 +30,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dar
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/clock.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 
 /// Four weeks of a real log, newest first: a weight that drifts up the way it
@@ -251,6 +252,13 @@ Future<void> _pumpPage(
 }
 
 void main() {
+  // The report and the clinic sheet print the day they were prepared, so a
+  // capture made today differs from one made tomorrow by that line alone. The
+  // clock is held still here and put back afterwards; the app itself is
+  // untouched, and on a device this is DateTime.now.
+  setUp(() => appNow = () => DateTime(2026, 12, 20));
+  tearDown(() => appNow = DateTime.now);
+
   // The test renderer draws shadows as solid shapes by default, which turns a
   // soft card shadow into a black ring. Draw the real shadow.
   debugDisableShadows = false;

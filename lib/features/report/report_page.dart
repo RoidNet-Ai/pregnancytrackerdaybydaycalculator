@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/clock.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
@@ -37,8 +38,8 @@ class ReportPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     lang == 'ar'
-                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
-                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                        ? 'أُعدّ في ${readableDate(appNow(), lang)}'
+                        : 'Prepared ${readableDate(appNow(), lang)}',
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
@@ -105,7 +106,7 @@ class ReportPage extends StatelessWidget {
     final lines = <String>[
       spec.name(lang),
       spec.reportTitle(lang),
-      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('sheet_prepared', lang)}: ${readableDate(appNow(), lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (entries.isNotEmpty) {

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
@@ -44,7 +45,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       spec.name(lang),
       spec.sheetIntro(lang),
       '',
-      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('sheet_prepared', lang)}: ${readableDate(appNow(), lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (spec.stepCount > 0) {
@@ -128,7 +129,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
                       Text(spec.name(lang), style: theme.textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
-                        '${t('sheet_prepared', lang)} ${readableDate(DateTime.now(), lang)}',
+                        '${t('sheet_prepared', lang)} ${readableDate(appNow(), lang)}',
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 8),
