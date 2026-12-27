@@ -188,3 +188,73 @@ class EmptyNote extends StatelessWidget {
     );
   }
 }
+
+/// A heading that wraps as two even lines instead of leaving one word alone.
+///
+/// A title that wraps with a single word on its second line reads as a block
+/// that has drifted, and in Arabic - where every line is flush right - the
+/// orphan sits alone under a long first line and pulls the eye to the gap. This
+/// measures the string at the width it will be drawn at and, when it would wrap,
+/// breaks it at the word boundary nearest the middle. Not a word changes: it is
+/// the same sentence with one more space turned into a line break.
+class BalancedHeading extends StatelessWidget {
+  const BalancedHeading(
+    this.text, {
+    super.key,
+    this.style,
+    this.textAlign = TextAlign.start,
+  });
+
+  final String text;
+  final TextStyle? style;
+  final TextAlign textAlign;
+
+  @override
+  Widget build(BuildContext context) {
+    final effective = DefaultTextStyle.of(context).style.merge(style);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxWidth = constraints.maxWidth;
+        if (!maxWidth.isFinite || maxWidth <= 0) {
+          return Text(text, style: style, textAlign: textAlign);
+        }
+        double widthOf(String line) {
+          final painter = TextPainter(
+            text: TextSpan(text: line, style: effective),
+            textDirection: direction,
+            maxLines: 1,
+          )..layout();
+          final width = painter.width;
+          painter.dispose();
+          return width;
+        }
+
+        if (widthOf(text) <= maxWidth) {
+          return Text(text, style: style, textAlign: textAlign);
+        }
+        final words = text.split(' ');
+        var split = -1;
+        var closest = double.infinity;
+        for (var i = 1; i < words.length; i++) {
+          final first = words.take(i).join(' ');
+          final second = words.skip(i).join(' ');
+          final a = widthOf(first);
+          final b = widthOf(second);
+          if (a > maxWidth || b > maxWidth) continue;
+          final difference = (a - b).abs();
+          if (difference < closest) {
+            closest = difference;
+            split = i;
+          }
+        }
+        // Nothing splits into two lines that both fit: leave it to the text
+        // engine rather than inventing a break it cannot honour.
+        if (split < 0) return Text(text, style: style, textAlign: textAlign);
+        final balanced =
+            '${words.take(split).join(' ')}\n${words.skip(split).join(' ')}';
+        return Text(balanced, style: style, textAlign: textAlign);
+      },
+    );
+  }
+}

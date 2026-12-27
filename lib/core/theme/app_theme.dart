@@ -22,35 +22,80 @@ ThemeData buildTheme(AppSpec spec) {
     colorScheme: scheme,
     fontFamily: 'Almarai',
   );
+  // Sizes are set here rather than left to the Material defaults, because the
+  // defaults are built for a dense settings screen and this app is a page of
+  // reading. Every size is one step larger than stock, the line heights are set
+  // so a paragraph breathes, and the weights are kept to two: heavy for a
+  // heading, normal for everything else. Nothing is smaller than 13.
   final text = base.textTheme
       .copyWith(
+        displaySmall: base.textTheme.displaySmall?.copyWith(
+          fontSize: 34,
+          height: 1.15,
+          fontWeight: FontWeight.w700,
+        ),
+        headlineMedium: base.textTheme.headlineMedium?.copyWith(
+          fontSize: 30,
+          height: 1.2,
+          fontWeight: FontWeight.w700,
+        ),
         headlineSmall: base.textTheme.headlineSmall?.copyWith(
+          fontSize: 26,
+          height: 1.22,
           fontWeight: FontWeight.w700,
         ),
         titleLarge: base.textTheme.titleLarge?.copyWith(
+          fontSize: 22,
+          height: 1.3,
           fontWeight: FontWeight.w700,
         ),
         titleMedium: base.textTheme.titleMedium?.copyWith(
+          fontSize: 18,
+          height: 1.35,
           fontWeight: FontWeight.w600,
+        ),
+        titleSmall: base.textTheme.titleSmall?.copyWith(
+          fontSize: 16,
+          height: 1.35,
+          fontWeight: FontWeight.w600,
+        ),
+        bodyLarge: base.textTheme.bodyLarge?.copyWith(
+          fontSize: 17,
+          height: 1.6,
+        ),
+        bodyMedium: base.textTheme.bodyMedium?.copyWith(
+          fontSize: 15.5,
+          height: 1.55,
+        ),
+        bodySmall: base.textTheme.bodySmall?.copyWith(
+          fontSize: 13.5,
+          height: 1.5,
+        ),
+        labelLarge: base.textTheme.labelLarge?.copyWith(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
         ),
       )
       .apply(fontFamilyFallback: const ['Noto Sans Arabic', 'Noto Naskh Arabic']);
 
   return base.copyWith(
-    scaffoldBackgroundColor: const Color(0xFFF7F8FA),
+    // A warm off-white rather than a blue-grey: the card colour is white, and
+    // against a cool grey every card edge reads as a seam.
+    scaffoldBackgroundColor: const Color(0xFFFAF7F8),
     textTheme: text,
     cardTheme: CardThemeData(
       elevation: 0,
       margin: EdgeInsets.zero,
       color: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(52),
+        minimumSize: const Size.fromHeight(56),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         // Derived, not built: the button label keeps the same family and the
         // same Arabic fallback as the rest of the screen.
         textStyle: text.labelLarge?.copyWith(

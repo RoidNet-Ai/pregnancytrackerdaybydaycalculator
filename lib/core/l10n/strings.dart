@@ -164,6 +164,36 @@ const Map<String, Map<String, String>> appStrings = {
   // Every clinical instruction in this app is England's. Saying so where the
   // guidance is read costs one line and stops the app claiming to be global
   // when it is not.
+  // The three panels of the intro. One idea each, and the third carries the
+  // disclaimer, so the first screen a person sees is not a warning.
+  'onb_week_title': {
+    'en': 'Your week, in one page',
+    'ar': 'أسبوعك في صفحة واحدة',
+  },
+  'onb_week_body': {
+    'en': 'What is happening, what your body is doing, and what to book this week. Long enough to be worth reading, short enough to finish.',
+    'ar': 'ما يحدث، وما يفعله جسمك، وما تحجزينه هذا الأسبوع. طويل بما يكفي ليفيد، وقصير بما يكفي لتنهيه.',
+  },
+  'onb_schedule_title': {
+    'en': 'Know what is coming',
+    'ar': 'اعرفي ما هو قادم',
+  },
+  'onb_schedule_body': {
+    'en': 'Every appointment and test on the schedule, in the order it happens, with a reminder of what each one is for.',
+    'ar': 'كل موعد وفحص في الجدول، بترتيب حدوثه، مع تذكير بغرض كل واحد منها.',
+  },
+  'onb_call_title': {
+    'en': 'The signs that mean call today',
+    'ar': 'العلامات التي تعني اتصلي اليوم',
+  },
+  'onb_call_body': {
+    'en': 'The red flags are one tap away on every screen, with the number to call where you are. Nothing to search for at three in the morning.',
+    'ar': 'العلامات الخطرة على بعد لمسة من كل شاشة، مع رقم الاتصال في مكانك. لا شيء تبحثين عنه في الثالثة فجراً.',
+  },
+  'next': {'en': 'Next', 'ar': 'التالي'},
+  'skip': {'en': 'Skip', 'ar': 'تخطي'},
+  'start_now': {'en': 'Start', 'ar': 'ابدئي'},
+  'step_of': {'en': 'of', 'ar': 'من'},
   'guidance_england': {
     'en': 'This guidance is for England. Your own country may offer different appointments, tests and vaccinations.',
     'ar': 'هذا الإرشاد لإنجلترا. قد تقدم بلدك مواعيد وفحوصاً وتطعيمات مختلفة.',
