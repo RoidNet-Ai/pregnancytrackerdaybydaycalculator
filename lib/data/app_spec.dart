@@ -11,6 +11,9 @@ import 'week_cards_05.dart';
 import 'week_cards_06.dart';
 import 'week_cards_07.dart';
 import 'week_cards_08.dart';
+import 'week_cards_09.dart';
+import 'week_cards_10.dart';
+import 'week_cards_11.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -236,6 +239,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/9-weeks/
         PlanStep('On the NHS a first pregnancy usually means about 10 appointments and 2 scans, so put the dates in your calendar as they come', 'على NHS يعني الحمل الأول عادة نحو عشرة مواعيد وتصويرين، فسجلي التواريخ في تقويمك أولاً بأول'),
       ],
+      cards: week09Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -257,6 +261,7 @@ final AppSpec spec = AppSpec(
         PlanStep('If bloating or heartburn is the problem: six small meals a day, eat slowly, and avoid eating late at night', 'إن كان الانتفاخ أو حرقة المعدة هو المشكلة: ست وجبات صغيرة في اليوم، وأكل ببطء، وتجنب الأكل في وقت متأخر'),
         PlanStep('Any symptom that worries you is a reason to call your midwife or doctor, not to wait', 'أي عرض يقلقك سبب للاتصال بالقابلة أو الطبيبة، لا للانتظار'),
       ],
+      cards: week10Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -281,6 +286,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
         PlanStep('The dating scan is offered between 8 and 14 weeks; ask at your appointment which day yours falls on', 'يُعرض تصوير تحديد العمر بين الأسبوع الثامن والرابع عشر؛ اسألي في موعدك عن يوم تصويرك'),
       ],
+      cards: week11Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

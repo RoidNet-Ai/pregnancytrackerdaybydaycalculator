@@ -232,8 +232,8 @@ const Map<String, Map<String, String>> appStrings = {
   // The appointments list and the kick counter: this app's own screens, so
   // they live here rather than in the shared chrome table that every app gets.
   'checklist_note': {
-    'en': 'The weeks on each line are the common schedule. Practice differs by country and by hospital, so confirm each one with your own midwife or doctor.',
-    'ar': 'الأسابيع المكتوبة في كل سطر هي الجدول الشائع. تختلف الممارسة بين البلدان والمستشفيات، فتأكدي من كل بند مع القابلة أو الطبيبة.'
+    'en': 'The weeks on each line are the common schedule. Practice differs by country and by hospital, so confirm each one with your own midwife or doctor.\nNICE sets the booking appointment and the two scans; the NHS page sets the rest.',
+    'ar': 'الأسابيع المكتوبة في كل سطر هي الجدول الشائع. تختلف الممارسة بين البلدان والمستشفيات، فتأكدي من كل بند مع القابلة أو الطبيبة.\nهيئة NICE تحدد موعد الحجز والتصويرين، وبقية المواعيد من صفحة هيئة الصحة البريطانية.'
   },
   'checklist_title': {'en': 'Appointments and tests', 'ar': 'المواعيد والفحوصات'},
   'kick_cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
