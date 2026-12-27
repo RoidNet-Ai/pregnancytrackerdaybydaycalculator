@@ -6,11 +6,6 @@ import '../../data/app_spec.dart';
 /// the content test enforces that.
 const Map<String, Map<String, String>> uiStrings = {
   'app_language': {'en': 'Language', 'ar': 'اللغة'},
-  // The calendar switch. The app that came before this one offered both, and a
-  // reader in the Gulf counts appointments and Ramadan in the Hijri one.
-  'calendar': {'en': 'Calendar', 'ar': 'التقويم'},
-  'gregorian': {'en': 'Gregorian', 'ar': 'ميلادي'},
-  'hijri': {'en': 'Hijri', 'ar': 'هجري'},
   'english': {'en': 'English', 'ar': 'الإنجليزية'},
   'arabic': {'en': 'Arabic', 'ar': 'العربية'},
   'home': {'en': 'Home', 'ar': 'الرئيسية'},
@@ -32,18 +27,6 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'example_clear': {'en': 'Clear the example', 'ar': 'امسح المثال'},
   'week_n': {'en': 'Week', 'ar': 'الأسبوع'},
-  // The size line on a week card. It says out loud that the fruit is an
-  // illustration: a card that prints a lemon as if it measured the baby is
-  // making a claim no growth chart makes, and this app does not make those.
-  // The three parts of a week card, carried from the app that came before this
-  // one: what is developing, what she may feel, and the week's tip.
-  'development': {'en': 'What is developing', 'ar': 'ما يتطور'},
-  'symptoms': {'en': 'What you may feel', 'ar': 'ما قد تشعرين به'},
-  'week_tip': {'en': 'This week\'s tip', 'ar': 'نصيحة هذا الأسبوع'},
-  'size_illustration': {
-    'en': 'An illustration, not a measurement: no growth chart says this.',
-    'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.'
-  },
   'day_n': {'en': 'Day', 'ar': 'اليوم'},
   'mark_done': {'en': 'Mark done', 'ar': 'تم'},
   'done': {'en': 'Done', 'ar': 'منجز'},
@@ -147,6 +130,20 @@ const Map<String, Map<String, String>> uiStrings = {
 /// the foods off the list), not log entries, so the word lives here instead.
 const Map<String, Map<String, String>> appStrings = {
   'items': {'en': 'items', 'ar': 'عناصر'},
+  // These four are this app's subject, not the kit's chrome. The calendar
+  // switch belongs to an app whose dates are read in two calendars; the size
+  // note belongs to an app that compares a baby to a fruit. The table above is
+  // written from one template into every app, so a key there reaches all of
+  // them - a Hijri calendar in front of a reader of a tax app, and a note about
+  // growth charts in front of someone counting exam days. They live here, where
+  // only this app reads them, and t() looks here first.
+  'calendar': {'en': 'Calendar', 'ar': 'التقويم'},
+  'gregorian': {'en': 'Gregorian', 'ar': 'ميلادي'},
+  'hijri': {'en': 'Hijri', 'ar': 'هجري'},
+  'size_illustration': {
+    'en': 'An illustration, not a measurement: no growth chart says this.',
+    'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.',
+  },
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a
