@@ -1,0 +1,89 @@
+# Boot an Android emulator, install a release APK, launch it, and print why it
+# died. This exists because the app installs and closes on the owner's phone and
+# nothing else has explained it: no Dart guard can catch a crash that happens
+# before Dart, and there is no device on the agent's side.
+#
+# It tests the APK that is already published - the exact bytes he installed -
+# rather than building anything, so a red result is about the app and not about
+# the build.
+name: emulator crash
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag whose APK to test (e.g. v0.9.8-9)'
+        required: true
+        default: 'v0.9.8-9'
+      api_level:
+        description: 'Android API level for the emulator'
+        required: true
+        default: '33'
+
+permissions:
+  contents: read
+
+jobs:
+  crash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Is KVM actually usable?
+        run: |
+          set +e
+          ls -l /dev/kvm
+          egrep -c '(vmx|svm)' /proc/cpuinfo
+          if [ ! -e /dev/kvm ]; then
+            echo "::warning::/dev/kvm does not exist on this runner - the emulator will be slow or unusable"
+          fi
+
+      - name: Download the APK that is in the group
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p apk
+          gh release download "$TAG" --pattern '*.apk' --dir apk
+          ls -l apk
+          sha256sum apk/*.apk
+
+      - name: Boot, install, launch, and read the log
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api_level }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            set +e
+            APK=$(find apk -name '*.apk' | head -1)
+            echo "== installing $APK"
+            adb install -r "$APK"
+            echo "== installed packages:"
+            adb shell pm list packages | grep roidnet
+            adb logcat -c
+            echo "== launching"
+            adb shell am start -W -n com.roidnet.pregnancytrackerdaybydaycalculator/.MainActivity
+            sleep 20
+            echo "== is the process alive?"
+            PID=$(adb shell pidof com.roidnet.pregnancytrackerdaybydaycalculator)
+            echo "pid=[${PID}]"
+            adb logcat -d > logcat.txt
+            echo "== FATAL EXCEPTION and ten lines around it"
+            grep -n -A 10 -B 2 "FATAL EXCEPTION" logcat.txt || echo "no FATAL EXCEPTION in logcat"
+            echo "== AndroidRuntime and anything naming the package"
+            grep -n -i -E "AndroidRuntime|roidnet|flutter|UnsatisfiedLink|ClassNotFound|dlopen" logcat.txt | tail -120
+            echo "== process record"
+            adb shell dumpsys activity processes | grep -i -A 3 roidnet | head -40
+            echo "== activity manager start result"
+            adb shell dumpsys activity activities | grep -i -B 2 -A 6 roidnet | head -60
