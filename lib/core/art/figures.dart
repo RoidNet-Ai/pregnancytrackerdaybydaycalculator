@@ -331,13 +331,18 @@ class CalendarFigure extends CustomPainter {
     }
     // The days: five rows of dots, with one of them marked.
     final ringed = Offset(page.left + page.width * 0.50, page.top + page.height * 0.47);
+    // The days. On a page that has a date they are dots she can read the marked
+    // one against. On a page that has none they are nearly gone: a full grid of
+    // dots says the month is already written, and the only thing that should
+    // look written on the unset page is nothing at all.
+    final dayAlpha = set ? 0.28 : 0.10;
     for (var row = 0; row < 5; row++) {
       for (var col = 0; col < 5; col++) {
         final p = Offset(
           page.left + page.width * (0.16 + 0.17 * col),
           page.top + page.height * (0.34 + 0.13 * row),
         );
-        canvas.drawCircle(p, s * 0.011, Paint()..color = primary.withValues(alpha: 0.28));
+        canvas.drawCircle(p, s * 0.011, Paint()..color = primary.withValues(alpha: dayAlpha));
       }
     }
     // The date she is counting to: a page cell turned over in the accent, with
