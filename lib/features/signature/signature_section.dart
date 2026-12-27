@@ -393,30 +393,75 @@ class _SignatureSectionState extends State<SignatureSection> {
               ),
               // Three registers in this card, not four: the title, one
               // subordinate line, and the body. The size and the caveat about
-              // the size are the same thought, so they share a line - four
-              // stacked styles in two hundred pixels is what "uncomfortable"
-              // feels like when the reader cannot name it.
+              // the size are the same thought, so they share a line while there
+              // is no drawing. When there is one, the sentence and the caveat
+              // take two lines beside it rather than wrapping round it: the
+              // drawing is 88 points and a paragraph threaded through that gap
+              // is the uncomfortable line he could not name.
               if (weekEntry.size(lang).isNotEmpty) ...[
                 const SizedBox(height: gapS),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: ar
-                            ? 'بحجم ${weekEntry.size(lang)} تقريباً'
-                            : 'About the size of ${weekEntry.size(lang)}',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      // One register, two weights: the fact, then the caveat
-                      // that belongs to it, separated rather than run together
-                      // into a sentence neither of them says.
-                      TextSpan(text: ' · ${t('size_illustration', lang)}'),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: sizeArtAsset(weekEntry.sizeEn) == null
+                          ? Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: ar
+                                        ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                                        : 'About the size of ${weekEntry.size(lang)}',
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600),
+                                  ),
+                                  // One register, two weights: the fact, then
+                                  // the caveat that belongs to it, separated
+                                  // rather than run together into a sentence
+                                  // neither of them says.
+                                  TextSpan(
+                                      text:
+                                          ' \u00b7 ${t('size_illustration', lang)}'),
+                                ],
+                              ),
+                              textAlign: TextAlign.start,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(color: scheme.onSurfaceVariant),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  ar
+                                      ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                                      : 'About the size of ${weekEntry.size(lang)}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: scheme.onSurfaceVariant,
+                                      ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  t('size_illustration', lang),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                          color: scheme.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                    ),
+                    if (sizeArtAsset(weekEntry.sizeEn) case final art?) ...[
+                      const SizedBox(width: gapS),
+                      Image.asset(art, width: 88, height: 88),
                     ],
-                  ),
-                  textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
+                  ],
                 ),
               ],
               if (weekEntry.steps.isNotEmpty) ...[

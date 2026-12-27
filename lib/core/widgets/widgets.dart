@@ -43,7 +43,7 @@ String sourceLabel(Source source, String lang) {
 class TintBlock extends StatelessWidget {
   const TintBlock({
     super.key,
-    required this.label,
+    this.label,
     required this.child,
     required this.accent,
     this.tint,
@@ -52,7 +52,10 @@ class TintBlock extends StatelessWidget {
     this.markGutter = false,
   });
 
-  final String label;
+  /// The heading. A block whose own sentence already says what it is about
+  /// goes without one: a heading, a sentence and a caveat is three registers
+  /// for two facts, and it reads as a form rather than as a card.
+  final String? label;
   final Widget child;
 
   /// The heading's colour, and the hue the ground is made from.
@@ -90,34 +93,36 @@ class TintBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              if (mark || markGutter) ...[
-                if (mark)
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
+          if (label case final heading?) ...[
+            Row(
+              children: [
+                if (mark || markGutter) ...[
+                  if (mark)
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Text(
+                    heading,
+                    style: (labelStyle ??
+                            Theme.of(context).textTheme.titleSmall)
+                        ?.copyWith(
                       color: accent,
-                      shape: BoxShape.circle,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Text(
-                  label,
-                  style:
-                      (labelStyle ?? Theme.of(context).textTheme.titleSmall)
-                          ?.copyWith(
-                    color: accent,
-                    fontWeight: FontWeight.w700,
-                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: gapS),
+              ],
+            ),
+            const SizedBox(height: gapS),
+          ],
           child,
         ],
       ),
@@ -203,6 +208,25 @@ class ProgressLine extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The drawn silhouette for a size, when one exists.
+///
+/// Three subjects have art: the carrot, the lemon and the avocado. The rest are
+/// words only, and a missing picture stays missing: a grey box beside "about the
+/// size of a lentil" would be a placeholder where the sentence is the whole
+/// point. Matched on the English size, which is the spec's own key, so the
+/// Arabic page finds the same picture as the English one.
+String? sizeArtAsset(String sizeEn) {
+  switch (sizeEn.trim().toLowerCase()) {
+    case 'a carrot':
+      return 'assets/size/carrot.webp';
+    case 'a lemon':
+      return 'assets/size/lemon.webp';
+    case 'an avocado':
+      return 'assets/size/avocado.webp';
+  }
+  return null;
 }
 
 class ItemCard extends StatefulWidget {

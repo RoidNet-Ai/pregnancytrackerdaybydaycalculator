@@ -37,3 +37,27 @@ Anyone who reads "more content" as licence to fill a screen has read it wrong.
    (`buildTheme(spec, lang:)`), not one scale shared between two scripts.
 6. **Never shrink to fit, never cut a word.** A label that needs two lines gets
    two lines. A card that gets too tall is answered by having fewer cards.
+
+## The one block exempt from the card rule
+
+The disclaimer at the foot of the week page is five lines with four
+instructions in it, and by the card rule it should be split into four cards. It
+is not, and it must not be.
+
+The rule exists so a reader meets one idea at a time. This block is the one
+place in the app where length is the point: it is the sentence that keeps the
+app honest about not being a medical device, and splitting it into cards turns
+a single safety statement into four separate things a reader can skip one of.
+It also carries a legal shape - a record and a reminder, not a medical device,
+it does not diagnose, it cannot tell you whether you or your baby are well,
+always follow your midwife, GP or maternity unit and call the same day when
+something changes - which reads as one sentence or not at all.
+
+So: do not shorten it, do not split it into cards, do not move it behind a
+link, do not fold it into a sheet. It is the only block in the app exempt from
+the card rule, the exemption is the owner's decision of 27 December 2026, and a
+later pass that "fixes" it is a regression.
+
+The card rule applies to everything else, including a size block: a heading, a
+sentence and a caveat is three registers for two facts, so the size block has
+no heading and its sentence and caveat sit tight together beside the drawing.

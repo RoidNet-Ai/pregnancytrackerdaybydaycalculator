@@ -85,29 +85,47 @@ class WeekPage extends StatelessWidget {
           field(t('week_body', lang), week.body(lang), scheme.tertiary),
           if (week.size(lang).isNotEmpty)
             TintBlock(
-              label: t('week_size', lang),
+              // No heading. "About the size of a carrot" already says what the
+              // block is about, and a heading, a sentence and a caveat is three
+              // registers for two facts. There used to be a painted shape here,
+              // a circle with a pebble in it; a pebble beside "about the size of
+              // a carrot" reads as a carrot, and a wrong picture is worse than
+              // no picture.
               accent: scheme.onSurfaceVariant,
               tint: const Color(0xFFF3F0F1),
-              // The words carry the size. There used to be a painted shape
-              // beside this line, a circle with a pebble in it, and a pebble
-              // beside "about the size of a carrot" reads as a carrot. A wrong
-              // picture is worse than no picture.
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Text(
-                    ar
-                        ? 'بحجم ${week.size(lang)} تقريباً'
-                        : 'About the size of ${week.size(lang)}',
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: gapS),
-                  Text(
-                    t('size_illustration', lang),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          ar
+                              ? 'بحجم ${week.size(lang)} تقريباً'
+                              : 'About the size of ${week.size(lang)}',
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                        // The caveat belongs to the sentence, so it sits against
+                        // it rather than at the foot of the block. The drawing
+                        // is the subject, not a chart: it stands beside the line
+                        // that says it is an illustration, so it cannot be read
+                        // as a measurement on its own. In Arabic the row follows
+                        // the page and the drawing ends up on the left.
+                        const SizedBox(height: 2),
+                        Text(
+                          t('size_illustration', lang),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+                  if (sizeArtAsset(week.sizeEn) case final art?) ...[
+                    const SizedBox(width: gapS),
+                    Image.asset(art, width: 64, height: 64),
+                  ],
                 ],
               ),
             ),

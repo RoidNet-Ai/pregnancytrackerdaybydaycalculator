@@ -102,6 +102,9 @@ Future<void> _shoot(WidgetTester tester, Widget app, String name) async {
       'assets/onboarding/mother.webp',
       'assets/onboarding/growth.webp',
       'assets/onboarding/safety.webp',
+      'assets/size/carrot.webp',
+      'assets/size/lemon.webp',
+      'assets/size/avocado.webp',
     ]) {
       await precacheImage(AssetImage(asset), context);
     }
@@ -177,6 +180,40 @@ void main() {
         _app(state, WeekPage(state: state, index: index)),
         locale == 'en' ? 'week_21' : 'week_21_ar',
       );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('the week page, scrolled to the size block', (tester) async {
+    // The one place the size drawing lives, in both directions: it is the
+    // picture a person compares against what is on the kitchen table, so it is
+    // shot on its own rather than trusted to sit correctly below the fold.
+    for (final locale in ['en', 'ar']) {
+      final state = await _state(locale: locale);
+      final index = spec.weeks.indexWhere(
+        (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == 21,
+      );
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(state, WeekPage(state: state, index: index)),
+      );
+      await tester.runAsync(() async {
+        final context = tester.element(find.byType(MaterialApp));
+        for (final asset in const [
+          'assets/size/carrot.webp',
+          'assets/size/lemon.webp',
+          'assets/size/avocado.webp',
+        ]) {
+          await precacheImage(AssetImage(asset), context);
+        }
+      });
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -660));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('shots/week_size_$locale.png'));
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });

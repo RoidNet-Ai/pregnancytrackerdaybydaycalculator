@@ -481,7 +481,7 @@ final AppSpec spec = AppSpec(
       tipAr: 'رطبي الجلد الذي يحك؛ معظم العلامات تخف كثيرا بعد الولادة.',
       steps: [
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
-        PlanStep('The whooping cough vaccine is usually offered around now; if you have not had it, ask your midwife or a GP', 'يُعرض لقاح السعال الديكي عادة في هذا الوقت؛ فإن لم تأخذيه فاطلبيه من قابلتك أو من طبيبة عامة'),
+        PlanStep('Ask your midwife or GP for the whooping cough vaccine around now', 'اطلبي لقاح السعال الديكي من قابلتك أو من طبيبة عامة في هذا الوقت'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
         PlanStep('Your baby\'s movements will settle into a pattern; learn it, because a change in it is what you report', 'ستنتظم حركة طفلك في نمط؛ تعرّفي عليه، فالتبدل فيه هو ما تُبلّغين عنه'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
