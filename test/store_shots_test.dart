@@ -175,6 +175,14 @@ List<String> _doneSteps() {
 
 Future<AppState> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
+  // Deliberately relative, not pinned. The app computes the week and the days
+  // to the due date from the clock, so a due date taken from the clock keeps
+  // the frame constant: it reads "20 weeks, 140 days to go" on any day. Pinning
+  // this to a literal makes the frame absolute instead, and the same frame then
+  // reads "21 weeks, 133 days to go" and ticks down every morning - a manifest
+  // check that fails daily for a reason that has nothing to do with the art.
+  // The log rows below are pinned because they are dates the app prints, not
+  // dates it counts from.
   final today = DateTime.now();
   SharedPreferences.setMockInitialValues({
     'locale': arabic ? 'ar' : 'en',
