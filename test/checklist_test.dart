@@ -52,15 +52,16 @@ void main() {
   });
 
   test('the three trimesters hold the list the page shows', () {
-    // The counts follow the corrected list: four in the first trimester, nine
+    // The counts follow the corrected list: four in the first trimester, ten
     // in the second (the appointments the old list folded into "every two
-    // weeks" are now their own lines), seven in the third. A line moving
+    // weeks" are now their own lines, and the RSV vaccine joined them at 28
+    // weeks), seven in the third. A line moving
     // between trimesters should fail here rather than quietly leave a section
     // short.
     expect(checkItemsFor(Trimester.first).length, 4);
-    expect(checkItemsFor(Trimester.second).length, 9);
+    expect(checkItemsFor(Trimester.second).length, 10);
     expect(checkItemsFor(Trimester.third).length, 7);
-    expect(prenatalChecklist.length, 20);
+    expect(prenatalChecklist.length, 21);
     expect(
       checkItemsFor(Trimester.first).length +
           checkItemsFor(Trimester.second).length +

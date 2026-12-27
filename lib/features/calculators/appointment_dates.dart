@@ -46,6 +46,9 @@ const List<ScheduleEntry> antenatalSchedule = [
   ScheduleEntry(id: 'visit25', startWeek: 25, endWeek: 25),
   ScheduleEntry(id: 'rhogam', startWeek: 28, endWeek: 28),
   ScheduleEntry(id: 'visit28', startWeek: 28, endWeek: 28),
+  // From 28 weeks and at any point up to labour, so the window opens at 28
+  // and the calculator does not close it.
+  ScheduleEntry(id: 'rsv', startWeek: 28),
   ScheduleEntry(id: 'visit31', startWeek: 31, endWeek: 31),
   ScheduleEntry(id: 'gbs'),
   ScheduleEntry(id: 'visit34', startWeek: 34, endWeek: 34),

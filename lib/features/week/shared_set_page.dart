@@ -54,8 +54,8 @@ class SharedSetPage extends StatelessWidget {
         children: [
           Text(
             lang == 'ar'
-                ? '${lat(cards.length)} ${t('cards_unit', lang)} مكتوبة مرة واحدة، وتنطبق على كل أسبوع بين 13 و27.'
-                : '${lat(cards.length)} ${t('cards_unit', lang)}, written once, and true from week 13 to week 27.',
+                ? '${lat(cards.length)} ${t('cards_unit', lang)} مكتوبة مرة واحدة، ${_set?.appliesAr}.'
+                : '${lat(cards.length)} ${t('cards_unit', lang)}, written once, and ${_set?.appliesEn}.',
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: gapM),

@@ -188,4 +188,32 @@ void main() {
     expect(all, contains('أول دورة فائتة'));
     expect(all, contains('أضيفي تسجيلاً'));
   });
+
+  test('a source date is a date, and never a date without the page', () {
+    // The field exists so a page can carry the day it was last read. Nothing
+    // is filled in yet: every source in the app is undated, which is the
+    // truthful state of a citation nobody has re-checked. What this test
+    // stops is a date typed in without the page having been opened - the
+    // shape of that mistake is a plausible-looking day next to a URL nobody
+    // read, and it is worse than a blank because it claims work was done.
+    final sources = <Source>[...spec.sources];
+    for (final section in spec.sections) {
+      for (final item in section.items) {
+        if (item.source != null) sources.add(item.source!);
+      }
+    }
+    for (final f in spec.foods) {
+      sources.addAll(f.sources);
+    }
+    for (final s in sources) {
+      expect(s.url, startsWith('http'), reason: 'a dated page needs a URL');
+      for (final d in [s.checkedEn, s.checkedAr]) {
+        if (d.isEmpty) continue;
+        expect(RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(d), isTrue,
+            reason: '$d on ${s.url} is not a date');
+      }
+      expect(s.checkedEn.isEmpty, s.checkedAr.isEmpty,
+          reason: 'a source read in one language was read');
+    }
+  });
 }

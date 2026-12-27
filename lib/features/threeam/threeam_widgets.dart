@@ -325,6 +325,8 @@ class ThreeAmSourceLine extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(sourceLabel(entry.source, lang), style: style),
+        if (entry.alsoSource != null)
+          Text(sourceLabel(entry.alsoSource!, lang), style: style),
         Text(
           '${ta('checked', lang)} ${entry.checked(lang)}',
           style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant),

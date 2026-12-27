@@ -97,6 +97,7 @@ class ThreeAmEntry {
     required this.callEn,
     required this.callAr,
     required this.source,
+    this.alsoSource,
     this.cardLevel,
     this.checkedEn = '27 Dec 2026',
     this.checkedAr = '27 ديسمبر 2026',
@@ -123,6 +124,16 @@ class ThreeAmEntry {
   final List<String> callAr;
 
   final Source source;
+
+  /// The second page behind the same card, when there is one.
+  ///
+  /// Red-flag content has two documents behind it by nature: the page that
+  /// names the symptom and says who to call about it, and the page that says
+  /// how loud to shout when it is an emergency. They are often not the same
+  /// page, and a card with one source slot had to choose which of the two to
+  /// leave uncited. One extra field, rendered under the first, is the whole of
+  /// the change: no list, no precedence, no merge.
+  final Source? alsoSource;
 
   /// The day the page above was read. On the screen, beside the source.
   final String checkedEn;

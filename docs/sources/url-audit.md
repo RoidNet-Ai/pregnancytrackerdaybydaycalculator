@@ -1,0 +1,389 @@
+# Source URL audit
+
+Read on 2026-12-27. Every source URL the app cites, what it does today, and whether the page at the far end still says the thing the card cites it for. This is a list for the writer, not a change to any card.
+
+**What was audited.** `claude/redesign-v1` at c4c27ad and `main` at 80bcb2c. Every `Source(...)` URL in `lib/` was extracted mechanically: 688 card-to-URL citations across **136 distinct URLs**. Nothing was sampled.
+
+**How each one was checked.** A live HTTP request on 2026-12-27 following redirects, recording the status code and the URL it lands on; then the page at that final URL was fetched and its text compared with the text of every card citing it, looking for the card's own figures and its distinctive words, and reading the page where the comparison was unclear.
+
+**Result.** 118 same claim, 7 claim changed, 5 gone, 6 could not check. 31 of the 136 have moved to a new URL.
+
+Two things to read before the table:
+
+- **Most of the app's NHS links are the pre-restructure paths and they still work, by redirect.** `/pregnancy/week-by-week/13-to-27/23-weeks/` now lands on `/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-23/`, and `/pregnancy/related-conditions/common-symptoms/...` lands on `/pregnancy/common-symptoms/...`. The reader is not sent to a 404. What has changed is the page underneath: the new NHS week pages are shorter than the ones the first twenty weeks of cards were written from, so a link can resolve and still no longer carry the sentence it was cited for. That is what "claim changed" means below.
+- **Tommy's returns 403 to an automated request** and loads normally in a browser. All 27 Tommy's URLs were fetched and read, so a 403 is not a dead link; it is marked `403*` and judged on the page.
+
+## Fix these first, in this order
+
+1. **`https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/` is gone (404), and 16 cards cite it**: Eat and drink before you feel you need to; Walk before you run; Sleep in blocks, not in theory; Ask about the six-week check for you; Week one to two: nothing but recovery; Week three to four: add gentle movement; Week five to six: the check; Week seven to twelve: build, do not rush; Sex when you are ready, not when the calendar says; Accept specific offers; Plan the nights with your partner; Wait until you want to, not until a date; The first period can be anything; Bring the red flags you have noticed; Ask for a specific thing, not for help; A partner's job is the household, not the baby alone. The live page that replaced the old "after the birth" section is https://www.nhs.uk/pregnancy/labour-and-birth/your-body/, and it does not carry most of these. The six-week check has its own page: https://www.nhs.uk/baby/support-and-services/your-6-week-postnatal-check/.
+2. **The 40 postpartum Day cards all cite the your-body page, and 8 of them make a claim that is no longer on it**: Day 8 (night sweats), Day 15 (hair shedding at three months), Day 16 (womb back to its pre-pregnancy size), Day 17 (the abdominal gap), Day 23 (soft joints), Day 24 (blood volume and dizziness), Day 26 (the line down the belly fading), Day 29 (strength coming back in steps). The page today covers stitches, the toilet, bladder control, piles, lochia, periods, pregnancy again, tampons, breasts, the tummy and the red flags. Those eight need a different page or a rewrite.
+3. **Two cards cite a page that is now a menu.** Day 4 cites https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/ (498 characters of menu), and Day 22 and Day 33 cite https://www.nhs.uk/baby/caring-for-a-newborn/ (367 characters). The claims live on the subpages; the mastitis page and the first-few-days page already carry the feeding ones.
+4. **One card escalates past its source.** The 3am card "My hands, feet or face are suddenly swollen" tells her to call 999 for a severe headache, pain under the ribs or feeling very unwell. The Tommy's page it cites says to call the midwife or maternity unit immediately for exactly those, and does not say 999. If 999 is intended, it needs a source that says 999; the NHS pre-eclampsia page is the one that does.
+5. **The nosebleed card lost its pregnancy source.** `related-conditions/common-symptoms/nosebleeds/` now redirects to the general NHS nosebleed page, which is not about pregnancy. The claim is not wrong; the citation is no longer the right page.
+
+## Smaller things worth knowing
+
+- **Nine URLs in the app are old paths that duplicate a new path also cited in the app.** The same page is cited twice under two addresses (for example back pain, piles, thrush, stretch marks). Harmless to a reader, but it doubles the work of a future audit.
+- **97 of the 688 citations carry no checked date**: 78 in `lib/data/app_spec.dart`, 13 in the 3am content, 5 in the postpartum source constants, 1 in `foods.dart`. Every week card carries one. A citation with a checked date next to a link that no longer says it is the worst of both; a citation with no date at least makes no promise.
+- **Nothing on the app's own pages is affected**: roidnet.com privacy and terms links and the WhatsApp link were excluded from the audit.
+
+## The table
+
+One line per distinct URL. `200` means it resolves at that address; `200 moved` means it resolves and lands somewhere else; `404` is gone; `403*` is Tommy's blocking automated requests, page read anyway. Every entry that is not "same claim" names the cards it belongs to.
+
+- `404` https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/ — **gone** (16 citations)
+  - cards: Eat and drink before you feel you need to, Walk before you run, Sleep in blocks, not in theory, Ask about the six-week check for you
+  - "Eat and drink before you feel you need to", "Walk before you run" - no live page carries them; the nearest is the your-body page, which does not
+- `404` https://www.nhs.uk/conditions/contraception/contraception-after-birth/ — **gone** (2 citations)
+  - cards: Fertility can return before the first period, Have the contraception answer before you need it
+  - "Fertility can return before the first period", "Have the contraception answer before you need it" - replacement https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/ carries it (3 weeks after the birth)
+- `404` https://www.gov.uk/childcare-parental-leave — **gone** (1 citation)
+  - cards: Go back to work when the plan allows, not when guilt says
+  - "Go back to work when the plan allows, not when guilt says" - replacement is https://www.gov.uk/parental-leave
+- `404` https://www.nhs.uk/conditions/baby/caring-for-a-newborn/reducing-the-risk-of-sudden-infant-death-syndrome/ — **gone** (1 citation)
+  - cards: Sleep in the same room, following safer sleep guidance
+  - "Sleep in the same room, following safer sleep guidance" - replacement https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/ carries the same claim (same room for at least the first 6 months)
+- `404` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/skin-changes/ — **gone** (1 citation)
+  - cards: Skin: the mask of pregnancy fades slowly
+  - "Skin: the mask of pregnancy fades slowly" - no NHS page found; the week 23 page names chloasma in its symptom list but says nothing about fading
+- `200 moved` https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/ → https://www.nhs.uk/pregnancy/labour-and-birth/your-body/ — **claim changed** (19 citations)
+  - cards: Day 1, Day 2, Day 6, Day 8
+  - same page as above, reached by the old path
+- `200` https://www.nhs.uk/baby/caring-for-a-newborn/ — **claim changed** (2 citations)
+  - cards: One daytime sleep, protected, Split the night with a partner where you can
+  - Day 22 and Day 33: the page is now a 367-character menu; the claims live on its subpages
+- `200 moved` https://www.nhs.uk/conditions/baby/caring-for-a-newborn/ → https://www.nhs.uk/baby/caring-for-a-newborn/ — **claim changed** (2 citations)
+  - cards: Day 22, Day 33
+  - Day 22 and Day 33: old path now lands on a menu page
+- `200 moved` https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/ → https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/ — **claim changed** (1 citation)
+  - cards: Day 4
+  - Day 4: old path now lands on a menu page
+- `200` https://www.nhs.uk/pregnancy/labour-and-birth/your-body/ — **claim changed** (1 citation)
+  - cards: NHS · Your body after the birth
+  - Day 8, Day 15, Day 16, Day 17, Day 23, Day 24, Day 26, Day 29: their fact is not on the live page (night sweats, hair shedding at three months, womb size, abdominal gap, soft joints, blood volume, the fading line, strength returning). Day 1, 2, 6, 9, 10, 13, 21, 27, 28, 37, 40 are supported.
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/nosebleeds/ → https://www.nhs.uk/conditions/nosebleed/ — **claim changed** (1 citation)
+  - cards: A nosebleed that will not stop
+  - the card is about a nosebleed that will not stop; the redirect now lands on the general NHS nosebleed page, not a pregnancy page - the claim is not wrong, the citation is no longer the pregnancy source
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/swollen-hands-and-feet-pregnancy — **claim changed** (1 citation)
+  - cards: My hands, feet or face are suddenly swollen.
+  - "My hands, feet or face are suddenly swollen": the card says call 999 for a severe headache, pain under the ribs or feeling very unwell; the page says call the midwife or maternity unit immediately for those, and does not say 999
+- `200` https://www.nhs.uk/pregnancy/keeping-well/ — **could not check** (3 citations)
+  - cards: Go to sleep on your side from 28 weeks, Ask the airline and your midwife before you book, Tell your employer early enough for a risk assessment
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200 moved` https://www.nhs.uk/conditions/baby/ → https://www.nhs.uk/baby/ — **could not check** (2 citations)
+  - cards: A practice week before the real one, The first two weeks back are the worst, and that is not a sign
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200` https://www.nhs.uk/pregnancy/ — **could not check** (2 citations)
+  - cards: Bleeding from the vagina, Severe abdominal pain
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200` https://www.gov.uk/ — **could not check** (1 citation)
+  - cards: Work out the money before the feelings
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/ — **could not check** (1 citation)
+  - cards: Severe abdominal pain
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/ — **could not check** (1 citation)
+  - cards: Severe abdominal pain
+  - menu or landing page cited in a section source list; nothing on it supports a claim
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-4/ — **same claim** (27 citations)
+  - cards: 2mm, about the size of a poppy seed, The picture is an illustration, The amniotic sac, The yolk sac feeds it
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/common-health-problems/ — **same claim** (25 citations)
+  - cards: Constipation starts early, Fibre for constipation, Water and movement for constipation, Iron tablets and constipation
+- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-23/ — **same claim** (24 citations)
+  - cards: Chloasma, the mask of pregnancy, Greasier, spotty skin, Thicker, shinier hair, About the size of a large mango
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-13/ — **same claim** (15 citations)
+  - cards: About the size of a peach, Ovaries or testes are complete, Movements become deliberate, You may not feel it until week 17
+- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/13-to-27/22-weeks/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-22/ — **same claim** (15 citations)
+  - cards: Ask about antenatal classes, Ask whether your pelvic floor exercises are right, Ask about telling your work, If you have a fall
+- `200` https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ — **same claim** (14 citations)
+  - cards: Day 1 is the first day of your period, A cycle runs from one period to the next, Most cycles are about 28 days, The lining is coming away
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/ — **same claim** (13 citations)
+  - cards: About the size of a plum, The heartbeat can be picked up, The skeleton hardens, Boy or girl is formed but not visible
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/ — **same claim** (13 citations)
+  - cards: About the size of a sesame seed, The brain and spinal cord take shape, The heart starts to beat, A nose and eyes begin
+- `200 moved` https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/ → https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-21/ — **same claim** (13 citations)
+  - cards: Roughly the length of a carrot, Heavier than the placenta, A fine coat of hair called lanugo, Hair, eyebrows and eyelids
+  - keyword check on the live page: 6 of 6 distinctive words from the card are on it
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-7/ — **same claim** (12 citations)
+  - cards: About the size of a grape, The head grows fastest, Dimples where the nose and ears will be, Cartilage in the limb buds
+- `200 moved` https://www.nhs.uk/pregnancy/keeping-well/whooping-cough-vaccination/ → https://www.nhs.uk/vaccinations/whooping-cough-vaccine/ — **same claim** (12 citations)
+  - cards: Protection that crosses the placenta, It is offered in every pregnancy, If it has not been offered, The vaccine with other vaccines
+  - verified at the new URL above
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/indigestion-and-heartburn/ → https://www.nhs.uk/pregnancy/common-symptoms/indigestion-and-heartburn/ — **same claim** (12 citations)
+  - cards: What heartburn is, What it feels like, Small meals, and nothing before bed, Sit up, and prop your bed
+- `200` https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ — **same claim** (12 citations)
+  - cards: The MMR vaccine before pregnancy, Cervical screening if it is due, A test for STIs, Ask before you stop any medicine
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-8/ — **same claim** (11 citations)
+  - cards: About the size of a raspberry, The head starts to uncurl, The knees and toes are still to come, Now it is called a foetus
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-9/ — **same claim** (11 citations)
+  - cards: About the size of a strawberry, The face is recognisable, Ridges where the fingers will be, Organs and bones are forming
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-14/ — **same claim** (11 citations)
+  - cards: About the size of a kiwi fruit, Your baby is having a wee, The heartbeat may be heard, Two bloods that do not mix
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-16/ — **same claim** (11 citations)
+  - cards: A face with no control yet, Arms and legs begin to move, The second trimester symptoms, all together, Constipation is common now
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-18/ — **same claim** (11 citations)
+  - cards: Hearing, feeling, swallowing and sucking, A lot of wriggling, The second trimester symptoms, all together, Clumsier as the bump grows
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/6-weeks-pregnant — **same claim** (11 citations)
+  - cards: It looks a little like a tadpole, Arms and legs begin as buds, Ask a pharmacist before ginger supplements, Stay away from smells that set it off
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-17/ — **same claim** (10 citations)
+  - cards: A fingerprint of its own, Loud noises get a reaction, The placenta keeps growing, What the first movements feel like
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-25/ — **same claim** (10 citations)
+  - cards: A jump at a loud noise, The occasional hiccup, Most of the fluid is now urine, The second trimester symptoms, all together
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/back-pain/ → https://www.nhs.uk/pregnancy/common-symptoms/back-pain/ — **same claim** (10 citations)
+  - cards: Why your back hurts, Lifting and picking things up, Turning and twisting, Shoes and shopping bags
+- `200` https://www.nice.org.uk/guidance/ng123 — **same claim** (10 citations)
+  - cards: The pelvic floor work starts early, Start with gentle pelvic floor contractions, Build to ten seconds by week six, Breathe out as you lift
+  - the page loads and its title matches the citation label
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/16-weeks-pregnant — **same claim** (10 citations)
+  - cards: A fist that grips the cord, A flutter could be the first movement, Varicose veins, Leg cramps that wake you
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-11/ — **same claim** (9 citations)
+  - cards: About the size of a fig, Fingers and toes separate, Kicking, though you cannot feel it, The symptoms are the same as week 4
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-6/ — **same claim** (9 citations)
+  - cards: About the size of a pea, Ears and eyes begin, Organs are being built, A thin, transparent skin
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/ — **same claim** (9 citations)
+  - cards: The second trimester symptoms, all together, Unsteady on your feet, Jabbing pains at the sides, Itchy skin
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-24/ — **same claim** (9 citations)
+  - cards: Viable: a chance of surviving, Everything in proportion, What a neonatal unit does, The second trimester symptoms, all together
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-20/ — **same claim** (8 citations)
+  - cards: A white greasy layer called vernix, Measured from head to heel now, Sucking a thumb, More active every day
+- `200` https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/ — **same claim** (8 citations)
+  - cards: Start folic acid before conception, Folic acid every day, Vitamin D from October to March, Who takes vitamin D all year
+- `200` https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/ — **same claim** (8 citations)
+  - cards: When to take a test, If you do not know when your period is due, What the test looks for, A positive is almost certainly right
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/17-weeks-pregnant — **same claim** (8 citations)
+  - cards: Eyelashes and eyebrows, The body catches up with the head, The bump shows sooner next time, The anomaly scan is next
+  - verified: the page gives 10 microgram (400 IU) vitamin D a day, October to March
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-10/ — **same claim** (7 citations)
+  - cards: About the size of an apricot, Jerky movements, visible on a scan, The face evens out, The symptoms are the same as week 4
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ — **same claim** (7 citations)
+  - cards: When you first feel movement, Fluid leaking from your vagina, A temperature of 38C or above, Sudden breathlessness
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/tiredness/ — **same claim** (7 citations)
+  - cards: Tiredness now, Strange dreams, Waking on your back, Sleep on your side after 28 weeks
+- `200` https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/ — **same claim** (7 citations)
+  - cards: Alcohol, Caffeine: no more than 200mg a day, Soft cheeses with a white rind, Unpasteurised dairy
+- `200` https://www.nice.org.uk/guidance/cg192 — **same claim** (7 citations)
+  - cards: Exhaustion that does not lift after sleep needs a conversation, It is about you too, not only the baby, Say the mood answer honestly, Say the frightening thoughts out loud
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-26/ — **same claim** (6 citations)
+  - cards: A lot of activity in there, The second trimester symptoms, all together, Tired, clumsy and slower, Leg cramps at night come back
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/ — **same claim** (6 citations)
+  - cards: The lungs could breathe, The second trimester symptoms, all together, Bloated and constipated, Water, fibre and fruit
+- `200` https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ — **same claim** (6 citations)
+  - cards: Your baby moves less than usual, You cannot feel your baby moving, Do not use a home doppler, A change in your baby\'s usual pattern
+  - keyword check on the live page: 6 of 6 distinctive words from the card are on it
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/piles/ → https://www.nhs.uk/pregnancy/common-symptoms/piles/ — **same claim** (6 citations)
+  - cards: What piles are, What piles feel like, Fibre and water, Small things that ease piles
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/15-weeks-pregnant — **same claim** (6 citations)
+  - cards: Your baby can hear you, Bright light through the bump, Hiccups, which are not movements, You may feel movement soon
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/19-weeks-pregnant — **same claim** (6 citations)
+  - cards: Plumper and less wrinkly, A fine coat of hair keeps them warm, Feeling warmer than everyone else, The second scan may fall now
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200` https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/ — **same claim** (5 citations)
+  - cards: Day 3, Day 12, Day 18, Day 19
+  - keyword check on the live page: 5 of 6 distinctive words from the card are on it
+- `200` https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-19/ — **same claim** (5 citations)
+  - cards: Adult teeth line up behind the first set, Putting on weight for the birth, The second trimester symptoms, all together, Ligaments loosened by relaxin
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/headaches/ → https://www.nhs.uk/pregnancy/common-symptoms/headaches/ — **same claim** (5 citations)
+  - cards: Headaches early on, Paracetamol, and nothing else without advice, Ask which painkiller is safe, Ibuprofen and codeine
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/stomach-pain/ → https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ — **same claim** (5 citations)
+  - cards: Stomach pains are common, The harmless kinds, When to call about stomach pain, Stomach pain with any of these
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/swollen-ankles-feet-and-fingers/ → https://www.nhs.uk/pregnancy/common-symptoms/swollen-ankles-feet-and-fingers/ — **same claim** (5 citations)
+  - cards: Swelling is normal, Why it gathers low, Worse at the end of the day, What helps
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/thrush/ → https://www.nhs.uk/pregnancy/common-symptoms/thrush/ — **same claim** (5 citations)
+  - cards: Thrush in pregnancy, What thrush feels like, Treating thrush while pregnant, Ask before treating thrush
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/18-weeks-pregnant — **same claim** (5 citations)
+  - cards: A face that frowns and squints, A jump at a loud noise, Back pain as your posture shifts, You are not wasting anyone\u2019s time
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/ — **same claim** (4 citations)
+  - cards: Implantation bleeding, What spotting and bleeding look like, Bleeding after sex, Any bleeding
+- `200` https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/ — **same claim** (4 citations)
+  - cards: Your pregnancy is dated from your last period, 37 to 42 weeks, The dating scan dates it better, Know the first day of your last period
+- `200 moved` https://www.nhs.uk/pregnancy/labour-and-birth/what-happens/the-stages-of-labour-and-birth/ → https://www.nhs.uk/pregnancy/labour-and-birth/the-stages-of-labour-and-birth/ — **same claim** (4 citations)
+  - cards: The first stage is usually the longest, Ask for pain relief before you need it badly, The third stage: the placenta, Severe abdominal pain
+  - the page loads and its title matches the citation label
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/stretch-marks/ → https://www.nhs.uk/pregnancy/common-symptoms/stretch-marks/ — **same claim** (4 citations)
+  - cards: What a stretch mark is, Where they appear, What they look like, They fade after the birth
+- `200` https://www.nhs.uk/pregnancy/your-pregnancy-care/20-week-scan/ — **same claim** (4 citations)
+  - cards: The 20-week scan is due, What the scan looks for, What the scan cannot promise, The 20-week scan, if you have not had it
+  - verified: the page says between 18 and 21 weeks
+- `200` https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/ — **same claim** (4 citations)
+  - cards: The booking appointment, What the midwife will ask, Blood pressure, urine and blood group, This is when the booking appointment happens
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/early-pregnancy/morning-sickness — **same claim** (4 citations)
+  - cards: Feeling sick has a cause, It eases by weeks 16 to 20, No sickness is not a bad sign, Sickness you cannot keep up with
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/7-weeks-pregnant — **same claim** (4 citations)
+  - cards: Water helps the amniotic fluid, Nerves are spreading, Gums that bleed when you brush, Peeing more, and why it changes
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/12-things-do-when-trying-baby — **same claim** (4 citations)
+  - cards: Smoking lowers fertility, At least two doses of MMR, You will not know for a few weeks, Exercise helps fertility
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200 moved` https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ → https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/ — **same claim** (3 citations)
+  - cards: Formula: follow the tin exactly, Formula is a legitimate choice and a legitimate tool, Never prop a bottle and never add cereal to it
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/conditions/pre-eclampsia/ — **same claim** (3 citations)
+  - cards: A severe headache, flashing lights or swelling, Severe abdominal pain, NHS · Pre-eclampsia
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200 moved` https://www.nhs.uk/mental-health/conditions/post-natal-depression/ → https://www.nhs.uk/mental-health/conditions/postnatal-depression/ — **same claim** (3 citations)
+  - cards: Day 14, Day 34, Day 39
+  - keyword check on the live page: 3 of 6 distinctive words from the card are on it
+- `200 moved` https://www.nhs.uk/pregnancy/keeping-well/mental-health/ → https://www.nhs.uk/pregnancy/mental-health-in-pregnancy-and-after-the-birth/mental-health/ — **same claim** (3 citations)
+  - cards: Talking therapy comes first, A perinatal mental health team, Low mood that will not lift
+- `200 moved` https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/ → https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/ — **same claim** (3 citations)
+  - cards: A fever, or fluid that keeps leaking, The three signs labour has begun, Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/pelvic-pain/ → https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/ — **same claim** (3 citations)
+  - cards: Pelvic pain that stops you moving, Pain at the front of your pelvis, When pelvic pain is worse
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-discharge/ → https://www.nhs.uk/pregnancy/common-symptoms/vaginal-discharge/ — **same claim** (3 citations)
+  - cards: More discharge is normal, What healthy discharge looks like, When discharge needs a call
+- `200 moved` https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/ → https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/ — **same claim** (3 citations)
+  - cards: NHS: antenatal appointments and tests, Growth checks from 24 weeks, Severe abdominal pain
+  - the page loads and its title matches the citation label
+- `200` https://www.rcog.org.uk/for-the-public/browse-our-patient-information/pregnancy-sickness-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum/ — **same claim** (3 citations)
+  - cards: Twins, or having it before, Anti-sickness medicines exist, One in five needs hospital care
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/11-weeks-pregnant — **same claim** (3 citations)
+  - cards: Ears that look like ears, The eyes stay closed for months, Feeling hotter than normal
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/12-weeks-pregnant — **same claim** (3 citations)
+  - cards: Fully formed, and only growing, What crosses the placenta, Most people stop feeling sick
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/9-weeks-pregnant — **same claim** (3 citations)
+  - cards: Check every medicine, Weight is not about dieting, Anxiety after a loss
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/planning-a-pregnancy/are-you-ready-to-conceive/benefits-taking-folic-acid-pregnancy — **same claim** (3 citations)
+  - cards: Why folic acid starts early, Folic acid, not folate, Taking it longer is not harmful
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200 moved` https://www.nhs.uk/conditions/caesarean-section/recovery/ → https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/ — **same claim** (2 citations)
+  - cards: Day 11, Day 32
+- `200 moved` https://www.nhs.uk/conditions/hair-loss/ → https://www.nhs.uk/symptoms/hair-loss/ — **same claim** (2 citations)
+  - cards: Hair loss at three months is hormonal, Hair shedding at three months is normal
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/conditions/mastitis/ — **same claim** (2 citations)
+  - cards: Mastitis: feed through it and get seen, NHS · Mastitis
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/conditions/sepsis/ — **same claim** (2 citations)
+  - cards: NHS · Sepsis
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/nhs-services/refer-yourself-for-nhs-pregnancy-care/ — **same claim** (2 citations)
+  - cards: Refer yourself to a midwife, The first appointment by 10 weeks
+- `200` https://www.nhs.uk/pregnancy/complications/itching-and-intrahepatic-cholestasis/ — **same claim** (2 citations)
+  - cards: Easing the itch, Itching on your hands or feet
+- `200` https://www.nhs.uk/pregnancy/keeping-well/stop-smoking/ — **same claim** (2 citations)
+  - cards: Smoking, Help to stop smoking
+- `200 moved` https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-bleeding/ → https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/ — **same claim** (2 citations)
+  - cards: Light bleeding or spotting, Heavy bleeding or severe pain
+- `200` https://www.nice.org.uk/guidance/ng133 — **same claim** (2 citations)
+  - cards: Pain under the ribs, vomiting, or sudden swelling of hands and face, Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/early-pregnancy/early-signs-and-symptoms-pregnancy — **same claim** (2 citations)
+  - cards: Spotting that looks like a period, Bleeding that soaks a pad
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/10-weeks-pregnant — **same claim** (2 citations)
+  - cards: Ears, lip, nostrils, jaw, Stomach pain that worries you
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/13-weeks-pregnant — **same claim** (2 citations)
+  - cards: Elbows, wrists and fingers, The sex may be seen at the 20-week scan
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `200` https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/early-miscarriage-ghpi0870_01_17/ — **same claim** (1 citation)
+  - cards: Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.gov.uk/flexible-working — **same claim** (1 citation)
+  - cards: Ask for the flexible arrangement, in writing
+  - the page loads and its title matches the citation label
+- `200` https://www.gov.uk/register-birth — **same claim** (1 citation)
+  - cards: Register the birth early
+  - the page loads and its title matches the citation label
+- `200 moved` https://www.nhs.uk/conditions/caesarean-section/ → https://www.nhs.uk/tests-and-treatments/caesarean-section/ — **same claim** (1 citation)
+  - cards: Watch the wound for infection
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ — **same claim** (1 citation)
+  - cards: NHS · DVT (deep vein thrombosis)
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/conditions/ectopic-pregnancy/ — **same claim** (1 citation)
+  - cards: Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/conditions/insomnia/ — **same claim** (1 citation)
+  - cards: Caffeine before noon only
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/conditions/miscarriage/ — **same claim** (1 citation)
+  - cards: Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200 moved` https://www.nhs.uk/conditions/vaginal-dryness/ → https://www.nhs.uk/symptoms/vaginal-dryness/ — **same claim** (1 citation)
+  - cards: Dryness is hormonal and treatable
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/ — **same claim** (1 citation)
+  - cards: NHS · Postpartum psychosis
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/nhs-services/dentists/who-can-get-free-nhs-dental-treatment/ — **same claim** (1 citation)
+  - cards: Severe abdominal pain
+  - section-level source list, not a per-card citation; the page loads and carries the section material
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/back-pain/ — **same claim** (1 citation)
+  - cards: NHS · Back pain in pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/ — **same claim** (1 citation)
+  - cards: NHS · Pelvic pain in pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ — **same claim** (1 citation)
+  - cards: NHS · Stomach pain in pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/pregnancy/common-symptoms/vaginal-discharge/ — **same claim** (1 citation)
+  - cards: NHS · Vaginal discharge in pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/pregnancy/complications/severe-vomiting/ — **same claim** (1 citation)
+  - cards: NHS · Severe vomiting in pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/pregnancy/keeping-well/exercise/ — **same claim** (1 citation)
+  - cards: 150 minutes of movement a week
+- `200` https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/ — **same claim** (1 citation)
+  - cards: NHS · Premature labour and birth
+  - the page loads and its title matches the citation label
+- `200` https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/ — **same claim** (1 citation)
+  - cards: Day 38
+  - keyword check on the live page: 3 of 6 distinctive words from the card are on it
+- `200` https://www.nice.org.uk/guidance/ng201/chapter/Recommendations — **same claim** (1 citation)
+  - cards: The scan window, and why 21 is not late
+  - verified: recommendation says a scan between 18+0 and 20+6 weeks
+- `200` https://www.rcog.org.uk/for-the-public/browse-our-patient-information/chickenpox-and-pregnancy/ — **same claim** (1 citation)
+  - cards: RCOG · Chickenpox and pregnancy
+  - the page loads and its title matches the citation label
+- `200` https://www.rcog.org.uk/for-the-public/browse-our-patient-information/diagnosis-and-treatment-of-venous-thrombosis-in-pregnancy-and-after-birth/ — **same claim** (1 citation)
+  - cards: RCOG · Venous thrombosis in pregnancy and after birth
+  - the page loads and its title matches the citation label
+- `200` https://www.rcog.org.uk/for-the-public/browse-our-patient-information/heavy-bleeding-after-birth-postpartum-haemorrhage/ — **same claim** (1 citation)
+  - cards: RCOG · Heavy bleeding after birth
+  - the page loads and its title matches the citation label
+- `200` https://www.rcog.org.uk/for-the-public/browse-our-patient-information/intrahepatic-cholestasis-of-pregnancy/ — **same claim** (1 citation)
+  - cards: RCOG · Intrahepatic cholestasis of pregnancy
+  - the page loads and its title matches the citation label
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/nutrition-in-pregnancy/foods-avoid-pregnancy — **same claim** (1 citation)
+  - cards: Tommy's: foods to avoid in pregnancy
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/14-weeks-pregnant — **same claim** (1 citation)
+  - cards: Ask to listen to the heartbeat
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/bleeding-pregnancy — **same claim** (1 citation)
+  - cards: There is blood when I wipe.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/breathlessness-pregnancy — **same claim** (1 citation)
+  - cards: I cannot catch my breath.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/diarrhoea-and-vomiting-pregnancy — **same claim** (1 citation)
+  - cards: I have diarrhoea, and I am being sick.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/headaches-pregnancy — **same claim** (1 citation)
+  - cards: A headache that will not go away.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/high-temperature-pregnancy — **same claim** (1 citation)
+  - cards: I am hot and shivery.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/i-just-think-something-wrong — **same claim** (1 citation)
+  - cards: I just think something is wrong.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/my-baby-not-growing-pregnancy — **same claim** (1 citation)
+  - cards: My bump looks small for how far along I am.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit
+- `403*` https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/painful-urination-pregnancy — **same claim** (1 citation)
+  - cards: It hurts when I pee.
+  - Tommy's blocks automated requests with 403; the page loads in a browser and was read for this audit

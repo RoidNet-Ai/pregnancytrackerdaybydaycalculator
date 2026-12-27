@@ -30,6 +30,7 @@ import 'week_cards_24.dart';
 import 'week_cards_25.dart';
 import 'week_cards_26.dart';
 import 'week_cards_27.dart';
+import 'week_cards_28.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -734,6 +735,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Growth and blood pressure checks become more frequent from here', 'فحوصات النمو وضغط الدم تصبح أكثر تكراراً من هنا'),
         PlanStep('Sleep on your side, not your back, for the rest of the pregnancy', 'نامي على جنبك لا على ظهرك لبقية الحمل'),
       ],
+      cards: week28Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -775,7 +777,7 @@ final AppSpec spec = AppSpec(
       tipEn: 'Start talking through your birth preferences with your provider.',
       tipAr: 'ابدئي مناقشة تفضيلاتك للولادة مع طبيبتك.',
       steps: [
-        PlanStep('Ask about the RSV vaccine (respiratory syncytial virus): it lowers the risk of bronchiolitis, a severe lung infection that makes feeding and breathing hard', 'اسألي عن لقاح الفيروس المخلوي التنفسي (RSV): يقلل خطر التهاب القصيبات، وهو عدوى رئوية شديدة تصعّب التنفس والتغذية'),
+        PlanStep('RSV vaccine, if you have not had it: it lowers the risk of a severe lung infection in the first months', 'لقاح الفيروس المخلوي التنفسي إن لم تأخذيه بعد: يقلل خطر إصابة رئوية شديدة في الأشهر الأولى'),
         PlanStep('Whooping cough vaccine this week, if you have not had it', 'لقاح السعال الديكي هذا الأسبوع، إن لم تأخذيه'),
         PlanStep('Breathlessness on the stairs is the baby pressing on your lungs; if you are under stress, say so to your midwife or doctor', 'ضيق النفس عند صعود الدرج سببه ضغط الجنين على رئتيك؛ وإن كنت تحت ضغط نفسي فقولي ذلك للقابلة أو الطبيبة'),
       ],
@@ -876,8 +878,8 @@ final AppSpec spec = AppSpec(
       sizeAr: 'كوسا كبيرة',
       developmentEn: 'The kidneys are fully developed and the liver starts processing waste.',
       developmentAr: 'اكتمل نمو الكليتين وبدأ الكبد بمعالجة الفضلات.',
-      symptomsEn: 'With less room, sharp kicks become rolling, pushing movements.',
-      symptomsAr: 'مع قلة المساحة تتحول الركلات الحادة إلى حركات متدحرجة دافعة.',
+      symptomsEn: 'The movements may feel different as the baby grows, but they do not slow down. A change in the pattern is a reason to call.',
+      symptomsAr: 'قد تختلف الحركة في شكلها مع نمو الجنين، لكنها لا تقل. وأي تغير في النمط سبب للاتصال.',
       bodyEn: 'The height of the womb starts to level off as the baby settles lower into the pelvis. The kidneys are fully formed, and the extra blood flowing through them is why you are up at night.',
       bodyAr: 'يبدأ ارتفاع الرحم بالثبات مع نزول الجنين إلى الحوض. اكتملت الكليتان، وزيادة تدفق الدم إليهما سبب استيقاظك ليلاً.',
       tipEn: 'Prenatal visits usually become weekly from week 36; keep asking questions at each.',
@@ -931,7 +933,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
         PlanStep('About 95 in 100 babies are head down by now; if yours is not, it is not your fault and there are options', 'نحو 95 من كل 100 طفل يكون رأسهم للأسفل الآن؛ وإن لم يكن طفلك كذلك فليس ذنبك وهناك خيارات'),
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
-        PlanStep('The RSV vaccine is offered around now; it lowers the risk of a severe lung infection in the first months', 'يُعرض لقاح الفيروس المخلوي التنفسي في هذا الوقت؛ ويقلل خطر إصابة رئوية شديدة في الأشهر الأولى'),
+        PlanStep('RSV vaccine, if you have not had it: it can be given right up to labour', 'لقاح الفيروس المخلوي التنفسي إن لم تأخذيه بعد: يمكن أخذه حتى بدء المخاض'),
         // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
         PlanStep('The nesting urge is real; use it to pack the bag and finish the small jobs now', 'غريزة الترتيب حقيقية؛ استخدميها لتجهيز الحقيبة وإنجاز المهام الصغيرة الآن'),
       ],
@@ -2196,8 +2198,8 @@ final AppSpec spec = AppSpec(
     Item(
       titleEn: 'A severe headache, flashing lights or sudden swelling',
       titleAr: 'صداع شديد أو أضواء وامضة أو تورم مفاجئ',
-      bodyEn: 'These can be pre-eclampsia. Blood pressure and urine need checking the same day.',
-      bodyAr: 'قد تكون تسمم حمل. يحتاج ضغط الدم والبول فحصاً في اليوم نفسه.',
+      bodyEn: 'These can be pre-eclampsia. Call your maternity unit, and they will check your blood pressure and urine. If you cannot reach them, call 111.',
+      bodyAr: 'قد تكون تسمم حمل. اتصلي بوحدة الولادة، وسيفحصون ضغط دمك وبولك. وإن لم تصلي إليهم فاتصلي بالرقم 111.',
     ),
     Item(
       titleEn: 'Waters breaking, or a fever',

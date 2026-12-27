@@ -21,6 +21,9 @@ const Map<String, (int, int)> sourcedWeeks = {
   'visit25': (25, 25),
   'rhogam': (28, 28),
   'visit28': (28, 28),
+  // Around week 28 and open-ended after that: the NHS gives the start and
+  // says it can be given right up to labour, so there is no end week to set.
+  'rsv': (28, 28),
   'visit31': (31, 31),
   'visit34': (34, 34),
   'visit36': (36, 36),

@@ -101,9 +101,28 @@ So the honest total for the settled target is 54 weeks at 88 cards plus about
 | 15 | 15 | 4 / 9 / 1 / 0 / 0 / 1 | 343 (22.9) | 258 (17.2) | 2 | 7.5 |
 | 16 | 21 | 4 / 5 / 8 / 1 / 2 / 1 | 515 (24.5) | 373 (17.8) | 2 | 10.5 |
 | 17 | 19 | 8 / 5 / 2 / 1 / 2 / 1 | 435 (22.9) | 325 (17.1) | 2 | 9.5 |
+| 18 | 16 | 4 / 6 / 3 / 2 / 1 / 0 | 334 (20.9) | 242 (15.1) | 2 | - |
+| 19 | 11 | 4 / 4 / 2 / 1 / 0 / 0 | 240 (21.8) | 158 (14.4) | 2 | - |
+| 20 | 10 | 4 / 3 / 3 / 0 / 0 / 0 | 214 (21.4) | 155 (15.5) | 2 | - |
 | 21 | 24 | 7 / 8 / 7 / 1 / 0 / 1 | 624 (26.0) | 443 (18.5) | 5 | 4.8 |
 | 22 | 36 | 9 / 1 / 8 / 5 / 5 / 8 | 812 (22.6) | 630 (17.5) | 16 | 2.2 |
 | 23 | 47 | 9 / 10 / 10 / 5 / 5 / 8 | 891 (19.0) | 696 (14.8) | 7 | 6.7 |
+| 24 | 10 | 3 / 4 / 1 / 1 / 1 / 0 | 243 (24.3) | 178 (17.8) | 2 | 5.0 |
+| 25 | 11 | 3 / 4 / 2 / 2 / 0 / 0 | 251 (22.8) | 197 (17.9) | 2 | 5.5 |
+| 26 | 7 | 1 / 4 / 1 / 0 / 0 / 1 | 150 (21.4) | 112 (16.0) | 1 | 7.0 |
+| 27 | 8 | 1 / 4 / 2 / 1 / 0 / 0 | 210 (26.2) | 164 (20.5) | 2 | 4.0 |
+
+The card counts for 18 to 20 and 24 to 27 were measured from the data files
+on 27 December 2026. The cards-per-page column is the rendered week page, and it
+is a dash for 18 to 20 because that count was not taken for them this pass; a
+dash is a gap in the measurement, not a week with no pages.
+
+Weeks 24 to 27 are the first four written to the shape settled after week 23:
+one point a card, a pointer card instead of a copy of the shared set, and a
+small week allowed to be small. That is why they carry 7 to 11 cards where 22
+and 23 carry 36 and 47, and why the words a card are higher - 24.3 English words
+a card in week 24 against 19.0 in week 23 - because a card with one point can
+spend its words on the point.
 
 The approved sources are four and the list closes at four: the NHS, Tommy's,
 the RCOG and NICE. A card names the body it used, so a card sourced to NICE

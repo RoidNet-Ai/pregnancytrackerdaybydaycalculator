@@ -194,8 +194,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(entry.cardLevel, entry.level);
     expect(
-      find.text('These can be pre-eclampsia. Blood pressure and urine need '
-          'checking the same day.'),
+      find.text('These can be pre-eclampsia. Call your maternity unit, and they '
+          'will check your blood pressure and urine. If you cannot reach them, '
+          'call 111.'),
       findsOneWidget,
     );
     expect(find.textContaining('one step softer'), findsNothing);

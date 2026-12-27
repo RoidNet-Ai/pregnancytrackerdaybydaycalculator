@@ -20,7 +20,8 @@ bool isDateAheadOfToday(DateTime value, {DateTime? now}) {
 enum FieldKind { scale, number, text, choice }
 
 class Source {
-  const Source(this.label, this.url, {this.labelAr = ''});
+  const Source(this.label, this.url,
+      {this.labelAr = '', this.checkedEn = '', this.checkedAr = ''});
   final String label;
   final String url;
 
@@ -28,6 +29,24 @@ class Source {
   /// the Arabic screens name the body from its domain instead of printing an
   /// English sentence in the middle of an Arabic page.
   final String labelAr;
+
+  /// The day this page was last read and confirmed to still say what it is
+  /// cited for, and empty when nobody has read it since the field existed.
+  ///
+  /// The date belongs to the page, not to a claim drawn from it: a page that
+  /// supports six cards is read once and all six are dated by it, and when it
+  /// changes all six go stale together because they were all resting on the
+  /// same thing. That is why it lives here and not on [Item], and why a week
+  /// card keeps its own pair - a week card can cite several pages, so the card
+  /// is the unit a reader sees and the page is the unit that gets read.
+  ///
+  /// Empty is not a failure: it is the truthful state of a citation nobody has
+  /// re-checked. Filling it without reading the page is worse than leaving it.
+  final String checkedEn;
+  final String checkedAr;
+
+  String checked(String lang) => lang == 'ar' ? checkedAr : checkedEn;
+  bool get isChecked => checkedEn.isNotEmpty;
 }
 
 class Item {

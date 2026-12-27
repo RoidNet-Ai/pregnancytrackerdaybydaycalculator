@@ -82,6 +82,14 @@ const List<CheckItem> prenatalChecklist = [
   CheckItem(id: 'visit28', trimester: Trimester.second,
       labelEn: 'Appointment at 28 weeks: blood tests and a growth check',
       labelAr: 'موعد في الأسبوع 28: تحاليل دم وقياس نمو'),
+  CheckItem(id: 'rsv', trimester: Trimester.second,
+      labelEn: 'RSV vaccine, around week 28',
+      labelAr: 'لقاح الفيروس المخلوي التنفسي، حول الأسبوع 28',
+      bodyEn: 'It can be given from 28 weeks and at any point up to labour. It '
+          'lowers the risk of severe bronchiolitis in the first six months by '
+          'about 70 in 100.',
+      bodyAr: 'من الأسبوع 28 يُعرض عليك، ويمكن أخذه في أي وقت حتى بدء المخاض. '
+          'ويقلل خطر التهاب القصيبات الشديد في الأشهر الستة الأولى بنحو 70 من كل 100.'),
   CheckItem(id: 'visit31', trimester: Trimester.second,
       labelEn: 'Appointment at 31 weeks, if this is your first baby',
       labelAr: 'موعد في الأسبوع 31، إن كان هذا حملك الأول'),

@@ -63,11 +63,18 @@ const _rcogCholestasis = Source(
   'https://www.rcog.org.uk/for-the-public/browse-our-patient-information/intrahepatic-cholestasis-of-pregnancy/',
   labelAr: 'الكلية الملكية لأطباء النساء والتوليد · ركود الصفراء في الحمل',
 );
-const _tommysSwelling = Source(
-  "Tommy's · Swollen hands and feet in pregnancy",
-  'https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/swollen-hands-and-feet-pregnancy',
-  labelAr: 'مؤسسة تومي · تورم اليدين والقدمين في الحمل',
+const _nhsGetHelp = Source(
+  'NHS \u00b7 Pregnancy symptoms you need to get help for',
+  'https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/',
+  labelAr: '\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0628\u0631\u064a\u0637\u0627\u0646\u064a\u0629 \u00b7 \u0623\u0639\u0631\u0627\u0636 \u0627\u0644\u062d\u0645\u0644 \u0627\u0644\u062a\u064a \u062a\u062d\u062a\u0627\u062c \u0645\u0633\u0627عدة \u0639اجلة',
 );
+
+const _nhsPreeclampsia = Source(
+  'NHS · Pre-eclampsia',
+  'https://www.nhs.uk/conditions/pre-eclampsia/',
+  labelAr: 'الصحة البريطانية · تسمم الحمل',
+);
+
 const _tommysUrine = Source(
   "Tommy's · Painful urination in pregnancy",
   'https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/painful-urination-pregnancy',
@@ -97,11 +104,6 @@ const _tommysBump = Source(
   "Tommy's · My bump is too small",
   'https://www.tommys.org/pregnancy-information/pregnancy-symptom-checker/my-baby-not-growing-pregnancy',
   labelAr: 'مؤسسة تومي · بطن الحمل الصغير',
-);
-const _nhsGetHelp = Source(
-  'NHS · Pregnancy symptoms you need to get help for',
-  'https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/',
-  labelAr: 'الصحة البريطانية · أعراض الحمل التي تحتاج مساعدة',
 );
 const _nhsPrematureLabour = Source(
   'NHS · Premature labour and birth',
@@ -496,12 +498,15 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.maternityNow,
     callEn: [
-      'Call 999 if you also have a severe headache, pain under your ribs, or you feel very unwell.',
+      'Call your maternity unit and say the swelling came on suddenly.',
+      'If you cannot reach them, call 111. If you feel very unwell, call 999.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 إن كان معك صداع شديد، أو ألم تحت أضلاعك، أو شعرت بتوعك شديد.',
+      'اتصلي بوحدة الولادة وقولي إن التورم جاء مفاجئاً.',
+      'وإن لم تصلي إليهم فاتصلي بالرقم 111. وإن شعرت بتوعك شديد فاتصلي بالرقم 999.',
     ],
-    source: _tommysSwelling,
+    source: _nhsPreeclampsia,
+    alsoSource: _nhsGetHelp,
     redFlag: RedFlagId.headacheSwelling,
     cardLevel: CallLevel.today,
     keywordsEn: ['swelling', 'swollen', 'feet', 'hands', 'face', 'pre-eclampsia'],

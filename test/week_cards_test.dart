@@ -23,7 +23,7 @@ void main() {
         weeks.map((w) => w.weekNumber),
         containsAll(<int>[
           1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, //
-          18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+          18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
         ]));
   });
 
@@ -83,8 +83,8 @@ void main() {
     final written = spec.weeks
         .where((w) => w.phase == WeekPhase.pregnancy && w.cards.isNotEmpty)
         .toList();
-    expect(written.length, 27,
-        reason: 'twenty-seven weeks are written; when a week is written, add '
+    expect(written.length, 28,
+        reason: 'twenty-eight weeks are written; when a week is written, add '
             'it here and this guard covers it');
 
     for (final week in written) {
@@ -348,15 +348,28 @@ void main() {
     });
 
     test('week ${week.weekNumber}: the sources are on the approved list', () {
-      // Four bodies, and the list closes at four: the NHS, Tommy's, the RCOG
-      // and NICE. All four are UK clinical or clinical-adjacent, none sells
-      // anything, and none is a blog. A card names the body it used, so a
-      // reader who follows the link lands on the name printed on the card.
+      // Five bodies, and the list closes at five: the NHS, Tommy's, the RCOG,
+      // NICE and the ACOG. The first four are UK clinical or clinical-adjacent;
+      // the ACOG is the American college of obstetricians, added on 27 December
+      // 2026 because the week 27 source pack used it for the questions the NHS
+      // and Tommy's answer only in passing (sex in pregnancy, desire). None of
+      // the five sells anything and none is a blog. A card names the body it
+      // used, so a reader who follows the link lands on the name on the card.
+      //
+      // THE ACOG RULE, and it is the condition of the fifth name being here.
+      // The ACOG speaks for American practice. Where it differs from the NHS on
+      // anything carrying a number, a date, a schedule, a dose, a threshold or
+      // a route to care, the NHS wins and the ACOG does not appear at all: a
+      // woman in Britain following an American schedule is worse off than a
+      // woman with no card. The ACOG is used for what is true of bodies rather
+      // than of health systems - desire, sex, recovery, what an operation does
+      // to a pelvic floor. A sixth body has to argue with this paragraph.
       const approved = <String>[
         'nhs.uk',
         'tommys.org',
         'rcog.org.uk',
         'nice.org.uk',
+        'acog.org',
       ];
       for (final card in cards) {
         expect(approved.any(card.source.url.contains), isTrue,
