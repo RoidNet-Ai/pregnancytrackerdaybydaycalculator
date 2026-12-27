@@ -7,6 +7,8 @@ import '../../core/theme/spacing.dart';
 import '../signature/gestation.dart';
 import 'calc_common.dart';
 import 'gestation_math.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 /// The route constant the landing screen wires. The calculators add no route to
 /// lib/app.dart: the lane that owns the landing page does that in one commit of
@@ -118,6 +120,21 @@ class _DueDateCalculatorPageState extends State<DueDateCalculatorPage> {
     return CalcScaffold(
       title: ct('calc_due_title', lang),
       children: [
+        // The date, drawn: a page of a calendar with the day ringed and the sun
+        // that will come up on it. The sun moves; the ring breathes.
+        SizedBox(
+          height: 170,
+          child: DrawnArt(
+            period: const Duration(seconds: 13),
+            build: (t) => CalendarFigure(
+              t: t,
+              primary: theme.colorScheme.primary,
+              feel: theme.colorScheme.secondary,
+              surface: theme.colorScheme.surface,
+            ),
+          ),
+        ),
+        const SizedBox(height: gapM),
         if (due == null)
           CalcCard(
             title: ct('due_none_title', lang),

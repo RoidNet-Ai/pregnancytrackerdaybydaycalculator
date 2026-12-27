@@ -20,6 +20,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/settings/settings_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 Widget _host(Widget page, String lang, double scale, Size size) {
   return MaterialApp(
@@ -93,6 +94,10 @@ Future<void> _sweep(WidgetTester tester, String lang) async {
 }
 
 void main() {
+  // Every drawing holds its settled pose here, so a capture is a capture and
+  // not a moment of an animation.
+  setUp(() => artMotionPausedForTests = true);
+
   testWidgets('every screen lays out in English on a narrow phone',
       (tester) async {
     await _sweep(tester, 'en');

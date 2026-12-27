@@ -8,6 +8,8 @@ import '../signature/gestation.dart';
 import 'calc_common.dart';
 import 'due_date_calculator.dart';
 import 'gestation_math.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 /// The route constant the landing screen wires.
 const String appointmentDatesRoute = '/calculators/appointments';
@@ -143,6 +145,21 @@ class AppointmentDatesPage extends StatelessWidget {
       return CalcScaffold(
         title: ct('calc_appointments_title', lang),
         children: [
+        // Drawn, and it moves: the thing this screen is about.
+        SizedBox(
+          height: 124,
+          child: DrawnArt(
+            period: const Duration(seconds: 20),
+            build: (t) => AppointmentFigure(
+              t: t,
+              primary: theme.colorScheme.primary,
+              feel: theme.colorScheme.secondary,
+              surface: theme.colorScheme.surface,
+            ),
+          ),
+        ),
+        const SizedBox(height: gapM),
+
           CalcCard(
             title: ct('ap_no_due', lang),
             children: [
@@ -168,6 +185,22 @@ class AppointmentDatesPage extends StatelessWidget {
     return CalcScaffold(
       title: ct('calc_appointments_title', lang),
       children: [
+        // Drawn, and it moves. The page it was first put on was the one with no
+        // due date yet, which is the page almost nobody sees; the clock belongs
+        // here, above the dates it is counting down to.
+        SizedBox(
+          height: 124,
+          child: DrawnArt(
+            period: const Duration(seconds: 20),
+            build: (t) => AppointmentFigure(
+              t: t,
+              primary: theme.colorScheme.primary,
+              feel: theme.colorScheme.secondary,
+              surface: theme.colorScheme.surface,
+            ),
+          ),
+        ),
+        const SizedBox(height: gapM),
         if (next != null)
           CalcCard(
             title: ct('ap_next', lang),

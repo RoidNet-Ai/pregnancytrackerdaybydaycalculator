@@ -60,6 +60,15 @@ Item _appointment(
   );
 }
 
+/// What the app bar carries, which is not the listing name.
+///
+/// The listing name is the contract with the store and with the people who
+/// already installed the app, so it stays whole in About. A bar has room for a
+/// title at 134% of its size and no more (Material clamps it), so the bar
+/// carries the short form and this is the one place that decides it.
+String shortName(String lang) =>
+    lang == 'ar' ? 'متابعة الحمل' : 'Pregnancy Tracker';
+
 final AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',

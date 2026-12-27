@@ -24,6 +24,7 @@ import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_card_view.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 const String _outDir = 'test/shots/cards';
 
@@ -55,6 +56,10 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   setUpAll(_loadFonts);
 
   final weeks = spec.weeks

@@ -86,7 +86,7 @@ void main() {
           await tester.pump();
         });
 
-        final name = spec.name(lang);
+        final name = shortName(lang);
         // Only the bar's own title: the app name also appears inside page
         // content, where it is wrapped rather than cut and where a different
         // width is correct.

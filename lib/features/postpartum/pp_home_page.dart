@@ -15,6 +15,8 @@ import 'pp_birth.dart';
 import 'pp_days.dart';
 import 'pp_routes.dart';
 import 'pp_widgets.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 class PpHomePage extends StatelessWidget {
   const PpHomePage({super.key, required this.state});
@@ -35,6 +37,22 @@ class PpHomePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
+          // The baby is here now: a cot, drawn, with the blanket rising and
+          // falling. It is the first thing on the page because the page is
+          // about the twelve weeks after a birth and not about a pregnancy.
+          SizedBox(
+            height: 170,
+            child: DrawnArt(
+              period: const Duration(seconds: 11),
+              build: (t) => CotFigure(
+                t: t,
+                primary: theme.colorScheme.primary,
+                feel: theme.colorScheme.secondary,
+                surface: theme.colorScheme.surface,
+              ),
+            ),
+          ),
+          const SizedBox(height: gapM),
           Text(
             pp('hub_note', lang),
             style: theme.textTheme.bodyMedium?.copyWith(

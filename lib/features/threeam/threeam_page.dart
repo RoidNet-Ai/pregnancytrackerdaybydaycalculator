@@ -10,6 +10,8 @@ import 'threeam_model.dart';
 import 'threeam_search.dart';
 import 'threeam_strings.dart';
 import 'threeam_widgets.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 /// The index: the questions women actually ask at night.
 ///
@@ -67,6 +69,22 @@ class _ThreeAmPageState extends State<ThreeAmPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
               children: [
+                // The room at three in the morning, drawn and lit by one lamp.
+                // It is the only dark drawing in the app, and it is here
+                // because this is the screen someone opens in the dark.
+                SizedBox(
+                  height: 140,
+                  child: DrawnArt(
+                    period: const Duration(seconds: 14),
+                    build: (t) => NightFigure(
+                      t: t,
+                      primary: const Color(0xFF3B6499),
+                      feel: const Color(0xFFE8B27A),
+                      surface: theme.colorScheme.surface,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: gapM),
                 Text(ta('intro', lang), style: theme.textTheme.bodyLarge),
                 const SizedBox(height: gapS),
                 Text(

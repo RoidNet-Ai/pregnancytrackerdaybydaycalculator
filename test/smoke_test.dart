@@ -3,8 +3,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pregnancytrackerdaybydaycalculator/app.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   // The first run used to be the home screen with a disclaimer dialog over it.
   // It is three panels now, so this checks the two things that matter about the
   // change: a fresh install opens on the intro, and the intro leads to the home
@@ -19,7 +24,7 @@ void main() {
 
     expect(state.onboarded, isFalse);
     expect(find.text('Your week, in one page'), findsOneWidget);
-    expect(find.text(spec.nameEn), findsNothing,
+    expect(find.text(shortName('en')), findsNothing,
         reason: 'the home screen is behind the intro, not under a dialog');
 
     // Three panels, then the home screen.
@@ -33,7 +38,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(state.onboarded, isTrue);
-    expect(find.text(spec.nameEn), findsOneWidget);
+    expect(find.text(shortName('en')), findsOneWidget);
     expect(find.text(spec.taglineEn), findsOneWidget);
   });
 }

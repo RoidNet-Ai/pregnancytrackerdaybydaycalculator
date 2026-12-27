@@ -10,6 +10,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_cont
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_entry_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_widgets.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 /// The screens, in both languages, at the width of the smallest phone the app
 /// still supports. A health screen that overflows or that shows a key instead of
@@ -45,6 +46,11 @@ Widget _app(AppState state, Widget home) => MaterialApp(
     );
 
 void main() {
+  // The night drawing on this page moves. A repeating animation and
+  // pumpAndSettle cannot both be right, so the harness holds the settled pose
+  // and the motion is asserted against the painter instead.
+  setUp(() => artMotionPausedForTests = true);
+
   testWidgets('the index carries the number, the list and the caveat',
       (tester) async {
     final state = await _state('en');
@@ -113,6 +119,15 @@ void main() {
     await tester.enterText(find.byType(TextField), 'zzz');
     await tester.pumpAndSettle();
     expect(find.text('No question matches that word.'), findsOneWidget);
+    // The reassurance sits below the drawing now, so it is below the fold on a
+    // short screen. The emergency strip is pinned above the list and never
+    // scrolls, so the number itself is on screen either way; this scrolls to
+    // the sentence rather than asserting it was above the fold.
+    await tester.scrollUntilVisible(
+      find.textContaining('call your midwife or maternity unit'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(
       find.textContaining('call your midwife or maternity unit'),
       findsWidgets,

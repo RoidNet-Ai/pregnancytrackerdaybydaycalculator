@@ -8,6 +8,7 @@ import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dar
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 /// The report is a table and the log writes its dates out.
 ///
@@ -15,6 +16,10 @@ import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.d
 /// by " | ", and the log printed the stored ISO date on every row. Both passed
 /// every test in the suite, because nothing read the shape of what was drawn.
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   Future<AppState> seeded(String locale) async {
     SharedPreferences.setMockInitialValues({
       'onboarded': true,

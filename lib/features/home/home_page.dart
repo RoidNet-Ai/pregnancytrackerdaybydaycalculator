@@ -50,16 +50,21 @@ class HomePage extends StatelessWidget {
     }
     return Scaffold(
       appBar: AppBar(
-        // The name in the bar is the listing's own title, and it is longer than
-        // the one this tree used to carry. A title that is too wide is clipped,
-        // and a clipped glyph throws nothing: no exception, no debug stripe, a
-        // name with its last letters missing. FittedBox lays the paragraph out
-        // at its full intrinsic width and then scales the whole thing down to
-        // the space the bar has, so the name is whole at every text scale.
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(spec.name(lang)),
+        // The bar carries the short name, not the listing's title. At 100% the
+        // full name took 520 of 780 pixels and wedged the two icons into what
+        // was left; a store listing name was doing a UI job in a place with no
+        // room for it. The full name lives in About.
+        //
+        // The bar also stops growing where the title does. Material clamps an
+        // app bar title to 134% of its size (see _kMaxTitleTextScaleFactor in
+        // the framework), so a bar that kept growing past that would be a tall
+        // empty band over a title that had stopped.
+        toolbarHeight: 56 *
+            (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 1.34),
+        title: Text(
+          shortName(lang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         actions: [
           if (spec.redFlags.isNotEmpty)
@@ -67,8 +72,14 @@ class HomePage extends StatelessWidget {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
               ),
-              icon: const Icon(Icons.health_and_safety_outlined,
-                  color: Color(0xFFB3261E)),
+              // Teal, not red. Red is this app's urgency colour and it
+              // belongs to the page that has something to act on; a red icon
+              // sitting in the chrome of a calm screen teaches her to stop
+              // seeing red.
+              icon: Icon(
+                Icons.health_and_safety_outlined,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               tooltip: t('red_flags', lang),
             ),
           IconButton(

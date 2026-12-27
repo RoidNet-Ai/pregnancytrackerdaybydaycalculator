@@ -6,6 +6,8 @@ import '../../core/theme/spacing.dart';
 import '../signature/gestation.dart';
 import 'calc_common.dart';
 import 'gestation_math.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 /// The route constant the landing screen wires.
 const String weightGainCalculatorRoute = '/calculators/weight-gain';
@@ -202,6 +204,21 @@ class _WeightGainCalculatorPageState extends State<WeightGainCalculatorPage> {
     return CalcScaffold(
       title: ct('calc_weight_title', lang),
       children: [
+        // Drawn, and it moves: the thing this screen is about.
+        SizedBox(
+          height: 120,
+          child: DrawnArt(
+            period: const Duration(seconds: 10),
+            build: (t) => WeightFigure(
+              t: t,
+              primary: theme.colorScheme.primary,
+              feel: theme.colorScheme.secondary,
+              surface: theme.colorScheme.surface,
+            ),
+          ),
+        ),
+        const SizedBox(height: gapM),
+
         CalcCard(
           children: [
             _field(

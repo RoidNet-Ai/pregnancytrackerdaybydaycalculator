@@ -27,6 +27,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.
 import 'package:pregnancytrackerdaybydaycalculator/features/week/all_weeks_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_cards_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 Future<void> _loadFonts() async {
   final loader = FontLoader('Almarai');
@@ -74,17 +75,22 @@ Future<AppState> _state({
   return state;
 }
 
-Widget _app(AppState state, Widget home, {AppPalette? palette}) => MaterialApp(
+Widget _app(AppState state, Widget home, {AppPalette? palette, double textScale = 1.0}) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(spec,
           lang: state.locale.languageCode, palette: palette ?? AppPalette.aqua),
       locale: state.locale,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => Directionality(
-        textDirection:
-            state.locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-        child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => MediaQuery(
+        // The text scale is set here rather than by the platform, so a capture
+        // at 200% is the same capture on every machine.
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: Directionality(
+          textDirection:
+              state.locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
       home: home,
     );
@@ -126,6 +132,10 @@ Future<void> _shootLower(WidgetTester tester, String name) async {
 }
 
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await _loadFonts();
@@ -152,6 +162,17 @@ void main() {
     await _shoot(tester, _app(en, HomePage(state: en)), 'home_en');
     final ar = await _state(locale: 'ar');
     await _shoot(tester, _app(ar, HomePage(state: ar)), 'home_ar');
+  });
+
+  // The home at 200% text, because a button that fits at 100% is not a button
+  // that fits, and the pair under the week card is the one a mother taps in the
+  // first hour after a birth. This frame is the proof, not the reasoning.
+  testWidgets('the home at a large text scale, English and Arabic', (tester) async {
+    for (final entry in const [('en', 'home_en_large'), ('ar', 'home_ar_large')]) {
+      final state = await _state(locale: entry.$1);
+      await _shoot(tester, _app(state, HomePage(state: state), textScale: 2.0), entry.$2);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   // The part of a home screen a person judges last is the list under the fold:

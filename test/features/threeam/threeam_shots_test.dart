@@ -16,6 +16,7 @@ import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_content.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_entry_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 Future<void> _loadFonts() async {
   final loader = FontLoader('Almarai');
@@ -78,6 +79,11 @@ Future<void> _shoot(WidgetTester tester, Widget app, String name,
 }
 
 void main() {
+  // The night drawing on this page moves. A repeating animation and
+  // pumpAndSettle cannot both be right, so the harness holds the settled pose
+  // and the motion is asserted against the painter instead.
+  setUp(() => artMotionPausedForTests = true);
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await _loadFonts();

@@ -11,6 +11,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/calculators/contract
 import 'package:pregnancytrackerdaybydaycalculator/features/calculators/due_date_calculator.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/calculators/gestation_reference.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/calculators/weight_gain_calculator.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A page on a phone, in one language, with the app's own theme around it.
@@ -38,6 +39,10 @@ Future<AppState> stateWith(Map<String, Object> values) async {
 }
 
 void main() {
+  // The calculator screens carry drawings that move. A repeating animation and
+  // pumpAndSettle cannot both be right, so the harness holds the settled pose.
+  setUp(() => artMotionPausedForTests = true);
+
   const phone = Size(390, 844);
 
   Future<void> pumpPage(
@@ -108,16 +113,17 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      expect(
-        find.text(lang == 'ar' ? 'من 11.5 إلى 16 كغم' : '11.5 to 16 kg'),
-        findsOneWidget,
-      );
-      // The range for the week sits below the fold, so the list has to be
-      // scrolled to it: a ListView builds only what is on the screen.
+      // The drawing sits above the inputs now, so the answer and the verdict
+      // both start below the fold: a ListView builds only what is on the
+      // screen, and the list has to be scrolled to them.
       final verdict =
           find.text(lang == 'ar' ? 'داخل المدى.' : 'Inside the range.');
       await tester.scrollUntilVisible(verdict, 200,
           scrollable: find.byType(Scrollable).first);
+      expect(
+        find.text(lang == 'ar' ? 'من 11.5 إلى 16 كغم' : '11.5 to 16 kg'),
+        findsOneWidget,
+      );
       expect(verdict, findsOneWidget);
     });
 

@@ -7,7 +7,8 @@ import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import 'gestation.dart';
-import '../../core/widgets/illustrations.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 import '../week/week_page.dart';
 
 /// Where the person is, from the one date the app needs.
@@ -285,18 +286,48 @@ class _SignatureSectionState extends State<SignatureSection> {
         // to know which week she is in before anything else, and a bar with
         // "start" and "week 40" under it answered a question she did not ask.
         SizedBox(
-          height: 190,
+          // The panel sizes to what is in it. At 200% the number, the label
+          // and the pill need 226, and the path is gone, so the box closes up
+          // around the words instead of keeping the drawing's height as a hole
+          // in the middle of the card.
+          height: MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3
+              ? 162 + 38 * MediaQuery.textScalerOf(context).scale(14) / 14
+              : 190,
           child: Stack(
             children: [
               Positioned.fill(
-                child: CustomPaint(
-                  painter: BumpArcPainter(
-                    week: planWeek,
-                    primary: scheme.primary,
-                    secondary: scheme.tertiary,
-                    surface: scheme.surface,
-                  ),
-                ),
+                // The forty-two weeks as a path she is walking, drawn and
+                // moving: the marker on the week she is in breathes, and
+                // nothing else does, so the card has one thing to look at.
+                //
+                // At a large text scale the path steps aside. The number, the
+                // word beside it and the pill then fill the panel, and dots
+                // behind the word "weeks" are a smudge rather than a drawing.
+                // The card keeps its tint, so it still belongs to the page.
+                child: MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3
+                    ? DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(26),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              scheme.primary.withValues(alpha: 0.15),
+                              scheme.primary.withValues(alpha: 0.02),
+                            ],
+                          ),
+                        ),
+                      )
+                    : DrawnArt(
+                        settle: 0.5,
+                        period: const Duration(seconds: 8),
+                        build: (t) => JourneyFigure(
+                          t: t,
+                          week: planWeek,
+                          primary: scheme.primary,
+                          surface: scheme.surface,
+                        ),
+                      ),
               ),
               Positioned.fill(
                 child: Padding(
@@ -345,7 +376,13 @@ class _SignatureSectionState extends State<SignatureSection> {
                       Container(
                         padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          // Opaque, in the panel's own tint. It was 80% white
+                          // and the path's first dots showed through it, which
+                          // reads as a printing fault rather than a decision.
+                          color: Color.alphaBlend(
+                            scheme.primary.withValues(alpha: 0.06),
+                            Colors.white,
+                          ),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
@@ -527,11 +564,11 @@ class _SignatureSectionState extends State<SignatureSection> {
                     onPressed: _pickDueDate,
                     style: TextButton.styleFrom(
                       minimumSize: const Size(0, 56),
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       shape: const RoundedRectangleBorder(),
                     ),
                     child: Text(
-                      ar ? 'تغيير موعد الولادة' : 'Change the due date',
+                      ar ? 'تغيير الموعد' : 'Change date',
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 15, height: 1.35),
                     ),
@@ -548,13 +585,14 @@ class _SignatureSectionState extends State<SignatureSection> {
                     onPressed: _pickBirthDate,
                     style: TextButton.styleFrom(
                       minimumSize: const Size(0, 56),
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       shape: const RoundedRectangleBorder(),
                     ),
                     child: Text(
-                      ar
-                          ? 'إن وصل المولود فأدخلي تاريخ الولادة'
-                          : 'If the baby has arrived, set the birth date',
+                      // Short on purpose: this button is the one a mother taps
+                      // in the first hour after birth, and the long label it
+                      // used to carry touched both edges of its half.
+                      ar ? 'وصل المولود؟' : 'Baby has arrived?',
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 15, height: 1.35),
                     ),

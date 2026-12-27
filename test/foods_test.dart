@@ -4,10 +4,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/foods/foods_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 /// The food list is a safety page, so what is checked is provenance and the
 /// date on the page, not that the rows exist.
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   Future<AppState> appState(String lang) async {
     SharedPreferences.setMockInitialValues({
       'onboarded': true,

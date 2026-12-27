@@ -20,6 +20,7 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 Future<void> _loadFonts() async {
   final loader = FontLoader('Almarai');
@@ -81,6 +82,10 @@ Future<void> _shoot(
 final bool _shooting = Platform.environment['SHOTS'] == '1';
 
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   final today = DateTime.now();
   final day = DateTime(today.year, today.month, today.day);
   final dueInFourWeeks = day.add(const Duration(days: 28));

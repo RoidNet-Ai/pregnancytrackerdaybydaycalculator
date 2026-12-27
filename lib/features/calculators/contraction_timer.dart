@@ -9,6 +9,8 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import 'calc_common.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
 
 /// The route constant the landing screen wires.
 const String contractionTimerRoute = '/calculators/contraction-timer';
@@ -199,6 +201,21 @@ class _ContractionTimerPageState extends State<ContractionTimerPage> {
     return CalcScaffold(
       title: ct('calc_contraction_title', lang),
       children: [
+        // Drawn, and it moves: the thing this screen is about.
+        SizedBox(
+          height: 124,
+          child: DrawnArt(
+            period: const Duration(seconds: 6),
+            build: (t) => KickFigure(
+              t: t,
+              primary: theme.colorScheme.primary,
+              feel: theme.colorScheme.secondary,
+              surface: theme.colorScheme.surface,
+            ),
+          ),
+        ),
+        const SizedBox(height: gapM),
+
         CalcCard(
           children: [
             if (running == null)
