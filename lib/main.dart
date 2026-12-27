@@ -49,7 +49,17 @@ void main() {
     };
     try {
       final state = AppState();
-      await state.load();
+      // DIAGNOSTIC BUILD: the strongest suspect. The stored entries are cast
+      // to a List and the flags to a Map, and every date is parsed, with no
+      // guard around any of it - so a value written by an older build, or one
+      // truncated mid-write, kills the process before runApp. A failed load now
+      // carries on with a clean state and records what broke.
+      try {
+        await state.load();
+      } catch (e, st) {
+        record('state.load() threw - carrying on with a clean state',
+            e.toString(), st.toString());
+      }
       unawaited(Billing.start());
       unawaited(AdsInit.start());
       runApp(AppRoot(state: state));

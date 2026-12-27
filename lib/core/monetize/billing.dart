@@ -21,21 +21,25 @@ class Billing {
   /// Never throws and never delays the first frame: the cached answer is read
   /// before the network is touched, and a failure keeps the cached answer.
   static Future<void> start() async {
-    final prefs = await SharedPreferences.getInstance();
-    isPro.value = prefs.getBool(_cacheKey) ?? false;
-    configured = IapConfig.isConfigured;
-    if (!configured) {
-      debugPrint('Billing: unconfigured, free app runs, Pro stays locked');
-      return;
-    }
+    // DIAGNOSTIC BUILD: the prefs read was above the try, so a failure there
+    // was unhandled rather than caught. It is inside it now.
+    SharedPreferences? prefs;
     try {
+      prefs = await SharedPreferences.getInstance();
+      isPro.value = prefs.getBool(_cacheKey) ?? false;
+      configured = IapConfig.isConfigured;
+      if (!configured) {
+        debugPrint('Billing: unconfigured, free app runs, Pro stays locked');
+        return;
+      }
       await Purchases.configure(
           PurchasesConfiguration(IapConfig.revenueCatApiKey));
       await _apply(await Purchases.getCustomerInfo(), prefs);
       debugPrint('Billing: ready pro=${isPro.value}');
     } catch (e) {
       lastError = '$e';
-      debugPrint('Billing: init failed, cached pro=${isPro.value}');
+      configured = false;
+      debugPrint('Billing: init failed, free app runs, pro=${isPro.value}');
     }
   }
 
