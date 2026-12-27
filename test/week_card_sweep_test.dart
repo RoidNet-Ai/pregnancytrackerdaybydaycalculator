@@ -97,7 +97,7 @@ void main() {
   test('the sweep has the weeks it is supposed to cover', () {
     // A sweep that quietly covers nothing is worse than no sweep.
     expect(weeks.map((w) => w.weekNumber),
-        containsAll(<int>[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]));
+        containsAll(<int>[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]));
     expect(weeks.fold<int>(0, (n, w) => n + w.cards.length),
         greaterThan(150));
   });

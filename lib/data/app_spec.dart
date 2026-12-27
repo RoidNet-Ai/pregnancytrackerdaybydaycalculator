@@ -26,6 +26,10 @@ import 'week_cards_19.dart';
 import 'week_cards_20.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
+import 'week_cards_24.dart';
+import 'week_cards_25.dart';
+import 'week_cards_26.dart';
+import 'week_cards_27.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -563,8 +567,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 22,
-      titleEn: 'Week 22: the whooping cough vaccine',
-      titleAr: 'الأسبوع الثاني والعشرون: لقاح السعال الديكي',
+      titleEn: 'Week 22: he can feel your hand on the bump',
+      titleAr: 'الأسبوع الثاني والعشرون: يشعر بيدك على البطن',
       sizeEn: 'a papaya',
       sizeAr: 'حبة بابايا',
       developmentEn: 'Lips and eyelids are distinct and the baby can sense touch and grip the cord.',
@@ -627,6 +631,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Your midwife will start measuring your bump and checking blood pressure and urine', 'ستبدأ القابلة بقياس البطن وفحص الضغط والبول'),
         PlanStep('Watch for swelling of hands and face, and say it out loud at the next visit', 'راقبي تورم اليدين والوجه وقوليه في الزيارة القادمة'),
       ],
+      cards: week24Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -651,12 +656,13 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/25-weeks/
         PlanStep('If your partner is taking paternity leave, they need to tell their employer too', 'إن كان شريكك سيأخذ إجازة أبوة فعليه إخبار جهة عمله أيضاً'),
       ],
+      cards: week25Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 26,
-      titleEn: 'Week 26: know the movement pattern',
-      titleAr: 'الأسبوع السادس والعشرون: اعرفي نمط الحركة',
+      titleEn: 'Week 26: he opens his eyes for the first time',
+      titleAr: 'الأسبوع السادس والعشرون: يفتح عينيه أول مرة',
       sizeEn: 'a head of lettuce',
       sizeAr: 'رأس خس',
       developmentEn: 'The eyes begin to open and the lungs keep branching like a tree.',
@@ -672,12 +678,13 @@ final AppSpec spec = AppSpec(
         PlanStep('Antenatal appointments can be taken in paid work time, and you can ask for a risk assessment of your workplace', 'يمكنك حضور مواعيد الحمل في وقت العمل المدفوع، ويمكنك طلب تقييم لمخاطر مكان عملك'),
         PlanStep('Whooping cough vaccine, if it is still outstanding', 'لقاح السعال الديكي، إن لم تأخذيه بعد'),
       ],
+      cards: week26Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 27,
-      titleEn: 'Week 27: sleep and wake cycles',
-      titleAr: 'الأسبوع السابع والعشرون: دورات النوم واليقظة',
+      titleEn: 'Week 27: his own sleep and wake cycle',
+      titleAr: 'الأسبوع السابع والعشرون: دورات نومه ويقظته',
       sizeEn: 'a swede',
       sizeAr: 'حبة شلغم',
       developmentEn: 'The brain is very active and the baby shows regular sleep and wake cycles.',
@@ -696,6 +703,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/27-weeks/
         PlanStep('If you need to fly after this week, ask your midwife for a letter confirming the pregnancy is uncomplicated', 'إن احتجت الطيران بعد هذا الأسبوع فاطلبي من قابلتك خطاباً يؤكد أن الحمل بلا مضاعفات'),
       ],
+      cards: week27Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

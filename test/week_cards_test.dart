@@ -16,7 +16,105 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23]));
+    // Every week from one to twenty-seven. The list said one to seventeen and
+    // then twenty-one, so eighteen to twenty could have lost their cards and
+    // this test would still have passed.
+    expect(
+        weeks.map((w) => w.weekNumber),
+        containsAll(<int>[
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, //
+          18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        ]));
+  });
+
+  test('a week headline is a fact, never a vaccine and never a command', () {
+    // The All weeks list is how she finds her way through forty-two weeks, so
+    // the line under each number is that week's headline. Two kinds of line
+    // broke it: a vaccine, which made the week read as being about a jab, and
+    // a command, which made it read as an order to her rather than as
+    // something happening in the pregnancy. Both are checked in both languages
+    // so a week written next month cannot bring either one back.
+    //
+    // The positive half of the rule, that the headline is the week's fact
+    // about the baby or her body, is not something a test can judge. What it
+    // can judge is the two shapes the fault took, and those are asserted. The
+    // word lists are the guard's own vocabulary: a headline that opens with a
+    // command the list does not know would pass, so the list is the part to
+    // extend when a week trips it wrongly.
+    const vaccineEn = <String>[
+      'vaccine', 'vaccination', 'jab', 'immunisation', 'immunization',
+      'injection',
+    ];
+    const vaccineAr = <String>['لقاح', 'تطعيم', 'تحصين', 'إبرة'];
+    const commandEn = <String>{
+      'add', 'arrange', 'ask', 'attend', 'avoid', 'book', 'call', 'carry',
+      'check', 'choose', 'come', 'consider', 'contact', 'count', 'cut',
+      'decide', 'discuss', 'do', 'dont', 'drink', 'eat', 'enjoy', 'get', 'go',
+      'keep', 'know', 'learn', 'let', 'lie', 'listen', 'look', 'make',
+      'measure', 'monitor', 'notice', 'pack', 'plan', 'prepare', 'put', 'read',
+      'record', 'remember', 'report', 'rest', 'ring', 'say', 'see', 'sit',
+      'sleep', 'speak', 'start', 'stay', 'stop', 'take', 'talk', 'tell',
+      'think', 'track', 'try', 'use', 'walk', 'watch', 'wear', 'write',
+    };
+    const commandAr = <String>{
+      'ابدئي', 'ابدأي', 'اتصلي', 'اجلسي', 'احجزي', 'احسبي', 'احضري', 'احصي',
+      'احرصي', 'احملي', 'اختاري', 'ارتحي', 'ارقدي', 'اسألي', 'استخدمي',
+      'استلقي', 'اسمعي', 'اشربي', 'اطلبي', 'اطمئني', 'اعرضي', 'اعرفي',
+      'اعملي', 'افحصي', 'افعلي', 'اقرئي', 'اكتبي', 'انتبهي', 'انظري',
+      'اهتمي', 'بادري', 'تابعي', 'تأكدي', 'تجنبي', 'تحدثي', 'توقفي',
+      'جهزي', 'حددي', 'خذي', 'راقبي', 'راجعي', 'رتبي', 'ركزي', 'زوري',
+      'ساعدي', 'سجلي', 'شاهدي', 'ضعي', 'عدي', 'فكري', 'قولي', 'قيسي',
+      'كلمي', 'كلي', 'كرري', 'لاحظي', 'مارسي', 'ناقشي', 'نامي',
+    };
+
+    // The guard proves itself on the two lines it was written for, so a
+    // mistake in the lists shows up here rather than in a week written later.
+    expect(_headline('Week 22: the whooping cough vaccine').toLowerCase(),
+        contains('vaccine'));
+    expect(commandEn.contains(_firstWord('know the movement pattern')), isTrue);
+    expect(commandAr.contains(_firstWord('اعرفي نمط الحركة')), isTrue);
+
+    // Only the weeks that have cards. The other weeks are greyed in the list
+    // and carry a placeholder title nobody has written yet, and a guard that
+    // reached them would be asking for a sourced fact for a week that does not
+    // exist: the test would then be driving the product. A headline arrives
+    // with the cards that earn it, so the week that gets written next is
+    // covered the moment it has cards.
+    final written = spec.weeks
+        .where((w) => w.phase == WeekPhase.pregnancy && w.cards.isNotEmpty)
+        .toList();
+    expect(written.length, 27,
+        reason: 'twenty-seven weeks are written; when a week is written, add '
+            'it here and this guard covers it');
+
+    for (final week in written) {
+      for (final lang in <String>['en', 'ar']) {
+        final headline = _headline(week.title(lang));
+        final where = 'week ${week.weekNumber} ($lang) "$headline"';
+        expect(headline, isNotEmpty, reason: '$where has no headline');
+
+        if (lang == 'en') {
+          final lower = headline.toLowerCase();
+          for (final word in vaccineEn) {
+            expect(lower.contains(word), isFalse,
+                reason: '$where names a vaccine. The headline is the week, '
+                    'not the jab that happens in it');
+          }
+          expect(commandEn.contains(_firstWord(lower)), isFalse,
+              reason: '$where opens with a command. The headline is a fact '
+                  'about the baby or her body, not an instruction to her');
+        } else {
+          for (final word in vaccineAr) {
+            expect(headline.contains(word), isFalse,
+                reason: '$where names a vaccine. The headline is the week, '
+                    'not the jab that happens in it');
+          }
+          expect(commandAr.contains(_firstWord(headline)), isFalse,
+              reason: '$where opens with a command. The headline is a fact '
+                  'about the baby or her body, not an instruction to her');
+        }
+      }
+    }
   });
 
   test('every pointer points at something that exists', () {
@@ -296,4 +394,22 @@ Set<int> _numbers(String text) {
     }
   }
   return out;
+}
+
+/// The part of a week's title after the colon: the headline the All weeks
+/// list prints under the number.
+String _headline(String title) {
+  final colon = title.indexOf(':');
+  return (colon == -1 ? title : title.substring(colon + 1)).trim();
+}
+
+/// The first word of a headline with Arabic diacritics and any punctuation
+/// taken off, so "عدّي" and "عدي" are one word to the guard.
+String _firstWord(String text) {
+  final bare = text.replaceAll(RegExp(r'[\u064B-\u0652\u0670\u0640]'), '');
+  final first = bare.split(RegExp(r'\s+')).first;
+  return first
+      .replaceAll(RegExp(r'^[^A-Za-z\u0621-\u064A]+'), '')
+      .replaceAll(RegExp(r'[^A-Za-z\u0621-\u064A]+$'), '')
+      .toLowerCase();
 }
