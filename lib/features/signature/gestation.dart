@@ -79,11 +79,17 @@ int daysToDue({required DateTime dueDate, required DateTime now}) {
   return due.difference(today).inDays;
 }
 
-/// The week of the plan to show: the pregnancy weeks run 4 to 40, so anything
-/// before week 4 shows week 4 and anything after week 40 shows week 40.
+/// The week of the plan to show.
+///
+/// The plan now carries every week from 1 to 42, so the only clamping left is
+/// at the ends: a date that puts someone before the first week shows week 1,
+/// and past the last one shows week 42 rather than a week the plan does not
+/// have. Weeks 1 to 3 are the dating weeks - the period, the days before
+/// ovulation, and fertilisation - and they are in the plan because a person who
+/// has just missed a period is looking for exactly that explanation.
 int planWeekFor(int weeks) {
-  if (weeks < 4) return 4;
-  if (weeks > 40) return 40;
+  if (weeks < 1) return 1;
+  if (weeks > 42) return 42;
   return weeks;
 }
 

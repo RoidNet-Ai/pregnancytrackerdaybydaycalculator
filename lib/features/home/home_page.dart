@@ -7,7 +7,9 @@ import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
+import '../../spec.dart';
 import '../about/about_page.dart';
+import '../checklist/checklist_page.dart';
 import '../foods/foods_page.dart';
 import '../guide/guide_page.dart';
 import '../kicks/kicks_page.dart';
@@ -25,8 +27,20 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
-    final done = state.displayDoneSteps;
-    final total = spec.stepCount;
+    // How many of the 42 pregnancy weeks have every step ticked. The card used
+    // to count steps against the whole plan, so the first thing a new install
+    // said was "0 / 155", which reads as homework she is behind on before she
+    // has started. A week is the unit she actually thinks in.
+    var weeksDone = 0;
+    for (var w = 0; w < spec.weeks.length; w++) {
+      final week = spec.weeks[w];
+      if (week.phase != WeekPhase.pregnancy || week.steps.isEmpty) continue;
+      var all = true;
+      for (var s = 0; s < week.steps.length; s++) {
+        if (!state.isStepDone('w${w}s$s')) all = false;
+      }
+      if (all) weeksDone++;
+    }
     return Scaffold(
       appBar: AppBar(
         // The name in the bar is the listing's own title, and it is longer than
@@ -41,6 +55,15 @@ class HomePage extends StatelessWidget {
           child: Text(spec.name(lang)),
         ),
         actions: [
+          if (spec.redFlags.isNotEmpty)
+            IconButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
+              ),
+              icon: const Icon(Icons.health_and_safety_outlined,
+                  color: Color(0xFFB3261E)),
+              tooltip: t('red_flags', lang),
+            ),
           IconButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => SettingsPage(state: state)),
@@ -110,9 +133,21 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
-          // The kick counter is one tap from the home screen, beside the red
-          // flags, because the moment it is needed is not a moment to go
-          // looking through a menu.
+          // The appointments list and the kick counter, both one tap from the
+          // home screen: they are reached for on a day that matters, not
+          // browsed, so neither belongs behind a menu.
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.fact_check_outlined),
+              title: Text(t('checklist_title', lang),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => ChecklistPage(state: state)),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.touch_app_outlined),
@@ -124,24 +159,11 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ),
-          if (spec.redFlags.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Card(
-              color: const Color(0xFFFFF4F2),
-              child: ListTile(
-                leading: const Icon(Icons.health_and_safety_outlined,
-                    color: Color(0xFFB3261E)),
-                title: Text(t('red_flags', lang),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => _RedFlagPage(lang: lang),
-                  ),
-                ),
-              ),
-            ),
-          ],
+          // The red flags used to sit here, third on a screen a woman sees
+          // before she has entered anything: a warning before the app had said
+          // one useful thing. It is in the app bar now, one tap from every
+          // screen, which is where a safety net belongs - reachable, not
+          // shouting.
           // This app already knows the week, from the due date in the card
           // above. The kit's week card asked the person to set a separate
           // start date and count from it, which would have been a second,
@@ -150,7 +172,7 @@ class HomePage extends StatelessWidget {
             const SizedBox(height: 4),
             _WeekCard(state: state),
           ],
-          if (total > 0) ...[
+          if (spec.weeks.isNotEmpty) ...[
             const SectionLabel(''),
             Card(
               child: Padding(
@@ -170,13 +192,13 @@ class HomePage extends StatelessWidget {
                         // reader to work out what is being counted.
                         Flexible(
                           child: Pill(lang == 'ar'
-                              ? '${lat(done)} من ${lat(total)} ${t('steps_word', lang)}'
-                              : '${lat(done)} / ${lat(total)} ${t('steps_word', lang)}'),
+                              ? '${lat(weeksDone)} من 42 ${t('weeks_word', lang)}'
+                              : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}'),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    ProgressLine(value: total == 0 ? 0 : done / total),
+                    ProgressLine(value: (weeksDone / 42).clamp(0.0, 1.0)),
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: () => Navigator.of(context).push(

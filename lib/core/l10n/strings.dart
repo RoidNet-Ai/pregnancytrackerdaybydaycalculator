@@ -144,6 +144,60 @@ const Map<String, Map<String, String>> appStrings = {
     'en': 'An illustration, not a measurement: no growth chart says this.',
     'ar': 'مقارنة توضيحية وليست قياساً: لا يقاس حجم الجنين بها.',
   },
+  // The week page. One heading per field, in the order the plan was written,
+  // because the page is read top to bottom and the headings are the only thing
+  // telling her which of the six she is in.
+  'week_baby': {'en': 'What is happening with the baby', 'ar': 'ما يحدث مع الطفل'},
+  'week_feel': {'en': 'What you may feel', 'ar': 'ما قد تشعرين به'},
+  'week_body': {'en': 'What your body is doing', 'ar': 'ما يفعله جسمك'},
+  'week_size': {'en': 'The size this week', 'ar': 'الحجم هذا الأسبوع'},
+  'week_tip': {'en': 'A tip for this week', 'ar': 'نصيحة لهذا الأسبوع'},
+  'week_steps': {'en': "This week's steps", 'ar': 'خطوات هذا الأسبوع'},
+  // Weeks 1 to 3 have no steps on purpose: the period, the days before
+  // ovulation, fertilisation. The page says so rather than showing an empty
+  // list, which would read as content that failed to load.
+  'week_no_steps': {
+    'en': 'Nothing to book this week. These are the days before a pregnancy test can tell you anything.',
+    'ar': 'لا موعد تحجزينه هذا الأسبوع. هذه الأيام قبل أن يستطيع اختبار الحمل أن يخبرك بشيء.',
+  },
+  'weeks_word': {'en': 'weeks', 'ar': 'أسبوعاً'},
+  // Every clinical instruction in this app is England's. Saying so where the
+  // guidance is read costs one line and stops the app claiming to be global
+  // when it is not.
+  'guidance_england': {
+    'en': 'This guidance is for England. Your own country may offer different appointments, tests and vaccinations.',
+    'ar': 'هذا الإرشاد لإنجلترا. قد تقدم بلدك مواعيد وفحوصاً وتطعيمات مختلفة.',
+  },
+  // The appointments list and the kick counter: this app's own screens, so
+  // they live here rather than in the shared chrome table that every app gets.
+  'checklist_note': {
+    'en': 'The weeks on each line are the common schedule. Practice differs by country and by hospital, so confirm each one with your own midwife or doctor.',
+    'ar': 'الأسابيع المكتوبة في كل سطر هي الجدول الشائع. تختلف الممارسة بين البلدان والمستشفيات، فتأكدي من كل بند مع القابلة أو الطبيبة.'
+  },
+  'checklist_title': {'en': 'Appointments and tests', 'ar': 'المواعيد والفحوصات'},
+  'kick_cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
+  'kick_elapsed': {'en': 'so far', 'ar': 'حتى الآن'},
+  'kick_empty': {'en': 'No sessions yet.', 'ar': 'لا جلسات بعد.'},
+  'kick_history': {'en': 'Past sessions', 'ar': 'الجلسات السابقة'},
+  'kick_history_pro': {
+    'en': 'The session history is part of the one-time purchase.',
+    'ar': 'سجل الجلسات ضمن الشراء لمرة واحدة.'
+  },
+  'kick_how': {
+    'en': 'Count ten movements in one sitting, at a time of day your baby is usually active.',
+    'ar': 'عُدّي عشر حركات في جلسة واحدة، في وقت يكون فيه جنينك عادةً نشيطاً.'
+  },
+  'kick_minutes': {'en': 'minutes', 'ar': 'دقائق'},
+  'kick_note': {
+    'en': 'If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night.',
+    'ar': 'إن قلّت الحركات أو توقفت، اتصلي بالقابلة أو وحدة الولادة فوراً، ليلاً أو نهاراً.'
+  },
+  'kick_start': {'en': 'Start counting', 'ar': 'ابدئي العد'},
+  'kick_tap': {'en': 'Tap', 'ar': 'اضغطي'},
+  'kick_title': {'en': 'Kick counter', 'ar': 'عدّ الحركات'},
+  'trimester_first': {'en': 'First trimester', 'ar': 'الثلث الأول'},
+  'trimester_second': {'en': 'Second trimester', 'ar': 'الثلث الثاني'},
+  'trimester_third': {'en': 'Third trimester', 'ar': 'الثلث الثالث'},
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a

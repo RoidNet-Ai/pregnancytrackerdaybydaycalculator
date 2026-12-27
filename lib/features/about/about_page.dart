@@ -41,6 +41,12 @@ class AboutPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          // Which country's guidance this is, said on the page that lists the
+          // sources, because every one of them is nhs.uk and a reader outside
+          // England cannot act on any of them.
+          Text(t('guidance_england', lang),
+              style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
           Text(t('offline_note', lang), style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 8),
           Text('${spec.name(lang)} · ${spec.packageId}',

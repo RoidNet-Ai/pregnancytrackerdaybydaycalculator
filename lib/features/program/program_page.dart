@@ -7,6 +7,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../signature/gestation.dart';
+import '../week/week_page.dart';
 
 /// The whole plan in one list, in the order it happens: the pregnancy weeks
 /// counted from the due date, then the twelve recovery weeks counted from the
@@ -20,8 +21,7 @@ class ProgramPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     final ar = lang == 'ar';
-    final done = state.doneSteps.length;
-    final total = spec.stepCount;
+    final weeksDone = _weeksDone();
     final current = _currentIndex();
 
     return Scaffold(
@@ -41,17 +41,23 @@ class ProgramPage extends StatelessWidget {
                         child: Text(
                           // "0 / 84" reorders to "84 / 0" in a right-to-left
                           // line, so Arabic gets the word instead of the slash.
+                          // The denominator is the week, not the plan. "0 / 155"
+                          // on the first day reads as homework she is already
+                          // behind on, and by the middle of the pregnancy the
+                          // number has stopped meaning anything at all. How
+                          // many of the 42 weeks she has finished is a number
+                          // that keeps its meaning.
                           ar
-                              ? '${lat(done)} من ${lat(total)} ${t('completed', lang)}'
-                              : '${lat(done)} / ${lat(total)} ${t('completed', lang)}',
+                              ? '${lat(weeksDone)} من 42 ${t('weeks_word', lang)}'
+                              : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
-                      Flexible(child: Pill(percentLabel(percentOf(done, total)))),
+                      Flexible(child: Pill(percentLabel(percentOf(weeksDone, 42)))),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  ProgressLine(value: total == 0 ? 0 : done / total),
+                  ProgressLine(value: (weeksDone / 42).clamp(0.0, 1.0)),
                 ],
               ),
             ),
@@ -77,7 +83,14 @@ class ProgramPage extends StatelessWidget {
                 ),
             ],
             const SizedBox(height: 14),
-            Card(
+            InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => WeekPage(state: state, index: w),
+                ),
+              ),
+              child: Card(
               // The week she is in now is marked in the list, so the plan opens
               // on where she is rather than on week one of the pregnancy.
               shape: w == current
@@ -137,10 +150,26 @@ class ProgramPage extends StatelessWidget {
                 ),
               ),
             ),
+            ),
           ],
         ],
       ),
     );
+  }
+
+  /// How many of the 42 pregnancy weeks have every step ticked.
+  int _weeksDone() {
+    var done = 0;
+    for (var w = 0; w < spec.weeks.length; w++) {
+      final week = spec.weeks[w];
+      if (week.phase != WeekPhase.pregnancy || week.steps.isEmpty) continue;
+      var all = true;
+      for (var s = 0; s < week.steps.length; s++) {
+        if (!state.isStepDone('w${w}s$s')) all = false;
+      }
+      if (all) done++;
+    }
+    return done;
   }
 
   /// True when [w] is the first week of its phase.

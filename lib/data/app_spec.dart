@@ -232,7 +232,7 @@ final AppSpec spec = AppSpec(
       bodyEn: 'The womb is about the size of a grapefruit and sits just above the pubic bone. Blood volume is up by around a tenth, which is why your veins look more prominent.',
       bodyAr: 'الرحم الآن بحجم الليمون الهندي ويقع فوق عظم العانة بقليل. زاد حجم الدم بنحو العُشر، ولهذا تبدو الأوردة أوضح.',
       tipEn: 'Ask your provider about first-trimester screening options such as the NT scan (weeks 11-14).',
-      tipAr: 'اسألي طبيبتك عن خيارات فحص الثلث الأول مثل فحص الشفافية القفوية (الأسابيع 11-14).',
+      tipAr: 'اسألي طبيبتك عن خيارات فحص الثلث الأول مثل فحص الشفافية القفوية (الأسابيع من 11 إلى 14).',
       steps: [
         PlanStep('The booking appointment can land around now: questions about your health, your blood pressure, a urine test and a blood test', 'موعد الحجز قد يأتي في هذا الوقت: أسئلة عن صحتك، وضغط الدم، وعينة بول، وتحليل دم'),
         PlanStep('If bloating or heartburn is the problem: six small meals a day, eat slowly, and avoid eating late at night', 'إن كان الانتفاخ أو حرقة المعدة هو المشكلة: ست وجبات صغيرة في اليوم، وأكل ببطء، وتجنب الأكل في وقت متأخر'),

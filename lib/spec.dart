@@ -87,9 +87,10 @@ class Week {
   const Week({
     required this.titleEn,
     required this.titleAr,
-    // A week may carry no steps: the 42-week content has weeks whose steps are
-    // still being written, and tools/gen.py writes no `steps:` line for them
-    // rather than an empty one, so the field has to accept its absence.
+    // Weeks 1 to 3 are deliberately empty and tools/gen.py writes no `steps:`
+    // line for a week with none, so the field has to accept its absence. This
+    // is the optional steps you approved, re-applied to set 9's model; the
+    // body fields in that model are its own and were left alone.
     this.steps = const [],
     this.phase = WeekPhase.pregnancy,
     this.weekNumber = 0,
@@ -99,10 +100,10 @@ class Week {
     this.developmentAr = '',
     this.symptomsEn = '',
     this.symptomsAr = '',
-    this.bodyEn = '',
-    this.bodyAr = '',
     this.tipEn = '',
     this.tipAr = '',
+    this.bodyEn = '',
+    this.bodyAr = '',
   });
   final String titleEn;
   final String titleAr;
@@ -132,17 +133,18 @@ class Week {
   final String developmentAr;
   final String symptomsEn;
   final String symptomsAr;
-
-  /// What is happening in the body this week, in the content file's own words.
-  ///
-  /// The 42-week content carries this beside `development` (what is happening to
-  /// the baby) and `symptoms` (what she may feel); tools/gen.py writes all three
-  /// into the week list, so the class has to accept it. Empty means the week
-  /// says nothing about it and the screens show nothing.
-  final String bodyEn;
-  final String bodyAr;
   final String tipEn;
   final String tipAr;
+
+  /// What her body is doing this week: the measurable change and its cause,
+  /// which is not the same thing as what she feels.
+  ///
+  /// Symptoms say "you may feel fluttering"; this says what is actually moving
+  /// and why, which is what turns a strange sensation into an ordinary one. The
+  /// two were one field in the app this content came from, and separating them
+  /// is the point of the fifth field.
+  final String bodyEn;
+  final String bodyAr;
 
   /// The week's own number: the gestational week for a pregnancy week, the
   /// recovery week (1 to 12) for a week after the birth.
@@ -156,13 +158,14 @@ class Week {
   /// What is developing, in this language.
   String development(String lang) => lang == 'ar' ? developmentAr : developmentEn;
 
-  String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
-
   /// What she may feel this week, in this language.
   String symptoms(String lang) => lang == 'ar' ? symptomsAr : symptomsEn;
 
   /// The week's tip, in this language.
   String tip(String lang) => lang == 'ar' ? tipAr : tipEn;
+
+  /// What her body is doing this week, in this language.
+  String body(String lang) => lang == 'ar' ? bodyAr : bodyEn;
 }
 
 class Choice {

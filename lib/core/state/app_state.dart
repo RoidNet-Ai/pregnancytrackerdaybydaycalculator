@@ -60,6 +60,7 @@ class AppState extends ChangeNotifier {
   static const _flagsKey = 'flags';
   static const _exampleKey = 'example_cleared';
   static const _kicksKey = 'kick_sessions';
+  static const _checksKey = 'checklist_done';
 
   /// How many sessions are kept. A kick count is a record of the last few
   /// weeks, not an archive: fifty sessions is months of counting, and beyond
@@ -74,12 +75,17 @@ class AppState extends ChangeNotifier {
   Map<String, String> _flags = {};
   bool _exampleCleared = false;
   List<KickSession> _kicks = [];
+  Set<String> _checks = {};
 
   String get localeCode => _locale;
   Locale get locale => Locale(_locale);
   String get lang => _locale;
   List<LogEntry> get entries => List.unmodifiable(_entries);
   List<KickSession> get kickSessions => List.unmodifiable(_kicks);
+
+  /// The appointments and tests that have been ticked off, by item id.
+  Set<String> get checkedItems => Set.unmodifiable(_checks);
+  bool isChecked(String id) => _checks.contains(id);
   Set<String> get doneSteps => Set.unmodifiable(_doneSteps);
   bool get onboarded => _onboarded;
 
@@ -119,6 +125,7 @@ class AppState extends ChangeNotifier {
         .map(KickSession.decode)
         .whereType<KickSession>()
         .toList();
+    _checks = (_prefs?.getStringList(_checksKey) ?? const <String>[]).toSet();
     final rawFlags = _prefs?.getString(_flagsKey);
     if (rawFlags != null && rawFlags.isNotEmpty) {
       _flags = Map<String, String>.from(jsonDecode(rawFlags) as Map);
@@ -196,6 +203,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> toggleCheck(String id) async {
+    if (_checks.contains(id)) {
+      _checks.remove(id);
+    } else {
+      _checks.add(id);
+    }
+    await _prefs?.setStringList(_checksKey, _checks.toList());
+    notifyListeners();
+  }
+
   Future<void> toggleStep(String stepKey) async {
     if (_doneSteps.contains(stepKey)) {
       _doneSteps.remove(stepKey);
@@ -217,6 +234,8 @@ class AppState extends ChangeNotifier {
     await _prefs?.remove(_flagsKey);
     _kicks = [];
     await _prefs?.remove(_kicksKey);
+    _checks = {};
+    await _prefs?.remove(_checksKey);
     notifyListeners();
   }
 
