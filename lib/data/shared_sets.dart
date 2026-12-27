@@ -745,8 +745,8 @@ const Map<String, SharedSet> sharedSets = {
   ),
   'late-flags': SharedSet(
     id: 'late-flags',
-    titleEn: 'The signs that need a call, from week 28 on',
-    titleAr: 'العلامات التي تستدعي اتصالاً، من الأسبوع 28',
+    titleEn: 'Signs that need a call',
+    titleAr: 'علامات تستدعي اتصالاً',
     cards: lateFlagCards,
     appliesEn: 'true from week 28 to the birth',
     appliesAr: 'تنطبق من الأسبوع 28 حتى الولادة',
