@@ -34,6 +34,7 @@ import 'week_cards_28.dart';
 import 'week_cards_29.dart';
 import 'week_cards_30.dart';
 import 'week_cards_31.dart';
+import 'week_cards_32.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
@@ -815,8 +816,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 32,
-      titleEn: 'Week 32: count the pattern, not the number',
-      titleAr: 'الأسبوع الثاني والثلاثون: عدّي النمط لا العدد',
+      titleEn: 'Week 32: a kilo of fat before the birth',
+      titleAr: 'الأسبوع الثاني والثلاثون: كيلوغرام من الدهن قبل الولادة',
       sizeEn: 'a large beetroot',
       sizeAr: 'حبة شمندر كبيرة',
       developmentEn: 'The baby is putting on weight steadily and toenails are complete.',
@@ -832,6 +833,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Never wait until the next day to report reduced movements, and never use a home doppler instead', 'لا تنتظري للغد للإبلاغ عن قلة الحركة، ولا تستخدمي جهاز دوبلر منزلي بدلاً من ذلك'),
         PlanStep('Heartburn and breathlessness are common now; small meals and propping the bed help', 'حرقة المعدة وضيق النفس شائعان الآن؛ الوجبات الصغيرة ورفع رأس السرير يساعدان'),
       ],
+      cards: week32Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
