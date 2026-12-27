@@ -16,16 +16,6 @@ const week17Cards = <WeekCard>[
   // ---------------------------------------------------------------- the baby
   WeekCard(
     group: CardGroup.baby,
-    titleEn: 'About 13cm and 150g',
-    titleAr: 'نحو 13 سنتيمتراً و150 غراماً',
-    bodyEn: 'Your baby is about 13cm long now and weighs around 150g.',
-    bodyAr: 'طول طفلك الآن نحو 13 سنتيمتراً، ووزنه نحو 150 غراماً.',
-    source: Source('Tommy\'s · Week 17', 'https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/17-weeks-pregnant', labelAr: 'توميز · الأسبوع 17'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
-  WeekCard(
-    group: CardGroup.baby,
     titleEn: 'Eyelashes and eyebrows',
     titleAr: 'رموش وحواجب',
     bodyEn: 'Eyelashes and eyebrows are starting to grow, and the eyes can move although the eyelids stay shut for most of the trimester.',

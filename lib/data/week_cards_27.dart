@@ -84,24 +84,14 @@ const week27Cards = <WeekCard>[
   ),
   WeekCard(
     group: CardGroup.appointments,
-    titleEn: 'The last week you can fly without a note',
-    titleAr: 'آخر أسبوع للسفر بلا شهادة',
-    bodyEn: 'This is probably the last week you can fly without a fitness-to-fly note. After this you need a note from your midwife or doctor confirming the pregnancy is uncomplicated. The airline sets its own cut-off, so check the date with them before you book.',
-    bodyAr: 'هذا غالباً آخر أسبوع يمكنك فيه السفر جواً بلا شهادة لياقة للسفر. وبعده تحتاجين شهادة من قابلتك أو طبيبتك تؤكد أن الحمل بلا مضاعفات. ولكل شركة طيران موعدها النهائي، فتحققي منه معها قبل الحجز.',
+    titleEn: 'Probably the last week you can fly without a note',
+    titleAr: 'غالباً آخر أسبوع للسفر بلا شهادة',
+    bodyEn: 'After this you need a note from your midwife or doctor confirming the pregnancy is uncomplicated. The airline sets its own cut-off, so check the date with them before you book.',
+    bodyAr: 'وبعده تحتاجين شهادة من قابلتك أو طبيبتك تؤكد أن الحمل بلا مضاعفات. ولكل شركة طيران موعدها النهائي، فتحققي منه معها قبل الحجز.',
     source: Source('NHS · Week 27', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/', labelAr: 'الصحة البريطانية · الأسبوع 27'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
   ),
 
   // -------------------------------------------------------------- what to ask
-  WeekCard(
-    group: CardGroup.ask,
-    titleEn: 'Ask your airline for its cut-off date',
-    titleAr: 'اسألي شركة الطيران عن آخر موعد',
-    bodyEn: 'Airlines set their own cut-off dates for flying in pregnancy. Check yours with the airline before you book, not after.',
-    bodyAr: 'كل شركة طيران تحدد موعدها الأخير للسفر في الحمل. فتأكدي من موعده قبل الحجز لا بعده.',
-    source: Source('NHS · Week 27', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/', labelAr: 'الصحة البريطانية · الأسبوع 27'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
-  ),
 ];

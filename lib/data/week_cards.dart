@@ -16,10 +16,10 @@ import '../spec.dart';
 const week21Cards = <WeekCard>[
   WeekCard(
     group: CardGroup.baby,
-    titleEn: 'About 26.7cm from head to toe',
-    titleAr: 'نحو 27 سنتيمتراً من الرأس إلى الكعب',
-    bodyEn: 'Your baby is about 26.7cm long from head to toe this week, measured stretched out rather than curled up. That is roughly the length of a carrot.',
-    bodyAr: 'طول طفلك الآن 26.7 سنتيمتراً. نقيسه من أعلى رأسه إلى كعبه، وساقاه ممدودتان لا مطويتان. وهذا يقارب طول جزرة.',
+    titleEn: 'Roughly the length of a carrot',
+    titleAr: 'بطول جزرة تقريباً',
+    bodyEn: 'Your baby is about 26.7cm long this week, measured stretched out from head to toe rather than curled up.',
+    bodyAr: 'طول طفلك هذا الأسبوع 26.7 سنتيمتراً، نقيسه من أعلى رأسه إلى كعبه وساقاه ممدودتان لا مطويتان.',
     source: Source('NHS · Week 21', 'https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/', labelAr: 'الصحة البريطانية · الأسبوع 21'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
@@ -148,7 +148,7 @@ const week21Cards = <WeekCard>[
     group: CardGroup.appointments,
     titleEn: 'The 20-week scan is due',
     titleAr: 'موعد تصوير الأسبوع العشرين',
-    bodyEn: 'The 20-week screening scan is usually done between 18 and 21 weeks. If you have not had it yet, it is due now.',
+    bodyEn: 'It is usually done between 18 and 21 weeks. If you have not had it yet, it is due now.',
     bodyAr: 'التصوير يكون عادة بين الأسبوع 18 و21. وإن لم تجريه بعد، فموعده الآن.',
     source: Source('NHS · 20-week scan', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/20-week-scan/', labelAr: 'الصحة البريطانية · تصوير الأسبوع 20'),
     checkedEn: '27 Dec 2026',
