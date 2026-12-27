@@ -23,7 +23,13 @@ Read on 2026-12-27. One file per week, plus the source URL audit. Each pack is s
 | 41 | week-41.md | 42 | the risks from 41 named and now numbered from NICE NG207, induction as a choice, how induction works |
 | 42 | week-42.md | 39 | no week page exists; built from the overdue, induction, ACOG and NG207 pages |
 
-619 entries in total before the NICE and RCOG risks pass; 647 after it, which added the breech numbers to week 36 and the NG207 figures to weeks 41 and 42.
+**Total: 647 entries.**
+
+## Beyond the weeks
+
+`postnatal-resourcing.md` is not a week pack and is not counted above. It re-sources the sixteen postnatal cards that cited `https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/` (now a 404), claim by claim, with the live page, the quoted sentence and a verdict of carried, carried in part or no home.
+
+The counts in the table and the total are counted from the files by `build-index.py`, never typed. Run `python3 docs/sources/build-index.py` after adding or removing an entry to rewrite them, or `python3 docs/sources/build-index.py --check` to fail when the README has drifted from the packs.
 
 ## What is still unread, and where a writer must not guess
 
