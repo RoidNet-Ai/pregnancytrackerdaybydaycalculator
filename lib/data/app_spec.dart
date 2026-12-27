@@ -8,6 +8,9 @@ import 'week_cards_02.dart';
 import 'week_cards_03.dart';
 import 'week_cards_04.dart';
 import 'week_cards_05.dart';
+import 'week_cards_06.dart';
+import 'week_cards_07.dart';
+import 'week_cards_08.dart';
 import 'week_cards_22.dart';
 import 'week_cards_23.dart';
 
@@ -161,6 +164,7 @@ final AppSpec spec = AppSpec(
         PlanStep('Nausea is common and does not mean something is wrong; small frequent meals help', 'الغثيان شائع ولا يعني مشكلة؛ الوجبات الصغيرة المتكررة تساعد'),
         PlanStep('Note any bleeding or one-sided pain and call your midwife the same day', 'سجلي أي نزيف أو ألم في جهة واحدة واتصلي بالقابلة في اليوم نفسه'),
       ],
+      cards: week06Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -185,6 +189,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
         PlanStep('A dating scan between 8 and 14 weeks gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر بين الأسبوع الثامن والرابع عشر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
       ],
+      cards: week07Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
@@ -206,6 +211,7 @@ final AppSpec spec = AppSpec(
         PlanStep('You will be offered screening for sickle cell and thalassaemia', 'سيُعرض عليك فحص الأنيميا المنجلية والثلاسيميا'),
         PlanStep('Ask which number to call out of hours, and save it in your phone', 'اسألي عن رقم الاتصال خارج أوقات العمل واحفظيه في هاتفك'),
       ],
+      cards: week08Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,

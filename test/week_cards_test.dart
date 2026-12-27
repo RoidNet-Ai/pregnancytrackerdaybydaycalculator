@@ -14,7 +14,7 @@ void main() {
   final weeks = spec.weeks.where((w) => w.cards.isNotEmpty).toList();
 
   test('the weeks that have cards are the ones that were written', () {
-    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 21, 22, 23]));
+    expect(weeks.map((w) => w.weekNumber), containsAll(<int>[1, 2, 3, 4, 5, 6, 7, 8, 21, 22, 23]));
   });
 
   test('the standing cards exist once, and are sourced like any other', () {
@@ -103,13 +103,13 @@ void main() {
     });
 
     test('week ${week.weekNumber}: an early week points at week 4', () {
-      // Weeks 5, 6 and 7 share the week 4 symptom set. The rule is that they
+      // Weeks 5 to 8 share the week 4 symptom set. The rule is that they
       // carry one card that opens it rather than twelve that repeat it, and
       // that the card is navigation rather than a sentence telling her to go
       // and find week 4.
       final sharesWeekFour = week.phase == WeekPhase.pregnancy &&
           week.weekNumber >= 5 &&
-          week.weekNumber <= 7;
+          week.weekNumber <= 8;
       if (!sharesWeekFour) return;
       expect(cards.where((c) => c.opensWeek == 4), isNotEmpty,
           reason: 'week ${week.weekNumber} has no card opening the week 4 set');

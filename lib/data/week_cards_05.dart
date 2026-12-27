@@ -81,7 +81,7 @@ const week05Cards = <WeekCard>[
     titleEn: 'The symptoms are the same as week 4',
     titleAr: 'الأعراض هي نفسها كما في الأسبوع 4',
     bodyEn: 'Early pregnancy symptoms are the same for the next few weeks. Tap to open the full set from week 4.',
-    bodyAr: 'أعراض الحمل المبكر هي نفسها في الأسابيع القادمة. اضغطي لتفتحي القائمة الكاملة من الأسبوع 4.',
+    bodyAr: 'أعراض الحمل المبكر هي نفسها في الأسابيع القادمة. اضغطي لفتح القائمة الكاملة من الأسبوع 4.',
     source: Source('NHS · Week 5', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/', labelAr: 'الصحة البريطانية · الأسبوع 5'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
