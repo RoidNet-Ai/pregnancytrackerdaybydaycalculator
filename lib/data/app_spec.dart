@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../spec.dart';
 import 'foods.dart';
+import 'checklist.dart';
 import 'week_cards.dart';
 import 'week_cards_01.dart';
 import 'week_cards_02.dart';
@@ -28,6 +29,33 @@ import 'week_cards_23.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
+
+/// One appointment in the guide, named by the checklist rather than by a
+/// second list of titles.
+///
+/// The app had two appointment lists and they disagreed: the guide said the
+/// booking was at 8 to 10 weeks and the dating scan at 8 to 14, while the
+/// checklist that actually ticks, renders and dates them said by week 10 and
+/// 11 to 14. A second copy of a schedule is a second copy that drifts, so the
+/// guide now takes the title from the checklist by id and keeps only what is
+/// its own: what happens at the appointment, and the practical window where it
+/// differs from the standard.
+Item _appointment(
+  String id, {
+  required String bodyEn,
+  required String bodyAr,
+}) {
+  final item = prenatalChecklist.firstWhere((c) => c.id == id);
+  return Item(
+    titleEn: item.labelEn,
+    titleAr: item.labelAr,
+    bodyEn: bodyEn,
+    bodyAr: bodyAr,
+    source: Source('NHS: antenatal appointments and tests',
+        'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+  );
+}
+
 final AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',
@@ -199,7 +227,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
         PlanStep('Keep taking folic acid every day; it lowers the risk of defects in your baby\'s development', 'واصلي تناول حمض الفوليك يومياً؛ فهو يقلل خطر عيوب نمو طفلك'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
-        PlanStep('A dating scan between 11 and 14 weeks gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر بين الأسبوع الحادي عشر والرابع عشر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
+        PlanStep('A dating scan gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
       ],
       cards: week07Cards,
     ),
@@ -293,7 +321,7 @@ final AppSpec spec = AppSpec(
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
         PlanStep('Your body is pumping up to 50% more blood, which can make you hot, sweaty and dizzy; stand up slowly', 'جسمك يضخ حتى خمسين في المئة دماً أكثر، وهذا قد يجعلك تشعرين بالحرارة والتعرق والدوخة؛ قفي ببطء'),
         // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
-        PlanStep('The dating scan is offered between 11 and 14 weeks; ask at your appointment which day yours falls on', 'يُعرض تصوير تحديد العمر بين الأسبوع الحادي عشر والرابع عشر؛ اسألي في موعدك عن يوم تصويرك'),
+        PlanStep('The dating scan is booked for you; ask at your appointment which day yours falls on', 'يُحجز لك تصوير تحديد العمر؛ اسألي في موعدك عن يوم تصويرك'),
       ],
       cards: week11Cards,
     ),
@@ -362,7 +390,7 @@ final AppSpec spec = AppSpec(
       steps: [
         PlanStep('Your baby does not need extra calories yet; the extra 200 a day starts in the third trimester', 'جنينك لا يحتاج سعرات إضافية الآن؛ الـ200 سعرة الإضافية تبدأ في الثلث الثالث'),
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
-        PlanStep('Ask about the detailed scan date: offered from 18 weeks, and the NHS books up to 21, so a 21-week date is not late', 'اسألي عن موعد التصوير التفصيلي: يُعرض من الأسبوع 18، وتحجز هيئة الصحة البريطانية حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً'),
+        PlanStep('Ask about the detailed scan date at your next appointment; the appointments page carries the window and who sets it', 'اسألي عن موعد التصوير التفصيلي في موعدك القادم؛ وصفحة المواعيد تحمل النافذة ومن يحددها'),
       ],
       cards: week14Cards,
     ),
@@ -409,7 +437,7 @@ final AppSpec spec = AppSpec(
       steps: [
         PlanStep('First movements feel like fluttering and are easy to mistake for wind', 'أول الحركات تشبه الرفرفة ويسهل الخلط بينها وبين الغازات'),
         PlanStep('From now on, note the pattern of movements rather than counting to a number', 'من الآن، لاحظي نمط الحركة بدل العد إلى رقم محدد'),
-        PlanStep('A midwife appointment usually happens between 16 and 18 weeks', 'موعد القابلة عادة بين الأسبوع السادس عشر والثامن عشر'),
+        PlanStep('A midwife appointment comes about now; the appointments page sets the date', 'يجيء موعد القابلة في هذه الفترة تقريباً؛ وصفحة المواعيد تحدد التاريخ'),
       ],
       cards: week16Cards,
     ),
@@ -455,7 +483,7 @@ final AppSpec spec = AppSpec(
       tipAr: 'الكلام والغناء لبطنك وسيلة حقيقية للارتباط المبكر.',
       steps: [
         PlanStep('You may feel the first movements around now: a bubbling or fluttering, not a kick', 'قد تشعرين بأول حركة الآن: إحساس بفقاعات أو رفرفة، لا رفسة'),
-        PlanStep('The detailed scan is offered at around 18 to 20 weeks, and it looks at your baby in detail', 'التصوير التفصيلي يُعرض عادة بين الأسبوع الثامن عشر والعشرين، وينظر إلى الجنين بالتفصيل'),
+        PlanStep('The detailed scan looks at your baby in detail; the appointments page carries its window', 'التصوير التفصيلي ينظر إلى الجنين بالتفصيل؛ وصفحة المواعيد تحمل نافذته'),
         PlanStep('If you do not want to be told the sex, say so before the scan starts', 'إن لم ترغبي بمعرفة جنس الجنين، قولي ذلك قبل أن يبدأ التصوير'),
       ],
       cards: week18Cards,
@@ -1219,26 +1247,20 @@ final AppSpec spec = AppSpec(
       subtitleEn: '',
       subtitleAr: '',
       items: [
-        Item(
-          titleEn: 'The booking appointment, 8 to 10 weeks',
-          titleAr: 'موعد الحجز، الأسبوع الثامن إلى العاشر',
-          bodyEn: 'Blood tests, blood pressure, and the questions that decide your care for the next eight months. Bring your own questions written down.',
-          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. أحضري أسئلتك مكتوبة.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+        _appointment(
+          'booking',
+          bodyEn: 'Blood tests, blood pressure, and the questions that decide your care for the next eight months. It usually happens between 8 and 10 weeks, and NICE requires it by 10. Bring your own questions written down.',
+          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. ويقع عادة بين الأسبوع 8 و10، وتشترط NICE أن يكون بحلول الأسبوع 10. أحضري أسئلتك مكتوبة.',
         ),
-        Item(
-          titleEn: 'The dating scan, 11 to 14 weeks',
-          titleAr: 'تصوير تحديد العمر، الأسبوع الحادي عشر إلى الرابع عشر',
+        _appointment(
+          'datingScan',
           bodyEn: 'It gives the due date and can include the nuchal measurement for Down\'s, Edwards\' and Patau\'s syndromes.',
           bodyAr: 'يحدد موعد الولادة وقد يشمل قياس سمك الرقبة لمتلازمات داون وإدواردز وباتاو.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
-        Item(
-          titleEn: 'The anomaly scan, from 18 weeks',
-          titleAr: 'التصوير التفصيلي، من الأسبوع الثامن عشر',
-          bodyEn: 'Offered from 18 weeks: NICE sets the window at 18 weeks and 0 days to 20 weeks and 6 days, and the NHS books up to 21, so a 21-week date is not late. A detailed check of the organs that finds most, not all, problems.',
-          bodyAr: 'يُعرض من الأسبوع 18: تحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، وهيئة الصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً. وهو فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+        _appointment(
+          'anatomyScan',
+          bodyEn: 'A detailed check of the organs that finds most, not all, problems. NICE sets the window at 18 weeks and 0 days to 20 weeks and 6 days, and the NHS books up to 21, so a 21-week date is not late.',
+          bodyAr: 'فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها. وتحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، وهيئة الصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً.',
         ),
         Item(
           titleEn: 'Growth checks from 24 weeks',
