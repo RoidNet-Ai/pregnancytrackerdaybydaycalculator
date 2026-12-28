@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/monetize/ad_config.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/monetize/billing.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/monetize/iap_config.dart';
 
 /// The fail-closed contract: a build with no ids runs the free app, requests no
 /// ad and offers nothing to buy, and the ad request can never be personalised.
@@ -17,6 +18,20 @@ void main() {
     expect(AdConfig.isConfigured, isFalse,
         reason: 'a build without a real banner unit id must request nothing');
     expect(AdConfig.bannerUnitId, isEmpty);
+  });
+
+  test('all five ad formats and five products are wired by name', () {
+    expect(AdConfig.missingFormats,
+        containsAll(['banner', 'interstitial', 'rewarded', 'native', 'appOpen']),
+        reason: 'no ids in test build, every format must be named');
+    expect(IapConfig.allProductIds, [
+      'pro_monthly',
+      'pro_yearly',
+      'pro_lifetime',
+      'pro_yearly_discount',
+      'pro_lifetime_discount',
+    ]);
+    expect(IapConfig.entitlementId, 'pro');
   });
 
   test('the ad request is non-personalised by construction', () {

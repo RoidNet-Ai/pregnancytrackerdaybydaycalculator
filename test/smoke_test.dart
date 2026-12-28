@@ -4,6 +4,7 @@ import 'package:pregnancytrackerdaybydaycalculator/app.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // Every drawing in the app holds its settled pose in tests: a repeating
@@ -23,18 +24,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(state.onboarded, isFalse);
-    expect(find.text('Your week, in one page'), findsOneWidget);
+    expect(find.text('Choose your language'), findsOneWidget);
     expect(find.text(shortName('en')), findsNothing,
         reason: 'the home screen is behind the intro, not under a dialog');
 
-    // Three panels, then the home screen.
+    // Five steps, then the paywall once, discount on close, then home.
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Know what is coming'), findsOneWidget);
+    expect(find.text('Your pregnancy, day by day'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('The signs that mean call today'), findsOneWidget);
-    await tester.tap(find.text('Start'));
+    expect(find.text('When is your due date?'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Safe and private'), findsOneWidget);
+    await tester.tap(find.text('Start now'));
+    await tester.pumpAndSettle();
+    // Paywall (no store in test: honest unavailable text), close shows
+    // the discount offer, closing that goes home.
+    expect(find.text('Pro'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.text('A special price for you'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
 
     expect(state.onboarded, isTrue);

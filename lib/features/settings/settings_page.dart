@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import '../../core/monetize/ads_init.dart';
+import '../../core/config/app_config.dart';
+import '../../core/review/review_prompt.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/region/country.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
@@ -122,6 +126,66 @@ class SettingsPage extends StatelessWidget {
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => AboutPage(state: state)),
                   ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 16),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(t('rate_title', lang)),
+                  subtitle: Text(t('rate_body', lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => ReviewPrompt.rateNow(),
+                ),
+                if (lang == 'ar')
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(t('contact_whatsapp', lang)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  )
+                else ...[
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(t('contact_email', lang)),
+                    subtitle: const Text(AppConfig.supportEmail),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.supportEmailUrl),
+                        mode: LaunchMode.externalApplication),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(t('contact_whatsapp', lang)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  ),
+                ],
+                ListTile(
+                  leading: const Icon(Icons.restore),
+                  title: Text(t('pro_restore', lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Billing.restore(),
+                ),
+                FutureBuilder<bool>(
+                  future: AdsInit.privacyOptionsRequired(),
+                  builder: (context, snap) => snap.data == true
+                      ? ListTile(
+                          leading: const Icon(Icons.privacy_tip_outlined),
+                          title: Text(t('privacy_options', lang)),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => AdsInit.showPrivacyOptions(),
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ],
             ),
