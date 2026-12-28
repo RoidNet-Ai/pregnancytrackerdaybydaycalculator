@@ -183,11 +183,37 @@ class _FoodsPageState extends State<FoodsPage> {
           Expanded(
             child: foods.isEmpty
                 ? Center(
-                    child: Text(
-                      lang == 'ar'
-                          ? 'لا نتيجة. جرّبي كلمة أخرى.'
-                          : 'Nothing found. Try another word.',
-                      style: TextStyle(color: scheme.onSurfaceVariant),
+                    child: Padding(
+                      padding: const EdgeInsets.all(28),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircleAvatar(
+                            radius: 36,
+                            backgroundColor:
+                                scheme.primary.withValues(alpha: 0.12),
+                            child: Icon(Icons.search_off,
+                                size: 38, color: scheme.primary),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            lang == 'ar'
+                                ? 'لا نتيجة. جرّبي كلمة أخرى.'
+                                : 'Nothing found. Try another word.',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            onPressed: () => setState(() => _query = ''),
+                            style: FilledButton.styleFrom(
+                                minimumSize: const Size(180, 54)),
+                            child: Text(lang == 'ar'
+                                ? 'عرض كل الأطعمة'
+                                : 'Show all foods'),
+                          ),
+                        ],
+                      ),
                     ),
                   )
                 : ListView.separated(
