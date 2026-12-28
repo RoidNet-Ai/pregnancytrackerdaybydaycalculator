@@ -1,0 +1,25 @@
+name: Goldens re-cut
+
+# Writes this repo's goldens with its own tests and uploads them as an artifact.
+# Nothing is committed here and no pull request is opened: turning the artifact
+# into a commit is a separate act with a person behind it, which is the kit's
+# rule and the reason this is dispatch-only.
+#
+# It exists because a golden can only be repaired from inside the app: a lane
+# that can edit the frame but cannot run the tests has no route from "this frame
+# is stale" to "this frame is right", and a red with no route to its fix is how
+# a repo learns to ignore red. On 28 December the week list's full frame went
+# red when a content pack added cards to it, and there was no way to re-cut it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recut:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/goldens-recut.yml@main
+    with:
+      test_path: test/screens_shots_test.dart
+      goldens_path: test/shots
