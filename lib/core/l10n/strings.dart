@@ -157,6 +157,12 @@ const Map<String, Map<String, String>> appStrings = {
   // the part nobody wants to read first and are found by their colour when
   // they are needed.
   'all_weeks': {'en': 'All weeks', 'ar': 'كل الأسابيع'},
+  // The ruler's spoken label. It says what the drawing is for, not what it
+  // looks like: a screen reader cannot see forty-two ticks.
+  'weeks_ruler_label': {
+    'en': 'Where you are in the weeks',
+    'ar': 'أين أنت بين الأسابيع',
+  },
   'all_weeks_note': {
     'en': 'Every week written so far, with its sources. Open any week, not only yours.',
     'ar': 'كل أسبوع كُتب حتى الآن، مع مصادره. افتحي أي أسبوع، لا أسبوعك فقط.',

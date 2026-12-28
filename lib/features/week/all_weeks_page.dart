@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/weeks_ruler.dart';
 import '../../core/l10n/arabic.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
@@ -7,6 +8,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
+import '../signature/gestation.dart';
 import 'week_cards_page.dart';
 
 /// The front door to the week cards.
@@ -52,6 +54,14 @@ class AllWeeksPage extends StatelessWidget {
     // Every pregnancy week, written or not. A list that leaves out the weeks
     // nobody has written yet reads as an app with nothing for them, and the
     // gap is the honest thing to show: greyed, named, and not tappable.
+    // Her week, from the same due date every other screen reads, or null when
+    // she has not entered one. Clamped to the list: a due date months away must
+    // not draw a position past the last tick.
+    final due = state.dateFlag(kDueDateKey);
+    final current = due == null
+        ? null
+        : weeksPregnant(dueDate: due, now: DateTime.now())
+            .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.last.weekNumber);
     final rows = <int>[
       for (var i = 0; i < spec.weeks.length; i++)
         if (spec.weeks[i].phase == WeekPhase.pregnancy) i,
@@ -64,6 +74,16 @@ class AllWeeksPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
         children: [
+          // Where she is, drawn across the whole forty-two weeks, before the
+          // words. Null when the app does not know her week: the ruler then goes
+          // pale and draws no stem, rather than inventing a position.
+          WeeksRuler(
+            weeks: [for (final w in spec.weeks) w.weekNumber],
+            current: current,
+            rtl: lang == 'ar',
+            semanticsLabel: t('weeks_ruler_label', lang),
+          ),
+          const SizedBox(height: gapS),
           Text(
             t('all_weeks_note', lang),
             style: theme.textTheme.bodyMedium,
