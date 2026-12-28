@@ -354,7 +354,13 @@ class _TodayPage extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 0.84,
+          // Taller tiles when the system text is larger, so the label
+          // never overflows its tile at 130% or 200% text.
+          childAspectRatio: MediaQuery.textScalerOf(context).scale(1) <= 1.05
+              ? 0.84
+              : MediaQuery.textScalerOf(context).scale(1) <= 1.45
+                  ? 0.62
+                  : 0.50,
           children: [
             _action(context, Icons.favorite_outline, const Color(0xFFCE4A66),
                 t('kick_title', lang), KicksPage(state: state)),
@@ -545,7 +551,7 @@ class _TodayPage extends StatelessWidget {
           .push(MaterialPageRoute(builder: (_) => page))
           .then((_) => FullscreenAds.maybeShowInterstitial()),
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
           color: color.withValues(alpha: 0.11),
@@ -559,13 +565,15 @@ class _TodayPage extends StatelessWidget {
               child: Icon(icon, color: Colors.white, size: 25),
             ),
             const SizedBox(height: 8),
-            Text(
+            Flexible(
+              child: Text(
               label,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.w800),
+              ),
             ),
           ],
         ),

@@ -1,0 +1,28 @@
+name: update goldens
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Regenerate screen goldens for the rebuilt UI
+        run: flutter test --update-goldens test/screens_shots_test.dart
+      - name: Push goldens branch
+        run: |
+          git config user.name 'Muse'
+          git config user.email 'agent@roidnet.com'
+          git checkout -b claude/goldens
+          git add -A test/shots
+          git diff --cached --stat
+          git commit -m "test: regenerate screen goldens for rebuilt UI [skip ci]" || echo "no golden changes"
+          git push -f origin HEAD:claude/goldens

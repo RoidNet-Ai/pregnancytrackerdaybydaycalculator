@@ -233,7 +233,7 @@ const Map<String, Map<String, String>> appStrings = {
   },
   'next': {'en': 'Next', 'ar': 'التالي'},
   'skip': {'en': 'Skip', 'ar': 'تخطي'},
-  'start_now': {'en': 'Start', 'ar': 'ابدئي'},
+  'start_now': {'en': 'Start now', 'ar': 'ابدئي الآن'},
   'step_of': {'en': 'of', 'ar': 'من'},
   'guidance_england': {
     'en': 'This guidance is for England. Your own country may offer different appointments, tests and vaccinations.',
