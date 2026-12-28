@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/review/review_prompt.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import 'log_steps_page.dart';
@@ -28,6 +29,7 @@ class _LogPageState extends State<LogPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(t('saved', widget.state.lang))),
       );
+      await ReviewPrompt.maybeAskAfterValue();
     }
   }
 
