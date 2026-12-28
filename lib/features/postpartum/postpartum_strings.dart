@@ -167,6 +167,12 @@ const Map<String, Map<String, String>> ppStrings = {
   },
   'mood_saved': {'en': 'Saved.', 'ar': 'تم الحفظ.'},
   'mood_last': {'en': 'Last check', 'ar': 'آخر فحص'},
+  // The mood drawing's spoken label describes the marks, not the screen: a
+  // screen reader told "Mood" learns nothing about what is drawn.
+  'mood_line_label': {
+    'en': 'Your recent mood checks, most recent first. Higher marks mean the app asked you to speak to someone sooner.',
+    'ar': 'فحوص مزاجك الأخيرة، الأحدث أولاً. العلامة الأعلى تعني أن التطبيق طلب منك التحدث إلى أحدهم عاجلاً.',
+  },
   'mood_none_saved': {'en': 'No check taken yet.', 'ar': 'لم تجري فحصاً بعد.'},
   'pnd_name': {'en': 'Postnatal depression', 'ar': 'اكتئاب ما بعد الولادة'},
   'psychosis_name': {'en': 'Postpartum psychosis', 'ar': 'ذهان ما بعد الولادة'},

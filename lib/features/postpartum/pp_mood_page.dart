@@ -3,6 +3,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/mood_line.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
@@ -129,6 +130,22 @@ class _PpMoodPageState extends State<PpMoodPage> {
             child: Text(pp('start_check', lang)),
           ),
           const SizedBox(height: gapM),
+          // Her saved checks as marks, directly above the last one, so the
+          // drawing sits with the record it draws. The lane comes from the band
+          // the app already computed, never from the total: the six-question and
+          // daily checks do not share a scale, so a total of 7 is "in the next
+          // few days" on one and "today" on the other.
+          if (_records.isNotEmpty) ...[
+            MoodLine(
+              marks: [
+                for (final r in _records)
+                  MoodMark(at: r.at, lane: moodLaneFor(r.band.name)),
+              ],
+              rtl: lang == 'ar',
+              semanticsLabel: pp('mood_line_label', lang),
+            ),
+            const SizedBox(height: gapM),
+          ],
           if (last != null)
             PpBox(
               child: Column(
