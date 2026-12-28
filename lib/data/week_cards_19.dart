@@ -4,8 +4,14 @@
 // new: the lanugo and the adult teeth, relaxin and what it does to her joints,
 // sleep positions that help, and the scan that may fall this week or next.
 //
-// 12 cards of its own, plus the 15 standing cards. Groups: the baby 4, her body
-// 5, appointments 2, what to ask 1.
+// 11 cards of its own, plus the 15 standing cards. Groups: the baby 4, her body
+// 4, appointments 2, what to ask 1.
+//
+// The "putting on weight" card was rewritten on 28 December 2026 rather than
+// kept as it stood. The NHS week 19 page says "getting ready for the birth in
+// about 21 weeks' time", which is 40 weeks from 19 and reads as a promise: the
+// range is 37 to 42. The countdown is gone and the card now says what is true
+// about the timing, sourced to the NHS overdue page, which carries the range.
 //
 // Sources read on 27 December 2026: the week 19 page and Tommy's week 19 page.
 
@@ -45,13 +51,13 @@ const week19Cards = <WeekCard>[
   ),
   WeekCard(
     group: CardGroup.baby,
-    titleEn: 'Putting on weight for the birth',
-    titleAr: 'يزداد وزناً للولادة',
-    bodyEn: 'Your baby is putting on weight, getting ready for the birth in about 21 weeks.',
-    bodyAr: 'يزداد وزن طفلك استعداداً للولادة بعد نحو 21 أسبوعاً.',
-    source: Source('NHS · Week 19', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-19/', labelAr: 'الصحة البريطانية · الأسبوع 19'),
-    checkedEn: '27 Dec 2026',
-    checkedAr: '27 ديسمبر 2026',
+    titleEn: 'The birth comes when it comes',
+    titleAr: 'لكل ولادة موعدها',
+    bodyEn: 'Your baby is getting ready for the birth now. Pregnancy usually lasts between 37 and 42 weeks, so the due date is not a day you will give birth on: it is an estimate of when you reach 40 weeks, and many women give birth before or after it.',
+    bodyAr: 'طفلك يستعد للولادة الآن. ويستمر الحمل عادة بين 37 و42 أسبوعاً، فالموعد ليس يوماً محدداً تلدين فيه، بل تقدير لوصولك إلى الأسبوع 40، وكثير من النساء يلدن قبله أو بعده.',
+    source: Source('NHS · Overdue', 'https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/overdue-have-you-gone-past-your-due-date/', labelAr: 'الصحة البريطانية · تجاوز الموعد'),
+    checkedEn: '28 Dec 2026',
+    checkedAr: '28 ديسمبر 2026',
   ),
 
   // ---------------------------------------------------------------- her body

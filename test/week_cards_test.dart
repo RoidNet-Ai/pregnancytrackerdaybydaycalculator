@@ -368,12 +368,24 @@ void main() {
       // woman with no card. The ACOG is used for what is true of bodies rather
       // than of health systems - desire, sex, recovery, what an operation does
       // to a pelvic floor. A sixth body has to argue with this paragraph.
+      //
+      // THE GOV.UK ARGUMENT, added 28 December 2026 for the Maternity
+      // Allowance card, and it is not a sixth clinical body. GOV.UK is the
+      // government's own service and the only publisher of the benefit rules:
+      // the NHS week 26 page says a woman "may be able to claim from now on"
+      // and carries neither the 26-week start, the 39-week length nor the MA1
+      // form, so a card about money that cited a clinical page for a claim
+      // rule would be citing the page that does not say it. It is allowed for
+      // money, leave and registration rules only, never for anything clinical:
+      // where a card makes a clinical claim, the five bodies above still own
+      // it, and a gov.uk link never stands in for one of them.
       const approved = <String>[
         'nhs.uk',
         'tommys.org',
         'rcog.org.uk',
         'nice.org.uk',
         'acog.org',
+        'gov.uk',
       ];
       for (final card in cards) {
         expect(approved.any(card.source.url.contains), isTrue,
