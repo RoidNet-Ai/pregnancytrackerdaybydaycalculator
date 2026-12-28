@@ -36,7 +36,7 @@ class ThreeAmEntryPage extends StatelessWidget {
       appBar: AppBar(title: Text(ta('title', lang))),
       body: Column(
         children: [
-          ThreeAmEmergencyStrip(lang: lang),
+          ThreeAmEmergencyStrip(lang: lang, countryCode: state.country),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),

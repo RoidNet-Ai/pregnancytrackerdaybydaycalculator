@@ -86,10 +86,12 @@ const week32Cards = <WeekCard>[
   ),
   WeekCard(
     group: CardGroup.flags,
-    titleEn: 'Palpitations with any of these is 999',
-    titleAr: 'الخفقان مع أي من هذه يعني 999',
-    bodyEn: 'Call 999 or go to A&E if palpitations come with severe shortness of breath, chest pain or tightness, dizziness or light-headedness, or fainting.',
-    bodyAr: 'اطلبي 999 أو اذهبي إلى الطوارئ إن صحب الخفقان ضيق نفس شديد، أو ألم أو ضيق في الصدر، أو دوار أو دوخة، أو إغماء.',
+
+    titleEn: 'Palpitations with any of these needs an ambulance',
+    titleAr: 'الخفقان مع أي من هذه يستدعي الإسعاف',
+    bodyEn: 'Call an ambulance or go to A&E if palpitations come with severe shortness of breath, chest pain or tightness, dizziness or light-headedness, or fainting.',
+    bodyAr: 'اتصلي بالإسعاف أو اذهبي إلى الطوارئ إن صحب الخفقان ضيق نفس شديد، أو ألم أو ضيق في الصدر، أو دوار أو دوخة، أو إغماء.',
+
     source: Source("Tommy's · Week 32", 'https://www.tommys.org/pregnancy-information/im-pregnant/pregnancy-week-by-week/32-weeks-pregnant', labelAr: 'توميز · الأسبوع 32'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',
@@ -120,8 +122,10 @@ const week32Cards = <WeekCard>[
     group: CardGroup.appointments,
     titleEn: 'Vitamin K is asked about within 24 hours',
     titleAr: 'يُسأل عن فيتامين ك في أول 24 ساعة',
+
     bodyEn: 'You will be asked whether you want your baby to have it, and the Department of Health recommends it for all babies.',
     bodyAr: 'سيُسألك: هل تريدين أن يأخذ طفلك فيتامين ك؟ وهو ما توصي به وزارة الصحة لكل الأطفال.',
+
     source: Source('NHS · Week 32', 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-32/', labelAr: 'الصحة البريطانية · الأسبوع 32'),
     checkedEn: '27 Dec 2026',
     checkedAr: '27 ديسمبر 2026',

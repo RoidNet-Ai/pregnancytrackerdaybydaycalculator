@@ -64,7 +64,7 @@ class _ThreeAmPageState extends State<ThreeAmPage> {
         children: [
           // Outside the list, so it is on the screen before anything is read
           // and stays there while she scrolls.
-          ThreeAmEmergencyStrip(lang: lang),
+          ThreeAmEmergencyStrip(lang: lang, countryCode: widget.state.country),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),

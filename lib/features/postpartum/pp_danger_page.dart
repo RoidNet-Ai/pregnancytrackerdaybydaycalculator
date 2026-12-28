@@ -3,6 +3,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/region/country.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
 import 'postpartum_strings.dart';
@@ -18,6 +19,11 @@ class PpDangerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     final theme = Theme.of(context);
+    // The sentence that used to sit here said the numbers above were England's.
+    // It is now the country's own notice: nothing for a reader in the UK, and
+    // for everyone else her emergency number, from the table that has been
+    // checked, or the neutral sentence when it has not.
+    final notice = numbersNotice(lang, state.country);
     final alert = theme.colorScheme.error;
     return Scaffold(
       backgroundColor: Colors.white,
@@ -43,7 +49,8 @@ class PpDangerPage extends StatelessWidget {
                 const SizedBox(height: gapS),
                 Text(pp('call_samaritans', lang), style: theme.textTheme.bodyLarge),
                 const SizedBox(height: gapS),
-                Text(pp('outside_england', lang), style: theme.textTheme.bodySmall),
+                if (notice != null)
+                  Text(notice, style: theme.textTheme.bodySmall),
               ],
             ),
           ),

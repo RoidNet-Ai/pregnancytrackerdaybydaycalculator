@@ -164,15 +164,14 @@ class ThreeAmEntry {
   String checked(String lang) => lang == 'ar' ? checkedAr : checkedEn;
 }
 
-/// The number to call, and the country those numbers belong to.
+/// The numbers the app's own guidance belongs to, and the country it names.
 ///
 /// The app's clinical guidance is England's and it says so on the about page
-/// and on every week page, so the numbers are England's too: 999 for an
-/// emergency and 111 when she is not sure. There is no country setting in this
-/// app, so this does not pretend to know where she is: it names the country the
-/// numbers are for, and every screen that shows them also says what to do if
-/// she is somewhere else. A default that silently stood in for a country she
-/// never chose would be exactly the missing input the owner's rules forbid.
+/// and on every week page, so these numbers are England's: 999 for an emergency
+/// and 111 when she is not sure. They are the fallback for a reader the app
+/// cannot place. Since 27 December 2026 the app carries a country - taken from
+/// the device's region and changeable in settings - and the emergency strip
+/// reads it, so a reader outside the UK is shown her own number instead.
 class EmergencyNumbers {
   const EmergencyNumbers({
     required this.countryEn,

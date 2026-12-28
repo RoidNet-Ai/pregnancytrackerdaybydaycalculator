@@ -44,7 +44,7 @@ const Map<String, Map<String, String>> threeAmStrings = {
   'block_usually': {'en': 'What it usually is', 'ar': 'ما يكون عادةً'},
   'block_tonight': {'en': 'What to do tonight', 'ar': 'ما تفعلينه الليلة'},
   'block_call': {'en': 'When to call', 'ar': 'متى تتصلين'},
-  'level_emergency': {'en': 'Call 999 now', 'ar': 'اتصلي بالرقم 999 الآن'},
+  'level_emergency': {'en': 'Call an ambulance now', 'ar': 'اتصلي بالإسعاف الآن'},
   // The one line that carries the calling, and it names everyone who is a
   // legitimate contact: the entry's own blocks never tell her to ring anybody,
   // so nothing is lost by naming all three here.
@@ -62,7 +62,7 @@ const Map<String, Map<String, String>> threeAmStrings = {
   },
   'emergency_label': {'en': 'Emergency', 'ar': 'الطوارئ'},
   'urgent_label': {'en': 'Not sure', 'ar': 'لست متأكدة'},
-  'call_emergency': {'en': 'Call 999', 'ar': 'اتصلي بالرقم 999'},
+  'call_emergency': {'en': 'Call an ambulance', 'ar': 'اتصلي بالإسعاف'},
   'call_urgent': {'en': 'Call 111', 'ar': 'اتصلي بالرقم 111'},
   'emergency_elsewhere': {
     'en': 'If you are not in England, call your local emergency number.',

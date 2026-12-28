@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../region/country.dart';
+
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 
@@ -61,6 +63,7 @@ class AppState extends ChangeNotifier {
   static const _exampleKey = 'example_cleared';
   static const _kicksKey = 'kick_sessions';
   static const _checksKey = 'checklist_done';
+  static const _countryKey = 'country';
 
   /// How many sessions are kept. A kick count is a record of the last few
   /// weeks, not an archive: fifty sessions is months of counting, and beyond
@@ -69,6 +72,11 @@ class AppState extends ChangeNotifier {
 
   SharedPreferences? _prefs;
   String _locale = 'en';
+
+  /// Where she is giving birth, as an ISO country code. It decides the
+  /// emergency number, the words for the people who care for her, and the
+  /// number for an urgent-but-not-emergency call. See core/region/country.dart.
+  String _country = kFallbackCountry;
   List<LogEntry> _entries = [];
   Set<String> _doneSteps = {};
   bool _onboarded = false;
@@ -78,6 +86,9 @@ class AppState extends ChangeNotifier {
   Set<String> _checks = {};
 
   String get localeCode => _locale;
+
+  String get country => _country;
+  bool get isUnitedKingdom => _country == kFallbackCountry;
   Locale get locale => Locale(_locale);
   String get lang => _locale;
   List<LogEntry> get entries => List.unmodifiable(_entries);
@@ -108,6 +119,12 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     _locale = _prefs?.getString(_localeKey) ?? 'en';
+    // First run: the device's region, not its language. A phone set to Arabic
+    // in Turkey reports ar_TR, and taking the language alone would put her in
+    // the wrong country. The UK is the fallback when the region is unknown,
+    // because the content is written for the NHS.
+    _country = _prefs?.getString(_countryKey) ??
+        countryFromLocale(WidgetsBinding.instance.platformDispatcher.locale);
     final rawEntries = _prefs?.getString(_entriesKey);
     if (rawEntries != null && rawEntries.isNotEmpty) {
       final list = jsonDecode(rawEntries) as List<dynamic>;
@@ -168,6 +185,12 @@ class AppState extends ChangeNotifier {
   Future<void> setFlag(String key, String value) async {
     _flags[key] = value;
     await _prefs?.setString(_flagsKey, jsonEncode(_flags));
+    notifyListeners();
+  }
+
+  Future<void> setCountry(String code) async {
+    _country = code;
+    await _prefs?.setString(_countryKey, code);
     notifyListeners();
   }
 

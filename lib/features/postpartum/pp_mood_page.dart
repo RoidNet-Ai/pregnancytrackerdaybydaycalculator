@@ -97,7 +97,7 @@ class _PpMoodPageState extends State<PpMoodPage> {
                 const SizedBox(height: 2),
                 Text(
                   lang == 'ar'
-                      ? 'أندر بكثير، ويبدأ عادة في الأسبوعين الأولين. إنه طارئ طبي: اطلبي الإسعاف.'
+                      ? 'أندر بكثير، ويبدأ عادة في الأسبوعين الأولين. إنه طارئ طبي: اتصلي بالإسعاف.'
                       : 'Much rarer, and it usually starts in the first two weeks. It is a medical emergency: call an ambulance.',
                   style: theme.textTheme.bodyLarge,
                 ),
@@ -230,6 +230,16 @@ class _PpMoodCheckPageState extends State<PpMoodCheckPage> {
                     const SizedBox(height: 2),
                     Text(pp('call_999', lang), style: theme.textTheme.bodyLarge),
                     const SizedBox(height: gapS),
+                    // This sentence stays here on purpose, and it is not the
+                    // same case as the danger page, which asks the country
+                    // table and prints nothing for a reader in the UK. The
+                    // numbers on THIS page are still England's: NHS 111 and the
+                    // Samaritans' 116 123 are written as England's, so a reader
+                    // elsewhere still needs to be told so. It goes when the
+                    // care-route pass reaches this page and the two numbers
+                    // resolve like the emergency one does. Do not delete it
+                    // before then: a page that prints 111 and says nothing is
+                    // worse than one that admits it.
                     Text(pp('outside_england', lang), style: theme.textTheme.bodySmall),
                   ],
                 ),

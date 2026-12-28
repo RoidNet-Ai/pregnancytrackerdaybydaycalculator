@@ -62,7 +62,9 @@ const List<PpCard> ppRecoveryCards = [
     titleEn: 'Bleeding that is too much',
     titleAr: 'نزيف أكثر من اللازم',
     bodyEn: 'Soaking more than one pad an hour, passing large clots, or feeling faint and cold means call an ambulance. Do not wait to see whether it settles.',
-    bodyAr: 'تبليل أكثر من فوطة في الساعة، أو خروج جلطات كبيرة، أو دوار وبرد: اطلبي الإسعاف. لا تنتظري لتعرفي إن كان سيهدأ.',
+
+    bodyAr: 'تبليل أكثر من فوطة في الساعة، أو خروج جلطات كبيرة، أو دوار وبرد: اتصلي بالإسعاف. لا تنتظري لتعرفي إن كان سيهدأ.',
+
     source: ppBodySource,
     urgency: PpUrgency.now,
   ),

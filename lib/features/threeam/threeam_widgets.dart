@@ -7,6 +7,7 @@ import '../../core/widgets/widgets.dart';
 import '../../spec.dart';
 import 'threeam_content.dart';
 import 'threeam_entry_page.dart';
+import '../../core/region/country.dart';
 import 'threeam_model.dart';
 import 'threeam_page.dart';
 import 'threeam_strings.dart';
@@ -57,25 +58,35 @@ Route<dynamic>? threeAmRouteFor(RouteSettings settings, AppState state) {
 
 /// The number to call, on every screen of this feature and not behind a tap.
 ///
-/// Two targets, both one press away: 999 for an emergency and 111 when she is
-/// not sure. The country is named on the strip, because the app's guidance is
-/// England's and the app has no country setting to ask. A woman reading it in
-/// Cairo is told, in the same breath, to call her own number instead of
-/// dialling a British one.
+/// In the UK, two targets both one press away: 999 for an emergency and 111
+/// when she is not sure. The app's guidance is England's, so a woman outside it
+/// gets her own emergency number on the one button, and the line underneath says
+/// in the same breath that the advice is the NHS's. A country with no checked
+/// number gets no button at all, because a button that dials a number nobody
+/// answers is worse than a sentence.
 class ThreeAmEmergencyStrip extends StatelessWidget {
   const ThreeAmEmergencyStrip({
     super.key,
     required this.lang,
+    this.countryCode,
     this.numbers = appEmergency,
   });
 
   final String lang;
+  /// Where she will give birth, from the app's country setting. In the UK the
+  /// strip is unchanged; anywhere else the buttons carry her own number, and
+  /// where no number has been verified there is no button at all - a button
+  /// that dials a number which does not answer is worse than a sentence.
+  final String? countryCode;
   final EmergencyNumbers numbers;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final alert = theme.colorScheme.error;
+    final uk = countryCode == null || countryCode!.toUpperCase() == 'GB';
+    final emergency = uk ? numbers.emergency : emergencyNumber(countryCode);
+    final urgent = uk ? numbers.urgent : null;
     return Container(
       width: double.infinity,
       color: alert.withValues(alpha: 0.07),
@@ -83,30 +94,34 @@ class ThreeAmEmergencyStrip extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: _DialButton(
-                  label: '${ta('emergency_label', lang)} ${numbers.emergency}',
-                  number: numbers.emergency,
-                  filled: true,
-                  tone: alert,
+          if (emergency != null)
+            Row(
+              children: [
+                Expanded(
+                  child: _DialButton(
+                    label: '${ta('emergency_label', lang)} $emergency',
+                    number: emergency,
+                    filled: true,
+                    tone: alert,
+                  ),
                 ),
-              ),
-              const SizedBox(width: gapS),
-              Expanded(
-                child: _DialButton(
-                  label: '${ta('urgent_label', lang)} ${numbers.urgent}',
-                  number: numbers.urgent,
-                  filled: false,
-                  tone: alert,
-                ),
-              ),
-            ],
-          ),
+                if (urgent != null) ...[
+                  const SizedBox(width: gapS),
+                  Expanded(
+                    child: _DialButton(
+                      label: '${ta('urgent_label', lang)} $urgent',
+                      number: urgent,
+                      filled: false,
+                      tone: alert,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           const SizedBox(height: 6),
           Text(
-            '${numbers.country(lang)} · ${ta('emergency_elsewhere', lang)}',
+            numbersNotice(lang, countryCode) ??
+                '${numbers.country(lang)} · ${ta('emergency_elsewhere', lang)}',
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

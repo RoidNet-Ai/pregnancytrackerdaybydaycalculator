@@ -214,7 +214,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Call 999 now'), findsOneWidget);
+    expect(find.textContaining('Call an ambulance now'), findsOneWidget);
     final block = tester.widget<ThreeAmCallBlock>(find.byType(ThreeAmCallBlock));
     expect(block.entry.level.name, 'emergency');
     expect(block.flag, isNull, reason: 'no danger card covers this ground');

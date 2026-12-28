@@ -179,11 +179,11 @@ const threeAmEntries = <ThreeAmEntry>[
     level: CallLevel.maternityNow,
     callEn: [
       'Soaking two pads in an hour is a lot: say so when you call.',
-      'If you also have pain in your tummy or shoulder, or you feel faint, call 999.',
+      'If you also have pain in your tummy or shoulder, or you feel faint, call an ambulance.',
     ],
     callAr: [
       'إذا بللت فوطتين في ساعة واحدة فهذا كثير: قولي ذلك حين تتصلي.',
-      'وإن كان معك ألم في البطن أو الكتف، أو شعرت بدوار، فاتصلي بالرقم 999.',
+      'وإن كان معك ألم في البطن أو الكتف، أو شعرت بدوار، فاتصلي بالإسعاف.',
     ],
     source: _tommysBleeding,
     redFlag: RedFlagId.bleeding,
@@ -499,11 +499,11 @@ const threeAmEntries = <ThreeAmEntry>[
     level: CallLevel.maternityNow,
     callEn: [
       'Call your maternity unit and say the swelling came on suddenly.',
-      'If you cannot reach them, call 111. If you feel very unwell, call 999.',
+      'If you cannot reach them, call the health line. If you feel very unwell, call an ambulance.',
     ],
     callAr: [
       'اتصلي بوحدة الولادة وقولي إن التورم جاء مفاجئاً.',
-      'وإن لم تصلي إليهم فاتصلي بالرقم 111. وإن شعرت بتوعك شديد فاتصلي بالرقم 999.',
+      'وإن لم تصلي إليهم فاتصلي بخط الصحة. وإن شعرت بتوعك شديد فاتصلي بالإسعاف.',
     ],
     source: _nhsPreeclampsia,
     alsoSource: _nhsGetHelp,
@@ -731,11 +731,11 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.maternityNow,
     callEn: [
-      'Call 999 if you have pain, bleeding, fluid, or the baby is moving less.',
+      'Call an ambulance if you have pain, bleeding, fluid, or the baby is moving less.',
       'This is the answer where we cannot tell: call.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 إن كان معك ألم، أو نزيف، أو ماء، أو قلت حركة الجنين.',
+      'اتصلي بالإسعاف إن كان معك ألم، أو نزيف، أو ماء، أو قلت حركة الجنين.',
       'هذه هي الإجابة حين لا نستطيع أن نعرف: اتصلي.',
     ],
     source: _nhsGetHelp,
@@ -831,11 +831,11 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.today,
     callEn: [
-      'Call 999 if you are also short of breath or have chest pain.',
+      'Call an ambulance if you are also short of breath or have chest pain.',
       'A clot that travels to the lung is an emergency.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 إن كان معك ضيق نفس أو ألم في الصدر.',
+      'اتصلي بالإسعاف إن كان معك ضيق نفس أو ألم في الصدر.',
       'الجلطة التي تصل إلى الرئة حالة طارئة.',
     ],
     source: _rcogVte,
@@ -867,12 +867,12 @@ const threeAmEntries = <ThreeAmEntry>[
     callEn: [
       'Call your midwife or GP and say how you feel.',
       'Asking for help is not an overreaction, and it is not a complaint about you.',
-      'If you are thinking of harming yourself, call 999 or go to A&E.',
+      'If you are thinking of harming yourself, call an ambulance or go to A&E.',
     ],
     callAr: [
       'اتصلي بقابلتك أو طبيبتك وقولي كيف تشعرين.',
       'طلب المساعدة ليس مبالغة، وليس شكوى منك.',
-      'وإن كانت تراودك أفكار بإيذاء نفسك، فاتصلي بالرقم 999 أو اذهبي إلى الطوارئ.',
+      'وإن كانت تراودك أفكار بإيذاء نفسك، فاتصلي بالإسعاف أو اذهبي إلى الطوارئ.',
     ],
     source: _nhsMentalHealth,
     keywordsEn: ['mental health', 'depression', 'anxiety', 'harm', 'suicide'],
@@ -903,11 +903,11 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.emergency,
     callEn: [
-      'Call 999 and say that you have given birth and are bleeding heavily.',
+      'Call an ambulance and say that you have given birth and are bleeding heavily.',
       'Say how many pads you have soaked and in how long, and whether you feel faint.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 وقولي إنك ولدت وتنزفين بشدة.',
+      'اتصلي بالإسعاف وقولي إنك ولدت وتنزفين بشدة.',
       'وقولي كم فوطة بللت وكم استغرق ذلك، وهل تشعرين بدوار.',
     ],
     source: _rcogPph,
@@ -937,10 +937,10 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.maternityNow,
     callEn: [
-      'Call 999 if you are confused, breathing fast, or your skin looks blotchy, pale or blue.',
+      'Call an ambulance if you are confused, breathing fast, or your skin looks blotchy, pale or blue.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 إن كنت مشوشة، أو يتسارع نفسك، أو صار جلدك مبقعاً أو شاحباً أو أزرق.',
+      'اتصلي بالإسعاف إن كنت مشوشة، أو يتسارع نفسك، أو صار جلدك مبقعاً أو شاحباً أو أزرق.',
     ],
     source: _nhsSepsis,
     keywordsEn: ['fever', 'temperature', 'sepsis', 'after birth', 'infection'],
@@ -1001,10 +1001,10 @@ const threeAmEntries = <ThreeAmEntry>[
     ],
     level: CallLevel.today,
     callEn: [
-      'Call 999 if you also have a high temperature and feel very unwell.',
+      'Call an ambulance if you also have a high temperature and feel very unwell.',
     ],
     callAr: [
-      'اتصلي بالرقم 999 إن كان معك حرارة مرتفعة وتوعك شديد.',
+      'اتصلي بالإسعاف إن كان معك حرارة مرتفعة وتوعك شديد.',
     ],
     source: _nhsYourBody,
     keywordsEn: ['smell', 'discharge', 'tummy pain', 'infection', 'after birth'],
@@ -1066,11 +1066,11 @@ const threeAmEntries = <ThreeAmEntry>[
     level: CallLevel.today,
     callEn: [
       'Call your GP or midwife and ask for help. It is not a complaint about you, it is an illness with a treatment.',
-      'If you are thinking of harming yourself or your baby, call 999 or go to A&E.',
+      'If you are thinking of harming yourself or your baby, call an ambulance or go to A&E.',
     ],
     callAr: [
       'اتصلي بطبيبتك أو قابلاتك واطلبي المساعدة. هذا ليس عيباً فيك، بل مرض له علاج.',
-      'وإن كانت تراودك أفكار بإيذاء نفسك أو طفلك، فاتصلي بالرقم 999 أو اذهبي إلى الطوارئ.',
+      'وإن كانت تراودك أفكار بإيذاء نفسك أو طفلك، فاتصلي بالإسعاف أو اذهبي إلى الطوارئ.',
     ],
     source: _nhsPostnatalDepression,
     keywordsEn: ['crying', 'depression', 'postnatal', 'anxiety', 'harm'],

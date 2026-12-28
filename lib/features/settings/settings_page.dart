@@ -3,10 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import '../../core/region/country.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../about/about_page.dart';
 import '../clinic/clinic_sheet_page.dart';
+
+/// The country row's copy lives here rather than in the shared chrome table:
+/// "where you will give birth" is this app's sentence, and the shared table is
+/// only for words every app in the family can use.
+String _countryTitle(String lang) =>
+    lang == 'ar' ? 'أين ستلدين' : 'Where you will give birth';
+String _countryElsewhere(String lang) =>
+    lang == 'ar' ? 'مكان آخر' : 'somewhere else';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.state});
@@ -83,6 +92,30 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ),
                 _CalendarSwitch(state: state),
+                ListTile(
+                  leading: const Icon(Icons.public),
+                  title: Text(_countryTitle(lang)),
+                  subtitle: Text(
+                      countryFor(state.country)?.name(lang) ??
+                          _countryElsewhere(lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => SimpleDialog(
+                      title: Text(_countryTitle(lang)),
+                      children: [
+                        for (final c in kCountries)
+                          SimpleDialogOption(
+                            onPressed: () {
+                              state.setCountry(c.code);
+                              Navigator.of(context).pop();
+                            },
+                            child: Text(c.name(lang)),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
                 ListTile(
                   title: Text(t('about', lang)),
                   trailing: const Icon(Icons.chevron_right),

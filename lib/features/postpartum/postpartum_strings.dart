@@ -62,7 +62,7 @@ const Map<String, Map<String, String>> ppStrings = {
   'danger': {'en': 'When to get help now', 'ar': 'متى تطلبين المساعدة فوراً'},
   'danger_note': {
     'en': 'The signs after a birth that mean call today, and the ones that mean call an ambulance.',
-    'ar': 'العلامات بعد الولادة التي تعني اتصلي اليوم، والتي تعني اطلبي الإسعاف.',
+    'ar': 'العلامات بعد الولادة التي تعني اتصلي اليوم، والتي تعني اتصلي بالإسعاف.',
   },
   'baby': {'en': 'The baby\'s appointments', 'ar': 'مواعيد الطفل'},
   'baby_note': {
@@ -171,7 +171,7 @@ const Map<String, Map<String, String>> ppStrings = {
   'pnd_name': {'en': 'Postnatal depression', 'ar': 'اكتئاب ما بعد الولادة'},
   'psychosis_name': {'en': 'Postpartum psychosis', 'ar': 'ذهان ما بعد الولادة'},
   'call_111': {'en': 'NHS 111, day or night, for advice on what to do next', 'ar': 'خدمة الصحة 111، ليلاً أو نهاراً، لمعرفة الخطوة التالية'},
-  'call_999': {'en': '999 for an ambulance if you or your baby are seriously unwell', 'ar': '999 للإسعاف إن كنت أنت أو طفلك في حالة خطيرة'},
+  'call_999': {'en': 'an ambulance if you or your baby are seriously unwell', 'ar': 'الإسعاف إن كنت أنت أو طفلك في حالة خطيرة'},
   'call_samaritans': {'en': '116 123, the Samaritans, any hour, free', 'ar': '116 123، خط ساماريتانز، في أي ساعة، مجاناً'},
   'call_gp': {'en': 'Your GP, midwife or health visitor', 'ar': 'طبيبتك أو قابلاتك أو زائرة الصحة'},
   'outside_england': {
@@ -180,7 +180,7 @@ const Map<String, Map<String, String>> ppStrings = {
   },
 
   // Danger
-  'urgent_now': {'en': 'Call an ambulance', 'ar': 'اطلبي الإسعاف'},
+  'urgent_now': {'en': 'Call an ambulance', 'ar': 'اتصلي بالإسعاف'},
   'urgent_today': {'en': 'Call today', 'ar': 'اتصلي اليوم'},
   'urgent_soon': {'en': 'Mention it', 'ar': 'اذكريه'},
 

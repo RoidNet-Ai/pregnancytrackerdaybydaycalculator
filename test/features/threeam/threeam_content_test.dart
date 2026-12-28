@@ -114,7 +114,7 @@ void main() {
     }
   });
 
-  test('every entry says call, and the emergency level says 999', () {
+  test('every entry says call, and the emergency level says an ambulance', () {
     // Every entry has to send her to a person. The three urgent levels have to
     // use the word for a call; the next-appointment level may say speak or
     // mention, because for that answer a call would be the wrong instruction.
@@ -157,10 +157,17 @@ void main() {
       expect(wantedAr.any(callsAr.contains), isTrue,
           reason: '${entry.id} never sends her to a person in Arabic');
       if (entry.level == CallLevel.emergency) {
-        expect(calls.contains('999'), isTrue,
-            reason: '${entry.id} is an emergency without the number');
-        expect(callsAr.contains('999'), isTrue,
-            reason: '${entry.id} is an emergency without the number in Arabic');
+        // The number itself left the copy when the app stopped assuming she is
+        // in the UK. An emergency entry now says "call an ambulance", which is
+        // true everywhere, and the number is printed once from the country she
+        // chose. A digit in this line would be right in one country and wrong
+        // in the rest.
+        expect(calls.contains('ambulance'), isTrue,
+            reason: '${entry.id} is an emergency without the ambulance');
+        expect(callsAr.contains('الإسعاف'), isTrue,
+            reason: '${entry.id} is an emergency without the ambulance in Arabic');
+        expect(RegExp(r'\d{3}').hasMatch(calls), isFalse,
+            reason: '${entry.id} still carries a number that is only right in one country');
       }
     }
   });
