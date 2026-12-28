@@ -354,7 +354,7 @@ class _TodayPage extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 0.92,
+          childAspectRatio: 0.84,
           children: [
             _action(context, Icons.favorite_outline, const Color(0xFFCE4A66),
                 t('kick_title', lang), KicksPage(state: state)),
@@ -554,11 +554,11 @@ class _TodayPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CircleAvatar(
-              radius: 26,
+              radius: 23,
               backgroundColor: color,
-              child: Icon(icon, color: Colors.white, size: 28),
+              child: Icon(icon, color: Colors.white, size: 25),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Text(
               label,
               textAlign: TextAlign.center,
