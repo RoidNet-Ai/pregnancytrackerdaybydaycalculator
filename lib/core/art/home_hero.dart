@@ -69,7 +69,7 @@ class HomeHero extends StatelessWidget {
     required this.onAppointments,
     required this.onAllTools,
     required this.onCall,
-    this.drawingHeight = 180,
+    this.drawingHeight,
   });
 
   final int week;
@@ -90,7 +90,29 @@ class HomeHero extends StatelessWidget {
   /// The way to the red flags. A door, not an alarm.
   final VoidCallback onCall;
 
-  final double drawingHeight;
+  /// How tall the drawing is, when the caller wants to say. Null - the default
+  /// - means the hero works it out from the space it is given, which is what
+  /// the call site should leave it to: a screen that hands down a number has to
+  /// know this widget's layout, and the number then has to be kept in step with
+  /// every other thing on the page.
+  final double? drawingHeight;
+
+  /// The drawing's height for a box of [space] dp.
+  ///
+  /// Calibrated on the two measurements that exist: at 320x568 the page is 45 dp
+  /// taller than the screen with a 180 dp drawing and fits at 130; at 640 and
+  /// above the full 180 fits. So the drawing is full height from 640 up, gives
+  /// up its 50 dp between 640 and 568, and never goes below 130. Interpolating
+  /// only in the band nobody measured keeps both measured phones exactly where
+  /// they were.
+  static double drawingFor(double space) {
+    const full = 180.0;
+    const floor = 130.0;
+    const low = 568.0;
+    const high = 640.0;
+    final f = ((space - low) / (high - low)).clamp(0.0, 1.0);
+    return floor + (full - floor) * f;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,9 +127,17 @@ class HomeHero extends StatelessWidget {
     // labels. So the layout changes rather than the words: the title goes
     // under the numeral, and the tools become rows.
     final big = MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    // The hero sizes its own drawing: a bounded box is the space it actually
+    // has, and an unbounded one (a scroll view) means the screen is the space.
+    // Either way the call site stops passing a number.
+    return LayoutBuilder(builder: (context, box) {
+      final space = box.hasBoundedHeight
+          ? box.maxHeight
+          : MediaQuery.sizeOf(context).height;
+      final art = drawingHeight ?? drawingFor(space);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
         // The date is the quietest line on the screen, not the loudest. It was
         // set in the palette's own colour at title size, which made the least
         // important line on the page read as its heading and cost two big lines
@@ -204,7 +234,7 @@ class HomeHero extends StatelessWidget {
             // it is 140 instead of 180, because the rule is that the week and
             // the three doors are on the first screen at every text size and
             // something has to give.
-            height: big ? drawingHeight * 0.6 : drawingHeight,
+            height: big ? art * 0.6 : art,
             child: DrawnArt(
               aspect: 1,
               settle: 0.5,
@@ -305,8 +335,9 @@ class HomeHero extends StatelessWidget {
           ),
           child: Text(copy.allTools),
         ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
   /// The safety door: named, tinted, and never a bare icon.

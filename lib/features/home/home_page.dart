@@ -210,19 +210,14 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
     final now = DateTime.now();
     final week = ((now.difference(startedOn).inDays) ~/ 7 + 1)
         .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.length);
-    // The drawing gives up height before anything else does, and only on the
-    // phones that need it. At 320x568 the page measured 45 dp taller than the
-    // screen with a 180 dp drawing; on a 640-tall phone the same page fits with
-    // room to spare, so the picture is not shrunk where it does not have to be.
-    // The safety door and the type size are not touched: the door is the one
-    // thing on this screen that must not move for a layout. Measured, not
-    // guessed - test/home_fold_test.dart prints content against viewport, and
-    // the bottom of the door by name, for both phones.
-    final shortScreen = MediaQuery.sizeOf(context).height < 640;
+    // No drawing height is passed: the hero works it out from the space it is
+    // given, so the number lives in one place instead of being kept in step
+    // here. The fold rule it must hold is still the measured one - at 320x568
+    // the page has to fit with the safety door on the first screen, and
+    // test/home_fold_test.dart prints that for both phones.
     return HomeHero(
       week: week,
       startedOn: startedOn,
-      drawingHeight: shortScreen ? 130 : 180,
       copy: HomeHeroCopy(
         weekLabel: (week, from) => t('home_week_label', lang)
             .replaceAll('{week}', lat(week))
