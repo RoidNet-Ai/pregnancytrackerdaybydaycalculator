@@ -12,9 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/art/home_hero.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
-import 'package:pregnancytrackerdaybydaycalculator/core/l10n/digits.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
+
+import 'support/hero_copy.dart';
 
 Future<void> _loadFonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
@@ -52,39 +53,6 @@ class _RecordOnly extends GoldenFileComparator {
   Uri getTestUri(Uri key, int? version) => key;
 }
 
-String _titleOnly(String title) {
-  final i = title.indexOf(':');
-  if (i < 0) return title;
-  final rest = title.substring(i + 1).trim();
-  return rest.isEmpty ? title : rest;
-}
-
-HomeHeroCopy _copy(String lang, int weekIndex) {
-  final ar = lang == 'ar';
-  final week = spec.weeks[weekIndex];
-  return HomeHeroCopy(
-    // The week, with the date it is counted from - the same date the number is
-    // computed from, so the label cannot drift from the value.
-    weekLabel: (n, from) => ar
-        ? 'محسوباً من ${readableDate(from, 'ar').replaceAll(' ', '\u00A0')}'
-        : 'Counted from ${readableDate(from, 'en')}',
-    // The drawing, said out loud, from the same two values it is drawn from.
-    artLabel: (n, title) => ar
-        ? 'الأسبوع ${lat(n)}. الجنين مرسوم بنسب هذا الأسبوع، داخل الرحم. هذا الأسبوع: $title'
-        : 'Week $n. The baby drawn at the proportions recorded for this week, '
-            'inside the womb. This week: $title',
-    title: _titleOnly(week.title(lang)),
-    sentence: week.development(lang),
-    logToday: ar ? 'سجّل يومك' : 'Log today',
-    // Not الركلات: the literal plural of an English UI word. What she counts is
-    // حركة الجنين, and that is what the tile says.
-    kicks: ar ? 'حركة الجنين' : 'Kicks',
-    appointments: ar ? 'المواعيد' : 'Appointments',
-    allTools: ar ? 'كل الأدوات' : 'All tools',
-    callLine: ar ? 'متى تطلب المساعدة فوراً' : 'When to call',
-  );
-}
-
 Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(spec, lang: lang),
@@ -106,7 +74,7 @@ Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
             HomeHero(
               week: spec.weeks[weekIndex].weekNumber,
               startedOn: DateTime(2026, 6, 12),
-              copy: _copy(lang, weekIndex),
+              copy: heroCopy(lang, weekIndex),
               onOpenWeek: () {},
               onLog: () {},
               onKicks: () {},
@@ -125,18 +93,22 @@ void main() {
   setUpAll(() => goldenFileComparator = _RecordOnly());
 
   for (final lang in ['en', 'ar']) {
-    testWidgets('hero on a 320x568 phone, $lang', (tester) async {
-      tester.view.physicalSize = const Size(320 * 2, 568 * 2);
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(_page(lang, 1.0, 22));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(tester.takeException(), isNull);
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('shots/art/home_hero_320_$lang.png'),
-      );
-      await tester.pumpWidget(const SizedBox.shrink());
-    });
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('hero on a 320x568 phone, $lang at ${scale}x', (tester) async {
+        tester.view.physicalSize = const Size(320 * 2, 568 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_page(lang, scale, 22));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(
+            'shots/art/home_hero_320_$lang${scale == 2.0 ? '_200' : ''}.png',
+          ),
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
   }
 }

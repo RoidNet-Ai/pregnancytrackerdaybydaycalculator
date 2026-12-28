@@ -57,7 +57,7 @@ class HomeHeroCopy {
 /// the drawing is the measured baby at that week, without a card around it.
 ///
 ///   HomeHero(week: 23, copy: copy, onOpenWeek: ..., ...)
-class HomeHero extends StatelessWidget {
+class HomeHero extends StatefulWidget {
   const HomeHero({
     super.key,
     required this.week,
@@ -92,19 +92,22 @@ class HomeHero extends StatelessWidget {
 
   /// How tall the drawing is, when the caller wants to say. Null - the default
   /// - means the hero works it out from the space it is given, which is what
-  /// the call site should leave it to: a screen that hands down a number has to
-  /// know this widget's layout, and the number then has to be kept in step with
-  /// every other thing on the page.
+  /// the call site should leave it to.
   final double? drawingHeight;
 
-  /// The drawing's height for a box of [space] dp.
+  /// The chrome around the hero on the home page: the app bar, the list's top
+  /// padding and its bottom padding. The hero cannot see any of it from inside
+  /// itself, so it is named here where the fold test can disagree with it.
+  /// Measured at 320x568: hero top 64, content bottom 23 below the hero.
+  static const double pageChrome = 88;
+
+  /// The drawing's height for a box of [space] dp, used above 100% text, where
+  /// the page is allowed to scroll.
   ///
   /// Calibrated on the two measurements that exist: at 320x568 the page is 45 dp
   /// taller than the screen with a 180 dp drawing and fits at 130; at 640 and
-  /// above the full 180 fits. So the drawing is full height from 640 up, gives
-  /// up its 50 dp between 640 and 568, and never goes below 130. Interpolating
-  /// only in the band nobody measured keeps both measured phones exactly where
-  /// they were.
+  /// above the full 180 fits. Interpolating only in the band nobody measured
+  /// keeps both measured phones exactly where they were.
   static double drawingFor(double space) {
     const full = 180.0;
     const floor = 130.0;
@@ -112,6 +115,56 @@ class HomeHero extends StatelessWidget {
     const high = 640.0;
     final f = ((space - low) / (high - low)).clamp(0.0, 1.0);
     return floor + (full - floor) * f;
+  }
+
+  @override
+  State<HomeHero> createState() => _HomeHeroState();
+}
+
+class _HomeHeroState extends State<HomeHero> {
+  /// The height of everything in the hero that is not the drawing, measured
+  /// from the last layout: the whole hero minus the drawing it was given. Null
+  /// until the first frame has been laid out.
+  double? _others;
+
+  /// The drawing height this frame was built with, so the measurement can
+  /// subtract it and leave the words and the doors.
+  double _used = 0;
+
+  final GlobalKey _boxKey = GlobalKey();
+
+  // The hero's own fields, read through the widget: the state owns the fit, the
+  // widget owns the copy and the callbacks.
+  HomeHeroCopy get copy => widget.copy;
+  int get week => widget.week;
+  DateTime get startedOn => widget.startedOn;
+  double? get drawingHeight => widget.drawingHeight;
+  VoidCallback get onOpenWeek => widget.onOpenWeek;
+  VoidCallback get onLog => widget.onLog;
+  VoidCallback get onKicks => widget.onKicks;
+  VoidCallback get onAppointments => widget.onAppointments;
+  VoidCallback get onAllTools => widget.onAllTools;
+  VoidCallback get onCall => widget.onCall;
+
+  /// Reports the hero's laid-out height once per frame, after layout.
+  Widget _measuredWrap(Widget child) => NotificationListener<SizeChangedLayoutNotification>(
+        onNotification: (n) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final box = _boxKey.currentContext?.findRenderObject();
+            if (box is RenderBox && box.hasSize) _measured(box.size.height);
+          });
+          return true;
+        },
+        child: SizeChangedLayoutNotifier(
+          child: KeyedSubtree(key: _boxKey, child: child),
+        ),
+      );
+
+  void _measured(double total) {
+    final others = total - _used;
+    if (_others != null && (_others! - others).abs() < 0.5) return;
+    if (!mounted) return;
+    setState(() => _others = others);
   }
 
   @override
@@ -126,18 +179,50 @@ class HomeHero extends StatelessWidget {
     // title being cut, and three tool tiles across cannot hold their own
     // labels. So the layout changes rather than the words: the title goes
     // under the numeral, and the tools become rows.
-    final big = MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3;
-    // The hero sizes its own drawing: a bounded box is the space it actually
-    // has, and an unbounded one (a scroll view) means the screen is the space.
-    // Either way the call site stops passing a number.
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final big = scale > 1.3;
     return LayoutBuilder(builder: (context, box) {
-      final space = box.hasBoundedHeight
-          ? box.maxHeight
-          : MediaQuery.sizeOf(context).height;
-      final art = drawingHeight ?? drawingFor(space);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      final screen = MediaQuery.sizeOf(context).height;
+      final space = box.hasBoundedHeight ? box.maxHeight : screen;
+      final ramp = drawingHeight ?? HomeHero.drawingFor(space);
+      // At 100% the hero fits itself to the screen: the column is bounded to the
+      // viewport minus what the page puts under it, and the drawing is the one
+      // child that flexes, so it takes whatever the words and the doors leave.
+      // A string that grows a line now costs the drawing a line instead of
+      // pushing the safety door off the screen. Above 100% the page is allowed
+      // to scroll - it always has - so the drawing keeps its measured height
+      // there rather than shrinking to nothing.
+      final budget = space - HomeHero.pageChrome;
+      final fits = scale <= 1.0;
+      // The drawing is the child that gives way, and it gives way by exactly
+      // what the words and the doors leave: the rest of the hero is measured on
+      // every layout, so a sentence that grows a line costs the drawing a line
+      // instead of pushing the safety door off the first screen. The floor keeps
+      // it a drawing; past that the page scrolls, as it always has.
+      final room = _others == null ? ramp : (budget - _others!).clamp(96.0, ramp);
+      final drawing = fits ? room : ramp;
+      _used = big ? ramp * 0.6 : drawing;
+      final Widget art = SizedBox(
+        height: big ? ramp * 0.6 : drawing,
+        child: DrawnArt(
+          aspect: 1,
+          settle: 0.5,
+          period: const Duration(seconds: 9),
+          semanticsLabel: copy.artLabel(week, copy.title),
+          build: (t) => WeekHeadPainter(
+            t: t,
+            week: week,
+            primary: scheme.primary,
+            feel: scheme.secondary,
+            surface: scheme.surface,
+            ground: false,
+          ),
+        ),
+      );
+      final column = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         // The date is the quietest line on the screen, not the loudest. It was
         // set in the palette's own colour at title size, which made the least
         // important line on the page read as its heading and cost two big lines
@@ -225,32 +310,27 @@ class HomeHero extends StatelessWidget {
         // sentence is what the page is. Nothing is cut, only reordered.
         if (!big) Text(copy.sentence, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 8),
-        // The drawing, tappable: it is the way to the week in full.
-        InkWell(
-          onTap: onOpenWeek,
-          borderRadius: BorderRadius.circular(20),
-          child: SizedBox(
-            // The drawing gives up height before the doors do: at large text
-            // it is 140 instead of 180, because the rule is that the week and
-            // the three doors are on the first screen at every text size and
-            // something has to give.
-            height: big ? art * 0.6 : art,
-            child: DrawnArt(
-              aspect: 1,
-              settle: 0.5,
-              period: const Duration(seconds: 9),
-              semanticsLabel: copy.artLabel(week, copy.title),
-              build: (t) => WeekHeadPainter(
-                t: t,
-                week: week,
-                primary: scheme.primary,
-                feel: scheme.secondary,
-                surface: scheme.surface,
-                ground: false,
+        // The drawing, tappable: it is the way to the week in full. It is the
+        // child that flexes when the hero is fitting itself to the screen, so
+        // the Flexible has to be the Column's own child - a Flexible wrapped in
+        // an InkWell is a ParentDataWidget with no Flex to talk to.
+        if (fits)
+          Flexible(
+            child: InkWell(
+              onTap: onOpenWeek,
+              borderRadius: BorderRadius.circular(20),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 180),
+                child: art,
               ),
             ),
+          )
+        else
+          InkWell(
+            onTap: onOpenWeek,
+            borderRadius: BorderRadius.circular(20),
+            child: art,
           ),
-        ),
         const SizedBox(height: 6),
         // The three doors stay one row at every text size, including 200%.
         // They used to stack into full-width rows past 130%, which is where the
@@ -337,6 +417,7 @@ class HomeHero extends StatelessWidget {
         ),
         ],
       );
+      return _measuredWrap(column);
     });
   }
 

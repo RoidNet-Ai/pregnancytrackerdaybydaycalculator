@@ -211,10 +211,10 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
     final week = ((now.difference(startedOn).inDays) ~/ 7 + 1)
         .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.length);
     // No drawing height is passed: the hero works it out from the space it is
-    // given, so the number lives in one place instead of being kept in step
-    // here. The fold rule it must hold is still the measured one - at 320x568
-    // the page has to fit with the safety door on the first screen, and
-    // test/home_fold_test.dart prints that for both phones.
+    // given. At 100% it fits itself to the screen, so a string that grows a
+    // line costs the drawing a line rather than the safety door its place. The
+    // rule it must hold is still the measured one, and test/home_fold_test.dart
+    // prints it - content against viewport, and the bottom of the door by name.
     return HomeHero(
       week: week,
       startedOn: startedOn,

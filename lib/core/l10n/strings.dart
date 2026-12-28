@@ -281,7 +281,11 @@ const Map<String, Map<String, String>> appStrings = {
   'example_one_line_action': {'en': 'Clear them', 'ar': 'امسحيها'},
   'home_log_today': {'en': 'Log today', 'ar': 'سجّلي اليوم'},
   'home_kicks': {'en': 'Kicks', 'ar': 'الرفسات'},
-  'home_appointments': {'en': 'Appointments', 'ar': 'المواعيد'},
+  // "Visits" rather than "Appointments": the page behind this tile is
+  // appointments and tests, and the short word fits the tile at 200% where the
+  // long one broke across "Appointme / nts". Shrinking the label instead would
+  // land hardest on the reader who set 200% because she needs the words big.
+  'home_appointments': {'en': 'Visits', 'ar': 'الزيارات'},
   'home_all_tools': {'en': 'All tools', 'ar': 'كل الأدوات'},
   // The safety door on the home screen. English says the question the page
   // answers; the Arabic is the app's own red-flag wording, not a new phrase.
