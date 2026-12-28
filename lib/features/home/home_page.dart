@@ -515,6 +515,15 @@ DateTime? _weekStartFor(AppState state) {
   return due == null ? null : lastPeriodFromDue(due);
 }
 
+/// The week's title without the "Week 22:" the numeral already says. The hero
+/// was drawn for "23 the lungs practise breathing" beside a 23, and repeating the
+/// number twice in one line is what made the label read as a heading.
+String _heroTitle(String title) {
+  final i = title.indexOf(':');
+  if (i < 0 || i > 24) return title;
+  return title.substring(i + 1).trim();
+}
+
 Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
     final lang = state.lang;
     final now = DateTime.now();
@@ -530,7 +539,12 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
         artLabel: (week, title) => t('home_art_label', lang)
             .replaceAll('{week}', lat(week))
             .replaceAll('{title}', title),
-        title: t('home_hero_title', lang),
+        // The week's own title, not a label. It is the one place on this screen
+        // that says what this week is about; "Your week" beside the numeral said
+        // nothing the numeral had not already said.
+        title: spec.weeks.isEmpty
+            ? ''
+            : _heroTitle(spec.weeks[(week - 1).clamp(0, spec.weeks.length - 1)].title(lang)),
         sentence: t('home_hero_sentence', lang),
         logToday: t('home_log_today', lang),
         kicks: t('home_kicks', lang),
