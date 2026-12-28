@@ -82,6 +82,7 @@ class WeekHeadPainter extends CustomPainter {
     required this.primary,
     required this.feel,
     required this.surface,
+    this.ground = true,
   });
 
   /// Position in the cycle, 0 to 1.
@@ -90,6 +91,11 @@ class WeekHeadPainter extends CustomPainter {
   final Color primary;
   final Color feel;
   final Color surface;
+
+  /// Whether the water paints its own tinted ground. The week page keeps it;
+  /// the home hero passes false so the drawing sits on the page rather than in
+  /// a card.
+  final bool ground;
 
   /// Where the water sits, as a fraction of the box. The halo is centred on the
   /// same point, so the light comes from behind the sac rather than from the
@@ -117,6 +123,7 @@ class WeekHeadPainter extends CustomPainter {
       primary: primary,
       feel: feel,
       surface: surface,
+      ground: ground,
     ).paint(canvas, size);
 
     // A ring, not a disc: transparent through the middle so the baby is never
@@ -144,5 +151,6 @@ class WeekHeadPainter extends CustomPainter {
       old.week != week ||
       old.primary != primary ||
       old.feel != feel ||
-      old.surface != surface;
+      old.surface != surface ||
+      old.ground != ground;
 }
