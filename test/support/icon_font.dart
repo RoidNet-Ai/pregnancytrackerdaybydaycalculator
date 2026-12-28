@@ -14,7 +14,6 @@
 // environment variable that a run can simply not have, and a missing font is an
 // error rather than a silent skip.
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
@@ -36,7 +35,7 @@ Future<void> loadIconFont() async {
 /// The Flutter SDK this test is running under.
 ///
 /// `Platform.resolvedExecutable` is the Dart binary, which lives at
-/// <sdk>/bin/cache/dart-sdk/bin/dart, so the SDK root is five levels up. The
+/// `<sdk>/bin/cache/dart-sdk/bin/dart`, so the SDK root is five levels up. The
 /// walk is written as a search for `bin/flutter` so it does not depend on that
 /// depth staying the same. FLUTTER_ROOT is still honoured when it is set, because
 /// a runner that sets it is telling us something true; it is just no longer the
