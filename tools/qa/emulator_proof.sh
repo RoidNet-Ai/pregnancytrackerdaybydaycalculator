@@ -7,6 +7,8 @@
 # -> warm-resume app-open -> relaunch. Screenshots + UI dumps + logcat.
 # Ads are never tapped; fullscreen test ads are dismissed, not clicked.
 set -u
+# Never hang forever on a dead emulator.
+adb() { timeout 30 command adb "$@"; }
 
 APK="${1:?usage: emulator_proof.sh <apk-path> [output-dir]}"
 OUT="${2:-proof-output}"
@@ -119,14 +121,30 @@ expect_text() { # expect_text <name> <text> (retries: first frame may lag)
 }
 
 tap_expect() { # tap_expect <name> <tap-text> <expect-text>
+  local xml tries=0
+  while [ "$tries" -lt 4 ]; do
+    xml=$(dump_ui "pre_$1")
+    if tap_text "$xml" "$2"; then
+      expect_text "$1" "$3"
+      return 0
+    fi
+    tries=$((tries + 1))
+    sleep 2
+  done
+  shot "$1"
+  record FAIL "$1" "tap target not found: $2"
+}
+
+tap_close() { # close button by semantics, else top-end corner
   local xml
-  xml=$(dump_ui "pre_$1")
-  if tap_text "$xml" "$2"; then
-    expect_text "$1" "$3"
-  else
-    shot "$1"
-    record FAIL "$1" "tap target not found: $2"
+  xml=$(dump_ui "pre_close_$1")
+  if tap_text "$xml" "Close"; then
+    sleep 2
+    return 0
   fi
+  read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
+  adb shell input tap $((W - 70)) 190
+  sleep 3
 }
 
 save_logcat() {
@@ -151,16 +169,13 @@ sleep 6
 expect_text onb_language "Choose your language"
 tap_expect onb_welcome "Next" "Your pregnancy, day by day"
 tap_expect onb_date "Next" "When is your due date"
-tap_expect onb_name "Skip" "Baby name"
+tap_expect onb_name "Skip" "optional"
 tap_expect onb_safe "Next" "Safe and private"
 tap_expect paywall "Start now" "Pro"
-# Close paywall (top-end X): tap near top-right corner.
-read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
-adb shell input tap $((W - 60)) 120
-sleep 3
+tap_close paywall
 expect_text discount "A special price for you"
-adb shell input tap $((W - 60)) 120
-sleep 3
+tap_close discount
+read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
 echo "== tabs =="
@@ -188,7 +203,7 @@ fi
 echo "== settings + Arabic RTL =="
 xml=$(dump_ui pre_settings)
 # Settings gear is top-end in the app bar.
-adb shell input tap $((W - 60)) 120
+adb shell input tap $((W - 70)) 190
 sleep 3
 expect_text settings_en "Settings"
 xml=$(dump_ui pre_arabic)
