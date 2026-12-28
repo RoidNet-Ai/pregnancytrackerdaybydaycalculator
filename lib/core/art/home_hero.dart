@@ -18,7 +18,6 @@ class HomeHeroCopy {
     required this.kicks,
     required this.appointments,
     required this.allTools,
-    required this.callLine,
   });
 
   /// The week, said with the date it is counted from.
@@ -43,7 +42,6 @@ class HomeHeroCopy {
   final String kicks;
   final String appointments;
   final String allTools;
-  final String callLine;
 }
 
 /// The top of the home page: her week, one sentence, one drawing, and a door.
@@ -65,8 +63,7 @@ class HomeHero extends StatelessWidget {
     required this.onKicks,
     required this.onAppointments,
     required this.onAllTools,
-    required this.onCall,
-    this.drawingHeight = 190,
+    this.drawingHeight = 180,
   });
 
   final int week;
@@ -83,10 +80,6 @@ class HomeHero extends StatelessWidget {
   final VoidCallback onKicks;
   final VoidCallback onAppointments;
   final VoidCallback onAllTools;
-
-  /// The way to the red flags. A door, not an alarm: it is a line of text with
-  /// a chevron, in the page's own ink, and nothing about it moves.
-  final VoidCallback onCall;
 
   final double drawingHeight;
 
@@ -173,43 +166,29 @@ class HomeHero extends StatelessWidget {
               ),
             ],
           ),
-        const SizedBox(height: 10),
-        Text(copy.sentence, style: theme.textTheme.bodyLarge),
-        const SizedBox(height: 6),
         const SizedBox(height: 8),
-        // The door to the red flags. No colour of its own, no icon that warns:
-        // a permanent alarm is a thing people learn to ignore, and this is the
-        // one line where being ignored costs the most.
-        InkWell(
-          onTap: onCall,
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    copy.callLine,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                Icon(Icons.chevron_right, size: 20, color: scheme.onSurfaceVariant),
-              ],
-            ),
-          ),
-        ),
+        // One sentence, then the drawing. The line that used to stand here -
+        // the door to the red flags - is in the app bar on every screen, which
+        // is where a safety net belongs; as a line above the drawing it cost a
+        // whole row of the first screen at every text size, and the owner's rule
+        // is that what the page is for sits above the fold.
+        //
+        // At 200% that sentence is six or seven lines on a 320-wide phone, which
+        // is taller than the drawing itself: it moves under the drawing there,
+        // because the week and the picture are what the page is for and the
+        // sentence is what the page is. Nothing is cut, only reordered.
+        if (!big) Text(copy.sentence, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: 8),
         // The drawing, tappable: it is the way to the week in full.
         InkWell(
           onTap: onOpenWeek,
           borderRadius: BorderRadius.circular(20),
           child: SizedBox(
-            // In the large-text layout the drawing grows with the words, so it
-            // stays the subject of the page instead of becoming a stamp under
-            // a wall of text. Not proportionally: a drawing at twice its size
-            // would push everything else off the screen.
-            height: big ? drawingHeight * 1.4 : drawingHeight,
+            // The drawing keeps its height at every text size. It used to grow
+            // by 40% in the large-text layout, which made the words and the
+            // picture both taller and pushed the picture itself off the first
+            // screen - the opposite of what a subject of the page should do.
+            height: drawingHeight,
             child: DrawnArt(
               aspect: 1,
               settle: 0.5,
@@ -227,6 +206,10 @@ class HomeHero extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
+        if (big) ...[
+          Text(copy.sentence, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 8),
+        ],
         if (big)
           Column(
             children: [

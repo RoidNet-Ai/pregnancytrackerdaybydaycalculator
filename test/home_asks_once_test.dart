@@ -50,6 +50,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     // The question is gone and the week is what is on the screen.
     expect(find.textContaining('last period'), findsNothing);
-    expect(find.textContaining('counted from'), findsOneWidget);
+    // The date line no longer names the week as well: the numeral under it is
+    // the week. What it still does is say what the count runs from.
+    expect(find.textContaining('Counted from'), findsOneWidget);
   });
 }

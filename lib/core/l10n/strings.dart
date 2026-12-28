@@ -258,9 +258,12 @@ const Map<String, Map<String, String>> appStrings = {
   // a sentence read at seven in the morning, not a heading. The two label
   // functions are templates because they carry the week, the date and the
   // drawing's facts - the caller fills {week}, {from}, {title}.
+  // The numeral is the week number. Saying "Week 22" above a 22 is the same
+  // fact twice in two adjacent lines, which is what the owner read as a screen
+  // saying nothing; the line keeps only the date the count runs from.
   'home_week_label': {
-    'en': 'Week {week}, counted from {from}',
-    'ar': 'الأسبوع {week}، محسوباً من {from}',
+    'en': 'Counted from {from}',
+    'ar': 'محسوباً من {from}',
   },
   'home_art_label': {
     'en': 'Week {week}. The baby drawn at the proportions recorded for this '

@@ -39,6 +39,10 @@ void main() {
 
     expect(state.onboarded, isTrue);
     expect(find.text(shortName('en')), findsOneWidget);
-    expect(find.text(spec.taglineEn), findsOneWidget);
+    // The tagline is not on the home screen any more: it was a second line
+    // under the app name saying what the app is, on a screen whose job is to
+    // say where she is this week. It lives in About, where someone is reading
+    // about the app rather than using it.
+    expect(find.text(spec.taglineEn), findsNothing);
   });
 }

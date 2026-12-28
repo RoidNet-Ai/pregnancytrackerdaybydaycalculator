@@ -65,8 +65,8 @@ HomeHeroCopy _copy(String lang, int weekIndex) {
     // The week, with the date it is counted from - the same date the number is
     // computed from, so the label cannot drift from the value.
     weekLabel: (n, from) => ar
-        ? 'الأسبوع ${lat(n)}، محسوب من ${readableDate(from, 'ar').replaceAll(' ', '\u00A0')}'
-        : 'Week $n, counted from ${readableDate(from, 'en')}',
+        ? 'محسوباً من ${readableDate(from, 'ar').replaceAll(' ', '\u00A0')}'
+        : 'Counted from ${readableDate(from, 'en')}',
     // The drawing, said out loud, from the same two values it is drawn from.
     artLabel: (n, title) => ar
         ? 'الأسبوع ${lat(n)}. الجنين مرسوم بنسب هذا الأسبوع، داخل الرحم. هذا الأسبوع: $title'
@@ -80,10 +80,6 @@ HomeHeroCopy _copy(String lang, int weekIndex) {
     kicks: ar ? 'حركة الجنين' : 'Kicks',
     appointments: ar ? 'المواعيد' : 'Appointments',
     allTools: ar ? 'كل الأدوات' : 'All tools',
-    // Asking for help, not calling a particular person: what is behind this
-    // door is bleeding, reduced movements, waters, an ambulance. Pending the
-    // Arabic audit lane's answer.
-    callLine: ar ? 'متى تطلبين المساعدة؟' : 'When to call for help',
   );
 }
 
@@ -114,7 +110,6 @@ Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
               onKicks: () {},
               onAppointments: () {},
               onAllTools: () {},
-              onCall: () {},
             ),
           ],
         ),

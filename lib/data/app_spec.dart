@@ -123,8 +123,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 1,
-      titleEn: 'Week 1: the first day of your period',
-      titleAr: 'الأسبوع الأول: أول يوم في الدورة',
+      titleEn: 'The first day of your period',
+      titleAr: 'أول يوم في الدورة',
       developmentEn: 'Pregnancy is dated from the first day of your last period, so week 1 is the week of the period itself. There is no pregnancy yet: this is the date every other week is counted from.',
       developmentAr: 'يُحسب الحمل من أول يوم في آخر دورة، فالأسبوع الأول هو أسبوع الدورة نفسه. لا يوجد حمل بعد: هذا هو التاريخ الذي تُحسب منه كل الأسابيع.',
       symptomsEn: 'Cramps, tiredness and a heavier flow are usual. Nothing about this week is different from any other period.',
@@ -138,8 +138,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 2,
-      titleEn: 'Week 2: ovulation is about a week away',
-      titleAr: 'الأسبوع الثاني: التبويض بعد نحو أسبوع',
+      titleEn: 'Ovulation is about a week away',
+      titleAr: 'التبويض بعد نحو أسبوع',
       developmentEn: 'Ovulation usually happens around day 14 of a 28-day cycle, so in a regular cycle this is the week before the egg is released.',
       developmentAr: 'يحدث التبويض عادة حول اليوم الرابع عشر من دورة مدتها 28 يوماً، ففي الدورة المنتظمة يكون هذا الأسبوع الذي يسبق إطلاق البويضة.',
       symptomsEn: 'Cervical mucus becomes clearer and stretchier near ovulation, and some feel a one-sided twinge.',
@@ -153,8 +153,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 3,
-      titleEn: 'Week 3: fertilisation and the journey to the womb',
-      titleAr: 'الأسبوع الثالث: التلقيح والرحلة إلى الرحم',
+      titleEn: 'Fertilisation and the journey to the womb',
+      titleAr: 'التلقيح والرحلة إلى الرحم',
       developmentEn: 'If a sperm meets the egg, fertilisation happens in the fallopian tube and the ball of cells travels down to the womb, arriving around the end of this week.',
       developmentAr: 'إذا التقت النطفة بالبويضة، يحدث التلقيح في قناة فالوب وتنتقل كتلة الخلايا إلى الرحم، وتصل مع نهاية هذا الأسبوع.',
       symptomsEn: 'Nothing yet, and no test can be positive this early: implantation has not happened.',
@@ -168,8 +168,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 4,
-      titleEn: 'Week 4: the first missed period',
-      titleAr: 'الأسبوع الرابع: أول دورة فائتة',
+      titleEn: 'The first missed period',
+      titleAr: 'أول دورة فائتة',
       sizeEn: 'a poppy seed',
       sizeAr: 'بذرة خشخاش',
       developmentEn: 'The fertilized egg implants in the uterus lining and the neural tube, the start of the brain and spine, begins to form.',
@@ -190,8 +190,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 5,
-      titleEn: 'Week 5: the heart tube starts to beat',
-      titleAr: 'الأسبوع الخامس: أنبوب القلب يبدأ بالنبض',
+      titleEn: 'The heart tube starts to beat',
+      titleAr: 'أنبوب القلب يبدأ بالنبض',
       sizeEn: 'a sesame seed',
       sizeAr: 'حبة سمسم',
       developmentEn: 'The heart tube starts to beat and the brain and spinal cord are forming quickly.',
@@ -215,8 +215,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 6,
-      titleEn: 'Week 6: the heart is beating',
-      titleAr: 'الأسبوع السادس: القلب ينبض',
+      titleEn: 'The heart is beating',
+      titleAr: 'القلب ينبض',
       sizeEn: 'a lentil',
       sizeAr: 'حبة عدس',
       developmentEn: 'Tiny buds that become arms and legs appear, and facial features begin to take shape.',
@@ -237,8 +237,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 7,
-      titleEn: 'Week 7: hands and feet begin to form',
-      titleAr: 'الأسبوع السابع: بداية تشكل اليدين والقدمين',
+      titleEn: 'Hands and feet begin to form',
+      titleAr: 'بداية تشكل اليدين والقدمين',
       sizeEn: 'a blueberry',
       sizeAr: 'حبة حمّص',
       developmentEn: 'The brain grows rapidly and tiny hands and feet are forming.',
@@ -262,8 +262,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 8,
-      titleEn: 'Week 8: the first appointment',
-      titleAr: 'الأسبوع الثامن: الموعد الأول',
+      titleEn: 'The first appointment',
+      titleAr: 'الموعد الأول',
       sizeEn: 'a raspberry',
       sizeAr: 'حبة عنب',
       developmentEn: 'Fingers and toes are forming and all major organs have begun to develop.',
@@ -284,8 +284,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 9,
-      titleEn: 'Week 9: the first tiny movements',
-      titleAr: 'الأسبوع التاسع: أول حركة صغيرة',
+      titleEn: 'The first tiny movements',
+      titleAr: 'أول حركة صغيرة',
       sizeEn: 'a cherry',
       sizeAr: 'حبة كرز',
       developmentEn: 'The embryo is now called a fetus; muscles form and it makes its first tiny movements you cannot feel yet.',
@@ -309,8 +309,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 10,
-      titleEn: 'Week 10: the booking appointment',
-      titleAr: 'الأسبوع العاشر: موعد الحجز',
+      titleEn: 'The booking appointment',
+      titleAr: 'موعد الحجز',
       sizeEn: 'a strawberry',
       sizeAr: 'حبة فراولة',
       developmentEn: 'Vital organs are formed and starting to function, and fingernails begin to grow.',
@@ -331,8 +331,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 11,
-      titleEn: 'Week 11: tooth buds and the first hiccups',
-      titleAr: 'الأسبوع الحادي عشر: براعم الأسنان وأول حازوقة',
+      titleEn: 'Tooth buds and the first hiccups',
+      titleAr: 'براعم الأسنان وأول حازوقة',
       sizeEn: 'a fig',
       sizeAr: 'حبة تين',
       developmentEn: 'Tooth buds form under the gums and the baby can hiccup.',
@@ -356,8 +356,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 12,
-      titleEn: 'Week 12: the risk of miscarriage drops',
-      titleAr: 'الأسبوع الثاني عشر: خطر فقدان الحمل ينخفض',
+      titleEn: 'The risk of miscarriage drops',
+      titleAr: 'خطر فقدان الحمل ينخفض',
       sizeEn: 'a lime',
       sizeAr: 'ليمونة خضراء',
       developmentEn: 'Reflexes develop and the kidneys begin producing urine.',
@@ -378,8 +378,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 13,
-      titleEn: 'Week 13: fingerprints and vocal cords',
-      titleAr: 'الأسبوع الثالث عشر: بصمات الأصابع والحبال الصوتية',
+      titleEn: 'Fingerprints and vocal cords',
+      titleAr: 'بصمات الأصابع والحبال الصوتية',
       sizeEn: 'a lemon',
       sizeAr: 'ليمونة',
       developmentEn: 'Vocal cords form and unique fingerprints appear on tiny fingers.',
@@ -403,8 +403,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 14,
-      titleEn: 'Week 14: the second trimester',
-      titleAr: 'الأسبوع الرابع عشر: الثلث الثاني',
+      titleEn: 'The second trimester',
+      titleAr: 'الثلث الثاني',
       sizeEn: 'a peach',
       sizeAr: 'خوخة',
       developmentEn: 'The baby can make facial expressions, and fine hair called lanugo covers the body.',
@@ -425,8 +425,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 15,
-      titleEn: 'Week 15: light through closed eyelids',
-      titleAr: 'الأسبوع الخامس عشر: الضوء خلف الجفون المغلقة',
+      titleEn: 'Light through closed eyelids',
+      titleAr: 'الضوء خلف الجفون المغلقة',
       sizeEn: 'an apple',
       sizeAr: 'تفاحة',
       developmentEn: 'The baby senses light through closed eyelids, and the legs now outgrow the arms.',
@@ -450,8 +450,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 16,
-      titleEn: 'Week 16: you may feel the first movements',
-      titleAr: 'الأسبوع السادس عشر: قد تشعرين بأول حركة',
+      titleEn: 'You may feel the first movements',
+      titleAr: 'قد تشعرين بأول حركة',
       sizeEn: 'an avocado',
       sizeAr: 'حبة أفوكادو',
       developmentEn: 'The eyes can move and the ears are developing enough to pick up sounds.',
@@ -472,8 +472,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 17,
-      titleEn: 'Week 17: the skeleton hardens',
-      titleAr: 'الأسبوع السابع عشر: الهيكل يبدأ بالتصلب',
+      titleEn: 'The skeleton hardens',
+      titleAr: 'الهيكل يبدأ بالتصلب',
       sizeEn: 'a pear',
       sizeAr: 'كمثرى',
       developmentEn: 'A fat layer begins to form under the skin and the skeleton starts hardening from cartilage to bone.',
@@ -497,8 +497,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 18,
-      titleEn: 'Week 18: the first flutters',
-      titleAr: 'الأسبوع الثامن عشر: أول رفرفة',
+      titleEn: 'The first flutters',
+      titleAr: 'أول رفرفة',
       sizeEn: 'a bell pepper',
       sizeAr: 'فلفل أخضر',
       developmentEn: 'The ears reach their final position and the baby can hear your heartbeat and voice.',
@@ -519,8 +519,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 19,
-      titleEn: 'Week 19: a coating protects the skin',
-      titleAr: 'الأسبوع التاسع عشر: طبقة تحمي الجلد',
+      titleEn: 'A coating protects the skin',
+      titleAr: 'طبقة تحمي الجلد',
       sizeEn: 'a mango',
       sizeAr: 'حبة مانجو',
       developmentEn: 'A white, cheese-like coating called vernix protects the skin from the amniotic fluid.',
@@ -544,8 +544,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 20,
-      titleEn: 'Week 20: the anomaly scan',
-      titleAr: 'الأسبوع العشرون: التصوير التفصيلي',
+      titleEn: 'The anomaly scan',
+      titleAr: 'التصوير التفصيلي',
       sizeEn: 'a banana',
       sizeAr: 'موزة',
       developmentEn: 'Halfway there: the baby swallows amniotic fluid, practicing digestion.',
@@ -566,8 +566,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 21,
-      titleEn: 'Week 21: eyebrows and taste buds',
-      titleAr: 'الأسبوع الحادي والعشرون: الحواجب وبراعم التذوق',
+      titleEn: 'Eyebrows and taste buds',
+      titleAr: 'الحواجب وبراعم التذوق',
       sizeEn: 'a carrot',
       sizeAr: 'جزرة',
       developmentEn: 'Taste buds develop and eyebrows and eyelids are now visible.',
@@ -591,8 +591,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 22,
-      titleEn: 'Week 22: he can feel your hand on the bump',
-      titleAr: 'الأسبوع الثاني والعشرون: يشعر بيدك على البطن',
+      titleEn: 'He can feel your hand on the bump',
+      titleAr: 'يشعر بيدك على البطن',
       sizeEn: 'a papaya',
       sizeAr: 'حبة بابايا',
       developmentEn: 'Lips and eyelids are distinct and the baby can sense touch and grip the cord.',
@@ -613,8 +613,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 23,
-      titleEn: 'Week 23: the lungs practise breathing',
-      titleAr: 'الأسبوع الثالث والعشرون: الرئتان تتدرّبان على التنفس',
+      titleEn: 'The lungs practise breathing',
+      titleAr: 'الرئتان تتدرّبان على التنفس',
       sizeEn: 'a grapefruit',
       sizeAr: 'ليمون هندي',
       developmentEn: 'The lungs practice breathing motions, though they get oxygen from the placenta.',
@@ -638,8 +638,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 24,
-      titleEn: 'Week 24: the earliest a baby might survive',
-      titleAr: 'الأسبوع الرابع والعشرون: أبكر وقت قد يعيش فيه الطفل',
+      titleEn: 'The earliest a baby might survive',
+      titleAr: 'أبكر وقت قد يعيش فيه الطفل',
       sizeEn: 'a cantaloupe melon',
       sizeAr: 'شمام',
       developmentEn: 'The lungs begin making surfactant, the substance that lets air sacs inflate after birth.',
@@ -660,8 +660,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 25,
-      titleEn: 'Week 25: the baby hears familiar voices',
-      titleAr: 'الأسبوع الخامس والعشرون: الجنين يسمع الأصوات المألوفة',
+      titleEn: 'The baby hears familiar voices',
+      titleAr: 'الجنين يسمع الأصوات المألوفة',
       sizeEn: 'a cauliflower',
       sizeAr: 'قرنبيط',
       developmentEn: 'The baby responds to familiar voices and the hair begins to show color and texture.',
@@ -685,8 +685,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 26,
-      titleEn: 'Week 26: he opens his eyes for the first time',
-      titleAr: 'الأسبوع السادس والعشرون: يفتح عينيه أول مرة',
+      titleEn: 'He opens his eyes for the first time',
+      titleAr: 'يفتح عينيه أول مرة',
       sizeEn: 'a head of lettuce',
       sizeAr: 'رأس خس',
       developmentEn: 'The eyes begin to open and the lungs keep branching like a tree.',
@@ -707,8 +707,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 27,
-      titleEn: 'Week 27: his own sleep and wake cycle',
-      titleAr: 'الأسبوع السابع والعشرون: دورات نومه ويقظته',
+      titleEn: 'His own sleep and wake cycle',
+      titleAr: 'دورات نومه ويقظته',
       sizeEn: 'a swede',
       sizeAr: 'حبة شلغم',
       developmentEn: 'The brain is very active and the baby shows regular sleep and wake cycles.',
@@ -732,8 +732,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 28,
-      titleEn: 'Week 28: the third trimester',
-      titleAr: 'الأسبوع الثامن والعشرون: الثلث الثالث',
+      titleEn: 'The third trimester',
+      titleAr: 'الثلث الثالث',
       sizeEn: 'an aubergine',
       sizeAr: 'حبة باذنجان',
       developmentEn: 'The baby can blink and may already dream in REM sleep.',
@@ -754,8 +754,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 29,
-      titleEn: 'Week 29: movements feel stronger',
-      titleAr: 'الأسبوع التاسع والعشرون: الحركات أقوى وأوضح',
+      titleEn: 'Movements feel stronger',
+      titleAr: 'الحركات أقوى وأوضح',
       sizeEn: 'a butternut squash',
       sizeAr: 'حبة قرع عسلي',
       developmentEn: 'Muscles and bones keep strengthening and movements feel stronger and more defined.',
@@ -779,8 +779,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 30,
-      titleEn: 'Week 30: the eyes can focus now',
-      titleAr: 'الأسبوع الثلاثون: العينان تستطيعان التركيز الآن',
+      titleEn: 'The eyes can focus now',
+      titleAr: 'العينان تستطيعان التركيز الآن',
       sizeEn: 'a cabbage',
       sizeAr: 'رأس ملفوف',
       developmentEn: 'The brain develops its grooves and folds, and the baby begins regulating some of its own temperature.',
@@ -801,8 +801,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 31,
-      titleEn: 'Week 31: the skin smooths as the fat goes on',
-      titleAr: 'الأسبوع الحادي والثلاثون: الجلد ينبسط مع تراكم الدهون',
+      titleEn: 'The skin smooths as the fat goes on',
+      titleAr: 'الجلد ينبسط مع تراكم الدهون',
       sizeEn: 'a coconut',
       sizeAr: 'حبة جوز هند',
       developmentEn: 'All five senses are now working, including taste and smell through the amniotic fluid.',
@@ -826,8 +826,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 32,
-      titleEn: 'Week 32: a kilo of fat before the birth',
-      titleAr: 'الأسبوع الثاني والثلاثون: كيلوغرام من الدهن قبل الولادة',
+      titleEn: 'A kilo of fat before the birth',
+      titleAr: 'كيلوغرام من الدهن قبل الولادة',
       sizeEn: 'a large beetroot',
       sizeAr: 'حبة شمندر كبيرة',
       developmentEn: 'The baby is putting on weight steadily and toenails are complete.',
@@ -848,8 +848,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 33,
-      titleEn: 'Week 33: Braxton Hicks, and when they are not',
-      titleAr: 'الأسبوع الثالث والثلاثون: انقباضات براكستون هيكس، ومتى لا تكون كذلك',
+      titleEn: 'Braxton Hicks, and when they are not',
+      titleAr: 'انقباضات براكستون هيكس، ومتى لا تكون كذلك',
       sizeEn: 'a pineapple',
       sizeAr: 'حبة أناناس',
       developmentEn: 'The bones harden everywhere except the skull, which stays flexible for birth.',
@@ -870,8 +870,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 34,
-      titleEn: 'Week 34: the head drops and the breath comes easier',
-      titleAr: 'الأسبوع الرابع والثلاثون: ينزل الرأس فيخف النفس',
+      titleEn: 'The head drops and the breath comes easier',
+      titleAr: 'ينزل الرأس فيخف النفس',
       sizeEn: 'a honeydew melon',
       sizeAr: 'شمام عسلي',
       developmentEn: 'The central nervous system and lungs keep maturing, and the vernix coating thickens.',
@@ -892,8 +892,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 35,
-      titleEn: 'Week 35: nearly ready, and putting on fat',
-      titleAr: 'الأسبوع الخامس والثلاثون: قريب من الجاهزية، ويكتسب الدهون',
+      titleEn: 'Nearly ready, and putting on fat',
+      titleAr: 'قريب من الجاهزية، ويكتسب الدهون',
       sizeEn: 'a large courgette',
       sizeAr: 'كوسا كبيرة',
       developmentEn: 'The kidneys are fully developed and the liver starts processing waste.',
@@ -917,8 +917,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 36,
-      titleEn: 'Week 36: the baby is usually head down now',
-      titleAr: 'الأسبوع السادس والثلاثون: رأس الطفل غالباً إلى الأسفل الآن',
+      titleEn: 'The baby is usually head down now',
+      titleAr: 'رأس الطفل غالباً إلى الأسفل الآن',
       sizeEn: 'a romaine lettuce',
       sizeAr: 'رأس خس روماني',
       developmentEn: 'The baby sheds most of its lanugo and vernix and usually settles head-down.',
@@ -939,8 +939,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 37,
-      titleEn: 'Week 37: early term',
-      titleAr: 'الأسبوع السابع والثلاثون: بداية تمام الحمل',
+      titleEn: 'Early term',
+      titleAr: 'بداية تمام الحمل',
       sizeEn: 'a bunch of chard',
       sizeAr: 'حزمة سلق',
       developmentEn: 'The baby is considered early term and keeps practicing breathing motions.',
@@ -964,8 +964,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 38,
-      titleEn: 'Week 38: early signs of labour',
-      titleAr: 'الأسبوع الثامن والثلاثون: علامات المخاض المبكرة',
+      titleEn: 'Early signs of labour',
+      titleAr: 'علامات المخاض المبكرة',
       sizeEn: 'a leek',
       sizeAr: 'عود كرّاث',
       developmentEn: 'The grip is firm and fat keeps padding the body for temperature control after birth.',
@@ -986,8 +986,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 39,
-      titleEn: 'Week 39: when to go in',
-      titleAr: 'الأسبوع التاسع والثلاثون: متى تذهبين',
+      titleEn: 'When to go in',
+      titleAr: 'متى تذهبين',
       sizeEn: 'a small watermelon',
       sizeAr: 'بطيخة صغيرة',
       developmentEn: 'The baby is full term and the brain keeps growing fast right up to birth.',
@@ -1010,8 +1010,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 40,
-      titleEn: 'Week 40: the due date is a guess',
-      titleAr: 'الأسبوع الأربعون: موعد الولادة تخمين',
+      titleEn: 'The due date is a guess',
+      titleAr: 'موعد الولادة تخمين',
       sizeEn: 'a small pumpkin',
       sizeAr: 'قرعة صغيرة',
       developmentEn: 'This is due-date week; only a small share of babies arrive exactly on their due date.',
@@ -1032,8 +1032,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 41,
-      titleEn: 'Week 41: late term, watched closely',
-      titleAr: 'الأسبوع الحادي والأربعون: تجاوز الموعد بمتابعة لصيقة',
+      titleEn: 'Late term, watched closely',
+      titleAr: 'تجاوز الموعد بمتابعة لصيقة',
       sizeEn: 'a watermelon',
       sizeAr: 'بطيخة',
       developmentEn: 'Now late term, the baby is closely monitored and the placenta is watched for aging.',
@@ -1057,8 +1057,8 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 42,
-      titleEn: 'Week 42: post-term, and delivery is planned',
-      titleAr: 'الأسبوع الثاني والأربعون: بعد الموعد وتُخطَّط الولادة',
+      titleEn: 'Post-term, and delivery is planned',
+      titleAr: 'بعد الموعد وتُخطَّط الولادة',
       sizeEn: 'a large watermelon',
       sizeAr: 'بطيخة كبيرة',
       developmentEn: 'Post-term now; the baby is watched very closely and delivery is usually planned soon.',
@@ -1082,7 +1082,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 1,
-      titleEn: 'After the birth, week 1: rest and watch',
+      titleEn: 'After the birth, week 1: Rest and watch',
       titleAr: 'بعد الولادة، الأسبوع الأول: راحة ومراقبة',
       steps: [
         PlanStep('Lie down whenever the baby sleeps', 'استلقي كلما نام الطفل'),
@@ -1093,7 +1093,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 2,
-      titleEn: 'After the birth, week 2: feeding rhythm',
+      titleEn: 'After the birth, week 2: Feeding rhythm',
       titleAr: 'بعد الولادة، الأسبوع الثاني: إيقاع الرضاعة',
       steps: [
         PlanStep('Count wet nappies, not minutes', 'احسبي الحفاضات المبللة لا الدقائق'),
@@ -1104,7 +1104,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 3,
-      titleEn: 'After the birth, week 3: first steps outside',
+      titleEn: 'After the birth, week 3: First steps outside',
       titleAr: 'بعد الولادة، الأسبوع الثالث: أول خطوات في الخارج',
       steps: [
         PlanStep('Ten-minute walk, twice', 'مشي عشر دقائق مرتين'),
@@ -1115,7 +1115,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 4,
-      titleEn: 'After the birth, week 4: build the base',
+      titleEn: 'After the birth, week 4: Build the base',
       titleAr: 'بعد الولادة، الأسبوع الرابع: ابني الأساس',
       steps: [
         PlanStep('Walk fifteen minutes daily', 'امشي خمس عشرة دقيقة يومياً'),
@@ -1126,7 +1126,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 5,
-      titleEn: 'After the birth, week 5: prepare the review',
+      titleEn: 'After the birth, week 5: Prepare the review',
       titleAr: 'بعد الولادة، الأسبوع الخامس: جهزي المراجعة',
       steps: [
         PlanStep('Write three questions for the doctor', 'اكتبي ثلاثة أسئلة للطبيب'),
@@ -1137,7 +1137,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 6,
-      titleEn: 'After the birth, week 6: the check',
+      titleEn: 'After the birth, week 6: The check',
       titleAr: 'بعد الولادة، الأسبوع السادس: الفحص',
       steps: [
         PlanStep('Attend the six-week review', 'احضري فحص الستة أسابيع'),
@@ -1148,7 +1148,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 7,
-      titleEn: 'After the birth, week 7: add strength',
+      titleEn: 'After the birth, week 7: Add strength',
       titleAr: 'بعد الولادة، الأسبوع السابع: أضيفي قوة',
       steps: [
         PlanStep('Two short strength sessions, no crunching', 'جلستان قصيرتان للقوة بلا تمارين بطن'),
@@ -1159,7 +1159,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 8,
-      titleEn: 'After the birth, week 8: test the pelvic floor',
+      titleEn: 'After the birth, week 8: Test the pelvic floor',
       titleAr: 'بعد الولادة، الأسبوع الثامن: اختبري قاع الحوض',
       steps: [
         PlanStep('Notice leaking when you cough or jump', 'لاحظي التسريب عند السعال أو القفز'),
@@ -1170,7 +1170,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 9,
-      titleEn: 'After the birth, week 9: routine, not rush',
+      titleEn: 'After the birth, week 9: Routine, not rush',
       titleAr: 'بعد الولادة، الأسبوع التاسع: روتين لا عجلة',
       steps: [
         PlanStep('One thing for yourself this week', 'شيء واحد لنفسك هذا الأسبوع'),
@@ -1181,7 +1181,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 10,
-      titleEn: 'After the birth, week 10: return to movement',
+      titleEn: 'After the birth, week 10: Return to movement',
       titleAr: 'بعد الولادة، الأسبوع العاشر: عودة للحركة',
       steps: [
         PlanStep('Try a gentle run-walk if dry and steady', 'جربي جرياً ومشياً لطيفاً إن لم يكن هناك نزيف وكان قاع الحوض ثابتاً'),
@@ -1192,7 +1192,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 11,
-      titleEn: 'After the birth, week 11: the new normal',
+      titleEn: 'After the birth, week 11: The new normal',
       titleAr: 'بعد الولادة، الأسبوع الحادي عشر: الطبيعي الجديد',
       steps: [
         PlanStep('Two strength sessions a week', 'جلستان قوة في الأسبوع'),
@@ -1203,7 +1203,7 @@ final AppSpec spec = AppSpec(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 12,
-      titleEn: 'After the birth, week 12: close the program',
+      titleEn: 'After the birth, week 12: Close the program',
       titleAr: 'بعد الولادة، الأسبوع الثاني عشر: إنهاء البرنامج',
       steps: [
         PlanStep('Read the twelve-week summary', 'اقرئي ملخص الاثني عشر أسبوعاً'),

@@ -101,7 +101,7 @@ class HomePage extends StatelessWidget {
       body: ListView(
         // A wider margin than the usual 16: text that starts almost at the
         // glass is the other half of why a dense page reads as uncomfortable.
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
         children: [
           // Today's date in the Hijri calendar, when that is the calendar the
           // person chose. Nothing is printed for the Gregorian choice: the phone
@@ -116,16 +116,11 @@ class HomePage extends StatelessWidget {
                     ),
               ),
             ),
-          Text(
-            spec.tagline(lang),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
           if (spec.hasSignature) ...[
-            SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
-                ? spec.signatureTitleAr
-                : spec.signatureTitleEn),
+            // No label above the week. The numeral, the date it is counted from
+            // and the week's own sentence say where she is; a heading that
+            // announces the heading under it was the first thing to go when the
+            // owner said the screen scrolled.
             // With a date the section's week view is the drawn hero instead of a
             // card: the same week, the same figure the week page carries, and
             // the one question still on the page when there is no date at all.
@@ -302,18 +297,26 @@ class HomePage extends StatelessWidget {
                           // line, so Arabic gets a word instead of a slash.
                           // The count names its unit: "9 / 36" alone leaves
                           // the reader to work out what is counted.
-                          Text(
-                            lang == 'ar'
-                              ? '${lat(weeksDone)} من 42 ${t('weeks_word', lang)}'
-                              : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                ),
+                          // Flexible, because the Arabic count is wider than
+                          // the row has room for beside the title at 320 dp:
+                          // it overflowed by 6 pixels once the page got short
+                          // enough for this card to be laid out. It wraps
+                          // instead of pushing the title out of the card.
+                          Flexible(
+                            child: Text(
+                              lang == 'ar'
+                                ? '${lat(weeksDone)} من 42 ${t('weeks_word', lang)}'
+                                : '${lat(weeksDone)} / 42 ${t('weeks_word', lang)}',
+                              textAlign: TextAlign.end,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
+                            ),
                           ),
                           Icon(Icons.chevron_right,
                               color: Theme.of(context)
@@ -550,7 +553,6 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
         kicks: t('home_kicks', lang),
         appointments: t('home_appointments', lang),
         allTools: t('home_all_tools', lang),
-        callLine: t('home_call_line', lang),
       ),
       onOpenWeek: () => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => ProgramPage(state: state)),
@@ -566,9 +568,6 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
       ),
       onAllTools: () => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => CalculatorsIndexPage(state: state)),
-      ),
-      onCall: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
       ),
     );
   }
