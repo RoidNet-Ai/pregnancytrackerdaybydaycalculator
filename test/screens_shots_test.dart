@@ -594,6 +594,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(state, HomePage(state: state)));
     await tester.pump(const Duration(milliseconds: 400));
+    await tester.scrollUntilVisible(
+        find.byIcon(Icons.health_and_safety_outlined), 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.health_and_safety_outlined));
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp),
