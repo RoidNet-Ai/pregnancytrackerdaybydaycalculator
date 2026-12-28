@@ -254,6 +254,34 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'عُدّي عشر حركات في جلسة واحدة، في وقت يكون فيه جنينك عادةً نشيطاً.'
   },
   'kick_minutes': {'en': 'minutes', 'ar': 'دقائق'},
+  'due_lmp_question': {
+    'en': 'When did your last period start?',
+    'ar': 'متى بدأت آخر دورة؟',
+  },
+  'due_pick_date': {'en': 'Choose the date', 'ar': 'اختاري التاريخ'},
+  'due_unknown_link': {
+    'en': 'I do not know that date',
+    'ar': 'لا أعرف ذلك التاريخ',
+  },
+  'due_alt_title': {
+    'en': 'Which date do you know?',
+    'ar': 'أي تاريخ تعرفينه؟',
+  },
+  'due_alt_conception': {'en': 'The day of conception', 'ar': 'يوم حدوث الحمل'},
+  'due_alt_transfer': {
+    'en': 'The day of the IVF transfer',
+    'ar': 'يوم نقل الأجنة',
+  },
+  'due_conception_question': {
+    'en': 'When did conception happen?',
+    'ar': 'متى حدث الحمل؟',
+  },
+  'due_transfer_question': {'en': 'When was the transfer?', 'ar': 'متى كان النقل؟'},
+  'due_counted_from': {
+    'en': 'Counted from {date}',
+    'ar': 'محسوباً من {date}',
+  },
+  'due_use_this': {'en': 'Use this date', 'ar': 'استخدمي هذا التاريخ'},
   'kick_trail_one': {'en': 'one kick recorded', 'ar': 'رفسة واحدة مسجّلة'},
   'kick_trail_label': {
     'en': 'Kicks today, drawn from your times',

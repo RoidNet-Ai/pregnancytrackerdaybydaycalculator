@@ -165,13 +165,25 @@ class HomePage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        TextButton(
-                          onPressed: state.dismissExample,
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(0, 44),
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                        // The label wraps rather than holding its whole width:
+                        // "Clear the example" beside a title in a 320-wide
+                        // phone is 48 pixels more than the row has, and a
+                        // button that cannot shrink is what overflows. A wrapped
+                        // label is a two-line button; an overflowing row is a
+                        // broken screen.
+                        Flexible(
+                          child: TextButton(
+                            onPressed: state.dismissExample,
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(0, 44),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                            ),
+                            child: Text(
+                              t('example_clear', lang),
+                              textAlign: TextAlign.end,
+                            ),
                           ),
-                          child: Text(t('example_clear', lang)),
                         ),
                       ],
                     ),

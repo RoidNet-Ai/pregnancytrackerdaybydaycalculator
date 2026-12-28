@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
+import 'due_date_alternatives.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
@@ -54,42 +55,6 @@ class _SignatureSectionState extends State<SignatureSection> {
     final cycle = await _askCycleLength();
     await widget.state
         .setDateFlag(kDueDateKey, dueDateFromLastPeriod(picked, cycleLength: cycle));
-    if (mounted) setState(() {});
-  }
-
-  /// Conception, for a person who knows the day rather than the period.
-  Future<void> _pickConceptionDate() async {
-    final picked = await _pickPastDate(daysBack: 100, window: 300);
-    if (picked == null) return;
-    await widget.state.setDateFlag(kDueDateKey, dueDateFromConception(picked));
-    if (mounted) setState(() {});
-  }
-
-  /// An IVF transfer, which is day 3 or day 5 and is not the same date as
-  /// conception. Asked once, then the date.
-  Future<void> _pickTransferDate() async {
-    final ar = widget.state.lang == 'ar';
-    final embryoDay = await showDialog<int>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(ar ? 'يوم نقل الجنين' : 'Which transfer day?'),
-        children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.of(context).pop(3),
-            child: Text(ar ? 'اليوم الثالث' : 'Day 3'),
-          ),
-          SimpleDialogOption(
-            onPressed: () => Navigator.of(context).pop(5),
-            child: Text(ar ? 'اليوم الخامس' : 'Day 5'),
-          ),
-        ],
-      ),
-    );
-    if (embryoDay == null || !mounted) return;
-    final picked = await _pickPastDate(daysBack: 100, window: 300);
-    if (picked == null) return;
-    await widget.state
-        .setDateFlag(kDueDateKey, dueDateFromTransfer(picked, embryoDay: embryoDay));
     if (mounted) setState(() {});
   }
 
@@ -196,70 +161,33 @@ class _SignatureSectionState extends State<SignatureSection> {
   /// Nothing entered yet: the due date is the one the app asks for first,
   /// because most people meet this app while they are pregnant.
   Widget _noDateYet(BuildContext context) {
-    final ar = widget.state.lang == 'ar';
+    // One question, one button, one quiet way out. The five ways to answer were
+    // five buttons and a paragraph on the first screen a person ever sees, which
+    // is a form, not a question. The other two dates live behind the link, one
+    // per screen, and the birth-date path is no longer part of this flow at all:
+    // a woman who has given birth is not answering a due-date question.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          ar ? 'متى موعد الولادة؟' : 'When is your due date?',
+          t('due_lmp_question', widget.state.lang),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 4),
-        Text(
-          ar
-              ? 'أدخلي الموعد مرة واحدة، وسيحسب التطبيق أسبوعك وأيامك المتبقية ويفتح لك محتوى هذا الأسبوع بدل أن تعدي بنفسك.'
-              : 'Enter it once and the app works out your week, the days left, and this week\'s content, instead of leaving you to count.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: FilledButton.tonal(
-            onPressed: _pickDueDate,
-            child: Text(ar ? 'اختاري الموعد' : 'Set the date'),
-          ),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
             onPressed: _pickLastPeriod,
-            child: Text(ar
-                ? 'أعرف أول يوم من آخر دورة'
-                : 'I know the first day of my last period'),
+            child: Text(t('due_pick_date', widget.state.lang)),
           ),
         ),
         Align(
-          alignment: AlignmentDirectional.centerEnd,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
-            onPressed: _pickConceptionDate,
-            child: Text(ar ? 'أعرف تاريخ الحمل' : 'I know the conception date'),
-          ),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: _pickTransferDate,
-            child: Text(ar
-                ? 'حمل عن طريق أطفال الأنابيب'
-                : 'It was an IVF transfer'),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 4),
-          child: Text(
-            ar
-                ? 'من ذلك اليوم يُحسب موعد الولادة: 280 يوماً بعده، وهي القاعدة نفسها التي يعدّ بها باقي التطبيق.'
-                : 'The due date is 280 days after that day, which is the rule the rest of the app counts with.',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: _pickBirthDate,
-            child: Text(ar
-                ? 'ولدت بالفعل؟ أدخلي تاريخ الولادة'
-                : 'Already had the baby? Enter the birth date'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => DueDateAlternativesPage(state: widget.state),
+            )),
+            child: Text(t('due_unknown_link', widget.state.lang)),
           ),
         ),
       ],

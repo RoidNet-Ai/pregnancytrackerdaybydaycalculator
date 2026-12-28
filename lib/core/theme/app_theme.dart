@@ -189,6 +189,14 @@ ThemeData buildTheme(AppSpec spec,
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
+        // A filled button's label is white on its fill, and the tonal variant
+        // inherits this theme: without an explicit foreground it keeps tonal's
+        // default onSecondaryContainer, a dark tone. On the teal fill that reads
+        // as a dead control - the first screen's only action, in the owner's own
+        // screenshot. Nothing in this app checks a colour pairing, which is why
+        // nothing failed when the theme set a background and left the label to a
+        // default; this line is that pairing.
+        foregroundColor: Colors.white,
       ).copyWith(backgroundBuilder: glossBackground),
     ),
     inputDecorationTheme: InputDecorationTheme(

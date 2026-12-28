@@ -32,6 +32,7 @@ class WombFigure extends CustomPainter {
     required this.primary,
     required this.feel,
     required this.surface,
+    this.ground = true,
   });
 
   /// Position in the cycle, 0 to 1.
@@ -48,6 +49,13 @@ class WombFigure extends CustomPainter {
   final Color feel;
 
   final Color surface;
+
+  /// Whether the drawing paints its own tinted ground. A drawing on a page is
+  /// a drawing; a drawing in a rounded tinted square is a picture in a card,
+  /// and the card is what makes it look like an asset someone placed. The hero
+  /// on the home page passes false and sits on the page; the week head keeps
+  /// its ground, where it is the only thing on an otherwise white screen.
+  final bool ground;
 
   /// Warm skin, deliberately not the section colour: a teal baby would be a
   /// diagram of a baby. The section colour lives in the water around it.
@@ -78,18 +86,20 @@ class WombFigure extends CustomPainter {
     // The ground: the section's colour as a wash, strongest at the top left and
     // gone by the foot, so the drawing sits in the page rather than in a
     // coloured box.
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, Radius.circular(s * 0.10)),
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            primary.withValues(alpha: 0.15),
-            primary.withValues(alpha: 0.02),
-          ],
-        ).createShader(rect),
-    );
+    if (ground) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, Radius.circular(s * 0.10)),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              primary.withValues(alpha: 0.15),
+              primary.withValues(alpha: 0.02),
+            ],
+          ).createShader(rect),
+      );
+    }
 
     final centre = Offset(w * 0.5, h * 0.52);
     final sacMm = _sacInHeads(week) * p.headMm;
@@ -206,6 +216,22 @@ class WombFigure extends CustomPainter {
           colors: [_skin, _skinShade],
         ).createShader(torso.getBounds()),
     );
+    // An edge, because the figure is the palest thing on a pale halo.
+    //
+    // Measured: the skin fill and the halo are 1.23 to 1 in luminance - the same
+    // lightness, eleven points apart in green - so on a dimmed screen the body
+    // dissolves into the circle behind it and the drawing stops being a drawing.
+    // One warm line at 0.45 gives the shape an edge without turning it into a
+    // cartoon outline: the same ink the face uses, thin enough to read as a
+    // drawn edge rather than a border.
+    canvas.drawPath(
+      torso,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = d * 0.016
+        ..strokeJoin = StrokeJoin.round
+        ..color = _ink.withValues(alpha: 0.62),
+    );
     // The spine, drawn as a soft line down the back rather than as an outline,
     // so the torso has a side that is the back and a side that is the front.
     canvas.drawPath(
@@ -235,6 +261,15 @@ class WombFigure extends CustomPainter {
             (knee.dx + ankle.dx) / 2 + femur * 0.06, (knee.dy + ankle.dy) / 2 + femur * 0.10,
             ankle.dx, ankle.dy,
           );
+        // The edge, then the limb on top of it: the same line the torso and the
+        // head carry, and the only way a stroked limb can have one without
+        // being redrawn as a shape at every week.
+        canvas.drawPath(path, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width + d * 0.016
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..color = _ink.withValues(alpha: 0.62));
         canvas.drawPath(path, Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = width
@@ -253,6 +288,16 @@ class WombFigure extends CustomPainter {
       canvas.save();
       canvas.translate(ankle.dx - femur * 0.06, ankle.dy + femur * 0.04);
       canvas.rotate(-0.55);
+      canvas.drawOval(
+        Rect.fromCenter(
+            center: Offset.zero,
+            width: femur * 0.40 + d * 0.016,
+            height: femur * 0.22 + d * 0.016),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = d * 0.016
+          ..color = _ink.withValues(alpha: 0.62),
+      );
       canvas.drawOval(
         Rect.fromCenter(center: Offset.zero, width: femur * 0.40, height: femur * 0.22),
         skin,
@@ -273,12 +318,16 @@ class WombFigure extends CustomPainter {
       final farElbow = farShoulder + Offset(-femur * 0.34, femur * 0.16);
       final farHand = farShoulder + Offset(-femur * 0.44, -femur * 0.22);
       leg(farShoulder, farElbow, farHand, _skinShade, limbWidth * 0.92);
+      canvas.drawCircle(farHand, limbWidth * 0.52 + d * 0.008,
+          Paint()..color = _ink.withValues(alpha: 0.45));
       canvas.drawCircle(farHand, limbWidth * 0.52, Paint()..color = _skinShade);
 
       final nearShoulder = Offset(d * 0.10, d * 0.22);
       final nearElbow = nearShoulder + Offset(-femur * 0.40, femur * 0.20);
       final nearHand = nearShoulder + Offset(-femur * 0.42, -femur * 0.10);
       leg(nearShoulder, nearElbow, nearHand, _skin, limbWidth);
+      canvas.drawCircle(nearHand, limbWidth * 0.56 + d * 0.008,
+          Paint()..color = _ink.withValues(alpha: 0.45));
       canvas.drawCircle(nearHand, limbWidth * 0.56, skin);
     }
 
@@ -298,6 +347,16 @@ class WombFigure extends CustomPainter {
     final headCentre = Offset(-d * 0.14, -d * 0.62);
     final headR = d * 0.50;
     canvas.drawCircle(headCentre, headR, skin);
+    // The same edge the torso carries, for the same reason: the head is the
+    // largest pale area in the drawing and the one that disappears first.
+    canvas.drawCircle(
+      headCentre,
+      headR,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = d * 0.016
+        ..color = _ink.withValues(alpha: 0.62),
+    );
     canvas.drawArc(
       Rect.fromCircle(center: headCentre, radius: headR * 0.97),
       math.pi * 0.10,
@@ -518,5 +577,9 @@ class WombFigure extends CustomPainter {
 
   @override
   bool shouldRepaint(WombFigure old) =>
-      old.t != t || old.week != week || old.primary != primary || old.feel != feel;
+      old.t != t ||
+      old.week != week ||
+      old.primary != primary ||
+      old.feel != feel ||
+      old.ground != ground;
 }
