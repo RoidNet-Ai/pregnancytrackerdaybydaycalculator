@@ -28,20 +28,6 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
-    // How many of the 42 pregnancy weeks have every step ticked. The card used
-    // to count steps against the whole plan, so the first thing a new install
-    // said was "0 / 155", which reads as homework she is behind on before she
-    // has started. A week is the unit she actually thinks in.
-    var weeksDone = 0;
-    for (var w = 0; w < spec.weeks.length; w++) {
-      final week = spec.weeks[w];
-      if (week.phase != WeekPhase.pregnancy || week.steps.isEmpty) continue;
-      var all = true;
-      for (var s = 0; s < week.steps.length; s++) {
-        if (!state.isStepDone('w${w}s$s')) all = false;
-      }
-      if (all) weeksDone++;
-    }
     return Scaffold(
       appBar: AppBar(
         // The bar carries the short name, not the listing's title. At 100% the
@@ -124,6 +110,31 @@ class HomePage extends StatelessWidget {
                   child: SignatureSection(state: state),
                 ),
               ),
+          ],
+          // One line and one action. This was a card with a heading and three
+          // lines of body text - the second-largest block on a paying user's
+          // home screen, telling her the screen was fake. The explanation lives
+          // on the log page now, which is where the sample entries are shown as
+          // if they were hers.
+          if (state.showExample) ...[
+            const SizedBox(height: gapS),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    t('example_one_line', lang),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: state.dismissExample,
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 40)),
+                  child: Text(t('example_one_line_action', lang)),
+                ),
+              ],
+            ),
           ],
         ],
       ),
@@ -220,6 +231,7 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
         kicks: t('home_kicks', lang),
         appointments: t('home_appointments', lang),
         allTools: t('home_all_tools', lang),
+        callLine: t('home_call_line', lang),
       ),
       onOpenWeek: () => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => ProgramPage(state: state)),
@@ -238,159 +250,9 @@ Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
       onAllTools: () => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => AllToolsPage(state: state)),
       ),
-    );
-  }
-
-class _WeekCard extends StatelessWidget {
-  const _WeekCard({required this.state});
-
-  final AppState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final lang = state.lang;
-    final start = state.dateFlag('programme_start');
-    final scheme = Theme.of(context).colorScheme;
-    if (start == null) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(lang == 'ar' ? 'أي أسبوع أنت فيه؟' : 'Which week are you in?',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 4),
-              Text(
-                lang == 'ar'
-                    ? 'حددي تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
-                    : "Set the start date and the app shows today's step instead of asking you to count weeks.",
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FilledButton.tonal(
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now().subtract(const Duration(days: 400)),
-                      lastDate: DateTime.now(),
-                    );
-                    if (picked != null) {
-                      await state.setDateFlag('programme_start', picked);
-                    }
-                  },
-                  child: Text(t('pick_date', lang)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    final days = DateTime.now().difference(start).inDays;
-    final weekIndex = (days ~/ 7).clamp(0, spec.weeks.length - 1);
-    final week = spec.weeks[weekIndex];
-    var nextIndex = 0;
-    for (var i = 0; i < week.steps.length; i++) {
-      if (!state.isStepDone('w${weekIndex}s$i')) {
-        nextIndex = i;
-        break;
-      }
-    }
-    var allDone = true;
-    for (var i = 0; i < week.steps.length; i++) {
-      if (!state.isStepDone('w${weekIndex}s$i')) allDone = false;
-    }
-    return Card(
-      color: scheme.secondaryContainer.withValues(alpha: 0.4),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(weekIndex + 1)} · ${week.title(lang)}',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-                Flexible(
-                  child: Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            if (allDone)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  lang == 'ar'
-                      ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
-                      : "This week's steps are done. The next week starts on its own.",
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              )
-            else
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: false,
-                onChanged: (_) => state.toggleStep('w${weekIndex}s$nextIndex'),
-                title: Text(week.steps[nextIndex].title(lang)),
-                subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
-              ),
-          ],
-        ),
+      onCall: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
       ),
     );
   }
-}
 
-/// One of the home's two tools: an icon over its label, half a card wide.
-///
-/// The label is drawn at the size it has always been drawn at and is allowed to
-/// wrap, because the alternative - shrinking the Arabic label until it fits one
-/// line - is the same defect in a smaller font.
-class _ToolTile extends StatelessWidget {
-  const _ToolTile({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-        // Top-aligned, not centred: the two tiles share a row, and an English
-        // label that wraps to two lines next to one that does not would drop
-        // the shorter label half a line out of step with its neighbour.
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 30, color: theme.colorScheme.primary),
-            const SizedBox(height: 10),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w700, height: 1.25),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

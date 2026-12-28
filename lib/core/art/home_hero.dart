@@ -18,6 +18,7 @@ class HomeHeroCopy {
     required this.kicks,
     required this.appointments,
     required this.allTools,
+    required this.callLine,
   });
 
   /// The week, said with the date it is counted from.
@@ -42,6 +43,10 @@ class HomeHeroCopy {
   final String kicks;
   final String appointments;
   final String allTools;
+
+  /// The safety door, named. A shield glyph in the app bar is a 24-point target
+  /// that names nothing; this says when to call, in words.
+  final String callLine;
 }
 
 /// The top of the home page: her week, one sentence, one drawing, and a door.
@@ -63,6 +68,7 @@ class HomeHero extends StatelessWidget {
     required this.onKicks,
     required this.onAppointments,
     required this.onAllTools,
+    required this.onCall,
     this.drawingHeight = 180,
   });
 
@@ -80,6 +86,9 @@ class HomeHero extends StatelessWidget {
   final VoidCallback onKicks;
   final VoidCallback onAppointments;
   final VoidCallback onAllTools;
+
+  /// The way to the red flags. A door, not an alarm.
+  final VoidCallback onCall;
 
   final double drawingHeight;
 
@@ -191,11 +200,11 @@ class HomeHero extends StatelessWidget {
           onTap: onOpenWeek,
           borderRadius: BorderRadius.circular(20),
           child: SizedBox(
-            // The drawing keeps its height at every text size. It used to grow
-            // by 40% in the large-text layout, which made the words and the
-            // picture both taller and pushed the picture itself off the first
-            // screen - the opposite of what a subject of the page should do.
-            height: drawingHeight,
+            // The drawing gives up height before the doors do: at large text
+            // it is 140 instead of 180, because the rule is that the week and
+            // the three doors are on the first screen at every text size and
+            // something has to give.
+            height: big ? drawingHeight * 0.6 : drawingHeight,
             child: DrawnArt(
               aspect: 1,
               settle: 0.5,
@@ -213,90 +222,117 @@ class HomeHero extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        if (big) ...[
-          Text(copy.sentence, style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 8),
-        ],
-        if (big)
-          Column(
-            children: [
-              for (final tool in [
-                (Icons.edit_note, copy.logToday, onLog),
-                (Icons.timeline, copy.kicks, onKicks),
-                (Icons.event_available, copy.appointments, onAppointments),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+        // The three doors stay one row at every text size, including 200%.
+        // They used to stack into full-width rows past 130%, which is where the
+        // extra screen at 200% came from: the woman who needs the large text is
+        // the one least able to go looking for the counter. The label wraps to
+        // a second line instead, and the row is allowed to be taller than the
+        // old one - what it is never allowed to be is off the screen.
+        IntrinsicHeight(
+          child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final tool in [
+              (Icons.edit_note, copy.logToday, onLog),
+              (Icons.timeline, copy.kicks, onKicks),
+              (Icons.event_available, copy.appointments, onAppointments),
+            ])
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: InkWell(
                     onTap: tool.$3,
                     borderRadius: BorderRadius.circular(16),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                      padding: EdgeInsets.symmetric(
+                        vertical: big ? 12 : 14,
+                        horizontal: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: scheme.primary.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: Row(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(tool.$1, color: scheme.primary, size: 22),
-                          const SizedBox(width: 12),
-                          Expanded(child: Text(tool.$2, style: theme.textTheme.bodyMedium)),
+                          const SizedBox(height: 6),
+                          // Two lines, wrapped at a space: a label is never cut
+                          // with an ellipsis, and a word is never broken in the
+                          // middle, which is what makes an Arabic label read as
+                          // a phrase rather than as two halves.
+                          Text(
+                            tool.$2,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall,
+                          ),
                         ],
                       ),
                     ),
                   ),
                 ),
-            ],
-          )
-        else
-          Row(
-            children: [
-              for (final tool in [
-                (Icons.edit_note, copy.logToday, onLog),
-                (Icons.timeline, copy.kicks, onKicks),
-                (Icons.event_available, copy.appointments, onAppointments),
-              ])
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 8),
-                    child: InkWell(
-                      onTap: tool.$3,
-                      borderRadius: BorderRadius.circular(16),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-                        decoration: BoxDecoration(
-                          color: scheme.primary.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Column(
-                          children: [
-                            Icon(tool.$1, color: scheme.primary, size: 22),
-                            const SizedBox(height: 6),
-                            Text(
-                              tool.$2,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+              ),
+          ],
           ),
+        ),
+        if (big) ...[
+          const SizedBox(height: 10),
+          // The sentence drops one step and moves under the doors at large
+          // text. It is a description of the page; the three doors are things
+          // she uses, and they are the part that has to stay above the fold.
+          Text(copy.sentence, style: theme.textTheme.bodyMedium),
+        ],
         const SizedBox(height: 4),
+        // "All tools" and the safety door. The door is named and tinted: the
+        // one page a woman opens at three in the morning must not be an
+        // unlabelled glyph in the chrome, and it must be on the first screen at
+        // 100% and at 200%. Side by side where they fit; at large text the door
+        // takes its own row under "All tools".
+        // "All tools" and the safety door, one under the other. Side by side
+        // the door had to be squeezed into whatever width was left, and at
+        // some text sizes that left it a column two characters wide - the
+        // safety line wrapped a character per line. Its own row is a few
+        // pixels taller and always reads.
         TextButton(
           onPressed: onAllTools,
           style: TextButton.styleFrom(
             padding: EdgeInsets.zero,
+            minimumSize: const Size(0, 40),
             alignment: AlignmentDirectional.centerStart,
           ),
           child: Text(copy.allTools),
         ),
+        _callDoor(scheme, theme),
       ],
     );
   }
+
+  /// The safety door: named, tinted, and never a bare icon.
+  Widget _callDoor(ColorScheme scheme, ThemeData theme) => InkWell(
+        onTap: onCall,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: scheme.error.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.health_and_safety_outlined, size: 18, color: scheme.error),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  copy.callLine,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.error,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
 }

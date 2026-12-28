@@ -271,18 +271,24 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'الأسبوع {week}. الطفل مرسوم بالنسب المسجّلة لهذا الأسبوع، داخل الرحم. '
         'هذا الأسبوع: {title}.',
   },
-  'home_hero_title': {'en': 'Your week', 'ar': 'أسبوعك'},
   'home_hero_sentence': {
     'en': 'What is happening, what your body is doing, and what to book.',
     'ar': 'ما يحدث، وما يفعله جسمك، وما تحجزينه.',
   },
+  // One line, on the home screen, while the log is showing sample entries. The
+  // paragraph that explains it lives on the log page, where she is looking at
+  // the sample entries as if they were hers and might believe they were saved.
+  'example_one_line': {'en': 'Sample entries', 'ar': 'مدخلات تجريبية'},
+  'example_one_line_action': {'en': 'Clear them', 'ar': 'امسحيها'},
   'home_log_today': {'en': 'Log today', 'ar': 'سجّلي اليوم'},
   'home_kicks': {'en': 'Kicks', 'ar': 'الرفسات'},
   'home_appointments': {'en': 'Appointments', 'ar': 'المواعيد'},
   'home_all_tools': {'en': 'All tools', 'ar': 'كل الأدوات'},
+  // The safety door on the home screen. English says the question the page
+  // answers; the Arabic is the app's own red-flag wording, not a new phrase.
   'home_call_line': {
-    'en': 'Call your midwife or maternity unit',
-    'ar': 'اتصلي بقابلتك أو وحدة الولادة',
+    'en': 'When to call',
+    'ar': 'متى تطلب المساعدة فوراً',
   },
   'due_lmp_question': {
     'en': 'When did your last period start?',

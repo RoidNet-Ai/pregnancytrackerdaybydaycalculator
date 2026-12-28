@@ -45,6 +45,18 @@ class _LogPageState extends State<LogPage> {
             icon: const Icon(Icons.add),
             label: Text(t('add_entry', lang)),
           ),
+          // The explanation belongs here: this is where the sample entries are
+          // shown as if they were hers, and where a person could believe they
+          // were saved. The home screen carries one line and a way to clear them.
+          if (widget.state.showExample) ...[
+            const SizedBox(height: 8),
+            Text(
+              t('example_body', lang),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
           const SizedBox(height: 4),
           // The page title is already "السجل" in Arabic; a section heading
           // with the same word puts it twice on one screen. English can say

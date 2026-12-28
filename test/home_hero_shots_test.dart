@@ -80,6 +80,7 @@ HomeHeroCopy _copy(String lang, int weekIndex) {
     kicks: ar ? 'حركة الجنين' : 'Kicks',
     appointments: ar ? 'المواعيد' : 'Appointments',
     allTools: ar ? 'كل الأدوات' : 'All tools',
+    callLine: ar ? 'متى تطلب المساعدة فوراً' : 'When to call',
   );
 }
 
@@ -110,6 +111,7 @@ Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
               onKicks: () {},
               onAppointments: () {},
               onAllTools: () {},
+              onCall: () {},
             ),
           ],
         ),
