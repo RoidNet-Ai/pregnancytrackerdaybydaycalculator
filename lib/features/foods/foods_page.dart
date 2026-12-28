@@ -66,7 +66,7 @@ class _FoodsPageState extends State<FoodsPage> {
   String _shortBody(Source source, String lang) {
     final host = (Uri.tryParse(source.url)?.host ?? '').toLowerCase();
     if (host.endsWith('nhs.uk')) {
-      return lang == 'ar' ? 'هيئة الصحة البريطانية' : 'NHS';
+      return lang == 'ar' ? 'الصحة البريطانية' : 'NHS';
     }
     if (host.endsWith('tommys.org')) {
       return lang == 'ar' ? 'توميز' : "Tommy's";
@@ -123,10 +123,10 @@ class _FoodsPageState extends State<FoodsPage> {
                       child: Text(
                         reviewed == null
                             ? (lang == 'ar'
-                                ? 'القائمة مأخوذة من هيئة الصحة البريطانية وتوميز.'
+                                ? 'القائمة مأخوذة من الصحة البريطانية وتوميز.'
                                 : 'This list comes from the NHS and Tommy\'s.')
                             : (lang == 'ar'
-                                ? 'رُوجعت في ${readableDate(reviewed, lang)} مقابل هيئة الصحة البريطانية وتوميز'
+                                ? 'رُوجعت في ${readableDate(reviewed, lang)} مقابل الصحة البريطانية وتوميز'
                                 : 'Reviewed ${readableDate(reviewed, lang)} against the NHS and Tommy\'s'),
                         style: const TextStyle(height: 1.4),
                       ),

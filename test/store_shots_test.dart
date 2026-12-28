@@ -174,8 +174,27 @@ List<String> _doneSteps() {
   return done;
 }
 
+/// The instant the report page says it was prepared at. The page reads the
+/// clock in normal use; the harness passes this, so the frame the store uploads
+/// does not change with the day it happens to be rendered on.
+final DateTime _preparedAt = DateTime(2026, 12, 20, 9, 30);
+
 Future<AppState> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
+  // Deliberately relative, not pinned. The app computes the week and the days
+  // to the due date from the clock, so a due date taken from the clock keeps
+  // the frame constant: it reads "20 weeks, 140 days to go" on any day. Pinning
+  // this to a literal makes the frame absolute instead, and the same frame then
+  // reads "21 weeks, 133 days to go" and ticks down every morning - a manifest
+  // check that fails daily for a reason that has nothing to do with the art.
+  // The log rows below are pinned because they are dates the app prints, not
+  // dates it counts from.
+  //
+  // What this argument is not: a test. There is no faketime on the build box,
+  // so nobody has moved this frame's clock a day forward and watched it come
+  // out identical. If that ever becomes possible, do it here - the argument
+  // above says the frame cannot drift, and only a shifted clock can show that
+  // it does not.
   final today = DateTime.now();
   SharedPreferences.setMockInitialValues({
     'locale': arabic ? 'ar' : 'en',
@@ -221,7 +240,7 @@ Widget _wrap(AppState state, Widget page, {required bool arabic}) {
     // that starts at row 0 carries it into the store. The app itself sets this in
     // lib/app.dart; the harness has to do the same for the pages it wraps.
     debugShowCheckedModeBanner: false,
-    theme: buildTheme(spec),
+    theme: buildTheme(spec, lang: arabic ? 'ar' : 'en'),
     locale: state.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
     // The plural list, the same one lib/app.dart declares: material, widgets
@@ -275,7 +294,7 @@ void main() {
     'home': (s) => HomePage(state: s),
     'log': (s) => LogPage(state: s),
     'program': (s) => ProgramPage(state: s),
-    'report': (s) => ReportPage(state: s),
+    'report': (s) => ReportPage(state: s, preparedAt: _preparedAt),
     'guide': (s) => GuidePage(state: s),
   };
 

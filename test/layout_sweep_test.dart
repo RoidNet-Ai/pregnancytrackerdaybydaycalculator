@@ -6,6 +6,12 @@ import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/about/about_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/appointment_dates.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/calculators_index.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/contraction_timer.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/due_date_calculator.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/gestation_reference.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/calculators/weight_gain_calculator.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/clinic/clinic_sheet_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/foods/foods_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
@@ -14,6 +20,7 @@ import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/settings/settings_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 Widget _host(Widget page, String lang, double scale, Size size) {
   return MaterialApp(
@@ -48,7 +55,15 @@ Future<void> _sweep(WidgetTester tester, String lang) async {
     'settings': () => SettingsPage(state: state),
     'programme': () => ProgramPage(state: state),
     'clinic': () => ClinicSheetPage(state: state),
-
+    // The calculators are reached from the home page, so the sweep would
+    // otherwise leave them out. They are shot with no due date stored, which
+    // is the state the sweep's bare AppState has.
+    'calc_index': () => CalculatorsIndexPage(state: state),
+    'calc_week_day': () => GestationReferencePage(state: state),
+    'calc_weight': () => WeightGainCalculatorPage(state: state),
+    'calc_contractions': () => ContractionTimerPage(state: state),
+    'calc_due_date': () => DueDateCalculatorPage(state: state),
+    'calc_appointments': () => AppointmentDatesPage(state: state),
   };
 
   final failures = <String>[];
@@ -72,13 +87,16 @@ Future<void> _sweep(WidgetTester tester, String lang) async {
     }
   }
   for (final failure in failures) {
-    // ignore: avoid_print
     print('LAYOUT $failure');
   }
   expect(failures, isEmpty, reason: failures.join('\n'));
 }
 
 void main() {
+  // Every drawing holds its settled pose here, so a capture is a capture and
+  // not a moment of an animation.
+  setUp(() => artMotionPausedForTests = true);
+
   testWidgets('every screen lays out in English on a narrow phone',
       (tester) async {
     await _sweep(tester, 'en');
@@ -149,7 +167,6 @@ void main() {
       await tester.pump();
     }
     for (final failure in failures) {
-      // ignore: avoid_print
       print('ARABIC $failure');
     }
     expect(failures, isEmpty, reason: failures.join('\n'));

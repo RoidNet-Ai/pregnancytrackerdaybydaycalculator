@@ -1,0 +1,92 @@
+# Sends a built APK to the owner's Telegram group.
+#
+# This exists because `send_telegram` was an input on android_release.yml that
+# was declared, forwarded to the shared workflow and never read: a flag that
+# looked live and did nothing. The shared workflow only notifies on failure, so
+# the send lives here, in the repository that already carries the script.
+#
+# Two entry points, one implementation: the release workflow calls it as a job
+# after the build, and it can be dispatched on its own to re-send an APK that
+# already exists on a release.
+#
+# It is deliberately not allowed to fail a build. A release should not be lost
+# to a notification, so the caller marks the job continue-on-error and this
+# workflow exits non-zero only for itself.
+name: send apk to telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag whose APK to send (e.g. v0.9.3-4)'
+        required: true
+      caption:
+        description: 'Caption. Keep the app token: older APKs of the same app are cleaned up by it'
+        required: false
+        default: '🚀 pregnancy v0.9.3'
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Release tag whose APK to send'
+        required: true
+        type: string
+      caption:
+        description: 'Caption for the file'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      TELEGRAM_API_ID:
+        required: true
+      TELEGRAM_API_HASH:
+        required: true
+      TELEGRAM_SESSION:
+        required: true
+      TELEGRAM_CHAT_ID:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the APK from the release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TAG}" ]; then
+            echo "::error::no tag given, nothing to send"
+            exit 1
+          fi
+          mkdir -p apk
+          gh release download "${TAG}" --pattern '*.apk' --dir apk
+          ls -l apk
+          # One file only: a release that carried two APKs would be ambiguous,
+          # and sending the wrong one silently is worse than failing here.
+          count=$(find apk -name '*.apk' | wc -l)
+          if [ "${count}" -ne 1 ]; then
+            echo "::error::expected one APK on ${TAG}, found ${count}"
+            exit 1
+          fi
+
+      - name: Send it
+        continue-on-error: true
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAPTION: ${{ inputs.caption }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet telethon
+          APK=$(find apk -name '*.apk' | head -1)
+          python3 .github/scripts/send_to_telegram.py "${APK}" "${CAPTION:-🚀 pregnancy}"

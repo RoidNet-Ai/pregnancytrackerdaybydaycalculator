@@ -22,6 +22,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # The size illustrations. WebP at 1254px, about 30 KB each, so they are
+  # sharp at 3x on a large phone without being a download. The three intro
+  # panels are drawn in code now (lib/core/art/onboarding_art.dart), so they
+  # need no asset and follow the palette.
+  assets:
+    - assets/size/
   # The typeface ships with the app rather than being asked for by name: a
   # device whose system font cannot draw Arabic draws empty boxes, and a capture
   # can only load a family the app actually carries.

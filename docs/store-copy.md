@@ -1,4 +1,4 @@
-# Store copy: Pregnancy Day by Day
+# Store copy: Pregnancy Tracker & Bump Baby
 
 Copy is final for both stores. Nothing here is uploaded: the repo only holds the text.
 
@@ -6,11 +6,11 @@ This is the listing for `com.roidnet.pregnancytrackerdaybydaycalculator`, which 
 already live with the title **Pregnancy Tracker & Bump Baby**. Two things follow
 from that and both are decisions for him, not for the build:
 
-- **The title.** The live title promises a bump tracker and a baby tracker. This
-  app has neither: it is a week-by-week plan with a log, a sourced guide and
-  guided sessions. The copy below renames it to what the app is. Renaming costs
-  the listing some search history; keeping the old title keeps a promise the app
-  no longer keeps. Renaming is the honest option and the one this copy assumes.
+- **The title stays as it is live: Pregnancy Tracker & Bump Baby.** This is an
+  update to a listing 10,000+ people already have and know by that name, so the
+  repo, the launcher name and this copy all carry the listing's own title rather
+  than a name chosen here. The bump and baby words in it stay a promise only if
+  the app keeps them, which is why the size-per-week line is part of the build.
 - **The features that go.** The live listing advertises an AI assistant chat,
   bump-size tracking and exercises. None of them exist in this tree, so the
   description has to stop saying they do.
@@ -20,14 +20,14 @@ from that and both are decisions for him, not for the build:
 
 ## English
 
-- App name (20 chars): Pregnancy Day by Day
+- App name (29 chars): Pregnancy Tracker & Bump Baby
 - App Store subtitle (25 chars): Weeks of pregnancy, then recovery
 - Play short description (78 chars): Week by week in pregnancy and the twelve weeks after the birth, with a log.
 - Keywords: pregnancy week by week, pregnancy tracker, due date, postpartum recovery, caesarean recovery
 
 Full description:
 
-Pregnancy Day by Day follows the whole thing in one plan: your pregnancy week by week, and the twelve weeks after the birth.
+This app follows the whole thing in one plan: your pregnancy week by week, and the twelve weeks after the birth.
 
 Set your due date once. The app works out the week you are in, shows what is happening that week, what to book, what to avoid, and the signs that mean call today. When the baby arrives you enter the birth date and the same plan carries on into recovery: bleeding, the wound, the pelvic floor, mood and sleep, week by week, without starting a second app or a second record.
 
@@ -50,14 +50,14 @@ This is a plan and a record, not a medical device, and it does not replace your 
 
 ## Arabic
 
-- App name (16 chars): الحمل يوماً بيوم
+- App name (28 chars): متابعة الحمل يوم بيوم | حملي
 - App Store subtitle (26 chars): أسابيع الحمل ثم أسابيع التعافي
 - Play short description (74 chars): حملك أسبوعاً بأسبوع والاثنا عشر أسبوعاً بعد الولادة، مع سجل يومي.
 - Keywords: متابعة الحمل, الحمل أسبوع بأسبوع, حساب موعد الولادة, التعافي بعد الولادة, القيصرية
 
 Full description:
 
-الحمل يوماً بيوم يتابع الرحلة كاملة في خطة واحدة: حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تلي الولادة.
+يتابع التطبيق الرحلة كاملة في خطة واحدة: حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تلي الولادة.
 
 أدخلي موعد الولادة مرة واحدة، ويحسب التطبيق أسبوعك، ويعرض ما يحدث فيه، وما تحجزينه، وما تتجنبينه، والعلامات التي تعني اتصلي اليوم. وعندما يولد الطفل تدخلين تاريخ الولادة، فتتابع الخطة نفسها أسابيع التعافي: النزيف والجرح وقاع الحوض والمزاج والنوم، أسبوعاً بأسبوع، دون تطبيق ثانٍ ودون سجل ثانٍ.
 

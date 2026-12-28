@@ -3,10 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import '../../core/region/country.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../about/about_page.dart';
 import '../clinic/clinic_sheet_page.dart';
+
+/// The country row's copy lives here rather than in the shared chrome table:
+/// "where you will give birth" is this app's sentence, and the shared table is
+/// only for words every app in the family can use.
+String _countryTitle(String lang) =>
+    lang == 'ar' ? 'أين ستلدين' : 'Where you will give birth';
+String _countryElsewhere(String lang) =>
+    lang == 'ar' ? 'مكان آخر' : 'somewhere else';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.state});
@@ -82,6 +91,31 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                _CalendarSwitch(state: state),
+                ListTile(
+                  leading: const Icon(Icons.public),
+                  title: Text(_countryTitle(lang)),
+                  subtitle: Text(
+                      countryFor(state.country)?.name(lang) ??
+                          _countryElsewhere(lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => SimpleDialog(
+                      title: Text(_countryTitle(lang)),
+                      children: [
+                        for (final c in kCountries)
+                          SimpleDialogOption(
+                            onPressed: () {
+                              state.setCountry(c.code);
+                              Navigator.of(context).pop();
+                            },
+                            child: Text(c.name(lang)),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
                 ListTile(
                   title: Text(t('about', lang)),
                   trailing: const Icon(Icons.chevron_right),
@@ -135,6 +169,60 @@ class SettingsPage extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
+    );
+  }
+}
+
+/// The calendar switch, and the reason it is a widget of its own.
+///
+/// The settings page is a pushed route: when the flag changes, the app rebuilds
+/// around the route but the route does not redraw itself, so a switch that only
+/// wrote the flag would look like it did nothing. This tile owns the rebuild.
+class _CalendarSwitch extends StatefulWidget {
+  const _CalendarSwitch({required this.state});
+
+  final AppState state;
+
+  @override
+  State<_CalendarSwitch> createState() => _CalendarSwitchState();
+}
+
+class _CalendarSwitchState extends State<_CalendarSwitch> {
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.state.lang;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              t('calendar', lang),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<String>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: 'greg', label: Text(t('gregorian', lang))),
+                ButtonSegment(value: 'hijri', label: Text(t('hijri', lang))),
+              ],
+              selected: {widget.state.calendar},
+              onSelectionChanged: (values) async {
+                await widget.state.setCalendar(values.first);
+                if (mounted) setState(() {});
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1,18 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/home_hero.dart';
+import '../../core/calendar/hijri.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
-import '../about/about_page.dart';
-import '../foods/foods_page.dart';
-import '../guide/guide_page.dart';
+import 'all_tools_page.dart';
+import '../calculators/appointment_dates.dart';
+import '../kicks/kicks_page.dart';
 import '../log/log_page.dart';
 import '../program/program_page.dart';
-import '../report/report_page.dart';
 import '../settings/settings_page.dart';
+import '../signature/gestation.dart';
 import '../signature/signature_section.dart';
 
 class HomePage extends StatelessWidget {
@@ -23,12 +26,40 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
-    final done = state.displayDoneSteps;
-    final total = spec.stepCount;
     return Scaffold(
       appBar: AppBar(
-        title: Text(spec.name(lang)),
+        // The bar carries the short name, not the listing's title. At 100% the
+        // full name took 520 of 780 pixels and wedged the two icons into what
+        // was left; a store listing name was doing a UI job in a place with no
+        // room for it. The full name lives in About.
+        //
+        // The bar also stops growing where the title does. Material clamps an
+        // app bar title to 134% of its size (see _kMaxTitleTextScaleFactor in
+        // the framework), so a bar that kept growing past that would be a tall
+        // empty band over a title that had stopped.
+        toolbarHeight: 56 *
+            (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 1.34),
+        title: Text(
+          shortName(lang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
+          if (spec.redFlags.isNotEmpty)
+            IconButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
+              ),
+              // Teal, not red. Red is this app's urgency colour and it
+              // belongs to the page that has something to act on; a red icon
+              // sitting in the chrome of a calm screen teaches her to stop
+              // seeing red.
+              icon: Icon(
+                Icons.health_and_safety_outlined,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              tooltip: t('red_flags', lang),
+            ),
           IconButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => SettingsPage(state: state)),
@@ -43,194 +74,68 @@ class HomePage extends StatelessWidget {
       // reserves a grey box or shifts the screen.
       bottomNavigationBar: const AdBanner(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        // A wider margin than the usual 16: text that starts almost at the
+        // glass is the other half of why a dense page reads as uncomfortable.
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(spec.tagline(lang),
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
-          if (spec.hasSignature) ...[
-            SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
-                ? spec.signatureTitleAr
-                : spec.signatureTitleEn),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: SignatureSection(state: state),
-              ),
-            ),
-          ],
-          if (state.showExample) ...[
-            const SizedBox(height: 8),
-            Card(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(t('example_title', lang),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 4),
-                    Text(t('example_body', lang),
-                        style: Theme.of(context).textTheme.bodySmall),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton(
-                        onPressed: state.dismissExample,
-                        child: Text(t('example_clear', lang)),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-          if (spec.redFlags.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Card(
-              color: const Color(0xFFFFF4F2),
-              child: ListTile(
-                leading: const Icon(Icons.health_and_safety_outlined,
-                    color: Color(0xFFB3261E)),
-                title: Text(t('red_flags', lang),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => _RedFlagPage(lang: lang),
-                  ),
-                ),
-              ),
-            ),
-          ],
-          // This app already knows the week, from the due date in the card
-          // above. The kit's week card asked the person to set a separate
-          // start date and count from it, which would have been a second,
-          // disagreeing answer to the same question.
-          if (spec.weeks.isNotEmpty && !spec.hasSignature) ...[
-            const SizedBox(height: 4),
-            _WeekCard(state: state),
-          ],
-          if (total > 0) ...[
-            const SectionLabel(''),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(t('your_progress', lang),
-                              style: Theme.of(context).textTheme.titleMedium),
-                        ),
-                        // "6 / 27" reorders to "27 / 6" in a right-to-left
-                        // line, so Arabic gets a word instead of a slash.
-                        // The count names its unit: "9 / 36" alone leaves the
-                        // reader to work out what is being counted.
-                        Flexible(
-                          child: Pill(lang == 'ar'
-                              ? '${lat(done)} من ${lat(total)} ${t('steps_word', lang)}'
-                              : '${lat(done)} / ${lat(total)} ${t('steps_word', lang)}'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    ProgressLine(value: total == 0 ? 0 : done / total),
-                    const SizedBox(height: 12),
-                    FilledButton.tonal(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => ProgramPage(state: state),
-                        ),
-                      ),
-                      child: Text(t('programme', lang)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-          SectionLabel(t('quick_actions', lang)),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.menu_book_outlined),
-                  title: Text(t('guide', lang)),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => GuidePage(state: state)),
-                  ),
-                ),
-                if (spec.foods.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.local_dining_outlined),
-                    title: Text(spec.foodTitle(lang)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => FoodsPage(state: state)),
-                    ),
-                  ),
-                if (spec.logFields.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.edit_note_outlined),
-                    title: Text(t('log', lang)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => LogPage(state: state)),
-                    ),
-                  ),
-                if (spec.logFields.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.summarize_outlined),
-                    title: Text(spec.reportTitle(lang)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => ReportPage(state: state)),
-                    ),
-                  ),
-                ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(t('about', lang)),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => AboutPage(state: state)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SectionLabel(t('start_here', lang)),
-          for (final section in spec.sections)
+          // Today's date in the Hijri calendar, when that is the calendar the
+          // person chose. Nothing is printed for the Gregorian choice: the phone
+          // already shows that date, and a second copy of it is noise.
+          if (state.calendar == 'hijri')
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Card(
-                child: ListTile(
-                  title: Text(section.title(lang)),
-                  subtitle: Text(
-                    section.subtitle(lang).isEmpty
-                        ? '${lat(section.items.length)} ${t('items', lang)}'
-                        : section.subtitle(lang),
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => SectionPage(section: section, state: state),
+              padding: const EdgeInsets.only(bottom: gapS),
+              child: Text(
+                '${t('today', lang)}: ${hijriLabel(DateTime.now(), lang)}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
+              ),
+            ),
+          if (spec.hasSignature) ...[
+            // No label above the week. The numeral, the date it is counted from
+            // and the week's own sentence say where she is; a heading that
+            // announces the heading under it was the first thing to go when the
+            // owner said the screen scrolled.
+            // With a date the section's week view is the drawn hero instead of a
+            // card: the same week, the same figure the week page carries, and
+            // the one question still on the page when there is no date at all.
+            if (_weekStartFor(state) != null)
+              _hero(context, state, _weekStartFor(state)!)
+            else
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: SignatureSection(state: state),
+                ),
+              ),
+          ],
+          // One line and one action. This was a card with a heading and three
+          // lines of body text - the second-largest block on a paying user's
+          // home screen, telling her the screen was fake. The explanation lives
+          // on the log page now, which is where the sample entries are shown as
+          // if they were hers.
+          if (state.showExample) ...[
+            const SizedBox(height: 2),
+            // One line, one tap, no card: "Sample entries · Clear them". A row
+            // of two widgets blew up at 200% text, and a note is not worth a
+            // layout that can do that.
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: InkWell(
+                onTap: state.dismissExample,
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                  child: Text(
+                    '${t('example_one_line', lang)}. ${t('example_one_line_action', lang)}',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                   ),
                 ),
               ),
             ),
-          const SizedBox(height: 16),
-          Text(
-            t('offline_note', lang),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          ],
         ],
       ),
     );
@@ -243,28 +148,32 @@ class _RedFlagPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // The one page in the app that is allowed to shout. Its colour is the
+    // error colour, which is the same red in every palette: a warning that
+    // changed hue with a theme would not be a warning.
+    final alert = theme.colorScheme.error;
     return Scaffold(
+      // White behind the words, like every page that is read rather than
+      // scanned, so the pale red grounds are the only colour on the screen.
+      backgroundColor: Colors.white,
       appBar: AppBar(title: Text(t('red_flags', lang))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
         children: [
           for (final item in spec.redFlags)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(item.title(lang),
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 6),
-                      Text(item.body(lang), style: const TextStyle(height: 1.5)),
-                    ],
-                  ),
-                ),
-              ),
+            TintBlock(
+              label: item.title(lang),
+              accent: alert,
+              tint: alert.withValues(alpha: 0.06),
+              labelStyle: theme.textTheme.titleMedium,
+              // Two of the five say call now rather than call today. The mark
+              // is the only difference between them: same ground, same red
+              // heading, same ink, same size, so nothing on the page reads as
+              // the safe one.
+              mark: item.now,
+              markGutter: true,
+              child: Text(item.body(lang), style: theme.textTheme.bodyLarge),
             ),
         ],
       ),
@@ -276,112 +185,79 @@ class _RedFlagPage extends StatelessWidget {
 /// Which week of the programme the person is in, worked out from a start date,
 /// and the next step of that week. The programme page is the reference; this
 /// card is the only thing most days need.
-class _WeekCard extends StatelessWidget {
-  const _WeekCard({required this.state});
+  /// The week, drawn. One place builds it, so the home screen has one hero and
+  /// not two versions of one.
+/// The date the week is counted from: the programme start when it is set,
+/// otherwise the last-period date derived from the due date.
+DateTime? _weekStartFor(AppState state) {
+  final start = state.dateFlag('programme_start');
+  if (start != null) return start;
+  final due = state.dateFlag(kDueDateKey);
+  return due == null ? null : lastPeriodFromDue(due);
+}
 
-  final AppState state;
+/// The week's title without the "Week 22:" the numeral already says. The hero
+/// was drawn for "23 the lungs practise breathing" beside a 23, and repeating the
+/// number twice in one line is what made the label read as a heading.
+String _heroTitle(String title) {
+  final i = title.indexOf(':');
+  if (i < 0 || i > 24) return title;
+  return title.substring(i + 1).trim();
+}
 
-  @override
-  Widget build(BuildContext context) {
+Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
     final lang = state.lang;
-    final start = state.dateFlag('programme_start');
-    final scheme = Theme.of(context).colorScheme;
-    if (start == null) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(lang == 'ar' ? 'أي أسبوع أنت فيه؟' : 'Which week are you in?',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 4),
-              Text(
-                lang == 'ar'
-                    ? 'حددي تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
-                    : "Set the start date and the app shows today's step instead of asking you to count weeks.",
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FilledButton.tonal(
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now().subtract(const Duration(days: 400)),
-                      lastDate: DateTime.now(),
-                    );
-                    if (picked != null) {
-                      await state.setDateFlag('programme_start', picked);
-                    }
-                  },
-                  child: Text(t('pick_date', lang)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    final days = DateTime.now().difference(start).inDays;
-    final weekIndex = (days ~/ 7).clamp(0, spec.weeks.length - 1);
-    final week = spec.weeks[weekIndex];
-    var nextIndex = 0;
-    for (var i = 0; i < week.steps.length; i++) {
-      if (!state.isStepDone('w${weekIndex}s$i')) {
-        nextIndex = i;
-        break;
-      }
-    }
-    var allDone = true;
-    for (var i = 0; i < week.steps.length; i++) {
-      if (!state.isStepDone('w${weekIndex}s$i')) allDone = false;
-    }
-    return Card(
-      color: scheme.secondaryContainer.withValues(alpha: 0.4),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(weekIndex + 1)} · ${week.title(lang)}',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-                Flexible(
-                  child: Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            if (allDone)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  lang == 'ar'
-                      ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
-                      : "This week's steps are done. The next week starts on its own.",
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              )
-            else
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: false,
-                onChanged: (_) => state.toggleStep('w${weekIndex}s$nextIndex'),
-                title: Text(week.steps[nextIndex].title(lang)),
-                subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
-              ),
-          ],
-        ),
+    final now = DateTime.now();
+    final week = ((now.difference(startedOn).inDays) ~/ 7 + 1)
+        .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.length);
+    // No drawing height is passed: the hero works it out from the space it is
+    // given. At 100% it fits itself to the screen, so a string that grows a
+    // line costs the drawing a line rather than the safety door its place. The
+    // rule it must hold is still the measured one, and test/home_fold_test.dart
+    // prints it - content against viewport, and the bottom of the door by name.
+    return HomeHero(
+      week: week,
+      startedOn: startedOn,
+      copy: HomeHeroCopy(
+        weekLabel: (week, from) => t('home_week_label', lang)
+            .replaceAll('{week}', lat(week))
+            .replaceAll('{from}', readableDate(from, lang)),
+        artLabel: (week, title) => t('home_art_label', lang)
+            .replaceAll('{week}', lat(week))
+            .replaceAll('{title}', title),
+        // The week's own title, not a label. It is the one place on this screen
+        // that says what this week is about; "Your week" beside the numeral said
+        // nothing the numeral had not already said.
+        title: spec.weeks.isEmpty
+            ? ''
+            : _heroTitle(spec.weeks[(week - 1).clamp(0, spec.weeks.length - 1)].title(lang)),
+        sentence: t('home_hero_sentence', lang),
+        logToday: t('home_log_today', lang),
+        kicks: t('home_kicks', lang),
+        appointments: t('home_appointments', lang),
+        allTools: t('home_all_tools', lang),
+        callLine: t('home_call_line', lang),
+      ),
+      onOpenWeek: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => ProgramPage(state: state)),
+      ),
+      onLog: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => LogPage(state: state)),
+      ),
+      onKicks: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => KicksPage(state: state)),
+      ),
+      onAppointments: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => AppointmentDatesPage(state: state)),
+      ),
+      // Everything that is not the week, the sentence or the drawing is one
+      // tap in from here, not stacked under it.
+      onAllTools: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => AllToolsPage(state: state)),
+      ),
+      onCall: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
       ),
     );
   }
-}
+

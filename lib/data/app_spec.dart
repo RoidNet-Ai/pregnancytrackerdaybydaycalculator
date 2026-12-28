@@ -2,17 +2,96 @@ import 'package:material_ui/material_ui.dart';
 
 import '../spec.dart';
 import 'foods.dart';
+import 'checklist.dart';
+import 'week_cards.dart';
+import 'week_cards_01.dart';
+import 'week_cards_02.dart';
+import 'week_cards_03.dart';
+import 'week_cards_04.dart';
+import 'week_cards_05.dart';
+import 'week_cards_06.dart';
+import 'week_cards_07.dart';
+import 'week_cards_08.dart';
+import 'week_cards_09.dart';
+import 'week_cards_10.dart';
+import 'week_cards_11.dart';
+import 'week_cards_12.dart';
+import 'week_cards_13.dart';
+import 'week_cards_14.dart';
+import 'week_cards_15.dart';
+import 'week_cards_16.dart';
+import 'week_cards_17.dart';
+import 'week_cards_18.dart';
+import 'week_cards_19.dart';
+import 'week_cards_20.dart';
+import 'week_cards_22.dart';
+import 'week_cards_23.dart';
+import 'week_cards_24.dart';
+import 'week_cards_25.dart';
+import 'week_cards_26.dart';
+import 'week_cards_27.dart';
+import 'week_cards_28.dart';
+import 'week_cards_29.dart';
+import 'week_cards_30.dart';
+import 'week_cards_31.dart';
+import 'week_cards_32.dart';
+import 'week_cards_33.dart';
+import 'week_cards_34.dart';
+import 'week_cards_35.dart';
+import 'week_cards_36.dart';
+import 'week_cards_37.dart';
+import 'week_cards_38.dart';
+import 'week_cards_39.dart';
+import 'week_cards_40.dart';
+import 'week_cards_41.dart';
+import 'week_cards_42.dart';
 
 /// Not const: the food list carries the day it was reviewed, and a date is
 /// not a compile-time constant.
+
+/// One appointment in the guide, named by the checklist rather than by a
+/// second list of titles.
+///
+/// The app had two appointment lists and they disagreed: the guide said the
+/// booking was at 8 to 10 weeks and the dating scan at 8 to 14, while the
+/// checklist that actually ticks, renders and dates them said by week 10 and
+/// 11 to 14. A second copy of a schedule is a second copy that drifts, so the
+/// guide now takes the title from the checklist by id and keeps only what is
+/// its own: what happens at the appointment, and the practical window where it
+/// differs from the standard.
+Item _appointment(
+  String id, {
+  required String bodyEn,
+  required String bodyAr,
+}) {
+  final item = prenatalChecklist.firstWhere((c) => c.id == id);
+  return Item(
+    titleEn: item.labelEn,
+    titleAr: item.labelAr,
+    bodyEn: bodyEn,
+    bodyAr: bodyAr,
+    source: Source('NHS: antenatal appointments and tests',
+        'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+  );
+}
+
+/// What the app bar carries, which is not the listing name.
+///
+/// The listing name is the contract with the store and with the people who
+/// already installed the app, so it stays whole in About. A bar has room for a
+/// title at 134% of its size and no more (Material clamps it), so the bar
+/// carries the short form and this is the one place that decides it.
+String shortName(String lang) =>
+    lang == 'ar' ? 'متابعة الحمل' : 'Pregnancy Tracker';
+
 final AppSpec spec = AppSpec(
   id: 'pregnancytrackerdaybydaycalculator',
   packageId: 'com.roidnet.pregnancytrackerdaybydaycalculator',
-  nameEn: 'Pregnancy Day by Day',
-  nameAr: 'الحمل يوماً بيوم',
+  nameEn: 'Pregnancy Tracker & Bump Baby',
+  nameAr: 'متابعة الحمل يوم بيوم | حملي',
   taglineEn: 'Your pregnancy week by week, and the twelve weeks after',
   taglineAr: 'حملك أسبوعاً بأسبوع، والاثنا عشر أسبوعاً التي تليه',
-  seedColor: Color(0xFF8A4F6D),
+  seedColor: Color(0xFF0F9C8E),
   foodTitleEn: 'Foods in pregnancy',
   foodTitleAr: 'الأطعمة في الحمل',
   foods: foodLibrary,
@@ -43,218 +122,882 @@ final AppSpec spec = AppSpec(
   weeks: [
     Week(
       phase: WeekPhase.pregnancy,
+      weekNumber: 1,
+      titleEn: 'The first day of your period',
+      titleAr: 'أول يوم في الدورة',
+      developmentEn: 'Pregnancy is dated from the first day of your last period, so week 1 is the week of the period itself. There is no pregnancy yet: this is the date every other week is counted from.',
+      developmentAr: 'يُحسب الحمل من أول يوم في آخر دورة، فالأسبوع الأول هو أسبوع الدورة نفسه. لا يوجد حمل بعد: هذا هو التاريخ الذي تُحسب منه كل الأسابيع.',
+      symptomsEn: 'Cramps, tiredness and a heavier flow are usual. Nothing about this week is different from any other period.',
+      symptomsAr: 'المغص والتعب ونزول الدم الأغزر أمور معتادة. لا شيء في هذا الأسبوع يختلف عن أي دورة أخرى.',
+      bodyEn: 'The lining of the womb is shedding, which is the period itself. Oestrogen is at its lowest and begins to rise again at the end of it.',
+      bodyAr: 'تتساقط بطانة الرحم، وهي الدورة نفسها. يكون الإستروجين في أدنى مستوياته ويبدأ بالارتفاع في نهايتها.',
+      tipEn: 'If you are trying to conceive, start 400 micrograms of folic acid daily now, before conception, which is when it matters most.',
+      tipAr: 'إن كنت تحاولين الحمل، ابدئي الآن بـ400 ميكروغرام من حمض الفوليك يومياً قبل حدوث الحمل، فهو الأهم في هذه المرحلة.',
+    cards: week01Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 2,
+      titleEn: 'Ovulation is about a week away',
+      titleAr: 'التبويض بعد نحو أسبوع',
+      developmentEn: 'Ovulation usually happens around day 14 of a 28-day cycle, so in a regular cycle this is the week before the egg is released.',
+      developmentAr: 'يحدث التبويض عادة حول اليوم الرابع عشر من دورة مدتها 28 يوماً، ففي الدورة المنتظمة يكون هذا الأسبوع الذي يسبق إطلاق البويضة.',
+      symptomsEn: 'Cervical mucus becomes clearer and stretchier near ovulation, and some feel a one-sided twinge.',
+      symptomsAr: 'يصبح مخاط عنق الرحم أصفى وأكثر مطاوعة قرب التبويض، وقد تشعر بعض النساء بوخز في جهة واحدة.',
+      bodyEn: 'Oestrogen is rising and the lining is rebuilding. One follicle in an ovary is maturing, and ovulation comes at the end of this week or the next.',
+      bodyAr: 'يرتفع الإستروجين وتُبنى البطانة من جديد. تنضج بويضة واحدة في أحد المبيضين، ويأتي التبويض في نهاية هذا الأسبوع أو الذي يليه.',
+      tipEn: 'The app counts your cycle length when it works out the due date, so enter it if yours is not 28 days.',
+      tipAr: 'يحسب التطبيق طول دورتك عند تحديد موعد الولادة، فأدخليه إن لم تكن دورتك 28 يوماً.',
+    cards: week02Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 3,
+      titleEn: 'Fertilisation and the journey to the womb',
+      titleAr: 'التلقيح والرحلة إلى الرحم',
+      developmentEn: 'If a sperm meets the egg, fertilisation happens in the fallopian tube and the ball of cells travels down to the womb, arriving around the end of this week.',
+      developmentAr: 'إذا التقت النطفة بالبويضة، يحدث التلقيح في قناة فالوب وتنتقل كتلة الخلايا إلى الرحم، وتصل مع نهاية هذا الأسبوع.',
+      symptomsEn: 'Nothing yet, and no test can be positive this early: implantation has not happened.',
+      symptomsAr: 'لا شيء بعد، ولا يمكن لأي اختبار أن يكون إيجابياً في هذا الوقت المبكر: لم يحدث الانغراس.',
+      bodyEn: 'The corpus luteum left behind by the egg produces progesterone, which thickens the lining and holds it in place while an embryo implants.',
+      bodyAr: 'ينتج الجسم الأصفر الذي خلّفته البويضة البروجسترون، فيثخّن البطانة ويحفظها في مكانها أثناء انغراس الجنين.',
+      tipEn: 'Avoid alcohol and smoking from now: the first weeks are when the neural tube forms.',
+      tipAr: 'تجنبي الكحول والتدخين من الآن: الأسابيع الأولى هي وقت تشكل الأنبوب العصبي.',
+      cards: week03Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
       weekNumber: 4,
-      titleEn: 'Week 4: the first missed period',
-      titleAr: 'الأسبوع الرابع: أول دورة فائتة',
+      titleEn: 'The first missed period',
+      titleAr: 'أول دورة فائتة',
+      sizeEn: 'a poppy seed',
+      sizeAr: 'بذرة خشخاش',
+      developmentEn: 'The fertilized egg implants in the uterus lining and the neural tube, the start of the brain and spine, begins to form.',
+      developmentAr: 'تنغرس البويضة الملقحة في بطانة الرحم ويبدأ الأنبوب العصبي، بداية الدماغ والعمود الفقري، بالتشكل.',
+      symptomsEn: 'A missed period is usually the first sign; some notice light implantation spotting.',
+      symptomsAr: 'غياب الدورة عادة أول علامة، وقد تلاحظ بعض النساء نزفا خفيفا من الانغراس.',
+      bodyEn: 'Your blood volume starts to rise and your womb is still small enough to sit inside the pelvis. Progesterone, the hormone that holds the pregnancy, is why you may feel bloated and tender.',
+      bodyAr: 'يبدأ حجم الدم بالزيادة، والرحم ما زال صغيراً بما يكفي ليبقى داخل الحوض. هرمون البروجسترون الذي يثبّت الحمل هو سبب الانتفاخ والشعور بالثقل.',
+      tipEn: 'Start 400 micrograms of folic acid daily if you have not already, and book your first prenatal visit.',
+      tipAr: 'ابدئي بـ400 ميكروغرام من حمض الفوليك يوميا إن لم تكوني بدأت، واحجزي أول موعد لمتابعة الحمل.',
       steps: [
-        PlanStep('A home pregnancy test can be positive from about three and a half weeks, and the NHS puts their accuracy at 99%', 'اختبار الحمل المنزلي قد يظهر إيجابياً من نحو ثلاثة أسابيع ونصف، وتذكر هيئة الصحة البريطانية أن دقته 99%'),
+        PlanStep('A home pregnancy test can be positive from about three and a half weeks, and the NHS puts their accuracy at 99%', 'اختبار الحمل المنزلي قد يظهر إيجابياً من نحو ثلاثة أسابيع ونصف، وتذكر الصحة البريطانية أن دقته 99%'),
         PlanStep('Refer yourself to your hospital maternity service, or see your GP, to arrange the booking appointment', 'سجلي نفسك في قسم الولادة في مستشفاك، أو راجعي الطبيبة، لترتيب موعد الحجز'),
         PlanStep('Stop alcohol and smoking now, not at twelve weeks', 'توقفي عن الكحول والتدخين الآن، لا في الأسبوع الثاني عشر'),
       ],
+      cards: week04Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 5,
+      titleEn: 'The heart tube starts to beat',
+      titleAr: 'أنبوب القلب يبدأ بالنبض',
+      sizeEn: 'a sesame seed',
+      sizeAr: 'حبة سمسم',
+      developmentEn: 'The heart tube starts to beat and the brain and spinal cord are forming quickly.',
+      developmentAr: 'يبدأ أنبوب القلب بالنبض ويتشكل الدماغ والحبل الشوكي بسرعة.',
+      symptomsEn: 'Nausea, tender breasts and tiredness often begin this week.',
+      symptomsAr: 'يبدأ الغثيان وألم الثدي والتعب غالبا هذا الأسبوع.',
+      bodyEn: 'The amniotic sac and the placenta are forming. Your basal body temperature stays high, and the tiredness is the pregnancy rather than lost sleep.',
+      bodyAr: 'يتشكل الكيس الأمنيوسي والمشيمة. تبقى حرارة الجسم الأساسية مرتفعة، والتعب هنا من الحمل نفسه لا من قلة النوم.',
+      tipEn: 'Small, frequent, bland meals can ease early nausea; ginger helps some people.',
+      tipAr: 'وجبات صغيرة متكررة وخفيفة تخفف الغثيان المبكر، والزنجبيل يساعد بعض النساء.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/5-weeks/
+        PlanStep('Home tests are sensitive from about week 3 or 4, so if you have not taken one yet, this is the week', 'اختبارات الحمل المنزلية حساسة من الأسبوع الثالث أو الرابع تقريباً، فإن لم تكوني قد أجريت واحداً فهذا أسبوعه'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/5-weeks/
+        PlanStep('Around 1 in 5 women feel anxious in early pregnancy; telling your midwife is a first step, not a last resort', 'نحو واحدة من كل خمس نساء تشعر بالقلق في بداية الحمل؛ وإخبار القابلة خطوة أولى لا ملاذ أخير'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/5-weeks/
+        PlanStep('Wanting to eat things that are not food, like dirt or ice, can point to low iron; mention it to your midwife', 'الرغبة في أكل أشياء ليست طعاماً كالتراب أو الثلج قد تدل على نقص الحديد؛ اذكريها لقابلتك'),
+      ],
+      cards: week05Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 6,
-      titleEn: 'Week 6: the heart is beating',
-      titleAr: 'الأسبوع السادس: القلب ينبض',
+      titleEn: 'The heart is beating',
+      titleAr: 'القلب ينبض',
+      sizeEn: 'a lentil',
+      sizeAr: 'حبة عدس',
+      developmentEn: 'Tiny buds that become arms and legs appear, and facial features begin to take shape.',
+      developmentAr: 'تظهر براعم صغيرة ستصبح ذراعين وساقين، وتبدأ ملامح الوجه بالتشكل.',
+      symptomsEn: 'Morning sickness and frequent urination are common now.',
+      symptomsAr: 'غثيان الصباح وكثرة التبول أمران شائعان الآن.',
+      bodyEn: 'Your blood volume is climbing and your heart is working harder, which can show as breathlessness on stairs and a resting pulse a few beats faster.',
+      bodyAr: 'يستمر حجم الدم في الارتفاع ويعمل قلبك بجهد أكبر، وقد يظهر ذلك كضيق نفس عند صعود الدرج ونبض أسرع ببضع نبضات في الراحة.',
+      tipEn: 'Avoid alcohol, smoking and raw or undercooked fish from the very start.',
+      tipAr: 'تجنبي الكحول والتدخين والأسماك النيئة أو غير المطهية منذ البداية.',
       steps: [
         PlanStep('The heart starts to beat around day 22 and is usually visible on a scan by week 6', 'يبدأ القلب بالنبض حول اليوم الثاني والعشرين ويُرى عادة في التصوير بحلول الأسبوع السادس'),
         PlanStep('Nausea is common and does not mean something is wrong; small frequent meals help', 'الغثيان شائع ولا يعني مشكلة؛ الوجبات الصغيرة المتكررة تساعد'),
         PlanStep('Note any bleeding or one-sided pain and call your midwife the same day', 'سجلي أي نزيف أو ألم في جهة واحدة واتصلي بالقابلة في اليوم نفسه'),
       ],
+      cards: week06Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 7,
+      titleEn: 'Hands and feet begin to form',
+      titleAr: 'بداية تشكل اليدين والقدمين',
+      sizeEn: 'a blueberry',
+      sizeAr: 'حبة حمّص',
+      developmentEn: 'The brain grows rapidly and tiny hands and feet are forming.',
+      developmentAr: 'ينمو الدماغ بسرعة وتتشكل يدان وقدمان صغيرتان.',
+      symptomsEn: 'Nausea, food aversions and mood swings may peak.',
+      symptomsAr: 'قد يبلغ الغثيان والنفور من الأطعمة وتقلب المزاج ذروته.',
+      bodyEn: 'The womb is growing from about the size of a pear to an orange, and the ligaments around it are stretching, which is the pulling you feel on one side.',
+      bodyAr: 'ينمو الرحم من حجم الكمثرى إلى البرتقالة تقريباً، وتتمدد الأربطة حوله، وهذا هو الشد الذي تشعرين به في جهة واحدة.',
+      tipEn: 'The thirst is the blood: your volume is climbing towards half as much again, and it is what carries oxygen and food to the womb.',
+      tipAr: 'العطش سببه الدم: حجم دمك يرتفع نحو النصف زيادة عما كان، وهو ما يحمل الأكسجين والغذاء إلى الرحم.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
+        PlanStep('Drink about 8 medium glasses of fluid a day: water, fruit tea, juice, or semi-skimmed milk', 'اشربي نحو ثمانية أكواب متوسطة من السوائل يومياً: ماء أو شاي فواكه أو عصير أو حليب قليل الدسم'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
+        PlanStep('Keep taking folic acid every day; it lowers the risk of defects in your baby\'s development', 'واصلي تناول حمض الفوليك يومياً؛ فهو يقلل خطر عيوب نمو طفلك'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/
+        PlanStep('A dating scan gives a more accurate date than any calculator, and the booking appointment comes first', 'تصوير تحديد العمر يعطي موعداً أدق من أي حاسبة، ويسبقه موعد الحجز'),
+      ],
+      cards: week07Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 8,
-      titleEn: 'Week 8: the first appointment',
-      titleAr: 'الأسبوع الثامن: الموعد الأول',
+      titleEn: 'The first appointment',
+      titleAr: 'الموعد الأول',
+      sizeEn: 'a raspberry',
+      sizeAr: 'حبة عنب',
+      developmentEn: 'Fingers and toes are forming and all major organs have begun to develop.',
+      developmentAr: 'تتشكل الأصابع وقد بدأت جميع الأعضاء الرئيسية بالنمو.',
+      symptomsEn: 'Mild cramping and bloating are common as the uterus grows.',
+      symptomsAr: 'المغص الخفيف والانتفاخ شائعان مع نمو الرحم.',
+      bodyEn: 'The womb is about the size of a fist and is starting to rise out of the pelvis. Blood flow to it is high enough to make you feel warmer than usual.',
+      bodyAr: 'بلغ الرحم حجم القبضة تقريباً وبدأ يخرج من الحوض. تدفق الدم إليه مرتفع بما يجعلك تشعرين بحرارة أكثر من المعتاد.',
+      tipEn: 'Take your prenatal vitamin every day, ideally with food if it upsets your stomach.',
+      tipAr: 'تناولي فيتامين الحمل يوميا، ويفضل مع الطعام إن كان يزعج معدتك.',
       steps: [
         PlanStep('The booking appointment takes about an hour: history, blood tests, blood pressure', 'موعد الحجز يستغرق نحو ساعة: التاريخ الصحي وتحاليل الدم وضغط الدم'),
         PlanStep('You will be offered screening for sickle cell and thalassaemia', 'سيُعرض عليك فحص الأنيميا المنجلية والثلاسيميا'),
         PlanStep('Ask which number to call out of hours, and save it in your phone', 'اسألي عن رقم الاتصال خارج أوقات العمل واحفظيه في هاتفك'),
       ],
+      cards: week08Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 9,
+      titleEn: 'The first tiny movements',
+      titleAr: 'أول حركة صغيرة',
+      sizeEn: 'a cherry',
+      sizeAr: 'حبة كرز',
+      developmentEn: 'The embryo is now called a fetus; muscles form and it makes its first tiny movements you cannot feel yet.',
+      developmentAr: 'يصبح الجنين مضغة مكتملة التسمية جنينا؛ تتشكل العضلات ويقوم بحركات أولى لا تشعرين بها بعد.',
+      symptomsEn: 'Fatigue often peaks near the end of the first trimester.',
+      symptomsAr: 'يبلغ التعب ذروته غالبا قرب نهاية الثلث الأول.',
+      bodyEn: 'The placenta is taking over hormone production from the ovary, which is why sickness often peaks now and eases later. Your waistline has not changed much yet.',
+      bodyAr: 'تتولى المشيمة إنتاج الهرمونات من المبيض، ولهذا يبلغ الغثيان ذروته الآن عادةً ثم يخف لاحقاً. لم يتغير محيط خصرك كثيراً بعد.',
+      tipEn: 'The pregnancy hormone hCG peaks this week after doubling every two or three days, which is why the sickness and the mood swings are at their worst now.',
+      tipAr: 'هرمون الحمل hCG يبلغ ذروته هذا الأسبوع بعد أن كان يتضاعف كل يومين أو ثلاثة، ولهذا يشتد الغثيان وتتقلب المشاعر الآن.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/9-weeks/
+        PlanStep('Eating little and often keeps your blood sugar steady and can ease morning sickness', 'الأكل بكميات صغيرة ومتكررة يثبت سكر الدم وقد يخفف غثيان الصباح'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/9-weeks/
+        PlanStep('The booking appointment usually includes blood tests and offers of screening, including infectious diseases and Down\'s syndrome', 'موعد الحجز يتضمن عادة تحاليل دم وعروض فحص، منها الأمراض المعدية ومتلازمة داون'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/9-weeks/
+        PlanStep('On the NHS a first pregnancy usually means about 10 appointments and 2 scans, so put the dates in your calendar as they come', 'على NHS يعني الحمل الأول عادة نحو عشرة مواعيد وتصويرين، فسجلي التواريخ في تقويمك أولاً بأول'),
+      ],
+      cards: week09Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 10,
-      titleEn: 'Week 10: the booking appointment',
-      titleAr: 'الأسبوع العاشر: موعد الحجز',
+      titleEn: 'The booking appointment',
+      titleAr: 'موعد الحجز',
+      sizeEn: 'a strawberry',
+      sizeAr: 'حبة فراولة',
+      developmentEn: 'Vital organs are formed and starting to function, and fingernails begin to grow.',
+      developmentAr: 'اكتملت الأعضاء الحيوية وبدأت تعمل، وبدأت الأظافر بالنمو.',
+      symptomsEn: 'You may feel sharp twinges on the sides of the belly as ligaments stretch.',
+      symptomsAr: 'قد تشعرين بوخزات حادة على جانبي البطن مع تمدد الأربطة.',
+      bodyEn: 'The womb is about the size of a grapefruit and sits just above the pubic bone. Blood volume is up by around a tenth, which is why your veins look more prominent.',
+      bodyAr: 'الرحم الآن بحجم الليمون الهندي ويقع فوق عظم العانة بقليل. زاد حجم الدم بنحو العُشر، ولهذا تبدو الأوردة أوضح.',
+      tipEn: 'Ask your provider about first-trimester screening options such as the NT scan (weeks 11-14).',
+      tipAr: 'اسألي طبيبتك عن خيارات فحص الثلث الأول مثل فحص الشفافية القفوية (الأسابيع من 11 إلى 14).',
       steps: [
         PlanStep('The booking appointment can land around now: questions about your health, your blood pressure, a urine test and a blood test', 'موعد الحجز قد يأتي في هذا الوقت: أسئلة عن صحتك، وضغط الدم، وعينة بول، وتحليل دم'),
         PlanStep('If bloating or heartburn is the problem: six small meals a day, eat slowly, and avoid eating late at night', 'إن كان الانتفاخ أو حرقة المعدة هو المشكلة: ست وجبات صغيرة في اليوم، وأكل ببطء، وتجنب الأكل في وقت متأخر'),
         PlanStep('Any symptom that worries you is a reason to call your midwife or doctor, not to wait', 'أي عرض يقلقك سبب للاتصال بالقابلة أو الطبيبة، لا للانتظار'),
       ],
+      cards: week10Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 11,
+      titleEn: 'Tooth buds and the first hiccups',
+      titleAr: 'براعم الأسنان وأول حازوقة',
+      sizeEn: 'a fig',
+      sizeAr: 'حبة تين',
+      developmentEn: 'Tooth buds form under the gums and the baby can hiccup.',
+      developmentAr: 'تتشكل براعم الأسنان تحت اللثة ويمكن للجنين أن يصاب بالحازوقة.',
+      symptomsEn: 'Nausea starts to ease for many around now.',
+      symptomsAr: 'يبدأ الغثيان بالتراجع لدى كثيرات في هذا الوقت.',
+      bodyEn: 'The placenta is fully formed and doing the hormone work. Blood pressure is usually at its lowest of the pregnancy around now, which can make you light-headed when you stand up quickly.',
+      bodyAr: 'اكتملت المشيمة وتتولى عمل الهرمونات. يكون ضغط الدم عادةً في أدنى مستوياته في الحمل في هذه الفترة، وقد تشعرين بدوخة عند الوقوف بسرعة.',
+      tipEn: 'Keep up folate and vitamin D through the whole pregnancy.',
+      tipAr: 'واصلي حمض الفوليك وفيتامين د طوال الحمل.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
+        PlanStep('You will be offered blood, urine and blood-pressure checks around now; they are a chance to have both of you looked at', 'تُعرض عليك في هذا الوقت تحاليل الدم والبول وقياس الضغط؛ وهي فرصة لفحص صحتك وصحة طفلك'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
+        PlanStep('Your body is pumping up to 50% more blood, which can make you hot, sweaty and dizzy; stand up slowly', 'جسمك يضخ حتى خمسين في المئة دماً أكثر، وهذا قد يجعلك تشعرين بالحرارة والتعرق والدوخة؛ قفي ببطء'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/
+        PlanStep('The dating scan is booked for you; ask at your appointment which day yours falls on', 'يُحجز لك تصوير تحديد العمر؛ اسألي في موعدك عن يوم تصويرك'),
+      ],
+      cards: week11Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 12,
-      titleEn: 'Week 12: the risk of miscarriage drops',
-      titleAr: 'الأسبوع الثاني عشر: خطر فقدان الحمل ينخفض',
+      titleEn: 'The risk of miscarriage drops',
+      titleAr: 'خطر فقدان الحمل ينخفض',
+      sizeEn: 'a lime',
+      sizeAr: 'ليمونة خضراء',
+      developmentEn: 'Reflexes develop and the kidneys begin producing urine.',
+      developmentAr: 'تتطور ردود الفعل وتبدأ الكليتان بإنتاج البول.',
+      symptomsEn: 'Dizziness can happen as blood vessels widen; rise slowly from sitting.',
+      symptomsAr: 'قد يحدث دوار مع توسع الأوعية الدموية؛ انهضي ببطء من الجلوس.',
+      bodyEn: 'The womb is rising out of the pelvis and you may feel its firm edge low in the belly. The extra blood and fluid can make skin and gums more sensitive.',
+      bodyAr: 'يرتفع الرحم خارج الحوض وقد تلمسين حافته الصلبة في أسفل البطن. الدم والسوائل الزائدة قد تجعل الجلد واللثة أكثر حساسية.',
+      tipEn: 'The end of the first trimester is near and miscarriage risk drops sharply.',
+      tipAr: 'اقتربت نهاية الثلث الأول وينخفض خطر الإجهاض بشكل كبير.',
       steps: [
         PlanStep('Most miscarriages happen in the first 12 weeks: 10 to 20 in every 100 pregnancies, against 1 or 2 in every 100 after 12 weeks', 'معظم حالات فقدان الحمل تحدث في الأسابيع الاثني عشر الأولى: من 10 إلى 20 في كل 100 حمل، مقابل 1 أو 2 في كل 100 بعد الأسبوع الثاني عشر'),
         PlanStep('Nausea usually eases between 12 and 16 weeks, though not for everyone', 'الغثيان عادة يخف بين الأسبوع الثاني عشر والسادس عشر، وليس عند الجميع'),
         PlanStep('Keep taking folic acid until 12 weeks, then switch to vitamin D', 'واصلي حمض الفوليك حتى الأسبوع الثاني عشر ثم انتقلي إلى فيتامين د'),
       ],
+      cards: week12Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 13,
+      titleEn: 'Fingerprints and vocal cords',
+      titleAr: 'بصمات الأصابع والحبال الصوتية',
+      sizeEn: 'a lemon',
+      sizeAr: 'ليمونة',
+      developmentEn: 'Vocal cords form and unique fingerprints appear on tiny fingers.',
+      developmentAr: 'تتشكل الأحبال الصوتية وتظهر بصمات أصابع فريدة.',
+      symptomsEn: 'Energy often returns as the second trimester begins.',
+      symptomsAr: 'تعود الطاقة غالبا مع بدء الثلث الثاني.',
+      bodyEn: 'The first trimester ends and the placenta takes over fully, which is why sickness often settles and energy returns. The womb now fills the pelvis and reaches towards the belly button.',
+      bodyAr: 'ينتهي الثلث الأول وتتولى المشيمة العمل كاملاً، ولهذا يهدأ الغثيان عادةً ويعود النشاط. يملأ الرحم الحوض الآن ويتجه نحو السرة.',
+      tipEn: 'Gentle, regular exercise like walking is usually safe; ask your provider about your case.',
+      tipAr: 'الرياضة الخفيفة المنتظمة كالمشي آمنة عادة؛ اسألي طبيبتك عن حالتك.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/13-weeks/
+        PlanStep('In England, NHS dental care is free in pregnancy and for a year after the birth; book a check-up', 'في إنكلترا، علاج الأسنان على NHS مجاني أثناء الحمل وسنة بعده؛ احجزي موعد فحص'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/13-weeks/
+        PlanStep('Ask your midwife for a maternity exemption certificate, which makes NHS prescriptions free in England', 'اطلبي من قابلتك شهادة الإعفاء من رسوم الوصفات، وهي تجعل وصفات NHS مجانية في إنكلترا'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/13-weeks/
+        PlanStep('Avoid contact with chickenpox or rubella; if you think you have been exposed, call your midwife the same day', 'تجنبي مخالطة المصابين بالجدري المائي أو الحصبة الألمانية؛ وإن ظننت أنك تعرضت لها اتصلي بقابلتك في اليوم نفسه'),
+      ],
+      cards: week13Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 14,
-      titleEn: 'Week 14: the second trimester',
-      titleAr: 'الأسبوع الرابع عشر: الثلث الثاني',
+      titleEn: 'The second trimester',
+      titleAr: 'الثلث الثاني',
+      sizeEn: 'a peach',
+      sizeAr: 'خوخة',
+      developmentEn: 'The baby can make facial expressions, and fine hair called lanugo covers the body.',
+      developmentAr: 'يمكن للجنين أن يصنع تعابير وجه، ويغطي الجسم شعر ناعم يسمى الزغب.',
+      symptomsEn: 'Appetite often increases as nausea fades.',
+      symptomsAr: 'تزداد الشهية غالبا مع تراجع الغثيان.',
+      bodyEn: 'Blood volume is up by about a fifth and your womb has risen out of the pelvis, so the lower belly starts to look round rather than bloated. The ligaments holding the womb are stretching, which is the ache low down when you stand up quickly.',
+      bodyAr: 'زاد حجم الدم بنحو الخُمس وخرج الرحم من الحوض، فبدأ أسفل البطن يبدو مستديراً لا منتفخاً. تتمدد الأربطة التي تثبت الرحم، وهذا هو الألم أسفل البطن عند الوقوف بسرعة.',
+      tipEn: 'Build meals around protein and iron-rich foods like lentils, meat and leafy greens.',
+      tipAr: 'ابني وجباتك حول البروتين والأطعمة الغنية بالحديد كالعدس واللحم والخضار الورقية.',
       steps: [
         PlanStep('Your baby does not need extra calories yet; the extra 200 a day starts in the third trimester', 'جنينك لا يحتاج سعرات إضافية الآن؛ الـ200 سعرة الإضافية تبدأ في الثلث الثالث'),
         PlanStep('Dental check-ups and treatment are free while you are pregnant and for a year after the birth; ask your midwife or GP for the maternity exemption certificate', 'فحوصات الأسنان وعلاجها مجانية أثناء الحمل ولعام بعد الولادة؛ اطلبي من القابلة أو الطبيبة شهادة الإعفاء من رسوم الأسنان'),
-        PlanStep('Ask about the detailed scan date, usually 18 to 21 weeks', 'اسألي عن موعد التصوير التفصيلي، عادة بين الأسبوع الثامن عشر والحادي والعشرين'),
+        PlanStep('Ask about the detailed scan date at your next appointment; the appointments page carries the window and who sets it', 'اسألي عن موعد التصوير التفصيلي في موعدك القادم؛ وصفحة المواعيد تحمل النافذة ومن يحددها'),
       ],
+      cards: week14Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 15,
+      titleEn: 'Light through closed eyelids',
+      titleAr: 'الضوء خلف الجفون المغلقة',
+      sizeEn: 'an apple',
+      sizeAr: 'تفاحة',
+      developmentEn: 'The baby senses light through closed eyelids, and the legs now outgrow the arms.',
+      developmentAr: 'يستشعر الجنين الضوء عبر الجفون المغلقة، وتصبح الساقان أطول من الذراعين.',
+      symptomsEn: 'A stuffy nose without a cold is a common pregnancy effect.',
+      symptomsAr: 'احتقان الأنف دون زكام عرض شائع في الحمل.',
+      bodyEn: 'The womb now sits above the pubic bone where it can be felt from the outside. Blood flow to the skin and gums is higher, which is why gums can bleed when you brush and your nose can feel dry or blocked.',
+      bodyAr: 'يقع الرحم الآن فوق عظم العانة ويمكن لمسه من الخارج. تدفق الدم إلى الجلد واللثة أعلى، ولهذا قد تنزف اللثة عند التنظيف ويشعر أنفك بالجفاف أو الانسداد.',
+      tipEn: 'Start sleeping on your side; it improves blood flow to the baby.',
+      tipAr: 'ابدئي النوم على جانبك؛ فهو يحسن تدفق الدم إلى الجنين.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/15-weeks/
+        PlanStep('Start pelvic floor exercises: tighten, hold, release, several times a day', 'ابدئي تمارين قاع الحوض: شدّي ثم احتفظي ثم أرخي، عدة مرات في اليوم'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/15-weeks/
+        PlanStep('Once you tell your employer, you can attend antenatal appointments in paid work time, and you can ask for a workplace risk assessment', 'بعد إخبار جهة عملك، يمكنك حضور مواعيد الحمل في وقت العمل المدفوع، ويمكنك طلب تقييم لمخاطر مكان العمل'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/15-weeks/
+        PlanStep('Thrush is common now; loose cotton underwear and unperfumed soap help, and it needs treating to clear', 'الالتهابات الفطرية شائعة الآن؛ الملابس القطنية الواسعة والصابون غير المعطر يساعدان، وهي تحتاج إلى علاج لتزول'),
+      ],
+      cards: week15Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 16,
-      titleEn: 'Week 16: you may feel the first movements',
-      titleAr: 'الأسبوع السادس عشر: قد تشعرين بأول حركة',
+      titleEn: 'You may feel the first movements',
+      titleAr: 'قد تشعرين بأول حركة',
+      sizeEn: 'an avocado',
+      sizeAr: 'حبة أفوكادو',
+      developmentEn: 'The eyes can move and the ears are developing enough to pick up sounds.',
+      developmentAr: 'تتحرك العينان وتتطور الأذنان بما يكفي لالتقاط الأصوات.',
+      symptomsEn: 'Some feel the first flutters of movement, often later in a first pregnancy.',
+      symptomsAr: 'تشعر بعض النساء بأول رفرفات الحركة، وغالبا تتأخر في الحمل الأول.',
+      bodyEn: 'Your heart is pumping about a fifth more blood each minute than before pregnancy, and the womb is rising towards the navel. That extra circulation is why you feel warmer than the people around you.',
+      bodyAr: 'يضخ قلبك نحو خُمس دم إضافي كل دقيقة عما قبل الحمل، ويرتفع الرحم نحو السرة. هذه الدورة الزائدة سبب شعورك بحرارة أكثر ممن حولك.',
+      tipEn: 'Plan the mid-pregnancy anatomy ultrasound, usually done at 18 to 22 weeks.',
+      tipAr: 'خططي لفحص الموجات فوق الصوتية التشريحي في منتصف الحمل، ويجرى عادة بين الأسبوعين 18 و22.',
       steps: [
         PlanStep('First movements feel like fluttering and are easy to mistake for wind', 'أول الحركات تشبه الرفرفة ويسهل الخلط بينها وبين الغازات'),
         PlanStep('From now on, note the pattern of movements rather than counting to a number', 'من الآن، لاحظي نمط الحركة بدل العد إلى رقم محدد'),
-        PlanStep('A midwife appointment usually happens between 16 and 18 weeks', 'موعد القابلة عادة بين الأسبوع السادس عشر والثامن عشر'),
+        PlanStep('A midwife appointment comes about now; the appointments page sets the date', 'يجيء موعد القابلة في هذه الفترة تقريباً؛ وصفحة المواعيد تحدد التاريخ'),
       ],
+      cards: week16Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 17,
+      titleEn: 'The skeleton hardens',
+      titleAr: 'الهيكل يبدأ بالتصلب',
+      sizeEn: 'a pear',
+      sizeAr: 'كمثرى',
+      developmentEn: 'A fat layer begins to form under the skin and the skeleton starts hardening from cartilage to bone.',
+      developmentAr: 'تبدأ طبقة دهنية بالتشكل تحت الجلد ويبدأ الهيكل بالتصلب من غضروف إلى عظم.',
+      symptomsEn: 'Lower back aches are common as posture shifts.',
+      symptomsAr: 'آلام أسفل الظهر شائعة مع تغير وضعية الجسم.',
+      bodyEn: 'The womb is a little below the navel and the skin over it is stretching, which is where the itch comes from. Your centre of gravity has moved forward, so your lower back has started to curve more.',
+      bodyAr: 'الرحم أسفل السرة قليلاً والجلد فوقه يتمدد، ومن هنا تأتي الحكة. تغيّر مركز ثقلك إلى الأمام، فبدأ أسفل ظهرك يتقوس أكثر.',
+      tipEn: 'Supportive shoes and lifting with your legs, not your back, help.',
+      tipAr: 'الحذاء الداعم والرفع بالساقين لا بالظهر يساعدان.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/17-weeks/
+        PlanStep('First movements are usually felt between 18 and 24 weeks; note the week you first feel them', 'تُحسّ أولى الحركات عادة بين الأسبوع الثامن عشر والرابع والعشرين؛ سجلي الأسبوع الذي شعرت به فيها أول مرة'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/17-weeks/
+        PlanStep('Think about where you want to give birth: hospital, a midwife-led unit or home, and talk it through at your next appointment', 'فكري في مكان الولادة: المستشفى أو وحدة بإشراف القابلات أو المنزل، وتحدثي عنه في موعدك القادم'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/17-weeks/
+        PlanStep('Stretch marks are common and fade; there is nothing you have to buy for them', 'علامات التمدد شائعة وتخف مع الوقت، ولا شيء يلزمك شراؤه لها'),
+      ],
+      cards: week17Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 18,
-      titleEn: 'Week 18: the first flutters',
-      titleAr: 'الأسبوع الثامن عشر: أول حركة',
+      titleEn: 'The first flutters',
+      titleAr: 'أول رفرفة',
+      sizeEn: 'a bell pepper',
+      sizeAr: 'فلفل أخضر',
+      developmentEn: 'The ears reach their final position and the baby can hear your heartbeat and voice.',
+      developmentAr: 'تصل الأذنان إلى موضعهما النهائي ويسمع الجنين نبض قلبك وصوتك.',
+      symptomsEn: 'Many feel clear first kicks around this week.',
+      symptomsAr: 'تشعر كثيرات بأولى الركلات الواضحة قرب هذا الأسبوع.',
+      bodyEn: 'The womb is close to the navel now and the ligaments that hold it are under more load, which can give a sharp pull on one side when you turn over in bed.',
+      bodyAr: 'يقترب الرحم من السرة الآن، والأربطة التي تثبته تحت حمل أكبر، وقد تشعرين بشد حاد في جهة واحدة عند التقليب في السرير.',
+      tipEn: 'Talking and singing to your bump is a real way to bond early.',
+      tipAr: 'الكلام والغناء لبطنك وسيلة حقيقية للارتباط المبكر.',
       steps: [
         PlanStep('You may feel the first movements around now: a bubbling or fluttering, not a kick', 'قد تشعرين بأول حركة الآن: إحساس بفقاعات أو رفرفة، لا رفسة'),
-        PlanStep('The detailed scan is offered at around 18 to 20 weeks, and it looks at your baby in detail', 'التصوير التفصيلي يُعرض عادة بين الأسبوع الثامن عشر والعشرين، وينظر إلى الجنين بالتفصيل'),
+        PlanStep('The detailed scan looks at your baby in detail; the appointments page carries its window', 'التصوير التفصيلي ينظر إلى الجنين بالتفصيل؛ وصفحة المواعيد تحمل نافذته'),
         PlanStep('If you do not want to be told the sex, say so before the scan starts', 'إن لم ترغبي بمعرفة جنس الجنين، قولي ذلك قبل أن يبدأ التصوير'),
       ],
+      cards: week18Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 19,
+      titleEn: 'A coating protects the skin',
+      titleAr: 'طبقة تحمي الجلد',
+      sizeEn: 'a mango',
+      sizeAr: 'حبة مانجو',
+      developmentEn: 'A white, cheese-like coating called vernix protects the skin from the amniotic fluid.',
+      developmentAr: 'يغطي طلاء أبيض جبني يسمى الطلاء الدهني جلد الجنين ويحميه من السائل الأمنيوسي.',
+      symptomsEn: 'Nighttime leg cramps often start now.',
+      symptomsAr: 'تبدأ تقلصات الساق الليلية غالبا الآن.',
+      bodyEn: 'The womb is at the navel and is starting to press the stomach and the bowel upward, so heartburn and constipation are the body adjusting to being rearranged rather than anything new going wrong.',
+      bodyAr: 'الرحم عند السرة وبدأ يدفع المعدة والأمعاء إلى الأعلى، فحرقة المعدة والإمساك استجابة الجسم لإعادة الترتيب لا شيء جديد يحدث.',
+      tipEn: 'Stretch your calves before bed and keep potassium and fluids up.',
+      tipAr: 'مدي عضلات الساق قبل النوم وحافظي على البوتاسيوم والسوائل.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/19-weeks/
+        PlanStep('Gentle activity still helps; running may become uncomfortable, so walking or swimming may suit you better now', 'النشاط اللطيف ما زال مفيداً؛ قد يصبح الجري غير مريح، وقد يناسبك الآن المشي أو السباحة'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/19-weeks/
+        PlanStep('Sleep on your side with a pillow under the bump and one between your knees when you can', 'نامي على جانبك مع وسادة تحت البطن وأخرى بين ركبتيك قدر الإمكان'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/19-weeks/
+        PlanStep('Keep up the pelvic floor exercises; they help prevent leaking when you laugh, sneeze or cough', 'واصلي تمارين قاع الحوض؛ فهي تساعد على منع تسرب البول عند الضحك أو العطس أو الكحة'),
+      ],
+      cards: week19Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 20,
-      titleEn: 'Week 20: the anomaly scan',
-      titleAr: 'الأسبوع العشرون: التصوير التفصيلي',
+      titleEn: 'The anomaly scan',
+      titleAr: 'التصوير التفصيلي',
+      sizeEn: 'a banana',
+      sizeAr: 'موزة',
+      developmentEn: 'Halfway there: the baby swallows amniotic fluid, practicing digestion.',
+      developmentAr: 'منتصف الطريق: يبتلع الجنين السائل الأمنيوسي متدربا على الهضم.',
+      symptomsEn: 'The belly button may flatten or pop out as the uterus reaches it.',
+      symptomsAr: 'قد تتسطح السرة أو تبرز مع وصول الرحم إليها.',
+      bodyEn: 'The top of the womb is at the navel, which is the halfway mark of the pregnancy. It now presses on the diaphragm, so a deep breath takes more effort than it did a month ago.',
+      bodyAr: 'أعلى الرحم عند السرة، وهي علامة منتصف الحمل. يضغط الآن على الحجاب الحاجز، فالنفس العميق يحتاج جهداً أكثر مما كان قبل شهر.',
+      tipEn: 'The detailed anatomy scan usually happens this week; ask questions during it.',
+      tipAr: 'يجرى الفحص التشريحي المفصل عادة هذا الأسبوع؛ اطرحي أسئلتك أثناءه.',
       steps: [
         PlanStep('The sonographer may be able to tell you the sex, but not everyone wants to know, and it is not always hospital policy to reveal it', 'قد يستطيع المصوّر أن يخبرك بالجنس، لكن ليس كل الناس يريدون معرفته، وليس من سياسة كل مستشفى الإفصاح عنه'),
         PlanStep('It is screening, not a guarantee: some conditions can be seen more clearly than others, so the scan may not find everything', 'هو فحص لا ضمان: بعض الحالات تُرى أوضح من غيرها، وقد لا يجد التصوير كل شيء'),
         PlanStep('Ask whether the placenta is low, and what that would mean for later scans', 'اسألي هل المشيمة منخفضة، وماذا يعني ذلك للتصوير اللاحق'),
       ],
+      cards: week20Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 21,
+      titleEn: 'Eyebrows and taste buds',
+      titleAr: 'الحواجب وبراعم التذوق',
+      sizeEn: 'a carrot',
+      sizeAr: 'جزرة',
+      developmentEn: 'Taste buds develop and eyebrows and eyelids are now visible.',
+      developmentAr: 'تتطور براعم التذوق وتصبح الحواجب والجفون مرئية.',
+      symptomsEn: 'Stretch marks may appear on the belly, hips or breasts.',
+      symptomsAr: 'قد تظهر علامات التمدد على البطن أو الوركين أو الثديين.',
+      bodyEn: 'Blood volume is up by about 40 per cent, and the extra fluid pools in the ankles by the evening. The womb is above the navel and the belly button begins to flatten.',
+      bodyAr: 'زاد حجم الدم بنحو 40 بالمئة، وتتجمع السوائل الزائدة في الكاحلين بحلول المساء. الرحم فوق السرة وتبدأ السرة بالتسطح.',
+      tipEn: 'Moisturize itching skin; most marks fade significantly after birth.',
+      tipAr: 'رطبي الجلد الذي يحك؛ معظم العلامات تخف كثيرا بعد الولادة.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
+        PlanStep('Ask your midwife or GP for the whooping cough vaccine around now', 'اطلبي لقاح السعال الديكي من قابلتك أو من طبيبة عامة في هذا الوقت'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
+        PlanStep('Your baby\'s movements will settle into a pattern; learn it, because a change in it is what you report', 'ستنتظم حركة طفلك في نمط؛ تعرّفي عليه، فالتبدل فيه هو ما تُبلّغين عنه'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/
+        PlanStep('On public transport, a baby-on-board badge makes it easier to ask for a seat', 'في المواصلات العامة تسهّل شارة الحمل عليك طلب مقعد'),
+      ],
+      cards: week21Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 22,
-      titleEn: 'Week 22: the whooping cough vaccine',
-      titleAr: 'الأسبوع الثاني والعشرون: لقاح السعال الديكي',
+      titleEn: 'He can feel your hand on the bump',
+      titleAr: 'يشعر بيدك على البطن',
+      sizeEn: 'a papaya',
+      sizeAr: 'حبة بابايا',
+      developmentEn: 'Lips and eyelids are distinct and the baby can sense touch and grip the cord.',
+      developmentAr: 'تصبح الشفتان والجفنان واضحتين ويستشعر الجنين اللمس ويمسك الحبل السري.',
+      symptomsEn: 'An itchy, tight-feeling belly is common as skin stretches.',
+      symptomsAr: 'حكة البطن وشد الجلد أمران شائعان مع تمدد الجلد.',
+      bodyEn: 'The skin over the belly and breasts is stretched faster than it can keep up with, which is what stretch marks are. The womb is high enough to press on the ribs at the top of a breath.',
+      bodyAr: 'يتمدد الجلد فوق البطن والثديين أسرع مما يستطيع مجاراته، ومن هنا تأتي علامات التمدد. الرحم مرتفع بما يكفي ليضغط على الأضلاع عند أخذ نفس عميق.',
+      tipEn: 'Once movements are regular, start noticing your baby\\\'s daily pattern.',
+      tipAr: 'عندما تنتظم الحركات، ابدئي بملاحظة نمط طفلك اليومي.',
       steps: [
         PlanStep('If you have not had the whooping cough vaccine, ask your midwife or GP for it', 'إن لم تأخذي لقاح السعال الديكي، اطلبيه من القابلة أو الطبيبة'),
         PlanStep('Smoking starves your baby of oxygen and raises the risk of losing the pregnancy, stillbirth and cot death; your midwife or doctor can refer you to stop-smoking support', 'التدخين يحرم جنينك من الأكسجين ويرفع خطر فقدان الحمل والولادة الميتة وموت الرضيع المفاجئ؛ ويمكن للقابلة أو الطبيبة إحالتك إلى دعم للإقلاع عن التدخين'),
         PlanStep('Aches and pains are common now; anything that worries you is a call to your midwife, your GP, or NHS 111 in the UK', 'الآلام شائعة الآن؛ وأي شيء يقلقك سبب للاتصال بالقابلة أو الطبيبة، أو بالرقم 111 في بريطانيا'),
       ],
+      cards: week22Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 23,
+      titleEn: 'The lungs practise breathing',
+      titleAr: 'الرئتان تتدرّبان على التنفس',
+      sizeEn: 'a grapefruit',
+      sizeAr: 'ليمون هندي',
+      developmentEn: 'The lungs practice breathing motions, though they get oxygen from the placenta.',
+      developmentAr: 'تتدرب الرئتان على حركات التنفس، وإن كان الأكسجين يأتي من المشيمة.',
+      symptomsEn: 'Swollen ankles and feet are common, especially in heat.',
+      symptomsAr: 'تورم الكاحلين والقدمين شائع خاصة في الحر.',
+      bodyEn: 'The ribcage is expanding to make room, and the womb is now well above the navel. Your lungs have less room below them, which is why climbing stairs feels harder than it should.',
+      bodyAr: 'يتوسع القفص الصدري لإفساح المجال، والرحم الآن أعلى من السرة بوضوح. تقل المساحة تحت الرئتين، ولهذا يصبح صعود الدرج أصعب مما ينبغي.',
+      tipEn: 'Rib ache and shorter breath this week come from the rib cage expanding and the baby pressing on your lungs; putting your feet up is the remedy.',
+      tipAr: 'ألم الأضلاع وقصر النفس هذا الأسبوع سببهما اتساع القفص الصدري وضغط الطفل على رئتيك، والعلاج أن ترفعي قدميك.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/
+        PlanStep('Your breasts may start leaking colostrum, the first milk; breast pads keep it off your clothes', 'قد يبدأ ثدياك بتسريب اللبأ، وهو الحليب الأول؛ وفوط الصدر تحمي ملابسك'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/
+        PlanStep('If the whooping cough vaccine is still outstanding, this is a good week to have it', 'إن لم تكوني أخذت لقاح السعال الديكي بعد فهذا أسبوع مناسب له'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/
+        PlanStep('Learn your baby\'s waking and sleeping rhythms, and call your midwife if the kicking slows', 'تعرّفي على أوقات يقظته ونومه، واتصلي بقابلتك إن خفّت الركلات'),
+      ],
+      cards: week23Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 24,
-      titleEn: 'Week 24: the earliest a baby might survive',
-      titleAr: 'الأسبوع الرابع والعشرون: أبكر وقت قد يعيش فيه الطفل',
+      titleEn: 'The earliest a baby might survive',
+      titleAr: 'أبكر وقت قد يعيش فيه الطفل',
+      sizeEn: 'a cantaloupe melon',
+      sizeAr: 'شمام',
+      developmentEn: 'The lungs begin making surfactant, the substance that lets air sacs inflate after birth.',
+      developmentAr: 'تبدأ الرئتان بإنتاج المادة الخافضة للتوتر السطحي التي تتيح انتفاخ الحويصلات الهوائية بعد الولادة.',
+      symptomsEn: 'Glucose screening for gestational diabetes is usually scheduled between weeks 24 and 28. If you have not felt your baby move by 24 weeks, tell your midwife or doctor.',
+      symptomsAr: 'يُجدول فحص سكري الحمل عادة بين الأسبوعين 24 و28. وإذا لم تشعري بحركة جنينك حتى الأسبوع 24 فأخبري القابلة أو الطبيب.',
+      bodyEn: 'The womb has reached halfway between the navel and the breastbone. Pregnancy hormones slow the bowel, so food moves through more slowly and the stomach empties later.',
+      bodyAr: 'بلغ الرحم منتصف المسافة بين السرة وعظم القص. تبطئ هرمونات الحمل حركة الأمعاء، فيمر الطعام أبطأ وتتأخر المعدة في الإفراغ.',
+      tipEn: 'Do not skip the glucose test; gestational diabetes is manageable when caught.',
+      tipAr: 'لا تتخطي فحص السكر؛ سكري الحمل قابل للإدارة عند اكتشافه.',
       steps: [
         PlanStep('Babies born this early can sometimes survive with intensive care; ask what your hospital offers', 'الأطفال المولودون في هذا الوقت قد يبقون أحياناً مع رعاية مركزة؛ اسألي ماذا يوفر مستشفاك'),
         PlanStep('Your midwife will start measuring your bump and checking blood pressure and urine', 'ستبدأ القابلة بقياس البطن وفحص الضغط والبول'),
         PlanStep('Watch for swelling of hands and face, and say it out loud at the next visit', 'راقبي تورم اليدين والوجه وقوليه في الزيارة القادمة'),
       ],
+      cards: week24Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 25,
+      titleEn: 'The baby hears familiar voices',
+      titleAr: 'الجنين يسمع الأصوات المألوفة',
+      sizeEn: 'a cauliflower',
+      sizeAr: 'قرنبيط',
+      developmentEn: 'The baby responds to familiar voices and the hair begins to show color and texture.',
+      developmentAr: 'يستجيب الجنين للأصوات المألوفة ويبدأ الشعر بإظهار لونه وملمسه.',
+      symptomsEn: 'Heartburn is common as the uterus presses the stomach.',
+      symptomsAr: 'حرقة المعدة شائعة مع ضغط الرحم على المعدة.',
+      bodyEn: 'The extra fluid in your body can press on the nerves in the wrist, which is why fingers go numb or tingle at night. The womb is high and firm and its top edge is easy to feel.',
+      bodyAr: 'قد تضغط السوائل الزائدة على أعصاب الرسغ، ولهذا تخدر الأصابع أو تنمّل ليلاً. الرحم مرتفع وصلب ويسهل لمس حافته العليا.',
+      tipEn: 'Eat smaller meals and avoid lying down right after eating.',
+      tipAr: 'تناولي وجبات أصغر وتجنبي الاستلقاء مباشرة بعد الأكل.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/25-weeks/
+        PlanStep('Swelling in your hands or face should be checked; your midwife will want to look at your blood pressure', 'التورم في يديك أو وجهك يحتاج إلى فحص؛ ستريد قابلتك قياس ضغط دمك'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/25-weeks/
+        PlanStep('Call your midwife, doctor or NHS 111 straight away for a splitting headache, changes in vision, or pain below the ribs', 'اتصلي بقابلتك أو طبيبتك أو خط NHS 111 فوراً عند صداع شديد أو تغير في الرؤية أو ألم تحت الأضلاع'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/25-weeks/
+        PlanStep('If your partner is taking paternity leave, they need to tell their employer too', 'إن كان شريكك سيأخذ إجازة أبوة فعليه إخبار جهة عمله أيضاً'),
+      ],
+      cards: week25Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 26,
-      titleEn: 'Week 26: know the movement pattern',
-      titleAr: 'الأسبوع السادس والعشرون: اعرفي نمط الحركة',
+      titleEn: 'He opens his eyes for the first time',
+      titleAr: 'يفتح عينيه أول مرة',
+      sizeEn: 'a head of lettuce',
+      sizeAr: 'رأس خس',
+      developmentEn: 'The eyes begin to open and the lungs keep branching like a tree.',
+      developmentAr: 'تبدأ العينان بالانفتاح وتواصل الرئتان التفرع كالشجرة.',
+      symptomsEn: 'Trouble falling and staying asleep is common now.',
+      symptomsAr: 'صعوبة النوم والاستمرار فيه شائعة الآن.',
+      bodyEn: 'The womb is now large enough to put weight on the pelvic floor and the veins in the legs, and the first painless tightenings begin: the uterus practising, not labour starting.',
+      bodyAr: 'بلغ الرحم حجماً يضع ثقلاً على قاع الحوض وأوردة الساقين، وتبدأ أول انقباضات غير مؤلمة: الرحم يتدرب، وليس مخاضاً.',
+      tipEn: 'A pillow between the knees and a dark, cool room improve third-trimester sleep.',
+      tipAr: 'وسادة بين الركبتين وغرفة مظلمة باردة تحسنان نوم الثلث الأخير.',
       steps: [
         PlanStep('If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night', 'إن قلّت الحركة أو توقفت، اتصلي بالقابلة أو وحدة الولادة فوراً، ليلاً أو نهاراً'),
         PlanStep('Antenatal appointments can be taken in paid work time, and you can ask for a risk assessment of your workplace', 'يمكنك حضور مواعيد الحمل في وقت العمل المدفوع، ويمكنك طلب تقييم لمخاطر مكان عملك'),
         PlanStep('Whooping cough vaccine, if it is still outstanding', 'لقاح السعال الديكي، إن لم تأخذيه بعد'),
       ],
+      cards: week26Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 27,
+      titleEn: 'His own sleep and wake cycle',
+      titleAr: 'دورات نومه ويقظته',
+      sizeEn: 'a swede',
+      sizeAr: 'حبة شلغم',
+      developmentEn: 'The brain is very active and the baby shows regular sleep and wake cycles.',
+      developmentAr: 'الدماغ نشط جدا ويظهر الجنين دورات منتظمة من النوم واليقظة.',
+      symptomsEn: 'The third trimester begins; aches and tiredness return.',
+      symptomsAr: 'يبدأ الثلث الثالث؛ تعود الأوجاع والتعب.',
+      bodyEn: 'The third trimester starts with the womb at its highest comfortable point and blood volume close to its peak, which is why breathlessness and a racing pulse on stairs are common now.',
+      bodyAr: 'يبدأ الثلث الثالث والرحم في أعلى نقطة مريحة له وحجم الدم قريب من ذروته، ولهذا يشيع ضيق النفس وتسارع النبض عند صعود الدرج.',
+      tipEn: 'Many guidelines place the Tdap whooping-cough vaccine between weeks 27 and 36; ask your provider.',
+      tipAr: 'توصي إرشادات عدة بلقاح السعال الديكي بين الأسبوعين 27 و36؛ اسألي طبيبتك.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/27-weeks/
+        PlanStep('From week 28, sleeping on your back is linked to a higher risk; sleep on either side', 'من الأسبوع الثامن والعشرين يرتبط النوم على الظهر بخطر أعلى؛ نامي على أحد الجانبين'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/27-weeks/
+        PlanStep('If you roll onto your back in the night, just roll back; there is nothing to undo', 'إن استدرت على ظهرك ليلاً فعودي إلى جانبك فقط، ولا شيء يلزم إصلاحه'),
+        // source: https://www.nhs.uk/pregnancy/week-by-week/13-to-27/27-weeks/
+        PlanStep('If you need to fly after this week, ask your midwife for a letter confirming the pregnancy is uncomplicated', 'إن احتجت الطيران بعد هذا الأسبوع فاطلبي من قابلتك خطاباً يؤكد أن الحمل بلا مضاعفات'),
+      ],
+      cards: week27Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 28,
-      titleEn: 'Week 28: the third trimester',
-      titleAr: 'الأسبوع الثامن والعشرون: الثلث الثالث',
+      titleEn: 'The third trimester',
+      titleAr: 'الثلث الثالث',
+      sizeEn: 'an aubergine',
+      sizeAr: 'حبة باذنجان',
+      developmentEn: 'The baby can blink and may already dream in REM sleep.',
+      developmentAr: 'يمكن للجنين أن يرمش وربما يحلم في نوم حركة العين السريعة.',
+      symptomsEn: 'Kick counting becomes a useful daily habit from about now.',
+      symptomsAr: 'يصبح عد الركلات عادة يومية مفيدة ابتداء من هذا الوقت تقريبا.',
+      bodyEn: 'The womb is pressing up under the ribs and the growth of the baby is measured from here at every visit. Your blood volume is at its peak and iron stores are shared with the baby.',
+      bodyAr: 'يضغط الرحم تحت الأضلاع ويُقاس نمو الجنين من هنا في كل زيارة. حجم دمك في ذروته، ومخزون الحديد يُشارَك مع الجنين.',
+      tipEn: 'Learn your baby\\\'s usual pattern of movements. If your baby moves less than usual, stops moving or the pattern changes, call your midwife, doctor or maternity unit immediately; do not wait until the next day.',
+      tipAr: 'تعرفي على نمط حركة طفلك المعتاد. إذا قلّت حركته عن المعتاد أو توقفت أو تغيّر نمطها فاتصلي فورا بالقابلة أو الطبيب أو وحدة الولادة، ولا تنتظري حتى اليوم التالي.',
       steps: [
         PlanStep('Anti-D injections are offered from 28 weeks if you are RhD negative', 'تُعرض إبرة Anti-D من الأسبوع الثامن والعشرين إن كنت سالبة العامل الريصي'),
         PlanStep('Growth and blood pressure checks become more frequent from here', 'فحوصات النمو وضغط الدم تصبح أكثر تكراراً من هنا'),
         PlanStep('Sleep on your side, not your back, for the rest of the pregnancy', 'نامي على جنبك لا على ظهرك لبقية الحمل'),
       ],
+      cards: week28Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 29,
+      titleEn: 'Movements feel stronger',
+      titleAr: 'الحركات أقوى وأوضح',
+      sizeEn: 'a butternut squash',
+      sizeAr: 'حبة قرع عسلي',
+      developmentEn: 'Muscles and bones keep strengthening and movements feel stronger and more defined.',
+      developmentAr: 'تستمر العضلات والعظام بالتقوى وتصبح الحركات أقوى وأوضح.',
+      symptomsEn: 'Shortness of breath is common as the uterus presses the diaphragm.',
+      symptomsAr: 'ضيق التنفس شائع مع ضغط الرحم على الحجاب الحاجز.',
+      bodyEn: 'Your sense of balance can be all over the place now as your centre of gravity changes, which is why you may feel awkward and uncoordinated rather than because you have become clumsy.',
+      bodyAr: 'قد يضطرب توازنك الآن مع تغيّر مركز ثقل جسمك، ولهذا قد تشعرين بالثقل وعدم التناسق، لا لأنك صرت كثيرة التعثر.',
+      tipEn: 'Keep track of daily movement patterns and call your provider if they slow clearly.',
+      tipAr: 'تابعي أنماط الحركة اليومية واتصلي بطبيبتك إذا تباطأت بوضوح.',
+      steps: [
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/
+        PlanStep('Movements should keep their pattern; if they slow or stop, contact your midwife or the hospital the same day', 'يجب أن تحافظ الحركة على نمطها؛ فإن خفّت أو توقفت اتصلي بقابلتك أو بالمستشفى في اليوم نفسه'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/
+        PlanStep('Tiredness is heavy now; if you cannot cope with it, tell your midwife rather than pushing through', 'التعب شديد الآن؛ وإن لم تستطيعي تحمله فأخبري قابلتك بدل أن تواصلي بالقوة'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/
+        PlanStep('Support your bump with a pillow and keep one between your knees; sleep on your side', 'ادعمي بطنك بوسادة وضعي أخرى بين ركبتيك، ونامي على جانبك'),
+      ],
+      cards: week29Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 30,
-      titleEn: 'Week 30: the vaccines and the breathlessness',
-      titleAr: 'الأسبوع الثلاثون: اللقاحات وضيق النفس',
+      titleEn: 'The eyes can focus now',
+      titleAr: 'العينان تستطيعان التركيز الآن',
+      sizeEn: 'a cabbage',
+      sizeAr: 'رأس ملفوف',
+      developmentEn: 'The brain develops its grooves and folds, and the baby begins regulating some of its own temperature.',
+      developmentAr: 'يتطور الدماغ بتعرجاته وثنياته ويبدأ الجنين بتنظيم جزء من حرارة جسمه.',
+      symptomsEn: 'Getting comfortable at night gets harder as the bump grows.',
+      symptomsAr: 'يصبح النوم المريح أصعب مع نمو البطن.',
+      bodyEn: 'The top of the womb is roughly halfway between the navel and the breastbone and the diaphragm has very little room left, so breathlessness peaks around these weeks.',
+      bodyAr: 'أعلى الرحم في منتصف المسافة تقريباً بين السرة وعظم القص، ولم يبق للحجاب الحاجز إلا مساحة صغيرة، فيبلغ ضيق النفس ذروته في هذه الأسابيع.',
+      tipEn: 'Start talking through your birth preferences with your provider.',
+      tipAr: 'ابدئي مناقشة تفضيلاتك للولادة مع طبيبتك.',
       steps: [
-        PlanStep('Ask about the RSV vaccine (respiratory syncytial virus): it lowers the risk of bronchiolitis, a severe lung infection that makes feeding and breathing hard', 'اسألي عن لقاح الفيروس المخلوي التنفسي (RSV): يقلل خطر التهاب القصيبات، وهو عدوى رئوية شديدة تصعّب التنفس والتغذية'),
+        PlanStep('RSV vaccine, if you have not had it: it lowers the risk of a severe lung infection in the first months', 'لقاح الفيروس المخلوي التنفسي إن لم تأخذيه بعد: يقلل خطر إصابة رئوية شديدة في الأشهر الأولى'),
         PlanStep('Whooping cough vaccine this week, if you have not had it', 'لقاح السعال الديكي هذا الأسبوع، إن لم تأخذيه'),
         PlanStep('Breathlessness on the stairs is the baby pressing on your lungs; if you are under stress, say so to your midwife or doctor', 'ضيق النفس عند صعود الدرج سببه ضغط الجنين على رئتيك؛ وإن كنت تحت ضغط نفسي فقولي ذلك للقابلة أو الطبيبة'),
       ],
+      cards: week30Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 31,
+      titleEn: 'The skin smooths as the fat goes on',
+      titleAr: 'الجلد ينبسط مع تراكم الدهون',
+      sizeEn: 'a coconut',
+      sizeAr: 'حبة جوز هند',
+      developmentEn: 'All five senses are now working, including taste and smell through the amniotic fluid.',
+      developmentAr: 'تعمل الحواس الخمس كلها الآن، بما فيها التذوق والشم عبر السائل الأمنيوسي.',
+      symptomsEn: 'Braxton Hicks practice contractions may feel like a tightening belly.',
+      symptomsAr: 'قد تشعرين بانقباضات براكستون هيكس التدريبية كشد في البطن.',
+      bodyEn: 'The breasts are producing colostrum, the first milk, and the womb is tightening painlessly more often. Sleep is lighter because the body stays ready rather than resting.',
+      bodyAr: 'يبدأ الثديان بإنتاج اللبأ، وهو الحليب الأول، ويزداد تكرار انقباض الرحم غير المؤلم. يصبح النوم أخف لأن الجسم يبقى مستعداً لا مستريحاً.',
+      tipEn: 'What your midwife is checking now is the measurement from your pubic bone to the top of your bump, and a baby who is head up still has time to turn.',
+      tipAr: 'ما تفحصه قابلتك الآن هو القياس من عظم العانة إلى أعلى البطن، والطفل المقعدي ما زال أمامه وقت ليستدير.',
+      steps: [
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/
+        PlanStep('Your midwife will feel your belly to check which way up the baby is; there is still time for it to turn', 'ستتحسس قابلتك بطنك لتعرف وضع الطفل؛ وما زال هناك وقت ليستدير'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/
+        PlanStep('If the baby stays bottom-down, talk through what that means for the birth', 'إن بقي الطفل مقعدياً فتحدثي في معنى ذلك للولادة'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/
+        PlanStep('If the whooping cough vaccine is still outstanding, speak to your midwife or a GP this week', 'إن لم تكوني أخذت لقاح السعال الديكي بعد فتحدثي مع قابلتك أو طبيبة عامة هذا الأسبوع'),
+      ],
+      cards: week31Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 32,
-      titleEn: 'Week 32: count the pattern, not the number',
-      titleAr: 'الأسبوع الثاني والثلاثون: النمط لا العدد',
+      titleEn: 'A kilo of fat before the birth',
+      titleAr: 'كيلوغرام من الدهن قبل الولادة',
+      sizeEn: 'a large beetroot',
+      sizeAr: 'حبة شمندر كبيرة',
+      developmentEn: 'The baby is putting on weight steadily and toenails are complete.',
+      developmentAr: 'يكتسب الجنين وزنا بثبات وتكتمل أظافر القدمين.',
+      symptomsEn: 'Bathroom trips get frequent as the baby presses the bladder.',
+      symptomsAr: 'تتكرر زيارات الحمام مع ضغط الجنين على المثانة.',
+      bodyEn: 'The womb is high and round and the baby still has enough room to turn, which is why the shape of the belly changes through the day. Pressure on the bladder returns.',
+      bodyAr: 'الرحم مرتفع ومستدير وللجنين مساحة كافية للانقلاب، ولهذا يتغير شكل البطن خلال اليوم. ويعود الضغط على المثانة.',
+      tipEn: 'Prenatal visits often move to every two weeks from weeks 28 to 36; follow your provider\\\'s schedule.',
+      tipAr: 'غالبا تصبح مواعيد المتابعة كل أسبوعين بين الأسبوعين 28 و36؛ اتبعي جدول طبيبتك.',
       steps: [
         PlanStep('Know your baby\'s usual pattern of movements, and call the same day if it changes', 'اعرفي نمط حركة جنينك المعتاد واتصلي في اليوم نفسه إن تغيّر'),
         PlanStep('Never wait until the next day to report reduced movements, and never use a home doppler instead', 'لا تنتظري للغد للإبلاغ عن قلة الحركة، ولا تستخدمي جهاز دوبلر منزلي بدلاً من ذلك'),
         PlanStep('Heartburn and breathlessness are common now; small meals and propping the bed help', 'حرقة المعدة وضيق النفس شائعان الآن؛ الوجبات الصغيرة ورفع رأس السرير يساعدان'),
       ],
+      cards: week32Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 33,
-      titleEn: 'Week 33: Braxton Hicks, and when they are not',
-      titleAr: 'الأسبوع الثالث والثلاثون: انقباضات براكستون هيكس، ومتى لا تكون كذلك',
+      titleEn: 'Braxton Hicks, and when they are not',
+      titleAr: 'انقباضات براكستون هيكس، ومتى لا تكون كذلك',
+      sizeEn: 'a pineapple',
+      sizeAr: 'حبة أناناس',
+      developmentEn: 'The bones harden everywhere except the skull, which stays flexible for birth.',
+      developmentAr: 'تتصلب العظام في كل الجسم ما عدا الجمجمة التي تبقى مرنة للولادة.',
+      symptomsEn: 'A wider stance and slower, rolling movements are normal now.',
+      symptomsAr: 'المشية المتباعدة والحركات الأبطأ المتدحرجة طبيعية الآن.',
+      bodyEn: 'The womb is pressing the stomach upward and sideways, so heartburn is worse when you lie down. The joints of the pelvis are softening in preparation, which changes how you walk.',
+      bodyAr: 'يدفع الرحم المعدة إلى الأعلى وإلى الجانب، فتسوء حرقة المعدة عند الاستلقاء. تلين مفاصل الحوض استعداداً، وهذا يغيّر طريقة مشيك.',
+      tipEn: 'Keep gentle daily movement going; it helps sleep and mood.',
+      tipAr: 'حافظي على حركة يومية خفيفة؛ فهي تساعد النوم والمزاج.',
       steps: [
         PlanStep('Braxton Hicks (practice contractions) should not hurt; if they become painful or regular, contact your midwife or hospital in case labour is starting', 'انقباضات براكستون هيكس (الانقباضات التدريبية) لا تُوجع؛ وإن صارت مؤلمة أو منتظمة اتصلي بالقابلة أو المستشفى، فقد يكون المخاض قد بدأ'),
         PlanStep('A heavy feeling low in the pelvis can mean the baby is head down and ready', 'ثقل في أسفل الحوض قد يعني أن الجنين نزل برأسه واستعد'),
         PlanStep('Ask about group B strep (GBS) if you want to know, and about who you phone when labour starts', 'اسألي عن المكورات العقدية من المجموعة ب (GBS) إن أردتِ المعرفة، وعن الأرقام التي ستتصلين بها عند بدء المخاض'),
       ],
+      cards: week33Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 34,
-      titleEn: 'Week 34: the birth plan conversation',
-      titleAr: 'الأسبوع الرابع والثلاثون: حديث خطة الولادة',
+      titleEn: 'The head drops and the breath comes easier',
+      titleAr: 'ينزل الرأس فيخف النفس',
+      sizeEn: 'a honeydew melon',
+      sizeAr: 'شمام عسلي',
+      developmentEn: 'The central nervous system and lungs keep maturing, and the vernix coating thickens.',
+      developmentAr: 'يواصل الجهاز العصبي المركزي والرئتان النضج، ويتكاثف الطلاء الدهني.',
+      symptomsEn: 'Pressure low in the pelvis increases as the baby settles downward.',
+      symptomsAr: 'يزداد الضغط أسفل الحوض مع نزول الجنين.',
+      bodyEn: 'The baby usually settles head-down around now, and the top of the womb sits just under the breastbone. The skin over the belly is at its tightest.',
+      bodyAr: 'يستقر الجنين عادةً برأسه إلى الأسفل في هذه الفترة، ويقع أعلى الرحم تحت عظم القص مباشرة. ويكون الجلد فوق البطن في أشد شده.',
+      tipEn: 'Pack your hospital bag in the coming weeks so you are not rushed later.',
+      tipAr: 'جهزي حقيبة المستشفى في الأسابيع القادمة حتى لا تستعجلي لاحقا.',
       steps: [
         PlanStep('Write down what matters to you: pain relief, who is with you, feeding, skin to skin', 'اكتبي ما يهمك: تسكين الألم ومن يكون معك والرضاعة والتلامس الجلدي'),
         PlanStep('Ask where you would give birth if you went into labour tonight', 'اسألي أين ستلدين لو بدأ المخاض الليلة'),
         PlanStep('Pack the bag this week, not at 39 weeks', 'احزمي الحقيبة هذا الأسبوع لا في الأسبوع التاسع والثلاثين'),
       ],
+      cards: week34Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 35,
+      titleEn: 'Nearly ready, and putting on fat',
+      titleAr: 'قريب من الجاهزية، ويكتسب الدهون',
+      sizeEn: 'a large courgette',
+      sizeAr: 'كوسا كبيرة',
+      developmentEn: 'The kidneys are fully developed and the liver starts processing waste.',
+      developmentAr: 'اكتمل نمو الكليتين وبدأ الكبد بمعالجة الفضلات.',
+      symptomsEn: 'The movements may feel different as the baby grows, but they do not slow down. A change in the pattern is a reason to call.',
+      symptomsAr: 'قد تختلف الحركة في شكلها مع نمو الجنين، لكنها لا تقل. وأي تغير في النمط سبب للاتصال.',
+      bodyEn: 'The height of the womb starts to level off as the baby settles lower into the pelvis. The kidneys are fully formed, and the extra blood flowing through them is why you are up at night.',
+      bodyAr: 'يبدأ ارتفاع الرحم بالثبات مع نزول الجنين إلى الحوض. اكتملت الكليتان، وزيادة تدفق الدم إليهما سبب استيقاظك ليلاً.',
+      tipEn: 'Prenatal visits usually become weekly from week 36; keep asking questions at each.',
+      tipAr: 'تصبح مواعيد المتابعة أسبوعية عادة من الأسبوع 36؛ واصلي طرح الأسئلة في كل موعد.',
+      steps: [
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/
+        PlanStep('Many women start maternity leave around now; check your employer\'s deadline for being told your date', 'تبدأ كثيرات إجازة الأمومة في هذا الوقت؛ تحققي من آخر موعد لدى جهة عملك لإبلاغهم التاريخ'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/
+        PlanStep('Get measured for a feeding bra that leaves room to grow, and stock breast pads', 'قيسي مقاس حمالة الإرضاع التي تترك مجالاً للنمو، وجهزي فوط الصدر'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/
+        PlanStep('Any yellow stains in your bra are colostrum, the first milk, and it is what your baby needs first', 'أي بقع صفراء في حمالتك هي اللبأ، الحليب الأول، وهو ما يحتاجه طفلك أولاً'),
+      ],
+      cards: week35Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 36,
-      titleEn: 'Week 36: the baby turns head down',
-      titleAr: 'الأسبوع السادس والثلاثون: الجنين يتجه للأسفل',
+      titleEn: 'The baby is usually head down now',
+      titleAr: 'رأس الطفل غالباً إلى الأسفل الآن',
+      sizeEn: 'a romaine lettuce',
+      sizeAr: 'رأس خس روماني',
+      developmentEn: 'The baby sheds most of its lanugo and vernix and usually settles head-down.',
+      developmentAr: 'يتخلص الجنين من معظم الزغب والطلاء الدهني ويستقر عادة برأسه للأسفل.',
+      symptomsEn: 'If the baby drops lower, breathing eases but bladder pressure grows.',
+      symptomsAr: 'إذا نزل الجنين يخف ضيق التنفس لكن ضغط المثانة يزداد.',
+      bodyEn: 'The baby drops lower into the pelvis, which eases the pressure on the diaphragm and makes breathing easier again, while adding pressure on the bladder and the pelvic floor.',
+      bodyAr: 'ينزل الجنين أكثر في الحوض، فيخف الضغط على الحجاب الحاجز ويعود التنفس أسهل، بينما يزداد الضغط على المثانة وقاع الحوض.',
+      tipEn: 'A group B strep swab is commonly done at 36 to 38 weeks; learn the signs of labor.',
+      tipAr: 'يجرى مسحة العقدية المجموعة B عادة بين الأسبوعين 36 و38؛ تعلمي علامات المخاض.',
       steps: [
         PlanStep('Most babies settle head down by 36 weeks; if not, ask about the options', 'معظم الأجنة يستقر رأسها للأسفل بحلول الأسبوع السادس والثلاثين؛ وإن لم يحدث اسألي عن الخيارات'),
         PlanStep('Your midwife will discuss position, and what happens if it stays breech', 'ستناقش القابلة الوضع وماذا يحدث إن بقي الجنين مقعدياً'),
         PlanStep('Antenatal appointments become weekly from around now', 'مواعيد ما قبل الولادة تصبح أسبوعية من الآن تقريباً'),
       ],
+      cards: week36Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 37,
+      titleEn: 'Early term',
+      titleAr: 'بداية تمام الحمل',
+      sizeEn: 'a bunch of chard',
+      sizeAr: 'حزمة سلق',
+      developmentEn: 'The baby is considered early term and keeps practicing breathing motions.',
+      developmentAr: 'يُعد الجنين مبكرا عن اكتمال المدة ويواصل التدرب على حركات التنفس.',
+      symptomsEn: 'A burst of nesting energy is common; do not overdo it.',
+      symptomsAr: 'رغبة مفاجئة في الترتيب والتنظيف شائعة؛ لا ترهقي نفسك.',
+      bodyEn: 'The cervix begins to soften and shorten, and the mucus plug that sealed it can come away in one piece or over days. The womb contracts irregularly and painlessly more often.',
+      bodyAr: 'يبدأ عنق الرحم بالتلين والقصر، وقد تنزل السدادة المخاطية التي كانت تسده دفعة واحدة أو على مدى أيام. ويكثر انقباض الرحم غير المنتظم وغير المؤلم.',
+      tipEn: 'The tightenings you may feel now are Braxton Hicks, practice contractions that are uncomfortable but not painful.',
+      tipAr: 'الشدّات التي قد تشعرين بها الآن هي تقلصات براكستون هيكس، تقلصات تمرين غير مريحة لكنها ليست مؤلمة.',
+      steps: [
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
+        PlanStep('About 95 in 100 babies are head down by now; if yours is not, it is not your fault and there are options', 'نحو 95 من كل 100 طفل يكون رأسهم للأسفل الآن؛ وإن لم يكن طفلك كذلك فليس ذنبك وهناك خيارات'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
+        PlanStep('RSV vaccine, if you have not had it: it can be given right up to labour', 'لقاح الفيروس المخلوي التنفسي إن لم تأخذيه بعد: يمكن أخذه حتى بدء المخاض'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/
+        PlanStep('The nesting urge is real; use it to pack the bag and finish the small jobs now', 'غريزة الترتيب حقيقية؛ استخدميها لتجهيز الحقيبة وإنجاز المهام الصغيرة الآن'),
+      ],
+      cards: week37Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 38,
-      titleEn: 'Week 38: early signs of labour',
-      titleAr: 'الأسبوع الثامن والثلاثون: علامات المخاض المبكرة',
+      titleEn: 'Early signs of labour',
+      titleAr: 'علامات المخاض المبكرة',
+      sizeEn: 'a leek',
+      sizeAr: 'عود كرّاث',
+      developmentEn: 'The grip is firm and fat keeps padding the body for temperature control after birth.',
+      developmentAr: 'القبضة قوية ويستمر الدهن بتبطين الجسم لتنظيم الحرارة بعد الولادة.',
+      symptomsEn: 'The mucus plug may pass; it can be days or weeks before labor.',
+      symptomsAr: 'قد تخرج السدادة المخاطية؛ وقد يفصلها عن المخاض أيام أو أسابيع.',
+      bodyEn: 'The womb is at its largest and the baby has very little room to turn, so movements feel like pushes and rolls rather than kicks. Sleep is broken by position rather than by pain.',
+      bodyAr: 'الرحم في أكبر حجمه وللجنين مساحة ضيقة للانقلاب، فتصبح الحركات دفعاً وتدحرجاً لا رفساً. وينقطع النوم بسبب الوضع لا بسبب الألم.',
+      tipEn: 'Know the go-to-hospital signs: regular painful contractions, water breaking, bleeding or clearly reduced movement.',
+      tipAr: 'اعرفي علامات الذهاب للمستشفى: انقباضات منتظمة مؤلمة، نزول ماء الرأس، نزيف، أو نقص واضح في حركة الجنين.',
       steps: [
         PlanStep('A show, backache and irregular tightenings can go on for days before labour', 'نزول الإفراز الدموي وألم الظهر والانقباضات غير المنتظمة قد تستمر أياماً قبل المخاض'),
         PlanStep('Waters breaking means call the hospital, and note the time and colour', 'نزول الماء يعني الاتصال بالمستشفى، وسجلي الوقت واللون'),
         PlanStep('Contractions that get longer, stronger and closer together are the real thing', 'الانقباضات التي تطول وتشتد وتتقارب هي المخاض الحقيقي'),
       ],
+      cards: week38Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 39,
-      titleEn: 'Week 39: when to go in',
-      titleAr: 'الأسبوع التاسع والثلاثون: متى تذهبين',
+      titleEn: 'When to go in',
+      titleAr: 'متى تذهبين',
+      sizeEn: 'a small watermelon',
+      sizeAr: 'بطيخة صغيرة',
+      developmentEn: 'The baby is full term and the brain keeps growing fast right up to birth.',
+      developmentAr: 'الجنين مكتمل المدة ويواصل دماغه النمو السريع حتى الولادة.',
+      symptomsEn: 'Pelvic pressure, cramps and broken sleep are typical.',
+      symptomsAr: 'ضغط الحوض والمغص والنوم المتقطع أعراض معتادة.',
+      bodyEn: 'The placenta is still doing its work and the womb is monitoring it through the movements of the baby. Ligaments in the pelvis are loose enough that the hips feel unstable.',
+      bodyAr: 'ما زالت المشيمة تقوم بعملها ويراقب الرحم ذلك عبر حركة الجنين. أربطة الحوض رخوة بما يكفي لتبدو الوركان غير ثابتتين.',
+      tipEn: 'Call your provider promptly if movements slow down or stop feeling normal.',
+      tipAr: 'اتصلي بطبيبتك فورا إذا تباطأت الحركات أو تغيرت عن المعتاد.',
       steps: [
         PlanStep('Most women go into labour within a week either side of the due date', 'معظم النساء يدخلن المخاض في الأسبوع الذي يسبق موعد الولادة أو الذي يليه'),
         PlanStep('A show, a slimy blob of mucus that is yellow or bloody, can be one of the first signs', 'نزول الإفراز المخاطي المصحوب بدم قد يكون من أول علامات قرب الولادة'),
@@ -262,26 +1005,84 @@ final AppSpec spec = AppSpec(
         PlanStep('Go in sooner for bleeding, reduced movements, a bad headache or blurred vision', 'اذهبي أسرع عند النزيف أو قلة الحركة أو صداع شديد أو تشوش الرؤية'),
         PlanStep('Eat and rest while you can: early labour is often long', 'كلي واستريحي ما استطعت: المخاض المبكر غالباً طويل'),
       ],
+      cards: week39Cards,
     ),
     Week(
       phase: WeekPhase.pregnancy,
       weekNumber: 40,
-      titleEn: 'Week 40: the due date is a guess',
-      titleAr: 'الأسبوع الأربعون: موعد الولادة تقدير',
+      titleEn: 'The due date is a guess',
+      titleAr: 'موعد الولادة تخمين',
+      sizeEn: 'a small pumpkin',
+      sizeAr: 'قرعة صغيرة',
+      developmentEn: 'This is due-date week; only a small share of babies arrive exactly on their due date.',
+      developmentAr: 'هذا أسبوع موعد الولادة؛ قلة فقط من الأطفال يولدون في الموعد بالضبط.',
+      symptomsEn: 'Watch for steady contractions, water breaking or a bloody show.',
+      symptomsAr: 'راقبي الانقباضات المنتظمة أو نزول ماء الرأس أو الإفراز الدموي.',
+      bodyEn: 'The top of the womb is at the breastbone and cannot rise further, so the belly grows forward instead. Every organ below it has been pushed up or aside.',
+      bodyAr: 'أعلى الرحم عند عظم القص ولم يعد يستطيع الارتفاع أكثر، فينمو البطن إلى الأمام. وكل عضو تحته دُفع إلى الأعلى أو إلى الجانب.',
+      tipEn: 'Keep your phone charged and your hospital route planned; most babies arrive within a week either way.',
+      tipAr: 'أبقي هاتفك مشحونا وخططي لطريق المستشفى؛ معظم الأطفال يولدون ضمن أسبوع قبل الموعد أو بعده.',
       steps: [
         PlanStep('Only about one in twenty babies arrives on the due date; most come within two weeks of it', 'واحد من كل عشرين طفلاً فقط يولد في الموعد؛ ومعظمهم خلال أسبوعين منه'),
         PlanStep('You will be offered a membrane sweep, and a discussion about induction', 'سيُعرض عليك مسح الأغشية ومناقشة التحفيز'),
         PlanStep('Keep noting movements every day until the baby is here', 'واصلي ملاحظة الحركة يومياً حتى يصل الطفل'),
       ],
+      cards: week40Cards,
     ),
-    // Phase two, in the same app: the twelve weeks after the birth.
-    // Same plan, same log, so the record does not start again on the day the
-    // baby arrives.
-
-Week(
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 41,
+      titleEn: 'Late term, watched closely',
+      titleAr: 'تجاوز الموعد بمتابعة لصيقة',
+      sizeEn: 'a watermelon',
+      sizeAr: 'بطيخة',
+      developmentEn: 'Now late term, the baby is closely monitored and the placenta is watched for aging.',
+      developmentAr: 'الآن في مرحلة ما بعد الموعد، تُراقب حالة الجنين عن قرب وتُتابع المشيمة بحثا عن شيخوختها.',
+      symptomsEn: 'Extra monitoring visits and non-stress tests are common.',
+      symptomsAr: 'مواعيد مراقبة إضافية واختبارات نبض الجنين شائعة.',
+      bodyEn: 'Past the due date the placenta is watched for how well it is still working, and the amount of fluid around the baby is checked. The womb stays ready and contracts more often.',
+      bodyAr: 'بعد موعد الولادة تُراقب المشيمة في مدى استمرار عملها، وتُفحص كمية السائل حول الجنين. ويبقى الرحم مستعداً وينقبض أكثر.',
+      tipEn: 'Your provider may discuss induction options; ask about the benefits and risks for your case.',
+      tipAr: 'قد تناقش طبيبتك خيارات تحفيز المخاض؛ اسألي عن الفوائد والمخاطر لحالتك.',
+      steps: [
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-41/
+        PlanStep('Your midwife will talk through the next steps: extra monitoring, a membrane sweep, or an induction', 'ستتحدث قابلتك في الخطوات التالية: مراقبة إضافية أو مسح الغشاء أو تحريض الولادة'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-41/
+        PlanStep('A membrane sweep is usually offered after 39 weeks; it can be uncomfortable but does not harm you or the baby', 'يُعرض مسح الغشاء عادة بعد الأسبوع التاسع والثلاثين؛ وقد يكون غير مريح لكنه لا يضرك ولا يضر الطفل'),
+        // source: https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-41/
+        PlanStep('If an induction is offered, ask as many questions as you need before deciding; the decision is yours', 'إن عُرض عليك تحريض الولادة فاسألي ما تحتاجينه من أسئلة قبل القرار؛ والقرار قرارك'),
+      ],
+      cards: week41Cards,
+    ),
+    Week(
+      phase: WeekPhase.pregnancy,
+      weekNumber: 42,
+      titleEn: 'Post-term, and delivery is planned',
+      titleAr: 'بعد الموعد وتُخطَّط الولادة',
+      sizeEn: 'a large watermelon',
+      sizeAr: 'بطيخة كبيرة',
+      developmentEn: 'Post-term now; the baby is watched very closely and delivery is usually planned soon.',
+      developmentAr: 'تجاوز المدة الآن؛ تُراقب حالة الجنين عن كثب شديد وتُخطط الولادة قريبا عادة.',
+      symptomsEn: 'Most providers plan induction rather than waiting beyond this week.',
+      symptomsAr: 'تخطط معظم الطبيبات لتحفيز المخاض بدلا من الانتظار بعد هذا الأسبوع.',
+      bodyEn: 'At 42 weeks the pregnancy is post-term and the efficiency of the placenta is what is being watched. The womb contracts regularly and the cervix is assessed at each visit.',
+      bodyAr: 'في الأسبوع الثاني والأربعين يكون الحمل بعد الموعد، والمراقَب هو كفاءة المشيمة. ينقبض الرحم بانتظام ويُقيَّم عنق الرحم في كل زيارة.',
+      tipEn: 'Follow your provider\\\'s plan and keep counting movements until delivery.',
+      tipAr: 'اتبعي خطة طبيبتك وواصلي عد الحركات حتى الولادة.',
+      steps: [
+        // source: https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/
+        PlanStep('If the pregnancy goes past 42 weeks and you decide against induction, you should be offered increased monitoring', 'إن تجاوز الحمل اثنين وأربعين أسبوعاً وقررت عدم التحريض فينبغي أن تُعرض عليك مراقبة إضافية'),
+        // source: https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/
+        PlanStep('Ask what that monitoring involves and how often, so you know what the next few days look like', 'اسألي ما تعنيه تلك المراقبة وكم مرة تتكرر، لتعرفي شكل الأيام القادمة'),
+        // source: https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/
+        PlanStep('Call the maternity unit the same day if the movements change or your waters break', 'اتصلي بوحدة الولادة في اليوم نفسه إن تغيرت الحركة أو نزل الماء'),
+      ],
+      cards: week42Cards,
+    ),
+    Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 1,
-      titleEn: 'After the birth, week 1: rest and watch',
+      titleEn: 'After the birth, week 1: Rest and watch',
       titleAr: 'بعد الولادة، الأسبوع الأول: راحة ومراقبة',
       steps: [
         PlanStep('Lie down whenever the baby sleeps', 'استلقي كلما نام الطفل'),
@@ -292,7 +1093,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 2,
-      titleEn: 'After the birth, week 2: feeding rhythm',
+      titleEn: 'After the birth, week 2: Feeding rhythm',
       titleAr: 'بعد الولادة، الأسبوع الثاني: إيقاع الرضاعة',
       steps: [
         PlanStep('Count wet nappies, not minutes', 'احسبي الحفاضات المبللة لا الدقائق'),
@@ -303,7 +1104,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 3,
-      titleEn: 'After the birth, week 3: first steps outside',
+      titleEn: 'After the birth, week 3: First steps outside',
       titleAr: 'بعد الولادة، الأسبوع الثالث: أول خطوات في الخارج',
       steps: [
         PlanStep('Ten-minute walk, twice', 'مشي عشر دقائق مرتين'),
@@ -314,7 +1115,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 4,
-      titleEn: 'After the birth, week 4: build the base',
+      titleEn: 'After the birth, week 4: Build the base',
       titleAr: 'بعد الولادة، الأسبوع الرابع: ابني الأساس',
       steps: [
         PlanStep('Walk fifteen minutes daily', 'امشي خمس عشرة دقيقة يومياً'),
@@ -325,7 +1126,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 5,
-      titleEn: 'After the birth, week 5: prepare the review',
+      titleEn: 'After the birth, week 5: Prepare the review',
       titleAr: 'بعد الولادة، الأسبوع الخامس: جهزي المراجعة',
       steps: [
         PlanStep('Write three questions for the doctor', 'اكتبي ثلاثة أسئلة للطبيب'),
@@ -336,7 +1137,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 6,
-      titleEn: 'After the birth, week 6: the check',
+      titleEn: 'After the birth, week 6: The check',
       titleAr: 'بعد الولادة، الأسبوع السادس: الفحص',
       steps: [
         PlanStep('Attend the six-week review', 'احضري فحص الستة أسابيع'),
@@ -347,7 +1148,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 7,
-      titleEn: 'After the birth, week 7: add strength',
+      titleEn: 'After the birth, week 7: Add strength',
       titleAr: 'بعد الولادة، الأسبوع السابع: أضيفي قوة',
       steps: [
         PlanStep('Two short strength sessions, no crunching', 'جلستان قصيرتان للقوة بلا تمارين بطن'),
@@ -358,7 +1159,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 8,
-      titleEn: 'After the birth, week 8: test the pelvic floor',
+      titleEn: 'After the birth, week 8: Test the pelvic floor',
       titleAr: 'بعد الولادة، الأسبوع الثامن: اختبري قاع الحوض',
       steps: [
         PlanStep('Notice leaking when you cough or jump', 'لاحظي التسريب عند السعال أو القفز'),
@@ -369,7 +1170,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 9,
-      titleEn: 'After the birth, week 9: routine, not rush',
+      titleEn: 'After the birth, week 9: Routine, not rush',
       titleAr: 'بعد الولادة، الأسبوع التاسع: روتين لا عجلة',
       steps: [
         PlanStep('One thing for yourself this week', 'شيء واحد لنفسك هذا الأسبوع'),
@@ -380,7 +1181,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 10,
-      titleEn: 'After the birth, week 10: return to movement',
+      titleEn: 'After the birth, week 10: Return to movement',
       titleAr: 'بعد الولادة، الأسبوع العاشر: عودة للحركة',
       steps: [
         PlanStep('Try a gentle run-walk if dry and steady', 'جربي جرياً ومشياً لطيفاً إن لم يكن هناك نزيف وكان قاع الحوض ثابتاً'),
@@ -391,7 +1192,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 11,
-      titleEn: 'After the birth, week 11: the new normal',
+      titleEn: 'After the birth, week 11: The new normal',
       titleAr: 'بعد الولادة، الأسبوع الحادي عشر: الطبيعي الجديد',
       steps: [
         PlanStep('Two strength sessions a week', 'جلستان قوة في الأسبوع'),
@@ -402,7 +1203,7 @@ Week(
     Week(
       phase: WeekPhase.afterBirth,
       weekNumber: 12,
-      titleEn: 'After the birth, week 12: close the program',
+      titleEn: 'After the birth, week 12: Close the program',
       titleAr: 'بعد الولادة، الأسبوع الثاني عشر: إنهاء البرنامج',
       steps: [
         PlanStep('Read the twelve-week summary', 'اقرئي ملخص الاثني عشر أسبوعاً'),
@@ -430,14 +1231,14 @@ Week(
           titleEn: 'Vitamin D every day, all year',
           titleAr: 'فيتامين د كل يوم طوال السنة',
           bodyEn: 'The NHS advises 10 micrograms daily in pregnancy, for the mother\'s bones and the baby\'s.',
-          bodyAr: 'تنصح هيئة الصحة البريطانية بعشرة ميكروغرامات يومياً في الحمل، لعظام الأم والطفل.',
+          bodyAr: 'تنصح الصحة البريطانية بعشرة ميكروغرامات يومياً في الحمل، لعظام الأم والطفل.',
           source: Source('NHS: vitamins, supplements and nutrition in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/'),
         ),
         Item(
           titleEn: 'The foods that are off the list',
           titleAr: 'الأطعمة الخارجة عن القائمة',
           bodyEn: 'Unpasteurised dairy, mould-ripened soft cheese, pate, raw or undercooked meat and eggs, liver, and high-mercury fish such as shark and swordfish. The full NHS list is worth reading once.',
-          bodyAr: 'الألبان غير المبسترة والأجبان الطرية المعتقة والباتيه واللحم والبيض النيئ أو غير المطبوخ جيداً والكبد والأسماك عالية الزئبق مثل القرش وأبو سيف. قائمة هيئة الصحة البريطانية تستحق قراءة واحدة.',
+          bodyAr: 'الألبان غير المبسترة والأجبان الطرية المعتقة والباتيه واللحم والبيض النيئ أو غير المطبوخ جيداً والكبد والأسماك عالية الزئبق مثل القرش وأبو سيف. قائمة الصحة البريطانية تستحق قراءة واحدة.',
           source: Source('NHS: foods to avoid in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/'),
         ),
         Item(
@@ -493,26 +1294,20 @@ Week(
       subtitleEn: '',
       subtitleAr: '',
       items: [
-        Item(
-          titleEn: 'The booking appointment, 8 to 10 weeks',
-          titleAr: 'موعد الحجز، الأسبوع الثامن إلى العاشر',
-          bodyEn: 'Blood tests, blood pressure, and the questions that decide your care for the next eight months. Bring your own questions written down.',
-          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. أحضري أسئلتك مكتوبة.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+        _appointment(
+          'booking',
+          bodyEn: 'Blood tests, blood pressure, and the questions that decide your care for the next eight months. It usually happens between 8 and 10 weeks, and NICE requires it by 10. Bring your own questions written down.',
+          bodyAr: 'تحاليل دم وضغط دم وأسئلة تحدد رعايتك للأشهر الثمانية القادمة. ويقع عادة بين الأسبوع 8 و10، وتشترط NICE أن يكون بحلول الأسبوع 10. أحضري أسئلتك مكتوبة.',
         ),
-        Item(
-          titleEn: 'The dating scan, 11 to 14 weeks',
-          titleAr: 'تصوير تحديد العمر، الأسبوع الحادي عشر إلى الرابع عشر',
+        _appointment(
+          'datingScan',
           bodyEn: 'It gives the due date and can include the nuchal measurement for Down\'s, Edwards\' and Patau\'s syndromes.',
           bodyAr: 'يحدد موعد الولادة وقد يشمل قياس سمك الرقبة لمتلازمات داون وإدواردز وباتاو.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
         ),
-        Item(
-          titleEn: 'The anomaly scan, 18 to 21 weeks',
-          titleAr: 'التصوير التفصيلي، الأسبوع الثامن عشر إلى الحادي والعشرين',
-          bodyEn: 'A detailed check of the baby\'s organs. It finds most, not all, problems, and the sonographer should say what it cannot see.',
-          bodyAr: 'فحص مفصل لأعضاء الجنين. يكتشف معظم المشاكل لا كلها، وعلى المصوّر أن يوضح ما لا يمكن رؤيته.',
-          source: Source('NHS: antenatal appointments and tests', 'https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/'),
+        _appointment(
+          'anatomyScan',
+          bodyEn: 'A detailed check of the organs that finds most, not all, problems. NICE sets the window at 18 weeks and 0 days to 20 weeks and 6 days, and the NHS books up to 21, so a 21-week date is not late.',
+          bodyAr: 'فحص مفصل للأعضاء يكتشف معظم المشاكل لا كلها. وتحدد NICE النافذة بين الأسبوع 18 يوماً صفراً والأسبوع 20 يوماً ستة، والصحة البريطانية تحجز حتى الأسبوع 21، فموعد في الأسبوع 21 ليس متأخراً.',
         ),
         Item(
           titleEn: 'Growth checks from 24 weeks',
@@ -534,7 +1329,7 @@ Week(
           titleEn: 'Go to sleep on your side from 28 weeks',
           titleAr: 'نامي على جنبك من الأسبوع الثامن والعشرين',
           bodyEn: 'The NHS advises going to sleep on your side from 28 weeks of pregnancy. If you wake on your back, simply turn onto your side; it is going to sleep on your back that the advice is about, not every turn in the night.',
-          bodyAr: 'تنصح هيئة الصحة البريطانية بالنوم على الجنب من الأسبوع الثامن والعشرين من الحمل. وإن استيقظت على ظهرك فاستديري إلى جنبك ببساطة؛ النصيحة عن النوم على الظهر لا عن كل استدارة في الليل.',
+          bodyAr: 'تنصح الصحة البريطانية بالنوم على الجنب من الأسبوع الثامن والعشرين من الحمل. وإن استيقظت على ظهرك فاستديري إلى جنبك ببساطة؛ النصيحة عن النوم على الظهر لا عن كل استدارة في الليل.',
           source: Source('NHS: keeping well in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/'),
         ),
         Item(
@@ -555,7 +1350,7 @@ Week(
           titleEn: 'Keep moving at the level you can talk through',
           titleAr: 'واصلي الحركة بمستوى تستطيعين الكلام أثناءه',
           bodyEn: 'The NHS advice is to keep up the exercise you already did, not to start a new hard programme. The practical test is being able to hold a conversation while you move; if you cannot, ease off.',
-          bodyAr: 'نصيحة هيئة الصحة البريطانية أن تواصلي التمرين الذي كنت تفعلينه، لا أن تبدئي برنامجاً شاقاً جديداً. الاختبار العملي هو قدرتك على الكلام أثناء الحركة؛ فإن لم تقدري فخففي.',
+          bodyAr: 'نصيحة الصحة البريطانية أن تواصلي التمرين الذي كنت تفعلينه، لا أن تبدئي برنامجاً شاقاً جديداً. الاختبار العملي هو قدرتك على الكلام أثناء الحركة؛ فإن لم تقدري فخففي.',
           source: Source('NHS: exercise in pregnancy', 'https://www.nhs.uk/pregnancy/keeping-well/exercise/'),
         ),
       ],
@@ -644,7 +1439,7 @@ Week(
         Item(
           titleEn: 'Bleeding after birth is expected, and it changes',
           titleAr: 'النزيف بعد الولادة متوقع ويتغير',
-          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking a pad an hour, or clots the size of a plum, means call.',
+          bodyEn: 'It is heavy and red at first, then browns and lightens over weeks. Soaking more than one pad an hour, or large clots, means call.',
           bodyAr: 'يكون غزيراً وأحمر في البداية ثم يميل للبني ويخف عبر أسابيع. تشبيع فوطة كل ساعة أو خثرات بحجم البرقوق تعني اتصلي.',
           source: Source('NHS: your body after the birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
@@ -666,7 +1461,7 @@ Week(
           titleEn: 'Feeding: fed is the goal',
           titleAr: 'الرضاعة: الهدف أن يُغذّى الطفل',
           bodyEn: 'Breast and bottle are both supported by the NHS, and mixed feeding is common. Ask for help with either without justifying it.',
-          bodyAr: 'الثدي والزجاجة مدعومان من هيئة الصحة البريطانية، والرضاعة المختلطة شائعة. اطلبي المساعدة في أي منهما دون تبرير.',
+          bodyAr: 'الثدي والزجاجة مدعومان من الصحة البريطانية، والرضاعة المختلطة شائعة. اطلبي المساعدة في أي منهما دون تبرير.',
           source: Source('NHS: breastfeeding and bottle feeding', 'https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/'),
         ),
       ],
@@ -688,8 +1483,8 @@ Week(
         Item(
           titleEn: 'Bleeding should get lighter, not heavier',
           titleAr: 'يجب أن يخف النزيف لا أن يزداد',
-          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking a pad an hour, or passing clots larger than a plum, needs a call.',
-          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. امتلاء الفوطة في ساعة أو خروج قطع أكبر من البرقوقة يحتاج اتصالاً.',
+          bodyEn: 'Lochia is heavy and red for a few days, then brown, then pale. Soaking more than one pad an hour, or passing large clots, needs a call.',
+          bodyAr: 'النفاس غزير وأحمر أياماً ثم بني ثم فاتح. تبليل أكثر من فوطة في الساعة أو خروج قطع كبيرة يحتاج اتصالاً.',
           source: Source('NHS: bleeding after birth', 'https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/'),
         ),
         Item(
@@ -1420,6 +2215,7 @@ Week(
       titleAr: 'نزيف من المهبل',
       bodyEn: 'Call your midwife or maternity unit today, whatever the amount.',
       bodyAr: 'اتصلي بالقابلة أو وحدة الولادة اليوم، أياً كانت الكمية.',
+      now: true,
     ),
     Item(
       titleEn: 'Your baby is moving less than usual',
@@ -1430,14 +2226,15 @@ Week(
     Item(
       titleEn: 'A severe headache, flashing lights or sudden swelling',
       titleAr: 'صداع شديد أو أضواء وامضة أو تورم مفاجئ',
-      bodyEn: 'These can be pre-eclampsia. Blood pressure and urine need checking the same day.',
-      bodyAr: 'قد تكون تسمم حمل. يحتاج ضغط الدم والبول فحصاً في اليوم نفسه.',
+      bodyEn: 'These can be pre-eclampsia. Call your maternity unit, and they will check your blood pressure and urine. If you cannot reach them, call 111.',
+      bodyAr: 'قد تكون تسمم حمل. اتصلي بوحدة الولادة، وسيفحصون ضغط دمك وبولك. وإن لم تصلي إليهم فاتصلي بالرقم 111.',
     ),
     Item(
       titleEn: 'Waters breaking, or a fever',
       titleAr: 'نزول الماء أو حرارة مرتفعة',
       bodyEn: 'Call the maternity unit straight away, day or night, and note the time.',
       bodyAr: 'اتصلي بوحدة الولادة فوراً ليلاً أو نهاراً وسجلي الوقت.',
+      now: true,
     ),
     Item(
       titleEn: 'Severe abdominal pain',

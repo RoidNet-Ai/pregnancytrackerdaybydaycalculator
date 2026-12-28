@@ -26,7 +26,10 @@ on:
           - apk
           - both
       send_telegram:
-        description: 'Send the APK to Telegram'
+        description: >-
+          Ignored: this workflow does not send. The APK reaches the group from
+          the emulator workflow after the crash check. Kept so old dispatches
+          do not fail on an unknown input.
         required: false
         default: false
         type: boolean
@@ -47,6 +50,12 @@ jobs:
       version_name: ${{ inputs.version_name }}
       version_code: ${{ inputs.version_code }}
       build_type: ${{ inputs.build_type }}
-      send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
     secrets: inherit
+
+  # No send job here. The APK reaches the group from the emulator workflow,
+  # whose send job needs the crash job: a file only goes out once an emulator
+  # has proved it opens. The job that used to sit here ran `always()` in
+  # parallel with that gate, so a dispatch with send_telegram true would have
+  # put an unchecked build in his group - and one dispatch would have been
+  # enough. Nothing sends from a build any more.

@@ -5,8 +5,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/l10n/digits.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/widgets/record_table.dart';
+import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
 
 /// The report is a table and the log writes its dates out.
 ///
@@ -14,6 +16,10 @@ import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.d
 /// by " | ", and the log printed the stored ISO date on every row. Both passed
 /// every test in the suite, because nothing read the shape of what was drawn.
 void main() {
+  // Every drawing in the app holds its settled pose in tests: a repeating
+  // animation and pumpAndSettle cannot both be right.
+  setUp(() => artMotionPausedForTests = true);
+
   Future<AppState> seeded(String locale) async {
     SharedPreferences.setMockInitialValues({
       'onboarded': true,
@@ -47,6 +53,21 @@ void main() {
         .toList();
   }
 
+  // The pipe rule is about rows, not about the brand. The live Play listing's
+  // Arabic name is "متابعة الحمل يوم بيوم | حملي", and it carries a pipe on
+  // purpose - it is the name ten thousand people already have on their phone.
+  // A page that printed it was failing a rule written for the old report, which
+  // joined every value to its date with " | ". The rule is worth keeping, so it
+  // is aimed at what it was aimed at: no text on the page may carry a pipe
+  // except the app's own name.
+  void expectNoPipeRows(List<String> texts, String lang) {
+    final offenders = texts
+        .where((text) => text.contains('|') && text != spec.name(lang))
+        .toList();
+    expect(offenders, isEmpty,
+        reason: 'the report still joins a row with pipes: $offenders');
+  }
+
   testWidgets('the English report is a table with written-out dates',
       (tester) async {
     final state = await seeded('en');
@@ -55,8 +76,7 @@ void main() {
     expect(page, contains('19 Dec'));
     expect(page, isNot(contains('2026-12-19')),
         reason: 'the report still prints a stored ISO date');
-    expect(page, isNot(contains('|')),
-        reason: 'the report still joins a row with pipes');
+    expectNoPipeRows(texts, 'en');
     // A column per measure, one heading per card and not a label repeated on
     // every row. Sleep and Mood have the same short heading and long label, so
     // a heading that equals the long label is only wrong when it is not the
@@ -85,7 +105,9 @@ void main() {
     final page = texts.join('\n');
     expect(page, contains('19 ديسمبر'));
     expect(page, isNot(contains('2026-12-19')));
-    expect(page, isNot(contains('|')));
+    // The Arabic name carries a pipe of its own, so the check is scoped to
+    // everything that is not the name rather than dropped.
+    expectNoPipeRows(texts, 'ar');
     expect(page, contains('المتوسط'));
   });
 
@@ -100,14 +122,29 @@ void main() {
     expect(find.widgetWithText(TextField, 'Notes (optional)'), findsNothing,
         reason: 'the form is open before the button is tapped');
 
+    // The entry is a page of its own now, one question per screen, so the
+    // form is not on this screen and Save is not reachable until the last
+    // step. What has to stay true: tapping the button starts the flow, the
+    // first question is the first field, and leaving puts the history back.
     await tester.tap(find.text('Add entry'));
     await tester.pumpAndSettle();
+    expect(find.text('Step 1 of 9'), findsOneWidget);
+    expect(find.text('Weight (kg)'), findsOneWidget);
+    expect(find.text('Save'), findsNothing,
+        reason: 'Save is offered before the questions have been asked');
+    // Eight questions, then the note, and Save is only on the last screen.
+    for (var i = 0; i < 8; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Step 9 of 9'), findsOneWidget);
     expect(find.text('Save'), findsOneWidget);
-    await tester.ensureVisible(find.text('Cancel'));
+
+    // The close button leaves the flow and puts the history back.
+    await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(find.text('Save'), findsNothing);
+    expect(find.text('Step 9 of 9'), findsNothing);
+    expect(find.text('19 December 2026'), findsOneWidget);
     expect(find.textContaining('2026-12-19'), findsNothing,
         reason: 'the log still prints a stored ISO date');
     expect(find.byType(PopupMenuButton<String>), findsWidgets);

@@ -130,6 +130,242 @@ const Map<String, Map<String, String>> uiStrings = {
 /// the foods off the list), not log entries, so the word lives here instead.
 const Map<String, Map<String, String>> appStrings = {
   'items': {'en': 'items', 'ar': 'عناصر'},
+  // These four are this app's subject, not the kit's chrome. The calendar
+  // switch belongs to an app whose dates are read in two calendars; the size
+  // note belongs to an app that compares a baby to a fruit. The table above is
+  // written from one template into every app, so a key there reaches all of
+  // them - a Hijri calendar in front of a reader of a tax app, and a note about
+  // growth charts in front of someone counting exam days. They live here, where
+  // only this app reads them, and t() looks here first.
+  'calendar': {'en': 'Calendar', 'ar': 'التقويم'},
+  'gregorian': {'en': 'Gregorian', 'ar': 'ميلادي'},
+  'hijri': {'en': 'Hijri', 'ar': 'هجري'},
+  'size_illustration': {
+    'en': 'Illustration, not a measurement.',
+    'ar': 'توضيحية، وليست قياساً.',
+  },
+  // The week page. One heading per field, in the order the plan was written,
+  // because the page is read top to bottom and the headings are the only thing
+  // telling her which of the six she is in.
+  'week_baby': {'en': 'What is happening with the baby', 'ar': 'ما يحدث مع الطفل'},
+  'week_feel': {'en': 'What you may feel', 'ar': 'ما قد تشعرين به'},
+  'week_body': {'en': 'What your body is doing', 'ar': 'ما يفعله جسمك'},
+  'week_tip': {'en': 'A tip for this week', 'ar': 'نصيحة لهذا الأسبوع'},
+  'week_steps': {'en': "This week's steps", 'ar': 'خطوات هذا الأسبوع'},
+  // The week in full: the cards behind the week page's short fields. The
+  // headings are the reading order, and the flags are last because they are
+  // the part nobody wants to read first and are found by their colour when
+  // they are needed.
+  'all_weeks': {'en': 'All weeks', 'ar': 'كل الأسابيع'},
+  // The ruler's spoken label. It says what the drawing is for, not what it
+  // looks like: a screen reader cannot see forty-two ticks.
+  'weeks_ruler_label': {
+    'en': 'Where you are in the weeks',
+    'ar': 'أين أنت بين الأسابيع',
+  },
+  'all_weeks_note': {
+    'en': 'Every week written so far, with its sources. Open any week, not only yours.',
+    'ar': 'كل أسبوع كُتب حتى الآن، مع مصادره. افتحي أي أسبوع، لا أسبوعك فقط.',
+  },
+  'cards_baby': {'en': 'The baby', 'ar': 'الطفل'},
+  'cards_body': {'en': 'Your body', 'ar': 'جسمك'},
+  'cards_appointments': {'en': 'Appointments and tests', 'ar': 'المواعيد والفحوص'},
+  'cards_ask': {'en': 'What to ask', 'ar': 'ما تسألين عنه'},
+  'cards_avoid': {'en': 'What to avoid', 'ar': 'ما تتجنبينه'},
+  'cards_flags': {'en': 'When to call', 'ar': 'متى تتصلين'},
+  'cards_entry': {'en': 'The week in full', 'ar': 'الأسبوع بالتفصيل'},
+  'cards_entry_note': {
+    'en': 'one idea each, with its source',
+    'ar': 'فكرة واحدة، ومعها مصدرها',
+  },
+  'cards_unit': {'en': 'cards', 'ar': 'بطاقة'},
+  'all_weeks_rest': {
+    'en': 'The rest of the weeks are being written. Greyed weeks are not ready yet.',
+    'ar': 'بقية الأسابيع قيد الكتابة. الأسابيع الباهتة لم تجهز بعد.',
+  },
+  'week_pending': {'en': 'being written', 'ar': 'قيد الكتابة'},
+  'cards_checked': {'en': 'Checked', 'ar': 'آخر مراجعة'},
+  'cards_index': {'en': 'In this week', 'ar': 'في هذا الأسبوع'},
+  // The cards that are true whatever week she is in. They sit at the foot of
+  // every week under their own heading, because they are not this week's news
+  // and they are not counted in this week's count.
+  'cards_standing': {'en': 'Every week', 'ar': 'في كل أسبوع'},
+  'cards_standing_note': {
+    'en': 'These hold whatever week you are in.',
+    'ar': 'هذه تنطبق في أي أسبوع كنت.',
+  },
+  // Weeks 1 to 3 have no steps on purpose: the period, the days before
+  // ovulation, fertilisation. The page says so rather than showing an empty
+  // list, which would read as content that failed to load.
+  'week_no_steps': {
+    'en': 'Nothing to book this week. These are the days before a pregnancy test can tell you anything.',
+    'ar': 'لا موعد تحجزينه هذا الأسبوع. هذه الأيام قبل أن يستطيع اختبار الحمل أن يخبرك بشيء.',
+  },
+  'weeks_word': {'en': 'weeks', 'ar': 'أسبوعاً'},
+  // Every clinical instruction in this app is England's. Saying so where the
+  // guidance is read costs one line and stops the app claiming to be global
+  // when it is not.
+  // The three panels of the intro. One idea each, and the third carries the
+  // disclaimer, so the first screen a person sees is not a warning.
+  'onb_week_title': {
+    'en': 'Your week, in one page',
+    'ar': 'أسبوعك في صفحة واحدة',
+  },
+  'onb_week_body': {
+    'en': 'What is happening, what your body is doing, and what to book this week. Long enough to be worth reading, short enough to finish.',
+    'ar': 'ما يحدث، وما يفعله جسمك، وما تحجزينه هذا الأسبوع. طويل بما يكفي ليفيد، وقصير بما يكفي لتنهيه.',
+  },
+  'onb_schedule_title': {
+    'en': 'Know what is coming',
+    'ar': 'اعرفي ما هو قادم',
+  },
+  'onb_schedule_body': {
+    'en': 'Every appointment and test on the schedule, in the order it happens, with a reminder of what each one is for.',
+    'ar': 'كل موعد وفحص في الجدول، بترتيب حدوثه، مع تذكير بغرض كل واحد منها.',
+  },
+  'onb_call_title': {
+    'en': 'The signs that mean call today',
+    'ar': 'العلامات التي تعني اتصلي اليوم',
+  },
+  'onb_call_body': {
+    'en': 'The red flags are one tap away on every screen, with the number to call where you are. Nothing to search for at three in the morning.',
+    'ar': 'العلامات الخطرة على بعد لمسة من كل شاشة، مع رقم الاتصال في مكانك. لا شيء تبحثين عنه في الثالثة فجراً.',
+  },
+  'next': {'en': 'Next', 'ar': 'التالي'},
+  'skip': {'en': 'Skip', 'ar': 'تخطي'},
+  'start_now': {'en': 'Start', 'ar': 'ابدئي'},
+  'step_of': {'en': 'of', 'ar': 'من'},
+  'guidance_england': {
+    'en': 'This guidance is for England. Your own country may offer different appointments, tests and vaccinations.',
+    'ar': 'هذا الإرشاد لإنجلترا. قد تقدم بلدك مواعيد وفحوصاً وتطعيمات مختلفة.',
+  },
+  // The appointments list and the kick counter: this app's own screens, so
+  // they live here rather than in the shared chrome table that every app gets.
+  'checklist_note': {
+    'en': 'The weeks on each line are the common schedule. Practice differs by country and by hospital, so confirm each one with your own midwife or doctor.\nNICE sets the booking appointment and the two scans; the NHS page sets the rest.',
+    'ar': 'الأسابيع المكتوبة في كل سطر هي الجدول الشائع. تختلف الممارسة بين البلدان والمستشفيات، فتأكدي من كل بند مع القابلة أو الطبيبة.\nهيئة NICE تحدد موعد الحجز والتصويرين، وبقية المواعيد من صفحة الصحة البريطانية.'
+  },
+  'checklist_title': {'en': 'Appointments and tests', 'ar': 'المواعيد والفحوصات'},
+  'kick_cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
+  'kick_elapsed': {'en': 'so far', 'ar': 'حتى الآن'},
+  'kick_empty': {'en': 'No sessions yet.', 'ar': 'لا جلسات بعد.'},
+  'kick_history': {'en': 'Past sessions', 'ar': 'الجلسات السابقة'},
+  'kick_history_pro': {
+    'en': 'The session history is part of the one-time purchase.',
+    'ar': 'سجل الجلسات ضمن الشراء لمرة واحدة.'
+  },
+  'kick_how': {
+    'en': 'Count ten movements in one sitting, at a time of day your baby is usually active.',
+    'ar': 'عُدّي عشر حركات في جلسة واحدة، في وقت يكون فيه جنينك عادةً نشيطاً.'
+  },
+  'kick_minutes': {'en': 'minutes', 'ar': 'دقائق'},
+  // The hero's own words. Short and plain, the register the week cards use:
+  // a sentence read at seven in the morning, not a heading. The two label
+  // functions are templates because they carry the week, the date and the
+  // drawing's facts - the caller fills {week}, {from}, {title}.
+  // The numeral is the week number. Saying "Week 22" above a 22 is the same
+  // fact twice in two adjacent lines, which is what the owner read as a screen
+  // saying nothing; the line keeps only the date the count runs from.
+  'home_week_label': {
+    'en': 'Counted from {from}',
+    'ar': 'محسوباً من {from}',
+  },
+  'home_art_label': {
+    'en': 'Week {week}. The baby drawn at the proportions recorded for this '
+        'week, inside the womb. This week: {title}.',
+    'ar': 'الأسبوع {week}. الطفل مرسوم بالنسب المسجّلة لهذا الأسبوع، داخل الرحم. '
+        'هذا الأسبوع: {title}.',
+  },
+  'home_hero_sentence': {
+    'en': 'What is happening, what your body is doing, and what to book.',
+    'ar': 'ما يحدث، وما يفعله جسمك، وما تحجزينه.',
+  },
+  // One line, on the home screen, while the log is showing sample entries. The
+  // paragraph that explains it lives on the log page, where she is looking at
+  // the sample entries as if they were hers and might believe they were saved.
+  'example_one_line': {'en': 'Sample entries', 'ar': 'مدخلات تجريبية'},
+  'example_one_line_action': {'en': 'Clear them', 'ar': 'امسحيها'},
+  'home_log_today': {'en': 'Log today', 'ar': 'سجّلي اليوم'},
+  'home_kicks': {'en': 'Kicks', 'ar': 'الرفسات'},
+  // "Visits" rather than "Appointments": the page behind this tile is
+  // appointments and tests, and the short word fits the tile at 200% where the
+  // long one broke across "Appointme / nts". Shrinking the label instead would
+  // land hardest on the reader who set 200% because she needs the words big.
+  'home_appointments': {'en': 'Visits', 'ar': 'الزيارات'},
+  'home_all_tools': {'en': 'All tools', 'ar': 'كل الأدوات'},
+  // The safety door on the home screen. English says the question the page
+  // answers; the Arabic is the app's own red-flag wording, not a new phrase.
+  'home_call_line': {
+    'en': 'When to call for help',
+    'ar': 'متى تطلب المساعدة فوراً',
+  },
+  'due_lmp_question': {
+    'en': 'When did your last period start?',
+    'ar': 'متى بدأت آخر دورة؟',
+  },
+  'due_pick_date': {'en': 'Choose the date', 'ar': 'اختاري التاريخ'},
+  'due_unknown_link': {
+    'en': 'I do not know that date',
+    'ar': 'لا أعرف ذلك التاريخ',
+  },
+  'due_alt_title': {
+    'en': 'Which date do you know?',
+    'ar': 'أي تاريخ تعرفينه؟',
+  },
+  'due_alt_conception': {'en': 'The day of conception', 'ar': 'يوم حدوث الحمل'},
+  'due_alt_transfer': {
+    'en': 'The day of the IVF transfer',
+    'ar': 'يوم نقل الأجنة',
+  },
+  'due_conception_question': {
+    'en': 'When did conception happen?',
+    'ar': 'متى حدث الحمل؟',
+  },
+  'due_transfer_question': {'en': 'When was the transfer?', 'ar': 'متى كان النقل؟'},
+  'due_counted_from': {
+    'en': 'Counted from {date}',
+    'ar': 'محسوباً من {date}',
+  },
+  'due_use_this': {'en': 'Use this date', 'ar': 'استخدمي هذا التاريخ'},
+  // The day's arc. The sentence under it is built from the same values the
+  // arcs are drawn from - count, first start, last end, longest stretch - so
+  // the words cannot drift from the picture. It says "sessions", which is what
+  // the data is, and it does not take a side on whether the tile says الرفسات
+  // or حركة الجنين.
+  'kick_trail_empty': {
+    'en': 'nothing counted today yet',
+    'ar': 'لم تعُدّي اليوم بعد',
+  },
+  'kick_trail_prompt': {
+    'en': 'tap the day to start',
+    'ar': 'اضغطي على اليوم لتبدأي',
+  },
+  'kick_trail_today': {
+    'en': '{n} sessions today, from {first} to {last}, the longest {longest} minutes',
+    'ar': 'جلسات اليوم: {n}، من {first} إلى {last}، أطولها {longest} دقيقة',
+  },
+  'kick_trail_today_one': {
+    'en': 'one session today, from {first} to {last}, {longest} minutes long',
+    'ar': 'جلسة واحدة اليوم، من {first} إلى {last}، مدتها {longest} دقيقة',
+  },
+  'kick_trail_said': {
+    'en': '{n} sessions, {first} to {last}, longest {longest} minutes',
+    'ar': 'جلسات اليوم: {n}، من {first} إلى {last}، أطولها {longest} دقيقة',
+  },
+  'kick_trail_said_one': {
+    'en': 'one session, {first} to {last}, {longest} minutes',
+    'ar': 'جلسة واحدة، من {first} إلى {last}، مدتها {longest} دقيقة',
+  },
+  'kick_note': {
+    'en': 'If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night.',
+    'ar': 'إن قلّت الحركات أو توقفت، اتصلي بالقابلة أو وحدة الولادة فوراً، ليلاً أو نهاراً.'
+  },
+  'kick_start': {'en': 'Start counting', 'ar': 'ابدئي العد'},
+  'kick_tap': {'en': 'Tap', 'ar': 'اضغطي'},
+  'kick_title': {'en': 'Kick counter', 'ar': 'عدّ الحركات'},
+  'trimester_first': {'en': 'First trimester', 'ar': 'الثلث الأول'},
+  'trimester_second': {'en': 'Second trimester', 'ar': 'الثلث الثاني'},
+  'trimester_third': {'en': 'Third trimester', 'ar': 'الثلث الثالث'},
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a

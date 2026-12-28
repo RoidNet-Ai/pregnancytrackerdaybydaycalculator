@@ -30,11 +30,21 @@ void main() {
     expect(weeksPregnant(dueDate: now.add(const Duration(days: 400)), now: now), 0);
   });
 
-  test('the plan week is held between 4 and 40', () {
-    expect(planWeekFor(0), 4);
+  // The plan carries every week from 1 to 42, so the clamp is at the two ends
+  // and nowhere else. It used to hold the week between 4 and 40 because the
+  // plan had no entry below 4: weeks 1 to 3 were the dating weeks and the app
+  // opened on week 4. They are in the plan now, so a person in her first week
+  // is shown the first week rather than a card about a missed period she has
+  // not had.
+  test('the plan week is held between 1 and 42, and only at the ends', () {
+    expect(planWeekFor(0), 1);
+    expect(planWeekFor(1), 1);
     expect(planWeekFor(4), 4);
     expect(planWeekFor(28), 28);
-    expect(planWeekFor(41), 40);
+    expect(planWeekFor(41), 41);
+    expect(planWeekFor(42), 42);
+    expect(planWeekFor(43), 42);
+    expect(planWeekFor(60), 42);
   });
 
   test('the time of day does not shift the week', () {
@@ -61,21 +71,29 @@ void main() {
     expect(recoveryWeekFor(400), 12);
   });
 
-  test('the pregnancy week shown is the last one at or below the gestational week', () {
-    // The plan carries a week every two weeks, so week 21 has no entry of its
-    // own. It must show week 20, not the first entry in the list.
+  test('the pregnancy week shown is the week itself', () {
+    // The plan carries every week from 1 to 42 now, so the lookup lands on the
+    // week it was asked for. It is still "the last entry at or below the week"
+    // rather than an exact match, and that is deliberate: it is the rule that
+    // keeps a missing week showing the content that still applies instead of
+    // the first card in the list.
     //
     // This is not a style preference. The lookup used to match a title prefix
     // and, when nothing matched, return the first entry: a woman at week 21 was
     // shown "Week 4: the first missed period", and nothing on the screen said
     // the lookup had missed. If a future simplification replaces this with a
-    // fallback, that is the bug it reintroduces - silently, on every odd week.
-    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 21)].weekNumber, 20);
+    // fallback, that is the bug it reintroduces.
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 1)].weekNumber, 1);
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 2)].weekNumber, 2);
     expect(spec.weeks[pregnancyIndexFor(spec.weeks, 4)].weekNumber, 4);
-    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 5)].weekNumber, 4);
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 5)].weekNumber, 5);
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 21)].weekNumber, 21);
     expect(spec.weeks[pregnancyIndexFor(spec.weeks, 40)].weekNumber, 40);
-    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 2)].weekNumber, 4);
-    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 44)].weekNumber, 40);
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 42)].weekNumber, 42);
+    // Past the last pregnancy week there is nothing later to show, so it stays
+    // on 42 rather than running into the recovery half.
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 44)].weekNumber, 42);
+    expect(spec.weeks[pregnancyIndexFor(spec.weeks, 44)].phase, WeekPhase.pregnancy);
   });
 
   test('a recovery week resolves to a week after the birth, and week 13 does not', () {
@@ -87,9 +105,14 @@ void main() {
   });
 
   test('the plan carries both halves, the pregnancy weeks and twelve after', () {
-    // Twenty-one pregnancy weeks: the original sixteen plus 18, 22, 26, 30 and
-    // 33, added so the app has something to say in the weeks it used to skip.
-    expect(spec.weeks.where((w) => w.phase == WeekPhase.pregnancy).length, 21);
+    // Forty-two pregnancy weeks: the plan runs from the first day of the last
+    // period to the due date and past it, so no week in between is a gap.
+    expect(spec.weeks.where((w) => w.phase == WeekPhase.pregnancy).length, 42);
     expect(spec.weeks.where((w) => w.phase == WeekPhase.afterBirth).length, 12);
+    // The recovery weeks are numbered 1 to 12 again, so a number alone never
+    // says which half a week is in. Every lookup below the data filters on
+    // phase for that reason.
+    expect(spec.weeks.where((w) => w.phase == WeekPhase.afterBirth).map((w) => w.weekNumber),
+        List<int>.generate(12, (i) => i + 1));
   });
 }

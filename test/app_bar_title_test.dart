@@ -6,10 +6,13 @@
 // anything being thrown, and it finds the title by its text rather than by the
 // widget that wraps it, so it keeps working whichever widget that is.
 //
-// Measured on the home screen at 390 dp, Arabic: the title fits at 1.0x (145.5
-// of 145.5 dp) and at 1.3x (189.1 of 189.1), and is cut at 1.5x and 2.0x, where
-// it is laid out at 194.9 dp against a larger natural width. So 1.3 is not the
-// scale that proves this; 1.5 is.
+// Measured on the home screen at 390 dp, Arabic, before the title became the
+// live listing's own name: the old name fitted at 1.0x and 1.3x and was cut at
+// 1.5x and 2.0x, laid out at 194.9 dp against a larger natural width. The name
+// is longer now, so the bar lays the title out at its intrinsic width and
+// scales the whole thing down (FittedBox in home_page.dart) instead of letting
+// the paragraph clip. Those numbers are not re-measured for the new name; the
+// assertion below is what has to hold either way.
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +27,19 @@ import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
 
 void main() {
+  // The name is not a taste question in this app: it is the live Play listing's
+  // own title, and 10,000+ installs already know it by that name. A rename in
+  // the repo without a rename on the listing is two names for one app, so this
+  // test pins the listing's title rather than trusting whoever edits the spec.
+  test('the app carries the live listing title, verbatim', () {
+    expect(spec.nameEn, 'Pregnancy Tracker & Bump Baby');
+    expect(spec.nameAr, 'متابعة الحمل يوم بيوم | حملي');
+    // Play allows 30 characters for an app name. Both fit, and a future edit
+    // that pushes either over the limit fails here rather than in Play Console.
+    expect(spec.nameEn.length, lessThanOrEqualTo(30));
+    expect(spec.nameAr.length, lessThanOrEqualTo(30));
+  });
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final loader = FontLoader('Almarai');
@@ -70,7 +86,7 @@ void main() {
           await tester.pump();
         });
 
-        final name = spec.name(lang);
+        final name = shortName(lang);
         // Only the bar's own title: the app name also appears inside page
         // content, where it is wrapped rather than cut and where a different
         // width is correct.

@@ -50,3 +50,11 @@ app.*.map.json
 # internal generator metadata
 meta.json
 store/screenshots/tools/out/
+
+# Golden-comparison debug output: a failed golden writes four PNGs per
+# failure. They are debug artifacts, never inputs, and nothing reads them.
+test/failures/
+
+# The card sweep writes one frame per card in weeks 13 to 27 as evidence a
+# human reads; it regenerates them on every run, so they are not tracked.
+test/shots/cards/

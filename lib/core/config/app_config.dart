@@ -4,8 +4,8 @@ class AppConfig {
 
   static const String packageName = 'com.roidnet.pregnancytrackerdaybydaycalculator';
   static const String packageSuffix = 'pregnancytrackerdaybydaycalculator';
-  static const String appNameEn = 'Pregnancy Day by Day';
-  static const String appNameAr = 'الحمل يوماً بيوم';
+  static const String appNameEn = 'Pregnancy Tracker & Bump Baby';
+  static const String appNameAr = 'متابعة الحمل يوم بيوم | حملي';
   static const String developerName = 'RoidNet';
 
   /// Health and wellbeing app: the disclaimer is on the About screen and in

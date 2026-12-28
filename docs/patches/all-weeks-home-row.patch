@@ -1,0 +1,31 @@
+diff --git a/lib/features/home/home_page.dart b/lib/features/home/home_page.dart
+index 1cf7a42..aba65dc 100644
+--- a/lib/features/home/home_page.dart
++++ b/lib/features/home/home_page.dart
+@@ -10,8 +10,6 @@ import '../../core/widgets/widgets.dart';
+ import '../../data/app_spec.dart';
+ import '../../spec.dart';
+ import '../about/about_page.dart';
+-import '../calculators/calc_common.dart';
+-import '../calculators/calculators_index.dart';
+ import '../checklist/checklist_page.dart';
+ import '../foods/foods_page.dart';
+ import '../week/all_weeks_page.dart';
+@@ -305,17 +303,6 @@ class HomePage extends StatelessWidget {
+                       ),
+                     ),
+                   ),
+-                ListTile(
+-                  leading: const Icon(Icons.calculate_outlined),
+-                  title: Text(ct('calc_index_title', lang)),
+-                  subtitle: Text(ct('calc_index_note', lang)),
+-                  trailing: const Icon(Icons.chevron_right),
+-                  onTap: () => Navigator.of(context).push(
+-                    MaterialPageRoute(
+-                      builder: (_) => CalculatorsIndexPage(state: state),
+-                    ),
+-                  ),
+-                ),
+                 ListTile(
+                   leading: const Icon(Icons.menu_book_outlined),
+                   title: Text(t('guide', lang)),

@@ -31,6 +31,76 @@ int weeksPregnant({required DateTime dueDate, required DateTime now}) {
   return daysSinceStart ~/ 7;
 }
 
+/// Days from conception to the due date: the same 40 weeks counted from the
+/// other end, which is the 280 days less the two weeks before ovulation.
+const int conceptionDays = 266;
+
+DateTime _dayOnly(DateTime value) =>
+    DateTime(value.year, value.month, value.day);
+
+/// The due date that follows from the first day of the last period.
+///
+/// The rule the app already counts with, read the other way round: the due date
+/// is [pregnancyDays] after that day. A person who knows the date of her last
+/// period has a due date already, and asking her for one she was never given is
+/// where an app loses her at the first screen.
+///
+/// [cycleLength] is her own cycle, because 280 days assumes ovulation on day 14
+/// of a 28-day cycle. A 35-day cycle ovulates about a week later, so the due
+/// date moves a week later with it. Someone who does not know her cycle leaves
+/// it at 28 and gets exactly the answer she would have got without the question.
+DateTime dueDateFromLastPeriod(DateTime lastPeriod, {int cycleLength = 28}) {
+  final shift = cycleLength.clamp(20, 45) - 28;
+  return _dayOnly(lastPeriod).add(Duration(days: pregnancyDays + shift));
+}
+
+/// The due date from the day of conception: [conceptionDays], counted from the
+/// other end of the same 40 weeks.
+DateTime dueDateFromConception(DateTime conception) =>
+    _dayOnly(conception).add(const Duration(days: conceptionDays));
+
+/// The due date from an IVF transfer on [embryoDay], which is day 3 or day 5.
+///
+/// The embryo is already that many days old when it is transferred, so those
+/// days come off the 266: a day-5 transfer is 261 days to the due date and a
+/// day-3 transfer is 263. A person who knows her transfer day should not have
+/// to work backwards to a period date she was never counting.
+DateTime dueDateFromTransfer(DateTime transfer, {required int embryoDay}) {
+  if (embryoDay != 3 && embryoDay != 5) {
+    throw ArgumentError.value(embryoDay, 'embryoDay', 'is 3 or 5');
+  }
+  return _dayOnly(transfer).add(Duration(days: conceptionDays - embryoDay));
+}
+
+/// The first day of the last period, from the due date the app stores.
+///
+/// The app keeps the due date and nothing else, but the hero and the entry flow
+/// both need to say what the week is counted from, and that is this date. It
+/// lives here beside the other conversions so the 280 is written once: a second
+/// copy at a call site is a week number that drifts.
+DateTime lastPeriodFromDue(DateTime dueDate) =>
+    _dayOnly(dueDate).subtract(const Duration(days: pregnancyDays));
+
+/// The first day of the last period, for a person who knows her conception date
+/// instead. The app counts from one value and only one, so every alternative
+/// entry converts here rather than keeping a second date of its own: 280 days
+/// back from the due date, 266 forward from conception, and the difference is
+/// the fortnight the count starts before conception.
+DateTime lastPeriodFromConception(DateTime conception) =>
+    _dayOnly(conception)
+        .subtract(const Duration(days: pregnancyDays - conceptionDays));
+
+/// The same, for an IVF transfer on [embryoDay]. The embryo was already that
+/// many days old when it was transferred, so those days come off as well: a
+/// day-5 transfer means the count starts nineteen days before it.
+DateTime lastPeriodFromTransfer(DateTime transfer, {required int embryoDay}) {
+  if (embryoDay != 3 && embryoDay != 5) {
+    throw ArgumentError.value(embryoDay, 'embryoDay', 'is 3 or 5');
+  }
+  return _dayOnly(transfer).subtract(
+      Duration(days: pregnancyDays - conceptionDays + embryoDay));
+}
+
 /// Days until the due date; negative once it has passed.
 int daysToDue({required DateTime dueDate, required DateTime now}) {
   final today = DateTime(now.year, now.month, now.day);
@@ -38,11 +108,17 @@ int daysToDue({required DateTime dueDate, required DateTime now}) {
   return due.difference(today).inDays;
 }
 
-/// The week of the plan to show: the pregnancy weeks run 4 to 40, so anything
-/// before week 4 shows week 4 and anything after week 40 shows week 40.
+/// The week of the plan to show.
+///
+/// The plan now carries every week from 1 to 42, so the only clamping left is
+/// at the ends: a date that puts someone before the first week shows week 1,
+/// and past the last one shows week 42 rather than a week the plan does not
+/// have. Weeks 1 to 3 are the dating weeks - the period, the days before
+/// ovulation, and fertilisation - and they are in the plan because a person who
+/// has just missed a period is looking for exactly that explanation.
 int planWeekFor(int weeks) {
-  if (weeks < 4) return 4;
-  if (weeks > 40) return 40;
+  if (weeks < 1) return 1;
+  if (weeks > 42) return 42;
   return weeks;
 }
 

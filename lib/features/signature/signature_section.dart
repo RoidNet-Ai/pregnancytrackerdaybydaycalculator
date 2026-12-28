@@ -1,10 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/strings.dart';
+import 'due_date_alternatives.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/spacing.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import 'gestation.dart';
+import '../../core/art/figures.dart';
+import '../../core/art/motion.dart';
+import '../week/week_page.dart';
 
 /// Where the person is, from the one date the app needs.
 ///
@@ -38,6 +44,81 @@ class _SignatureSectionState extends State<SignatureSection> {
       await widget.state.setDateFlag(kDueDateKey, picked);
       if (mounted) setState(() {});
     }
+  }
+
+  /// The other way in. Someone who knows the first day of her last period has
+  /// a due date already, and this is the way the app that came before this one
+  /// started, so it is not a new question for the people who already use it.
+  Future<void> _pickLastPeriod() async {
+    final picked = await _pickPastDate(daysBack: 60, window: 300);
+    if (picked == null || !mounted) return;
+    final cycle = await _askCycleLength();
+    await widget.state
+        .setDateFlag(kDueDateKey, dueDateFromLastPeriod(picked, cycleLength: cycle));
+    if (mounted) setState(() {});
+  }
+
+  Future<DateTime?> _pickPastDate({required int daysBack, required int window}) {
+    final now = DateTime.now();
+    return showDatePicker(
+      context: context,
+      initialDate: now.subtract(Duration(days: daysBack)),
+      firstDate: now.subtract(Duration(days: window)),
+      lastDate: now,
+    );
+  }
+
+  /// Her cycle, asked once. 28 is offered as the answer and as the way out,
+  /// because 28 is what the 280-day rule already assumes: a person who does not
+  /// know her cycle loses nothing by leaving it.
+  Future<int> _askCycleLength() async {
+    final ar = widget.state.lang == 'ar';
+    var selected = 28;
+    final picked = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(ar ? 'طول الدورة' : 'Cycle length'),
+        content: StatefulBuilder(
+          builder: (context, setDialogState) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                ar
+                    ? 'من أول يوم في الدورة إلى أول يوم في الدورة التالية. إن لم تكوني متأكدة اتركيها 28.'
+                    : 'From the first day of one period to the first day of the next. If you are not sure, leave it at 28.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              DropdownButton<int>(
+                value: selected,
+                isExpanded: true,
+                items: [
+                  for (var day = 20; day <= 45; day++)
+                    DropdownMenuItem(
+                      value: day,
+                      child: Text('${lat(day)} ${ar ? 'يوماً' : 'days'}'),
+                    ),
+                ],
+                onChanged: (value) =>
+                    setDialogState(() => selected = value ?? 28),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(28),
+            child: Text(ar ? 'لست متأكدة (28)' : 'Not sure (28)'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(selected),
+            child: Text(ar ? 'متابعة' : 'Continue'),
+          ),
+        ],
+      ),
+    );
+    return picked ?? 28;
   }
 
   Future<void> _pickBirthDate() async {
@@ -80,36 +161,33 @@ class _SignatureSectionState extends State<SignatureSection> {
   /// Nothing entered yet: the due date is the one the app asks for first,
   /// because most people meet this app while they are pregnant.
   Widget _noDateYet(BuildContext context) {
-    final ar = widget.state.lang == 'ar';
+    // One question, one button, one quiet way out. The five ways to answer were
+    // five buttons and a paragraph on the first screen a person ever sees, which
+    // is a form, not a question. The other two dates live behind the link, one
+    // per screen, and the birth-date path is no longer part of this flow at all:
+    // a woman who has given birth is not answering a due-date question.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          ar ? 'متى موعد الولادة؟' : 'When is your due date?',
+          t('due_lmp_question', widget.state.lang),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 4),
-        Text(
-          ar
-              ? 'أدخلي الموعد مرة واحدة، وسيحسب التطبيق أسبوعك وأيامك المتبقية ويفتح لك محتوى هذا الأسبوع بدل أن تعدي بنفسك.'
-              : 'Enter it once and the app works out your week, the days left, and this week\'s content, instead of leaving you to count.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: FilledButton.tonal(
-            onPressed: _pickDueDate,
-            child: Text(ar ? 'اختاري الموعد' : 'Set the date'),
+            onPressed: _pickLastPeriod,
+            child: Text(t('due_pick_date', widget.state.lang)),
           ),
         ),
         Align(
-          alignment: AlignmentDirectional.centerEnd,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
-            onPressed: _pickBirthDate,
-            child: Text(ar
-                ? 'ولدت بالفعل؟ أدخلي تاريخ الولادة'
-                : 'Already had the baby? Enter the birth date'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => DueDateAlternativesPage(state: widget.state),
+            )),
+            child: Text(t('due_unknown_link', widget.state.lang)),
           ),
         ),
       ],
@@ -131,73 +209,243 @@ class _SignatureSectionState extends State<SignatureSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                overdue
-                    ? (ar
-                        ? 'تجاوزتِ موعد الولادة بـ ${lat(-days)} يوماً'
-                        : 'You are ${lat(-days)} days past your due date')
-                    : (ar
-                        ? 'أنتِ في الأسبوع ${lat(weeks)}'
-                        : 'You are in week ${lat(weeks)}'),
-                style: Theme.of(context).textTheme.titleMedium,
+        // The week, drawn. One card carries the number, the arc and what is
+        // left of the forty-two weeks, because a person opening this app wants
+        // to know which week she is in before anything else, and a bar with
+        // "start" and "week 40" under it answered a question she did not ask.
+        SizedBox(
+          // The panel sizes to what is in it. At 200% the number, the label
+          // and the pill need 226, and the path is gone, so the box closes up
+          // around the words instead of keeping the drawing's height as a hole
+          // in the middle of the card.
+          height: MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3
+              ? 162 + 38 * MediaQuery.textScalerOf(context).scale(14) / 14
+              : 190,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                // The forty-two weeks as a path she is walking, drawn and
+                // moving: the marker on the week she is in breathes, and
+                // nothing else does, so the card has one thing to look at.
+                //
+                // At a large text scale the path steps aside. The number, the
+                // word beside it and the pill then fill the panel, and dots
+                // behind the word "weeks" are a smudge rather than a drawing.
+                // The card keeps its tint, so it still belongs to the page.
+                child: MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3
+                    ? DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(26),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              scheme.primary.withValues(alpha: 0.15),
+                              scheme.primary.withValues(alpha: 0.02),
+                            ],
+                          ),
+                        ),
+                      )
+                    : Transform.flip(
+                        // Flipped as a widget, not inside the painter: the
+                        // painter is rebuilt per frame and a cached layer kept
+                        // the unflipped picture, which put the sun behind the
+                        // week number on the Arabic card. Flipping here flips
+                        // whatever is painted.
+                        flipX: ar,
+                        child: DrawnArt(
+                          settle: 0.5,
+                          period: const Duration(seconds: 8),
+                          build: (t) => JourneyFigure(
+                            t: t,
+                            week: planWeek,
+                            primary: scheme.primary,
+                            surface: scheme.surface,
+                          ),
+                        ),
+                      ),
               ),
-            ),
-            Flexible(
-              child: Pill(
-                overdue
-                    ? (ar ? 'الموعد فات' : 'past due')
-                    : (ar
-                        ? '${lat(days)} يوماً متبقياً'
-                        : '${lat(days)} days to go'),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (overdue
+                                ? (ar ? 'تجاوزتِ الموعد' : 'PAST YOUR DATE')
+                                : (ar ? 'أنتِ في' : 'YOU ARE IN'))
+                            .toUpperCase(),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                              letterSpacing: 1.4,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.primary,
+                            ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            lat(weeks.clamp(0, 42)),
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                  fontSize: 52,
+                                  height: 1,
+                                  color: scheme.primary,
+                                ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            ar ? 'أسبوع' : (weeks == 1 ? 'week' : 'weeks'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 6),
+                        decoration: BoxDecoration(
+                          // Opaque, in the panel's own tint. It was 80% white
+                          // and the path's first dots showed through it, which
+                          // reads as a printing fault rather than a decision.
+                          color: Color.alphaBlend(
+                            scheme.primary.withValues(alpha: 0.06),
+                            Colors.white,
+                          ),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          overdue
+                              ? (ar
+                                  ? 'الموعد فات بـ ${lat(-days)} يوماً'
+                                  : '${lat(-days)} days past your due date')
+                              : (ar
+                                  ? '${lat(days)} يوماً متبقياً'
+                                  : '${lat(days)} days to go'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: (weeks / 40).clamp(0.0, 1.0),
-            minHeight: 10,
-            backgroundColor: scheme.surfaceContainerHighest,
+            ],
           ),
-        ),
-        const SizedBox(height: 6),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(ar ? 'البداية' : 'start',
-                style: Theme.of(context).textTheme.bodySmall),
-            Text(ar ? 'الأسبوع 40' : 'week 40',
-                style: Theme.of(context).textTheme.bodySmall),
-          ],
         ),
         if (weekEntry != null) ...[
           const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: scheme.primary.withValues(alpha: 0.07),
+          // Tapping the card opens the week: all six fields, the size note and
+          // the steps, on a page of their own. The card keeps the title, the
+          // illustration and the next step, because that is the glance; the
+          // page is where the week is actually written down.
+          InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => WeekPage(state: widget.state, index: index),
+              ),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  weekEntry.title(lang),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Two even lines rather than a long line and one orphaned
+              // word, which is what the Arabic titles did.
+              BalancedHeading(
+                weekEntry.title(lang),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              // Three registers in this card, not four: the title, one
+              // subordinate line, and the body. The size and the caveat about
+              // the size are the same thought, so they share a line while there
+              // is no drawing. When there is one, the sentence and the caveat
+              // take two lines beside it rather than wrapping round it: the
+              // drawing is 88 points and a paragraph threaded through that gap
+              // is the uncomfortable line he could not name.
+              if (weekEntry.size(lang).isNotEmpty) ...[
+                const SizedBox(height: gapS),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: sizeArtAsset(weekEntry.sizeEn) == null
+                          ? Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: ar
+                                        ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                                        : 'About the size of ${weekEntry.size(lang)}',
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600),
+                                  ),
+                                  // One register, two weights: the fact, then
+                                  // the caveat that belongs to it, separated
+                                  // rather than run together into a sentence
+                                  // neither of them says.
+                                  TextSpan(
+                                      text:
+                                          ' \u00b7 ${t('size_illustration', lang)}'),
+                                ],
+                              ),
+                              textAlign: TextAlign.start,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(color: scheme.onSurfaceVariant),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  ar
+                                      ? 'بحجم ${weekEntry.size(lang)} تقريباً'
+                                      : 'About the size of ${weekEntry.size(lang)}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: scheme.onSurfaceVariant,
+                                      ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  t('size_illustration', lang),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                          color: scheme.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                    ),
+                    if (sizeArtAsset(weekEntry.sizeEn) case final art?) ...[
+                      const SizedBox(width: gapS),
+                      Image.asset(art, width: 88, height: 88),
+                    ],
+                  ],
                 ),
-                const SizedBox(height: 4),
-                if (weekEntry.steps.isNotEmpty)
-                  Text(
-                    weekEntry.steps.first.title(lang),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
               ],
-            ),
+              if (weekEntry.steps.isNotEmpty) ...[
+                const SizedBox(height: gapS),
+                Text(
+                  weekEntry.steps.first.title(lang),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ],
+          ),
           ),
         ],
         if (overdue) ...[
@@ -228,25 +476,67 @@ class _SignatureSectionState extends State<SignatureSection> {
             ),
           ),
         ],
-        const SizedBox(height: 4),
+        const SizedBox(height: 12),
         // The birth can come before the due date, so the way into the recovery
         // half cannot live inside the "past due" box: it is offered on every
-        // pregnancy card.
-        Wrap(
-          alignment: WrapAlignment.end,
-          spacing: 4,
-          children: [
-            TextButton(
-              onPressed: _pickDueDate,
-              child: Text(ar ? 'تغيير موعد الولادة' : 'Change the due date'),
+        // pregnancy card. It is a row of two buttons in a frame, not two links
+        // at the end of the card: a link that floats there reads as text, and a
+        // person does not know it is the way to change her own dates.
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: scheme.primary.withValues(alpha: 0.18)),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                // The two actions do not get half the row each: the left one
+                // is two short words and the right one is a sentence, and an
+                // even split made the sentence wrap to three lines while the
+                // other sat in two.
+                Expanded(
+                  flex: 4,
+                  child: TextButton(
+                    onPressed: _pickDueDate,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 56),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    child: Text(
+                      ar ? 'تغيير الموعد' : 'Change date',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 15, height: 1.35),
+                    ),
+                  ),
+                ),
+                VerticalDivider(
+                  width: 1,
+                  thickness: 1,
+                  color: scheme.primary.withValues(alpha: 0.18),
+                ),
+                Expanded(
+                  flex: 6,
+                  child: TextButton(
+                    onPressed: _pickBirthDate,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 56),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    child: Text(
+                      // Short on purpose: this button is the one a mother taps
+                      // in the first hour after birth, and the long label it
+                      // used to carry touched both edges of its half.
+                      ar ? 'وصل المولود؟' : 'Baby has arrived?',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 15, height: 1.35),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: _pickBirthDate,
-              child: Text(ar
-                  ? 'إن وصل المولود فأدخلي تاريخ الولادة'
-                  : 'If the baby has arrived, set the birth date'),
-            ),
-          ],
+          ),
         ),
       ],
     );
@@ -308,7 +598,18 @@ class _SignatureSectionState extends State<SignatureSection> {
         ),
         if (weekEntry != null) ...[
           const SizedBox(height: 12),
-          Container(
+          // Tapping the card opens the week: all six fields, the size note and
+          // the steps, on a page of their own. The card keeps the title, the
+          // illustration and the next step, because that is the glance; the
+          // page is where the week is actually written down.
+          InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => WeekPage(state: widget.state, index: index),
+              ),
+            ),
+            child: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
@@ -329,6 +630,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                   ),
               ],
             ),
+          ),
           ),
         ],
         if (finished) ...[
