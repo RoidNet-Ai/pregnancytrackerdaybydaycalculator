@@ -299,7 +299,7 @@ class _TodayPage extends StatelessWidget {
                 ),
                 style: FilledButton.styleFrom(
                   backgroundColor: Colors.white,
-                  foregroundColor: const Color(0xFFCE4A66),
+                  foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(56),
                   textStyle: const TextStyle(
                       fontSize: 19, fontWeight: FontWeight.w900),
