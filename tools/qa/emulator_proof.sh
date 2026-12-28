@@ -102,15 +102,20 @@ PY
   return 0
 }
 
-expect_text() { # expect_text <name> <text>
-  local xml
-  xml=$(dump_ui "$1")
+expect_text() { # expect_text <name> <text> (retries: first frame may lag)
+  local xml tries=0
+  while [ "$tries" -lt 4 ]; do
+    xml=$(dump_ui "$1")
+    if grep -q "$2" "$xml"; then
+      shot "$1"
+      record PASS "$1" "found: $2"
+      return 0
+    fi
+    tries=$((tries + 1))
+    sleep 2
+  done
   shot "$1"
-  if grep -q "$2" "$xml"; then
-    record PASS "$1" "found: $2"
-  else
-    record FAIL "$1" "missing: $2"
-  fi
+  record FAIL "$1" "missing: $2"
 }
 
 tap_expect() { # tap_expect <name> <tap-text> <expect-text>
@@ -187,7 +192,7 @@ adb shell input tap $((W - 60)) 120
 sleep 3
 expect_text settings_en "Settings"
 xml=$(dump_ui pre_arabic)
-if tap_text "$xml" "Arabic"; then
+if tap_text "$xml" "العربية" || tap_text "$xml" "Arabic"; then
   sleep 2
   expect_text settings_ar "الإعدادات"
   shot home_arabic
@@ -206,7 +211,8 @@ save_logcat final
 echo "== logcat verdicts =="
 LOG="$OUT/logs/logcat-final.txt"
 if grep -q "FATAL EXCEPTION" "$LOG"; then
-  record FAIL no_fatal "FATAL EXCEPTION in logcat"
+  grep -A6 "FATAL EXCEPTION" "$LOG" | head -20 >> "$SUMMARY" || true
+  record FAIL no_fatal "FATAL EXCEPTION in logcat (context above)"
 else
   record PASS no_fatal "no FATAL EXCEPTION"
 fi
