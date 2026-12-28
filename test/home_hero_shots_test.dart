@@ -36,6 +36,7 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
+
 Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(spec, lang: lang),
