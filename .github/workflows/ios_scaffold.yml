@@ -1,0 +1,30 @@
+name: ios scaffold
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generate the iOS project
+        run: |
+          test ! -d ios || { echo "ios/ already exists; refusing to touch it"; exit 1; }
+          flutter create --platforms=ios --org com.roidnet --project-name pregnancytrackerdaybydaycalculator .
+          grep -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' ios/Runner.xcodeproj/project.pbxproj | sort -u
+      - name: Push scaffold branch
+        run: |
+          git config user.name 'Muse'
+          git config user.email 'agent@roidnet.com'
+          git checkout -b claude/ios-scaffold
+          git add -A ios .metadata
+          git commit -m "ios: generated project, bundle com.roidnet.pregnancytrackerdaybydaycalculator [skip ci]"
+          git push -f origin HEAD:claude/ios-scaffold
