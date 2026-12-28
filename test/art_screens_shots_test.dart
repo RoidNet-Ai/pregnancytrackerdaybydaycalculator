@@ -38,6 +38,7 @@ Future<void> _loadFonts() async {
   // as a design fault when the harness was the thing at fault. A frame whose
   // icons can silently become squares is not evidence.
   await loadIconFont();
+  _iconsLoaded = true;
   final loader = FontLoader('Almarai');
   for (final f in [
     'assets/fonts/almarai/Almarai-Regular.ttf',
