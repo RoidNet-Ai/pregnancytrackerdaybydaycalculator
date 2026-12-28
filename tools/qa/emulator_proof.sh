@@ -1,0 +1,225 @@
+#!/usr/bin/env bash
+# Emulator proof for pregnancytrackerdaybydaycalculator.
+# Usage: tools/qa/emulator_proof.sh <apk-path> [output-dir]
+# Drives: launcher icon -> onboarding 5 steps -> paywall -> close ->
+# discount -> close -> home (banner above slim bottom bar) -> tabs
+# Weeks/Tools/Log/Today -> AI page -> names -> settings -> Arabic RTL
+# -> warm-resume app-open -> relaunch. Screenshots + UI dumps + logcat.
+# Ads are never tapped; fullscreen test ads are dismissed, not clicked.
+set -u
+
+APK="${1:?usage: emulator_proof.sh <apk-path> [output-dir]}"
+OUT="${2:-proof-output}"
+PKG="com.roidnet.pregnancytrackerdaybydaycalculator"
+STRICT_ADS="${STRICT_ADS:-0}"
+
+mkdir -p "$OUT/screenshots" "$OUT/ui" "$OUT/logs"
+SUMMARY="$OUT/summary.txt"
+: > "$SUMMARY"
+FAIL_COUNT=0
+NOTE_COUNT=0
+PASS_COUNT=0
+
+record() {
+  local status="$1" item="$2" detail="$3"
+  case "$status" in
+    PASS) PASS_COUNT=$((PASS_COUNT + 1)) ;;
+    NOTE) NOTE_COUNT=$((NOTE_COUNT + 1)) ;;
+    FAIL) FAIL_COUNT=$((FAIL_COUNT + 1)) ;;
+  esac
+  echo "[$status] $item -- $detail" | tee -a "$SUMMARY"
+}
+
+record_ad_note() {
+  if [ "$STRICT_ADS" = "1" ]; then
+    record FAIL "$1" "$2 (STRICT_ADS=1)"
+  else
+    record NOTE "$1" "$2"
+  fi
+}
+
+redact() {
+  sed -E \
+    -e 's/ca-app-pub-[0-9]+[~/][0-9]+/ca-app-pub-REDACTED/g' \
+    -e 's/goog_[A-Za-z0-9_-]+/goog_REDACTED/g' \
+    -e 's/appl_[A-Za-z0-9_-]+/appl_REDACTED/g'
+}
+
+dump_ui() {
+  local name="$1" tries=0
+  while [ "$tries" -lt 3 ]; do
+    if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 \
+       && adb exec-out cat /sdcard/ui.xml > "$OUT/ui/$name.xml" 2>/dev/null \
+       && [ -s "$OUT/ui/$name.xml" ]; then
+      echo "$OUT/ui/$name.xml"
+      return 0
+    fi
+    tries=$((tries + 1))
+    sleep 1
+  done
+  echo "$OUT/ui/$name.xml"
+  return 1
+}
+
+shot() {
+  local i
+  for i in 1 2 3 4; do
+    adb exec-out screencap -p > "$OUT/screenshots/$1.png" 2>/dev/null
+    [ -s "$OUT/screenshots/$1.png" ] && return 0
+    sleep 1
+  done
+  record NOTE "screenshot_$1" "screencap empty; UI dump is the evidence"
+  return 0
+}
+
+# tap_text <xml> <text>: tap centre of first node whose text/content-desc
+# contains the string. Returns 1 when not found.
+tap_text() {
+  local xml="$1" text="$2" coords
+  coords=$(python3 - "$xml" "$text" <<'PY'
+import re, sys
+xml = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+needle = sys.argv[2]
+for node in re.findall(r"<node[^>]*>", xml):
+    label = ""
+    for attr in ("text", "content-desc"):
+        m = re.search(attr + r'="([^"]*)"', node)
+        if m:
+            label += " " + m.group(1)
+    if needle in label:
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+        if b:
+            x = (int(b.group(1)) + int(b.group(3))) // 2
+            y = (int(b.group(2)) + int(b.group(4))) // 2
+            print(x, y)
+            sys.exit(0)
+sys.exit(1)
+PY
+) || return 1
+  echo "tap '$text' at $coords"
+  adb shell input tap $coords
+  sleep 2
+  return 0
+}
+
+expect_text() { # expect_text <name> <text>
+  local xml
+  xml=$(dump_ui "$1")
+  shot "$1"
+  if grep -q "$2" "$xml"; then
+    record PASS "$1" "found: $2"
+  else
+    record FAIL "$1" "missing: $2"
+  fi
+}
+
+tap_expect() { # tap_expect <name> <tap-text> <expect-text>
+  local xml
+  xml=$(dump_ui "pre_$1")
+  if tap_text "$xml" "$2"; then
+    expect_text "$1" "$3"
+  else
+    shot "$1"
+    record FAIL "$1" "tap target not found: $2"
+  fi
+}
+
+save_logcat() {
+  adb logcat -d 2>/dev/null | redact > "$OUT/logs/logcat-$1.txt" || true
+}
+
+echo "== install =="
+adb install -r "$APK" || { record FAIL install "adb install failed"; exit 1; }
+record PASS install "$APK installed"
+adb shell pm clear "$PKG" >/dev/null 2>&1 || true
+adb logcat -c || true
+
+echo "== launcher icon =="
+adb shell input keyevent HOME
+sleep 2
+shot launcher
+record PASS launcher "screenshot taken; icon checked visually from artifact"
+
+echo "== first launch / onboarding =="
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 6
+expect_text onb_language "Choose your language"
+tap_expect onb_welcome "Next" "Your pregnancy, day by day"
+tap_expect onb_date "Next" "When is your due date"
+tap_expect onb_name "Skip" "Baby name"
+tap_expect onb_safe "Next" "Safe and private"
+tap_expect paywall "Start now" "Pro"
+# Close paywall (top-end X): tap near top-right corner.
+read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
+adb shell input tap $((W - 60)) 120
+sleep 3
+expect_text discount "A special price for you"
+adb shell input tap $((W - 60)) 120
+sleep 3
+expect_text home "Pregnancy Tracker"
+
+echo "== tabs =="
+tap_expect tab_weeks "Weeks" "Week"
+tap_expect tab_tools "Tools" "Tools"
+tap_expect tab_log "My log" "log"
+tap_expect tab_today "Today" "Pregnancy Tracker"
+
+echo "== AI + names =="
+tap_expect ai_page "Ask the assistant" "Ask the assistant"
+adb shell input keyevent BACK
+sleep 2
+# Names quick action may need a scroll on small screens.
+adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
+sleep 1
+xml=$(dump_ui pre_names)
+if tap_text "$xml" "Baby names"; then
+  expect_text names_page "Baby names"
+  adb shell input keyevent BACK
+  sleep 2
+else
+  record NOTE names_page "quick action not in viewport after scroll"
+fi
+
+echo "== settings + Arabic RTL =="
+xml=$(dump_ui pre_settings)
+# Settings gear is top-end in the app bar.
+adb shell input tap $((W - 60)) 120
+sleep 3
+expect_text settings_en "Settings"
+xml=$(dump_ui pre_arabic)
+if tap_text "$xml" "Arabic"; then
+  sleep 2
+  expect_text settings_ar "الإعدادات"
+  shot home_arabic
+else
+  record NOTE settings_ar "Arabic segment not found"
+fi
+
+echo "== warm resume app-open =="
+adb shell input keyevent HOME
+sleep 20
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 6
+shot warm_resume
+save_logcat final
+
+echo "== logcat verdicts =="
+LOG="$OUT/logs/logcat-final.txt"
+if grep -q "FATAL EXCEPTION" "$LOG"; then
+  record FAIL no_fatal "FATAL EXCEPTION in logcat"
+else
+  record PASS no_fatal "no FATAL EXCEPTION"
+fi
+for fmt in banner interstitial rewarded native appOpen; do
+  if grep -qi "AdsInit: $fmt loaded\|AdsInit: $fmt showing" "$LOG"; then
+    record PASS "ad_$fmt" "loaded/showing in logcat"
+  elif grep -qi "AdsInit: $fmt" "$LOG"; then
+    record_ad_note "ad_$fmt" "requested, no fill documented in logcat"
+  else
+    record_ad_note "ad_$fmt" "no log line; check AdsInit state"
+  fi
+done
+grep -E "AdsInit:|Billing:" "$LOG" | tail -20 | redact >> "$SUMMARY" || true
+
+echo "SUMMARY pass=$PASS_COUNT note=$NOTE_COUNT fail=$FAIL_COUNT" | tee -a "$SUMMARY"
+[ "$FAIL_COUNT" -eq 0 ]

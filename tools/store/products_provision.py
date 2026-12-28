@@ -275,8 +275,8 @@ def rc_apply():
             "type": typ,
             "display_name": name,
         }
-        if duration:
-            body["subscription"] = {"duration": duration}
+        # RC v2: subscription params only for simulated products;
+        # real store products carry duration from the store.
         st, d = rc("POST", f"/projects/{pid}/products", body)
         print("RC_PRODUCT_CREATE", sid, st, "ok" if st < 400 else json.dumps(d)[:400])
         if st < 400:
@@ -312,8 +312,7 @@ def rc_apply():
         if offering is None:
             st, offering = rc("POST", f"/projects/{pid}/offerings",
                               {"lookup_key": lookup,
-                               "display_name": lookup.capitalize(),
-                               "is_current": lookup == "default"})
+                               "display_name": lookup.capitalize()})
             print("RC_OFFERING_CREATE", lookup, st)
             if st >= 400:
                 continue
