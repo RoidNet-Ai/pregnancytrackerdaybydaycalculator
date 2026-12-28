@@ -317,10 +317,34 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'محسوباً من {date}',
   },
   'due_use_this': {'en': 'Use this date', 'ar': 'استخدمي هذا التاريخ'},
-  'kick_trail_one': {'en': 'one kick recorded', 'ar': 'رفسة واحدة مسجّلة'},
-  'kick_trail_label': {
-    'en': 'Kicks today, drawn from your times',
-    'ar': 'رفسات اليوم، مرسومة من أوقاتك',
+  // The day's arc. The sentence under it is built from the same values the
+  // arcs are drawn from - count, first start, last end, longest stretch - so
+  // the words cannot drift from the picture. It says "sessions", which is what
+  // the data is, and it does not take a side on whether the tile says الرفسات
+  // or حركة الجنين.
+  'kick_trail_empty': {
+    'en': 'nothing counted today yet',
+    'ar': 'لم تعُدّي اليوم بعد',
+  },
+  'kick_trail_prompt': {
+    'en': 'tap the day to start',
+    'ar': 'اضغطي على اليوم لتبدأي',
+  },
+  'kick_trail_today': {
+    'en': '{n} sessions today, from {first} to {last}, the longest {longest} minutes',
+    'ar': 'جلسات اليوم: {n}، من {first} إلى {last}، أطولها {longest} دقيقة',
+  },
+  'kick_trail_today_one': {
+    'en': 'one session today, from {first} to {last}, {longest} minutes long',
+    'ar': 'جلسة واحدة اليوم، من {first} إلى {last}، مدتها {longest} دقيقة',
+  },
+  'kick_trail_said': {
+    'en': '{n} sessions, {first} to {last}, longest {longest} minutes',
+    'ar': 'جلسات اليوم: {n}، من {first} إلى {last}، أطولها {longest} دقيقة',
+  },
+  'kick_trail_said_one': {
+    'en': 'one session, {first} to {last}, {longest} minutes',
+    'ar': 'جلسة واحدة، من {first} إلى {last}، مدتها {longest} دقيقة',
   },
   'kick_note': {
     'en': 'If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night.',

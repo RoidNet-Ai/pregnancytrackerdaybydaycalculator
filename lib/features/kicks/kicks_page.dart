@@ -29,19 +29,36 @@ class KicksPage extends StatefulWidget {
 }
 
 class _KicksPageState extends State<KicksPage> {
-  /// The times of today's recorded sessions, oldest first. The page already
-  /// keeps these; nothing new is stored for the trail.
-  List<DateTime> get _todayKicks {
+  /// Today's recorded sessions, oldest first, as spans.
+  ///
+  /// A session is stored as the minute it ended and how long it ran, so its
+  /// start is the end minus the length - which is the shape the drawing needs
+  /// and the shape the data actually has. The page already keeps these; nothing
+  /// new is stored for the arc.
+  List<CountSpan> get _todaySpans {
     final now = DateTime.now();
-    final today = <DateTime>[];
+    final today = <CountSpan>[];
     for (final session in widget.state.kickSessions) {
       final at = session.endedAt;
       if (at.year == now.year && at.month == now.month && at.day == now.day) {
-        today.add(at);
+        today.add(CountSpan(
+          start: at.subtract(Duration(minutes: session.minutes)),
+          end: at,
+        ));
       }
     }
-    today.sort();
+    today.sort((a, b) => a.start.compareTo(b.start));
     return today;
+  }
+
+  /// The longest stretch she counted today, in minutes, for the sentence under
+  /// the arc: read from the same spans the arc is drawn from, so the words
+  /// cannot say something the drawing does not.
+  int get _longestToday {
+    if (_todaySpans.isEmpty) return 0;
+    return _todaySpans
+        .map((s) => s.end.difference(s.start).inMinutes)
+        .reduce((a, b) => a > b ? a : b);
   }
 
   int _count = 0;
@@ -135,19 +152,53 @@ class _KicksPageState extends State<KicksPage> {
               ),
             ),
           const SizedBox(height: 12),
-          // Her day, drawn from the sessions she has already recorded: one tick
-          // per session at the minute it ended, on one line of time. With one
-          // session or none there is no line to draw, so the widget says the
-          // count instead of inventing a second end.
+          // Her day, drawn as a day: midnight to midnight, each session a thick
+          // arc of the minutes it ran, a bead at the current minute. The drawing
+          // is the control when nothing is running, which is why the sentence
+          // under it says so and there is no button below it.
           SizedBox(
             height: 72,
-            child: KickTrail(
-              kicks: _todayKicks,
-              rtl: lang == 'ar',
-              emptyLabel: t('kick_trail_one', lang),
-              semanticsLabel: t('kick_trail_label', lang),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: active ? null : _start,
+              child: KickTrail(
+                sessions: _todaySpans,
+                rtl: lang == 'ar',
+                emptyLabel: t('kick_trail_empty', lang),
+                promptLabel: t('kick_trail_prompt', lang),
+                daylight: Theme.of(context).colorScheme.secondary,
+                semanticsLabel: (count, first, last, longest) => t(
+                  count == 1 ? 'kick_trail_said_one' : 'kick_trail_said',
+                  lang,
+                )
+                    .replaceAll('{n}', lat(count))
+                    .replaceAll('{first}',
+                        KickTrailPainter.clock(first, spoken: true))
+                    .replaceAll('{last}',
+                        KickTrailPainter.clock(last, spoken: true))
+                    .replaceAll('{longest}', lat(longest)),
+              ),
             ),
           ),
+          if (_todaySpans.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                t(
+                  _todaySpans.length == 1
+                      ? 'kick_trail_today_one'
+                      : 'kick_trail_today',
+                  lang,
+                )
+                    .replaceAll('{n}', lat(_todaySpans.length))
+                    .replaceAll(
+                        '{first}', KickTrailPainter.clock(_todaySpans.first.start))
+                    .replaceAll(
+                        '{last}', KickTrailPainter.clock(_todaySpans.last.end))
+                    .replaceAll('{longest}', lat(_longestToday)),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
           const SizedBox(height: 20),
           Center(
             child: active
