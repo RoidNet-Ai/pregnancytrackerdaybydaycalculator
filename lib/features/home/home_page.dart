@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/home_hero.dart';
 import '../../core/calendar/hijri.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
@@ -11,6 +12,7 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../about/about_page.dart';
 import '../calculators/calc_common.dart';
+import '../calculators/appointment_dates.dart';
 import '../calculators/calculators_index.dart';
 import '../checklist/checklist_page.dart';
 import '../foods/foods_page.dart';
@@ -23,6 +25,7 @@ import '../postpartum/pp_routes.dart';
 import '../program/program_page.dart';
 import '../report/report_page.dart';
 import '../settings/settings_page.dart';
+import '../signature/gestation.dart';
 import '../signature/signature_section.dart';
 import '../threeam/threeam_widgets.dart';
 
@@ -123,12 +126,18 @@ class HomePage extends StatelessWidget {
             SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
                 ? spec.signatureTitleAr
                 : spec.signatureTitleEn),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: SignatureSection(state: state),
+            // With a date the section's week view is the drawn hero instead of a
+            // card: the same week, the same figure the week page carries, and
+            // the one question still on the page when there is no date at all.
+            if (_weekStartFor(state) != null)
+              _hero(context, state, _weekStartFor(state)!)
+            else
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: SignatureSection(state: state),
+                ),
               ),
-            ),
           ],
           if (state.showExample) ...[
             const SizedBox(height: gapM),
@@ -252,7 +261,16 @@ class HomePage extends StatelessWidget {
           // disagreeing answer to the same question.
           if (spec.weeks.isNotEmpty && !spec.hasSignature) ...[
             const SizedBox(height: 4),
-            _WeekCard(state: state),
+            // The screen he asked for: the week inside a drawn page rather than
+            // a number on a card. The date the count runs from is the one the
+            // card below already used - the programme start - and only when that
+            // is missing does it come off the due date, through the same
+            // conversion the rest of the app uses. With neither, there is no week
+            // to draw and the card that asks for a date stays where it was.
+            if (_weekStartFor(state) != null)
+              _hero(context, state, _weekStartFor(state)!)
+            else
+              _WeekCard(state: state),
           ],
           if (spec.weeks.isNotEmpty) ...[
             const SizedBox(height: gapM),
@@ -486,6 +504,61 @@ class _RedFlagPage extends StatelessWidget {
 /// Which week of the programme the person is in, worked out from a start date,
 /// and the next step of that week. The programme page is the reference; this
 /// card is the only thing most days need.
+  /// The week, drawn. One place builds it, so the home screen has one hero and
+  /// not two versions of one.
+/// The date the week is counted from: the programme start when it is set,
+/// otherwise the last-period date derived from the due date.
+DateTime? _weekStartFor(AppState state) {
+  final start = state.dateFlag('programme_start');
+  if (start != null) return start;
+  final due = state.dateFlag(kDueDateKey);
+  return due == null ? null : lastPeriodFromDue(due);
+}
+
+Widget _hero(BuildContext context, AppState state, DateTime startedOn) {
+    final lang = state.lang;
+    final now = DateTime.now();
+    final week = ((now.difference(startedOn).inDays) ~/ 7 + 1)
+        .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.length);
+    return HomeHero(
+      week: week,
+      startedOn: startedOn,
+      copy: HomeHeroCopy(
+        weekLabel: (week, from) => t('home_week_label', lang)
+            .replaceAll('{week}', lat(week))
+            .replaceAll('{from}', readableDate(from, lang)),
+        artLabel: (week, title) => t('home_art_label', lang)
+            .replaceAll('{week}', lat(week))
+            .replaceAll('{title}', title),
+        title: t('home_hero_title', lang),
+        sentence: t('home_hero_sentence', lang),
+        logToday: t('home_log_today', lang),
+        kicks: t('home_kicks', lang),
+        appointments: t('home_appointments', lang),
+        allTools: t('home_all_tools', lang),
+        callLine: t('home_call_line', lang),
+      ),
+      onOpenWeek: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => ProgramPage(state: state)),
+      ),
+      onLog: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => LogPage(state: state)),
+      ),
+      onKicks: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => KicksPage(state: state)),
+      ),
+      onAppointments: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => AppointmentDatesPage(state: state)),
+      ),
+      onAllTools: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => CalculatorsIndexPage(state: state)),
+      ),
+      onCall: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => _RedFlagPage(lang: lang)),
+      ),
+    );
+  }
+
 class _WeekCard extends StatelessWidget {
   const _WeekCard({required this.state});
 
