@@ -15,14 +15,31 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Regenerate screen goldens for the rebuilt UI
-        run: flutter test --update-goldens test/screens_shots_test.dart
+      - name: Regenerate screen goldens and store captures for the rebuilt UI
+        run: |
+          flutter test --update-goldens test/screens_shots_test.dart test/store_shots_test.dart
+      - name: Refresh art manifest hashes to the regenerated captures
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          p = pathlib.Path('store/art_manifest.txt')
+          out = []
+          for line in p.read_text().splitlines():
+              if '\t' in line:
+                  path, _ = line.split('\t', 1)
+                  f = pathlib.Path(path)
+                  if f.exists():
+                      line = path + '\t' + hashlib.sha256(f.read_bytes()).hexdigest()
+              out.append(line)
+          p.write_text('\n'.join(out) + '\n')
+          print('manifest refreshed')
+          PY
       - name: Push goldens branch
         run: |
           git config user.name 'Muse'
           git config user.email 'agent@roidnet.com'
           git checkout -b claude/goldens
-          git add -A test/shots
+          git add -A test/shots store/captures store/art_manifest.txt
           git diff --cached --stat
-          git commit -m "test: regenerate screen goldens for rebuilt UI [skip ci]" || echo "no golden changes"
+          git commit -m "test: regenerate goldens and store captures for rebuilt UI [skip ci]" || echo "no golden changes"
           git push -f origin HEAD:claude/goldens
