@@ -293,6 +293,9 @@ class HomeHero extends StatelessWidget {
         // some text sizes that left it a column two characters wide - the
         // safety line wrapped a character per line. Its own row is a few
         // pixels taller and always reads.
+        // The safety door first: it has to be on the screen at 100% without a
+        // scroll, and "All tools" is navigation, which can wait one line lower.
+        _callDoor(scheme, theme),
         TextButton(
           onPressed: onAllTools,
           style: TextButton.styleFrom(
@@ -302,7 +305,6 @@ class HomeHero extends StatelessWidget {
           ),
           child: Text(copy.allTools),
         ),
-        _callDoor(scheme, theme),
       ],
     );
   }
