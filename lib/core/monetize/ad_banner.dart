@@ -5,11 +5,8 @@ import 'ad_config.dart';
 import 'ads_init.dart';
 import 'billing.dart';
 
-/// The one banner in the app, pinned under the home screen.
-///
-/// Renders nothing at all — no grey box, no reserved height — unless the SDK
-/// initialised, a unit id is configured, the ad loaded and the person is not
-/// on Pro. The request is non-personalised because [AdConfig] says so.
+/// Banner pinned above the slim bottom bar. Zero height until an ad
+/// actually loads — no grey box, no reserved space, Pro sees nothing.
 class AdBanner extends StatefulWidget {
   const AdBanner({super.key});
 
@@ -24,41 +21,47 @@ class _AdBannerState extends State<AdBanner> {
   @override
   void initState() {
     super.initState();
-    AdsInit.ready.addListener(_onChange);
+    if (AdConfig.captureMode) return;
+    AdsInit.adsReady.addListener(_onChange);
     Billing.isPro.addListener(_onChange);
     _load();
   }
 
   @override
   void dispose() {
-    AdsInit.ready.removeListener(_onChange);
+    AdsInit.adsReady.removeListener(_onChange);
     Billing.isPro.removeListener(_onChange);
     _ad?.dispose();
     super.dispose();
   }
 
   void _onChange() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    if (AdsInit.adsReady.value && _ad == null) _load();
+    setState(() {});
   }
 
   void _load() {
-    if (!AdsInit.ready.value || Billing.isPro.value || _ad != null) return;
+    if (!AdsInit.adsReady.value || Billing.isPro.value || _ad != null) return;
+    if (!AdConfig.isUsable(AdConfig.bannerUnitId)) return;
     final ad = BannerAd(
       size: AdSize.banner,
       adUnitId: AdConfig.bannerUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (_) {
-          if (!mounted) return;
-          setState(() => _loaded = true);
+          debugPrint('${AdsInit.logTag}: banner loaded');
+          if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
+          debugPrint('${AdsInit.logTag}: banner failed ${error.code}');
           ad.dispose();
-          if (!mounted) return;
-          setState(() {
-            _ad = null;
-            _loaded = false;
-          });
+          if (mounted) {
+            setState(() {
+              _ad = null;
+              _loaded = false;
+            });
+          }
         },
       ),
     );
@@ -68,12 +71,16 @@ class _AdBannerState extends State<AdBanner> {
 
   @override
   Widget build(BuildContext context) {
+    if (AdConfig.captureMode) return const SizedBox.shrink();
     final ad = _ad;
     if (ad == null || !_loaded || Billing.isPro.value) {
       return const SizedBox.shrink();
     }
-    return SafeArea(
-      top: false,
+    return Container(
+      color: Theme.of(context).colorScheme.surface,
+      alignment: Alignment.center,
+      width: double.infinity,
+      height: ad.size.height.toDouble(),
       child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),

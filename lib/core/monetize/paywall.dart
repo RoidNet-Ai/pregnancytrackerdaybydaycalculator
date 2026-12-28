@@ -1,60 +1,108 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-import '../../data/app_spec.dart';
+import '../config/app_config.dart';
 import '../l10n/strings.dart';
 import 'billing.dart';
+import 'iap_config.dart';
 
-Future<void> showPaywall(BuildContext context, {required String lang}) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (_) => PaywallSheet(lang: lang),
+/// Opens the Pro paywall. Closing it immediately shows the discount
+/// offer with real discount products/prices; closing that returns
+/// (home after onboarding). Owner rule 2026-12-15, all apps.
+Future<void> showPaywall(BuildContext context, {required String lang}) async {
+  if (Billing.isPro.value) return;
+  await Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => PaywallPage(lang: lang),
+    ),
   );
 }
 
-/// What Pro is, said plainly: the ads go, and the appointment sheet opens.
-///
-/// When the store is not configured the sheet says so and offers nothing to
-/// buy, rather than showing a dead button or a price it does not know.
-class PaywallSheet extends StatefulWidget {
-  const PaywallSheet({super.key, required this.lang});
+class PaywallPage extends StatefulWidget {
+  const PaywallPage({super.key, required this.lang, this.discount = false});
   final String lang;
+  final bool discount;
 
   @override
-  State<PaywallSheet> createState() => _PaywallSheetState();
+  State<PaywallPage> createState() => _PaywallPageState();
 }
 
-class _PaywallSheetState extends State<PaywallSheet> {
+class _PaywallPageState extends State<PaywallPage> {
   List<Package> _packages = const [];
+  Package? _selected;
   bool _loading = true;
   bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    Billing.packages().then((value) {
+    Billing.packages(discount: widget.discount).then((value) {
       if (!mounted) return;
       setState(() {
         _packages = value;
+        _selected = _preferred(value);
         _loading = false;
       });
     });
   }
 
-  Future<void> _buy(Package package) async {
+  Package? _preferred(List<Package> packages) {
+    for (final id in [
+      IapConfig.yearlyDiscount,
+      IapConfig.yearly,
+      IapConfig.lifetimeDiscount,
+      IapConfig.lifetime,
+    ]) {
+      for (final p in packages) {
+        final sid = p.storeProduct.identifier;
+        if (sid == id || sid.startsWith('$id:') || sid.endsWith('.$id')) {
+          return p;
+        }
+      }
+    }
+    return packages.isEmpty ? null : packages.first;
+  }
+
+  String _periodLabel(Package p, String lang) {
+    final sid = p.storeProduct.identifier;
+    if (sid.contains('monthly')) return t('pro_monthly', lang);
+    if (sid.contains('yearly')) return t('pro_yearly', lang);
+    return t('pro_lifetime', lang);
+  }
+
+  Future<void> _close() async {
+    if (widget.discount || Billing.isPro.value) {
+      Navigator.of(context).pop();
+      return;
+    }
+    // First paywall closed: the discount offer appears immediately.
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => PaywallPage(lang: widget.lang, discount: true),
+      ),
+    );
+  }
+
+  Future<void> _buy() async {
+    final package = _selected;
+    if (package == null || _busy) return;
     setState(() => _busy = true);
     final ok = await Billing.purchase(package);
     if (!mounted) return;
     setState(() => _busy = false);
-    if (!ok) return;
-    Navigator.of(context).pop();
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(t('pro_thanks', widget.lang))));
+    if (ok) {
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(t('pro_thanks', widget.lang))),
+      );
+    }
   }
 
   Future<void> _restore() async {
+    if (_busy) return;
     setState(() => _busy = true);
     final ok = await Billing.restore();
     if (!mounted) return;
@@ -66,82 +114,187 @@ class _PaywallSheetState extends State<PaywallSheet> {
   Widget build(BuildContext context) {
     final lang = widget.lang;
     final theme = Theme.of(context);
-    final benefits = <String>[
-      t('pro_no_ads', lang),
-      t('pro_sheet', lang),
-      ...spec.proBenefits(lang),
+    final benefits = <(IconData, String)>[
+      (Icons.block, t('pro_no_ads', lang)),
+      (Icons.auto_awesome, t('pro_ai', lang)),
+      (Icons.menu_book, t('pro_all_weeks', lang)),
+      (Icons.assignment, t('pro_sheet', lang)),
+      (Icons.favorite, t('pro_names', lang)),
     ];
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-      child: SafeArea(
-        top: false,
+    return Scaffold(
+      body: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 42,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(4),
-                ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: IconButton(
+                icon: const Icon(Icons.close, size: 30),
+                tooltip: t('close', lang),
+                onPressed: _close,
               ),
             ),
-            const SizedBox(height: 16),
-            Text(t('pro_title', lang), style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 6),
-            Text(spec.proHeadline(lang), style: theme.textTheme.bodyLarge),
-            const SizedBox(height: 14),
-            for (final benefit in benefits)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.check_circle_outline,
-                        size: 20, color: theme.colorScheme.primary),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(benefit,
-                          style: theme.textTheme.bodyMedium
-                              ?.copyWith(height: 1.4)),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(28),
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFCE4A66), Color(0xFF9A5A85)],
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
+                      ),
                     ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 16),
-            if (_loading)
-              const Center(child: CircularProgressIndicator())
-            else if (_packages.isEmpty)
-              Text(
-                t('pro_unavailable', lang),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
-              )
-            else
-              for (final package in _packages)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: FilledButton(
-                    onPressed: _busy ? null : () => _buy(package),
-                    child: Text(
-                      '${package.storeProduct.title} · ${package.storeProduct.priceString}',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.workspace_premium,
+                            color: Colors.white, size: 44),
+                        const SizedBox(height: 10),
+                        Text(
+                          widget.discount
+                              ? t('pro_discount_title', lang)
+                              : t('pro_title', lang),
+                          style: theme.textTheme.headlineMedium
+                              ?.copyWith(color: Colors.white),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          widget.discount
+                              ? t('pro_discount_body', lang)
+                              : t('pro_body', lang),
+                          style: theme.textTheme.bodyLarge
+                              ?.copyWith(color: Colors.white),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-            TextButton(
-              onPressed: _busy ? null : _restore,
-              child: Text(t('pro_restore', lang)),
+                  const SizedBox(height: 18),
+                  for (final (icon, text) in benefits)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 21,
+                            backgroundColor:
+                                theme.colorScheme.primary.withValues(alpha: 0.12),
+                            child: Icon(icon,
+                                color: theme.colorScheme.primary, size: 22),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(text, style: theme.textTheme.titleMedium),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 18),
+                  if (_loading)
+                    const Center(child: CircularProgressIndicator())
+                  else if (_packages.isEmpty)
+                    Text(
+                      t('pro_unavailable', lang),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge,
+                    )
+                  else
+                    for (final package in _packages)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () => setState(() => _selected = package),
+                          child: Container(
+                            padding: const EdgeInsets.all(18),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                width: _selected == package ? 3 : 1.5,
+                                color: _selected == package
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.outlineVariant,
+                              ),
+                              color: _selected == package
+                                  ? theme.colorScheme.primary
+                                      .withValues(alpha: 0.07)
+                                  : theme.colorScheme.surface,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  _selected == package
+                                      ? Icons.check_circle
+                                      : Icons.circle_outlined,
+                                  color: theme.colorScheme.primary,
+                                  size: 28,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    _periodLabel(package, lang),
+                                    style: theme.textTheme.titleLarge,
+                                  ),
+                                ),
+                                Text(
+                                  package.storeProduct.priceString,
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                ],
+              ),
             ),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(t('not_now', lang)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  FilledButton(
+                    onPressed: _busy || _selected == null ? null : _buy,
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(60),
+                      textStyle: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.w800),
+                    ),
+                    child: Text(
+                        _busy ? t('pro_wait', lang) : t('pro_buy', lang)),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: _busy ? null : _restore,
+                        child: Text(t('pro_restore', lang)),
+                      ),
+                      TextButton(
+                        onPressed: () => launchUrl(
+                            Uri.parse(AppConfig.termsOfUseUrl),
+                            mode: LaunchMode.externalApplication),
+                        child: Text(t('terms', lang)),
+                      ),
+                      TextButton(
+                        onPressed: () => launchUrl(
+                            Uri.parse(AppConfig.privacyPolicyUrl),
+                            mode: LaunchMode.externalApplication),
+                        child: Text(t('privacy', lang)),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    t('pro_fine', lang),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

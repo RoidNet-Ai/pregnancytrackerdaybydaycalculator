@@ -95,8 +95,15 @@ void main() {
     expect(all.contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'),
         isTrue,
         reason: 'approved Arabic WhatsApp message missing');
-    expect(all.contains('inquire about custom app development'), isTrue,
-        reason: 'approved English WhatsApp message missing');
+    // Market rule 2026-12-18: English UI leads with support email and
+    // WhatsApp is secondary with an app-support message, never selling
+    // development services.
+    expect(all.contains('I need help with the'), isTrue,
+        reason: 'English app-support WhatsApp message missing');
+    expect(all.contains('inquire about custom app development'), isFalse,
+        reason: 'English UI must not sell development services');
+    expect(all.contains('info@roidnet.com'), isTrue,
+        reason: 'support email missing');
     expect(all.contains('ملاحظات تطبيق'), isFalse,
         reason: 'app-notes WhatsApp message is forbidden');
   });
