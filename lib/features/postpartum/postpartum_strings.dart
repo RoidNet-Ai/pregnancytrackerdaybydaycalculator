@@ -174,6 +174,29 @@ const Map<String, Map<String, String>> ppStrings = {
     'ar': 'فحوص مزاجك الأخيرة، الأحدث أولاً. العلامة الأعلى تعني أن التطبيق طلب منك التحدث إلى أحدهم عاجلاً.',
   },
   'mood_none_saved': {'en': 'No check taken yet.', 'ar': 'لم تجري فحصاً بعد.'},
+  // The band as a record of what a check found, not as an instruction to her.
+  // The present-tense band names (mood_none, mood_soon, mood_today) stay for the
+  // result screen, where she has just answered and is being told what to do now.
+  'mood_band_none_past': {
+    'en': 'found nothing that needed following up',
+    'ar': 'لم يجد ما يستدعي المتابعة',
+  },
+  'mood_band_soon_past': {
+    'en': 'suggested speaking to someone soon',
+    'ar': 'أشار إلى أهمية التحدث إلى أحدهم قريباً',
+  },
+  'mood_band_today_past': {
+    'en': 'suggested speaking to someone that day',
+    'ar': 'أشار إلى أهمية التحدث إلى أحدهم في ذلك اليوم',
+  },
+  'mood_band_harm_past': {
+    'en': 'raised something that needed help that day',
+    'ar': 'أثار ما يستدعي المساعدة في ذلك اليوم',
+  },
+  // Which instrument produced the record, because the two do not share a scale.
+  'mood_check_2w_name': {'en': 'the two-week check', 'ar': 'فحص الأسبوعين'},
+  'mood_check_6w_name': {'en': 'the six-week check', 'ar': 'فحص الأسابيع الستة'},
+  'mood_check_daily_name': {'en': 'the daily check', 'ar': 'الفحص اليومي'},
   'pnd_name': {'en': 'Postnatal depression', 'ar': 'اكتئاب ما بعد الولادة'},
   'psychosis_name': {'en': 'Postpartum psychosis', 'ar': 'ذهان ما بعد الولادة'},
   'call_111': {'en': 'NHS 111, day or night, for advice on what to do next', 'ar': 'خدمة الصحة 111، ليلاً أو نهاراً، لمعرفة الخطوة التالية'},

@@ -153,8 +153,43 @@ class _PpMoodPageState extends State<PpMoodPage> {
                 children: [
                   Text(pp('mood_last', lang), style: theme.textTheme.bodySmall),
                   Text(
-                    '${readableDate(last.at, lang)} · ${lat(last.total)}',
+                    readableDate(last.at, lang),
                     style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 2),
+                  // What that check found, in the past tense and about the
+                  // check rather than about her. The band names were written
+                  // for the result screen, where "speak to someone today" is an
+                  // instruction to someone who has just answered six questions;
+                  // repeated in a record it becomes a permanent label, and a
+                  // woman reading twelve of them should not be addressed by her
+                  // own history.
+                  //
+                  // The total is deliberately not shown. The six-question checks
+                  // run 0-18 with edges at 6 and 12 and the daily check 0-9 with
+                  // edges at 3 and 6, so a total of 7 means "in the next few
+                  // days" on one and "today" on the other, and a harm answer
+                  // overrides the band without touching the total - a record can
+                  // be total 0 with band today. A number that cannot be compared
+                  // to the row above it, and that can contradict its own verdict,
+                  // is not a number to put on a health record.
+                  Text(
+                    last.harm
+                        ? pp('mood_band_harm_past', lang)
+                        : switch (last.band) {
+                            PpMoodBand.none => pp('mood_band_none_past', lang),
+                            PpMoodBand.soon => pp('mood_band_soon_past', lang),
+                            PpMoodBand.today => pp('mood_band_today_past', lang),
+                          },
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  Text(
+                    switch (last.kind) {
+                      'two_week' => pp('mood_check_2w_name', lang),
+                      'six_week' => pp('mood_check_6w_name', lang),
+                      _ => pp('mood_check_daily_name', lang),
+                    },
+                    style: theme.textTheme.bodySmall,
                   ),
                 ],
               ),
