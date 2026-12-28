@@ -37,22 +37,6 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
-class _RecordOnly extends GoldenFileComparator {
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final file = File('test/${golden.path}');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(imageBytes);
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
-}
-
 Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(spec, lang: lang),
@@ -90,7 +74,6 @@ Widget _page(String lang, double scale, int weekIndex) => MaterialApp(
 void main() {
   setUpAll(_loadFonts);
   setUp(() => artMotionPausedForTests = true);
-  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   for (final lang in ['en', 'ar']) {
     for (final scale in [1.0, 2.0]) {

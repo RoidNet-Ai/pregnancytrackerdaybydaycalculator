@@ -96,22 +96,6 @@ Widget _app(AppState state, Widget home, double scale) => MaterialApp(
 /// with a drawing, so the frames are recorded on every run and never compared.
 /// The failure signal is Flutter reporting while it draws, which is the signal
 /// the card sweep already uses.
-class _RecordOnly extends GoldenFileComparator {
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final file = File('test/${golden.path}');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(imageBytes);
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
-}
-
 void main() {
   setUpAll(_loadFonts);
 
@@ -121,7 +105,6 @@ void main() {
   });
   // The drawings hold their settled pose, so a frame is a frame.
   setUp(() => artMotionPausedForTests = true);
-  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   // Not just "the font is loaded" but "this page asks for it": a page whose
   // icons fall back to the text font draws squares, and squares on a list of

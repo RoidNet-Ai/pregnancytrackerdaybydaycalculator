@@ -29,22 +29,6 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
-class _RecordOnly extends GoldenFileComparator {
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final file = File('test/${golden.path}');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(imageBytes);
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
-}
-
 /// The head as a page would carry it: the drawing, then the week's title and a
 /// paragraph under it. The paragraph is there so a frame would show it if the
 /// drawing ever started pushing text around; the drawing itself takes no label
@@ -110,7 +94,6 @@ void main() {
   setUpAll(_loadFonts);
 
   setUp(() => artMotionPausedForTests = true);
-  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   testWidgets('the head draws at both ends of the table, in both languages',
       (tester) async {

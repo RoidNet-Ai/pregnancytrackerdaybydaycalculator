@@ -33,22 +33,6 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
-class _RecordOnly extends GoldenFileComparator {
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final file = File('test/${golden.path}');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(imageBytes);
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
-}
-
 DateTime _at(int minutes) => DateTime(2026, 12, 28).add(Duration(minutes: minutes));
 
 /// Three sessions in one day: twenty-two minutes before breakfast, two minutes
@@ -133,7 +117,6 @@ Widget _screen(String lang, List<CountSpan> sessions, {VoidCallback? onTap}) {
 
 void main() {
   setUpAll(_loadFonts);
-  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   for (final lang in ['en', 'ar']) {
     for (final which in ['day', 'one', 'none']) {

@@ -27,22 +27,6 @@ Future<void> _loadFonts() async {
   await loader.load();
 }
 
-class _RecordOnly extends GoldenFileComparator {
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final file = File('test/${golden.path}');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(imageBytes);
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) => compare(imageBytes, golden);
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
-}
-
 const _sizes = [
   ('a carrot', 'جزرة', 'About the size of a carrot', 'بحجم جزرة تقريباً'),
   ('a lemon', 'ليمونة', 'About the size of a lemon', 'بحجم ليمونة تقريباً'),
@@ -120,7 +104,6 @@ Widget _block(String lang, double scale) {
 
 void main() {
   setUpAll(_loadFonts);
-  setUpAll(() => goldenFileComparator = _RecordOnly());
 
   testWidgets('the mark at the size of a bullet, three shapes, both languages',
       (tester) async {
