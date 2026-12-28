@@ -322,7 +322,11 @@ class HomeHero extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.health_and_safety_outlined, size: 18, color: scheme.error),
+              // A handset, not the shield: the app bar already carries the
+              // shield as the way into the red-flag page, and two identical
+              // shields on one screen are one shape doing two jobs. This chip
+              // is the door that says when to call, so it says call.
+              Icon(Icons.call_outlined, size: 18, color: scheme.error),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(

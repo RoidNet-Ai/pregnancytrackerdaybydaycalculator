@@ -287,7 +287,7 @@ const Map<String, Map<String, String>> appStrings = {
   // The safety door on the home screen. English says the question the page
   // answers; the Arabic is the app's own red-flag wording, not a new phrase.
   'home_call_line': {
-    'en': 'When to call',
+    'en': 'When to call for help',
     'ar': 'متى تطلب المساعدة فوراً',
   },
   'due_lmp_question': {

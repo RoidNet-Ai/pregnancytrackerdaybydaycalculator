@@ -127,7 +127,7 @@ class HomePage extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
                   child: Text(
-                    '${t('example_one_line', lang)} · ${t('example_one_line_action', lang)}',
+                    '${t('example_one_line', lang)}. ${t('example_one_line_action', lang)}',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
