@@ -254,6 +254,11 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'عُدّي عشر حركات في جلسة واحدة، في وقت يكون فيه جنينك عادةً نشيطاً.'
   },
   'kick_minutes': {'en': 'minutes', 'ar': 'دقائق'},
+  'kick_trail_one': {'en': 'one kick recorded', 'ar': 'رفسة واحدة مسجّلة'},
+  'kick_trail_label': {
+    'en': 'Kicks today, drawn from your times',
+    'ar': 'رفسات اليوم، مرسومة من أوقاتك',
+  },
   'kick_note': {
     'en': 'If the movements slow down or stop, contact your midwife or maternity unit straight away, day or night.',
     'ar': 'إن قلّت الحركات أو توقفت، اتصلي بالقابلة أو وحدة الولادة فوراً، ليلاً أو نهاراً.'

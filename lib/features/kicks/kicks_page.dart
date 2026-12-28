@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/art/kick_trail.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
@@ -28,6 +29,21 @@ class KicksPage extends StatefulWidget {
 }
 
 class _KicksPageState extends State<KicksPage> {
+  /// The times of today's recorded sessions, oldest first. The page already
+  /// keeps these; nothing new is stored for the trail.
+  List<DateTime> get _todayKicks {
+    final now = DateTime.now();
+    final today = <DateTime>[];
+    for (final session in widget.state.kickSessions) {
+      final at = session.endedAt;
+      if (at.year == now.year && at.month == now.month && at.day == now.day) {
+        today.add(at);
+      }
+    }
+    today.sort();
+    return today;
+  }
+
   int _count = 0;
   DateTime? _startedAt;
   Timer? _ticker;
@@ -118,6 +134,20 @@ class _KicksPageState extends State<KicksPage> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
+          const SizedBox(height: 12),
+          // Her day, drawn from the sessions she has already recorded: one tick
+          // per session at the minute it ended, on one line of time. With one
+          // session or none there is no line to draw, so the widget says the
+          // count instead of inventing a second end.
+          SizedBox(
+            height: 72,
+            child: KickTrail(
+              kicks: _todayKicks,
+              rtl: lang == 'ar',
+              emptyLabel: t('kick_trail_one', lang),
+              semanticsLabel: t('kick_trail_label', lang),
+            ),
+          ),
           const SizedBox(height: 20),
           Center(
             child: active
