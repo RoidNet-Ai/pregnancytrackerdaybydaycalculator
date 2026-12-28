@@ -141,7 +141,6 @@ void main() {
               .map((e) => e.key)
               .join(',');
 
-          // ignore: avoid_print
           print('MEASURE screen=${screen.key} lang=$lang scale=$scale '
               'viewport=${viewport.toStringAsFixed(0)} '
               'content=${content.toStringAsFixed(0)} '

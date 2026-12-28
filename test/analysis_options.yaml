@@ -1,0 +1,15 @@
+# Tests print on purpose.
+#
+# The fold test, the layout sweep and the scale probe write what they measured
+# to stdout, so a run says "content 613 against a viewport of 568" instead of
+# only pass or fail. `avoid_print` exists to keep debug printing out of the app,
+# and the app is `lib/`. The lint stays on there.
+#
+# Scoped with a nested options file rather than `// ignore: avoid_print` on each
+# call: an ignore comment silences the lint wherever the line is copied to, and
+# four of them is how a rule quietly stops being one.
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    avoid_print: false

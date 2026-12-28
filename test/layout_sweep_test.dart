@@ -87,7 +87,6 @@ Future<void> _sweep(WidgetTester tester, String lang) async {
     }
   }
   for (final failure in failures) {
-    // ignore: avoid_print
     print('LAYOUT $failure');
   }
   expect(failures, isEmpty, reason: failures.join('\n'));
@@ -168,7 +167,6 @@ void main() {
       await tester.pump();
     }
     for (final failure in failures) {
-      // ignore: avoid_print
       print('ARABIC $failure');
     }
     expect(failures, isEmpty, reason: failures.join('\n'));

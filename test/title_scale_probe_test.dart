@@ -27,7 +27,6 @@ void main() {
       final title = find.text("Pregnancy Tracker");
       final size = tester.getSize(title);
       final bar = tester.getSize(find.byType(AppBar));
-      // ignore: avoid_print
       print('SCALE $scale: title ${size.width.toStringAsFixed(1)} x ${size.height.toStringAsFixed(1)}, bar ${bar.height.toStringAsFixed(1)}');
       await tester.pumpWidget(const SizedBox.shrink());
     }
