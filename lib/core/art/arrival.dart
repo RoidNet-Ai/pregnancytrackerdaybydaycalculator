@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'motion.dart';
@@ -62,6 +64,8 @@ class ArtArrival extends StatefulWidget {
 
 class _ArtArrivalState extends State<ArtArrival>
     with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  Timer? _delay;
+
   late final AnimationController _clock = AnimationController(
     vsync: this,
     duration: widget.duration,
@@ -93,7 +97,7 @@ class _ArtArrivalState extends State<ArtArrival>
     } else if (widget.delay == Duration.zero) {
       _clock.forward();
     } else {
-      Future<void>.delayed(widget.delay, () {
+      _delay = Timer(widget.delay, () {
         if (mounted) _clock.forward();
       });
     }
@@ -101,6 +105,7 @@ class _ArtArrivalState extends State<ArtArrival>
 
   @override
   void dispose() {
+    _delay?.cancel();
     _clock.dispose();
     super.dispose();
   }
