@@ -45,15 +45,13 @@ void main() {
             ),
           ));
           await tester.pump(const Duration(milliseconds: 200));
-          // The week card is behind `!spec.hasSignature`, and this app has a
-          // signature section, so the card is never built. Asserted rather than
-          // assumed: if the card comes back, this test starts covering it again
-          // instead of quietly passing on a screen that does not have it.
-          // The card's own title is "<week> N · <title>", so the middle dot is
-          // what identifies it; the bare word "week" appears in other copy.
-          expect(find.textContaining(' · '), findsNothing,
-              reason: 'the week card is back on screen for week ${week + 1} - '
-                  'this test now covers it');
+          // This used to assert that the old week card was not on screen, by
+          // looking for the middle dot in its title. The card is gone from the
+          // code - the hero replaced it - so that assertion could no longer
+          // fail, and a guard that cannot fail only occupies the space where a
+          // real one would go. What this test is for is the row itself laying
+          // out at 390 dp in both languages, and that is what it checks: no
+          // overflow from any week.
           Object? error;
           while ((error = tester.takeException()) != null) {
             failures.add('week ${week + 1} @x$scale: ${'$error'.split('\n').first}');
