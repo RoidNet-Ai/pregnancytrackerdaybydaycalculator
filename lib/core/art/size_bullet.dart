@@ -18,7 +18,7 @@ class SizeBullet extends StatelessWidget {
   const SizeBullet({
     super.key,
     required this.sizeEn,
-    this.size = 16,
+    this.size = 14,
     this.color,
   });
 
