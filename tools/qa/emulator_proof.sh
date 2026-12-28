@@ -176,6 +176,7 @@ tap_expect paywall "Start now" "Pro"
 tap_close paywall
 expect_text discount "A special price for you"
 tap_close discount
+save_logcat paywall
 read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
@@ -186,7 +187,21 @@ tap_expect tab_log "My log" "log"
 tap_expect tab_today "Today" "Pregnancy Tracker"
 
 echo "== AI + names =="
-tap_expect ai_page "Ask the assistant" "Ask the assistant"
+# A fullscreen test ad may cover the page after a tap: dismiss it
+# with BACK (never tap the ad) and look again.
+xml=$(dump_ui pre_ai_page)
+if tap_text "$xml" "Ask the assistant"; then
+  sleep 3
+  xml=$(dump_ui ai_page_try)
+  if grep -q "Ask the assistant" "$xml" && grep -q "free" "$xml"; then
+    shot ai_page; record PASS ai_page "found: Ask the assistant"
+  else
+    adb shell input keyevent BACK; sleep 3
+    expect_text ai_page "Ask the assistant"
+  fi
+else
+  record FAIL ai_page "tap target not found: Ask the assistant"
+fi
 adb shell input keyevent BACK
 sleep 2
 # Names quick action may need a scroll on small screens.
@@ -206,7 +221,13 @@ xml=$(dump_ui pre_settings)
 # Settings gear is top-end in the app bar.
 adb shell input tap $((W - 70)) 190
 sleep 3
-expect_text settings_en "Settings"
+xml=$(dump_ui settings_try)
+if grep -q "Settings" "$xml"; then
+  shot settings_en; record PASS settings_en "found: Settings"
+else
+  adb shell input keyevent BACK; sleep 3
+  expect_text settings_en "Settings"
+fi
 xml=$(dump_ui pre_arabic)
 if tap_text "$xml" "العربية" || tap_text "$xml" "Arabic"; then
   sleep 2
