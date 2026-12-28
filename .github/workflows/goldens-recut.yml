@@ -13,6 +13,15 @@ name: Goldens re-cut
 
 on:
   workflow_dispatch:
+    inputs:
+      test_path:
+        description: What to run --update-goldens over
+        required: false
+        default: 'test/screens_shots_test.dart'
+      goldens_path:
+        description: Directory the goldens land in
+        required: false
+        default: 'test/shots'
 
 permissions:
   contents: read
@@ -21,5 +30,5 @@ jobs:
   recut:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/goldens-recut.yml@main
     with:
-      test_path: test/screens_shots_test.dart
-      goldens_path: test/shots
+      test_path: ${{ inputs.test_path }}
+      goldens_path: ${{ inputs.goldens_path }}
