@@ -253,10 +253,11 @@ def rc_apply():
             print("RC_PLAY_CREDS_PUSH", st, "ok" if st < 400 else json.dumps(d)[:300])
     products = rc_all(f"/projects/{pid}/products?limit=100")
     by_id = {(p.get("app_id"), p.get("store_identifier")): p for p in products}
+    # Play subscriptions in RC use store_identifier subscriptionId:basePlanId.
     wanted = [
-        ("pro_monthly", "subscription", "P1M", "Pro Monthly"),
-        ("pro_yearly", "subscription", "P1Y", "Pro Yearly"),
-        ("pro_yearly_discount", "subscription", "P1Y", "Pro Yearly Discount"),
+        ("pro_monthly:monthly", "subscription", "P1M", "Pro Monthly"),
+        ("pro_yearly:yearly", "subscription", "P1Y", "Pro Yearly"),
+        ("pro_yearly_discount:yearly", "subscription", "P1Y", "Pro Yearly Discount"),
         ("pro_lifetime", "non_consumable", None, "Pro Lifetime"),
         ("pro_lifetime_discount", "non_consumable", None, "Pro Lifetime Discount"),
     ]
@@ -265,7 +266,7 @@ def rc_apply():
         existing = by_id.get((play["id"], sid))
         print("RC_PRODUCT_EXISTS" if existing else "RC_PRODUCT_MISSING", sid)
         if existing:
-            created[sid] = existing
+            created[sid.split(":")[0]] = existing
             continue
         if MODE != "apply":
             continue
@@ -280,7 +281,7 @@ def rc_apply():
         st, d = rc("POST", f"/projects/{pid}/products", body)
         print("RC_PRODUCT_CREATE", sid, st, "ok" if st < 400 else json.dumps(d)[:400])
         if st < 400:
-            created[sid] = d
+            created[sid.split(":")[0]] = d
     if MODE != "apply":
         return
     ents = rc_all(f"/projects/{pid}/entitlements?limit=100")
