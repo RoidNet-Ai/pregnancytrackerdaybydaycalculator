@@ -98,9 +98,12 @@ class Billing {
       // Discount offering may carry the same products under an offer id;
       // if nothing matched by id, show what the offering actually has
       // rather than a dead empty sheet.
+      debugPrint('Billing: offering $offeringId packages '
+          '${available.length} matched ${found.length}');
       return found.isNotEmpty ? found : available;
     } catch (e) {
       lastError = '$e';
+      debugPrint('Billing: packages failed $e');
       return const [];
     }
   }

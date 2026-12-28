@@ -78,12 +78,18 @@ class _PaywallPageState extends State<PaywallPage> {
       return;
     }
     // First paywall closed: the discount offer appears immediately.
-    await Navigator.of(context).pushReplacement(
+    // Push (not pushReplacement): replacement completes the caller's
+    // future early, onboarding then completes and the root gate
+    // rebuilds, which tore the discount route down and exited the
+    // app to the launcher on a real device. Keeping this route under
+    // the discount means the caller only continues after both close.
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
         builder: (_) => PaywallPage(lang: widget.lang, discount: true),
       ),
     );
+    if (mounted) Navigator.of(context).pop();
   }
 
   Future<void> _buy() async {
