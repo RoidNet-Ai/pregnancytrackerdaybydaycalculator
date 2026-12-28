@@ -72,6 +72,26 @@ DateTime dueDateFromTransfer(DateTime transfer, {required int embryoDay}) {
   return _dayOnly(transfer).add(Duration(days: conceptionDays - embryoDay));
 }
 
+/// The first day of the last period, for a person who knows her conception date
+/// instead. The app counts from one value and only one, so every alternative
+/// entry converts here rather than keeping a second date of its own: 280 days
+/// back from the due date, 266 forward from conception, and the difference is
+/// the fortnight the count starts before conception.
+DateTime lastPeriodFromConception(DateTime conception) =>
+    _dayOnly(conception)
+        .subtract(const Duration(days: pregnancyDays - conceptionDays));
+
+/// The same, for an IVF transfer on [embryoDay]. The embryo was already that
+/// many days old when it was transferred, so those days come off as well: a
+/// day-5 transfer means the count starts nineteen days before it.
+DateTime lastPeriodFromTransfer(DateTime transfer, {required int embryoDay}) {
+  if (embryoDay != 3 && embryoDay != 5) {
+    throw ArgumentError.value(embryoDay, 'embryoDay', 'is 3 or 5');
+  }
+  return _dayOnly(transfer).subtract(
+      Duration(days: pregnancyDays - conceptionDays + embryoDay));
+}
+
 /// Days until the due date; negative once it has passed.
 int daysToDue({required DateTime dueDate, required DateTime now}) {
   final today = DateTime(now.year, now.month, now.day);
