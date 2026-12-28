@@ -7,7 +7,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:pregnancytrackerdaybydaycalculator/core/art/weeks_ruler.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/signature/gestation.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/week/all_weeks_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/l10n/strings.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
@@ -71,6 +76,36 @@ Widget _screen(String lang, int? current) {
   );
 }
 
+
+/// The page, not the widget, because the week the pin draws comes from the
+/// screen's own arithmetic. The harness that drew the ruler directly could not
+/// fail on a clamp at the call site: it handed the drawing the number it wanted
+/// to see. This one hands the page a due date and lets the app count.
+Future<AppState> _stateAtWeek(int weeks) async {
+  SharedPreferences.setMockInitialValues({
+    'onboarded': true,
+    'locale': 'en',
+    'flags': '{}',
+    'steps': <String>[],
+    'entries': '[]',
+  });
+  final state = AppState();
+  await state.load();
+  // A due date that puts her in the week asked for, counted the way the app
+  // counts: 280 days from the first day of the last period.
+  await state.setDateFlag(kDueDateKey, DateTime.now().add(Duration(days: 280 - weeks * 7)));
+  return state;
+}
+
+Widget _page(AppState state) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(spec, lang: 'en'),
+      locale: const Locale('en'),
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: AllWeeksPage(state: state),
+    );
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -96,5 +131,35 @@ void main() {
     expect(_weeks.length, 42);
     expect(_weeks.first, 1);
     expect(_weeks.last, 42);
+  });
+
+  // Three weeks, because two is not enough: 6 and 21 both draw inside the
+  // first twelve marks, so a clamp at 12 passes both. 30 is the one that
+  // tells the truth, and the three frames must not be the same frame.
+  for (final week in [6, 21, 30]) {
+    testWidgets('the page puts the pin on week $week', (tester) async {
+      tester.view.physicalSize = const Size(390 * 2, 900 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      final state = await _stateAtWeek(week);
+      await tester.pumpWidget(_page(state));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      await expectLater(
+        find.byType(WeeksRuler),
+        matchesGoldenFile('shots/art/ruler_pin_$week.png'),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
+
+  test('the three pins are three different frames', () {
+    final six = File('test/shots/art/ruler_pin_6.png').readAsBytesSync();
+    final twentyOne = File('test/shots/art/ruler_pin_21.png').readAsBytesSync();
+    final thirty = File('test/shots/art/ruler_pin_30.png').readAsBytesSync();
+    expect(six, isNot(equals(twentyOne)),
+        reason: 'weeks 6 and 21 must not draw the same mark');
+    expect(twentyOne, isNot(equals(thirty)),
+        reason: 'a clamp that stops at the first phase makes 21 and 30 the same week');
   });
 }
