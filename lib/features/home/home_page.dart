@@ -117,23 +117,25 @@ class HomePage extends StatelessWidget {
           // on the log page now, which is where the sample entries are shown as
           // if they were hers.
           if (state.showExample) ...[
-            const SizedBox(height: gapS),
-            Row(
-              children: [
-                Expanded(
+            const SizedBox(height: 2),
+            // One line, one tap, no card: "Sample entries · Clear them". A row
+            // of two widgets blew up at 200% text, and a note is not worth a
+            // layout that can do that.
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: InkWell(
+                onTap: state.dismissExample,
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
                   child: Text(
-                    t('example_one_line', lang),
+                    '${t('example_one_line', lang)} · ${t('example_one_line_action', lang)}',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ),
-                TextButton(
-                  onPressed: state.dismissExample,
-                  style: TextButton.styleFrom(minimumSize: const Size(0, 40)),
-                  child: Text(t('example_one_line_action', lang)),
-                ),
-              ],
+              ),
             ),
           ],
         ],

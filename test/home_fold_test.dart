@@ -112,7 +112,6 @@ void main() {
 
           final viewport = screen.value.height;
           final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
-          final content = scrollable.position.maxScrollExtent + scrollable.position.viewportDimension;
 
           final drawing = _bottom(
             tester,
@@ -128,6 +127,15 @@ void main() {
             'offline_note': _bottom(tester, find.text(t('offline_note', lang))),
             'example': _bottom(tester, find.text(t('example_title', lang))),
           };
+          // Then the height, and only after scrolling to the end: a ListView
+          // lays out only what is near the viewport, so maxScrollExtent is an
+          // estimate built from the children it has, and one very tall child
+          // makes that estimate wildly wrong. Read before every child is built,
+          // it reported a page four times taller than it is.
+          await tester.drag(find.byType(ListView).first, const Offset(0, -20000));
+          await tester.pump();
+          final content =
+              scrollable.position.maxScrollExtent + scrollable.position.viewportDimension;
           final below = landmarks.entries
               .where((e) => e.value >= 0 && e.value > viewport)
               .map((e) => e.key)
