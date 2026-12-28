@@ -40,4 +40,9 @@ void main() {
     expect(() => lastPeriodFromTransfer(DateTime(2026, 3, 1), embryoDay: 4),
         throwsArgumentError);
   });
+
+  test('the stored due date gives back the last period it was counted from', () {
+    final lastPeriod = DateTime(2026, 1, 1);
+    expect(lastPeriodFromDue(dueDateFromLastPeriod(lastPeriod)), lastPeriod);
+  });
 }

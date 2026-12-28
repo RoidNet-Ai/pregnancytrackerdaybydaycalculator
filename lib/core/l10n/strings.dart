@@ -254,6 +254,33 @@ const Map<String, Map<String, String>> appStrings = {
     'ar': 'عُدّي عشر حركات في جلسة واحدة، في وقت يكون فيه جنينك عادةً نشيطاً.'
   },
   'kick_minutes': {'en': 'minutes', 'ar': 'دقائق'},
+  // The hero's own words. Short and plain, the register the week cards use:
+  // a sentence read at seven in the morning, not a heading. The two label
+  // functions are templates because they carry the week, the date and the
+  // drawing's facts - the caller fills {week}, {from}, {title}.
+  'home_week_label': {
+    'en': 'Week {week}, counted from {from}',
+    'ar': 'الأسبوع {week}، محسوباً من {from}',
+  },
+  'home_art_label': {
+    'en': 'Week {week}. The baby drawn at the proportions recorded for this '
+        'week, inside the womb. This week: {title}.',
+    'ar': 'الأسبوع {week}. الطفل مرسوم بالنسب المسجّلة لهذا الأسبوع، داخل الرحم. '
+        'هذا الأسبوع: {title}.',
+  },
+  'home_hero_title': {'en': 'Your week', 'ar': 'أسبوعك'},
+  'home_hero_sentence': {
+    'en': 'What is happening, what your body is doing, and what to book.',
+    'ar': 'ما يحدث، وما يفعله جسمك، وما تحجزينه.',
+  },
+  'home_log_today': {'en': 'Log today', 'ar': 'سجّلي اليوم'},
+  'home_kicks': {'en': 'Kicks', 'ar': 'الرفسات'},
+  'home_appointments': {'en': 'Appointments', 'ar': 'المواعيد'},
+  'home_all_tools': {'en': 'All tools', 'ar': 'كل الأدوات'},
+  'home_call_line': {
+    'en': 'Call your midwife or maternity unit',
+    'ar': 'اتصلي بقابلتك أو وحدة الولادة',
+  },
   'due_lmp_question': {
     'en': 'When did your last period start?',
     'ar': 'متى بدأت آخر دورة؟',

@@ -72,6 +72,15 @@ DateTime dueDateFromTransfer(DateTime transfer, {required int embryoDay}) {
   return _dayOnly(transfer).add(Duration(days: conceptionDays - embryoDay));
 }
 
+/// The first day of the last period, from the due date the app stores.
+///
+/// The app keeps the due date and nothing else, but the hero and the entry flow
+/// both need to say what the week is counted from, and that is this date. It
+/// lives here beside the other conversions so the 280 is written once: a second
+/// copy at a call site is a week number that drifts.
+DateTime lastPeriodFromDue(DateTime dueDate) =>
+    _dayOnly(dueDate).subtract(const Duration(days: pregnancyDays));
+
 /// The first day of the last period, for a person who knows her conception date
 /// instead. The app counts from one value and only one, so every alternative
 /// entry converts here rather than keeping a second date of its own: 280 days
