@@ -14,8 +14,9 @@
 // environment variable that a run can simply not have, and a missing font is an
 // error rather than a silent skip.
 import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 /// Loads MaterialIcons, or throws with the path it looked for.
 Future<void> loadIconFont() async {
