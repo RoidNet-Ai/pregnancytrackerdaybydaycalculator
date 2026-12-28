@@ -1,0 +1,84 @@
+# A profile APK that carries the values the release build injects.
+#
+# apk-debug.yml builds a debug APK with no secrets, so it cannot answer the two
+# questions that decide whether this app earns anything: does the banner request,
+# and does RevenueCat configure. Both read dart-defines that only the release
+# workflow passes, and that workflow is not a proof tool: it publishes a GitHub
+# Release on success and it wants a keystore. This is the smallest thing that
+# produces an installable binary with the same defines the release passes, and
+# nothing else: no store upload, no release, no tag, no Telegram.
+name: profile apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or commit to build
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_NO_INTERACTIVE: true
+
+jobs:
+  profile:
+    name: Profile APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: build profile apk with the release's values
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: |
+          set -eu
+          ARGS=(--profile --target-platform android-arm64)
+          # Injected only when set, and named either way: a define silently
+          # dropped for being empty is the exact failure this workflow exists to
+          # make visible, and a profile build that carries nothing must not look
+          # like a pass.
+          for n in RC_ANDROID_KEY ADMOB_BANNER_ANDROID; do
+            v="$(printenv "$n" || true)"
+            if [ -n "$v" ]; then
+              ARGS+=(--dart-define="$n=$v")
+              echo "$n: injected"
+            else
+              echo "::warning::$n is empty; this build will not carry it"
+            fi
+          done
+          # The AdMob application id is not a define: android/app/build.gradle.kts
+          # reads it from the environment to fill the manifest placeholder.
+          if [ -n "${ADMOB_APP_ID_ANDROID:-}" ]; then
+            echo "ADMOB_APP_ID_ANDROID: in the environment for gradle"
+          else
+            echo "::warning::ADMOB_APP_ID_ANDROID is empty; the manifest falls back to the test publisher"
+          fi
+          flutter build apk "${ARGS[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pregnancy-profile-apk
+          path: build/app/outputs/flutter-apk/app-profile.apk
+          if-no-files-found: error

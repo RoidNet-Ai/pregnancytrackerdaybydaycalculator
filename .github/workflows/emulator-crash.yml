@@ -1,0 +1,104 @@
+# Boot an Android emulator, install a release APK, launch it, and print why it
+# died. This exists because the app installs and closes on the owner's phone and
+# nothing else has explained it: no Dart guard can catch a crash that happens
+# before Dart, and there is no device on the agent's side.
+#
+# It tests the APK that is already published - the exact bytes he installed -
+# rather than building anything, so a red result is about the app and not about
+# the build.
+name: emulator crash
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag whose APK to test (e.g. v0.9.8-9)'
+        required: true
+        default: 'v0.9.8-9'
+      api_level:
+        description: 'Android API level for the emulator'
+        required: true
+        default: '33'
+      send_telegram:
+        description: 'Send this APK to the Telegram group, but only if the app stayed up'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  crash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Is KVM actually usable?
+        run: |
+          set +e
+          ls -l /dev/kvm
+          egrep -c '(vmx|svm)' /proc/cpuinfo
+          if [ ! -e /dev/kvm ]; then
+            echo "::warning::/dev/kvm does not exist on this runner - the emulator will be slow or unusable"
+          fi
+
+      - name: Download the APK that is in the group
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p apk
+          gh release download "$TAG" --pattern '*.apk' --dir apk
+          ls -l apk
+          sha256sum apk/*.apk
+
+      - name: Boot, install, launch, and read the log
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api_level }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash tools/emulator-crash.sh
+
+  # The file only reaches the owner after the emulator has proved it opens. The
+  # crash job exits non-zero when the app dies, so this job cannot run on a dud.
+  send:
+    needs: crash
+    if: ${{ inputs.send_telegram }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the APK that just passed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p apk
+          gh release download "$TAG" --pattern '*.apk' --dir apk
+          ls -l apk
+          sha256sum apk/*.apk
+
+      - name: Send it
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet telethon
+          APK=$(find apk -name '*.apk' | head -1)
+          python3 .github/scripts/send_to_telegram.py "${APK}" "🚀 pregnancy ${{ inputs.tag }} (universal, opened on an emulator)"
