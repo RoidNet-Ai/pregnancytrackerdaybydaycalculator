@@ -125,6 +125,12 @@ void main() {
             'start_here': _bottom(tester, find.text(t('start_here', lang))),
             'hero': _bottom(tester, find.byType(HomeHero)),
             'offline_note': _bottom(tester, find.text(t('offline_note', lang))),
+            // Named, not derived: the door a woman in trouble has to reach, and
+            // the navigation line under it. The door's own bottom edge used to
+            // be arithmetic from the hero's, which is a hypothesis wearing a
+            // number's clothes.
+            'call_door': _bottom(tester, find.text(t('home_call_line', lang))),
+            'all_tools': _bottom(tester, find.text(t('home_all_tools', lang))),
             'example': _bottom(tester, find.text(t('example_title', lang))),
           };
           // Then the height, and only after scrolling to the end: a ListView
