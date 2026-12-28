@@ -8,7 +8,7 @@
 # Ads are never tapped; fullscreen test ads are dismissed, not clicked.
 set -u
 # Never hang forever on a dead emulator.
-adb() { timeout 30 command adb "$@"; }
+adb() { timeout 90 command adb "$@"; }
 
 APK="${1:?usage: emulator_proof.sh <apk-path> [output-dir]}"
 OUT="${2:-proof-output}"
