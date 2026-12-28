@@ -17,6 +17,8 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
+
+import 'support/icon_font.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,15 +45,10 @@ Future<void> _loadFonts() async {
   // The chevron lives in the SDK's icon font, not in the app, so a capture run
   // does not get it for free and every pointer card draws an empty square -
   // which reads as a checkbox, and a checkbox on a card whose job is to open a
-  // page is a worse fault than no icon at all. Loaded from FLUTTER_ROOT.
-  final root = Platform.environment['FLUTTER_ROOT'];
-  if (root == null) return;
-  final icons =
-      File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (!icons.existsSync()) return;
-  final iconLoader = FontLoader('MaterialIcons')
-    ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
-  await iconLoader.load();
+  // page is a worse fault than no icon at all. loadIconFont resolves the SDK from
+  // the running Dart binary and throws when the font is missing, so a frame can
+  // never be recorded with squares in it and pass.
+  await loadIconFont();
   _iconsLoaded = true;
 }
 

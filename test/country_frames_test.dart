@@ -7,6 +7,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/icon_font.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
@@ -15,16 +17,7 @@ import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/postpartum/pp_danger_page.dart';
 
 Future<void> _loadFonts() async {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  if (root != null) {
-    final icons =
-        File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-    if (icons.existsSync()) {
-      final iconLoader = FontLoader('MaterialIcons')
-        ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
-      await iconLoader.load();
-    }
-  }
+  await loadIconFont();
   final loader = FontLoader('Almarai');
   for (final f in [
     'assets/fonts/almarai/Almarai-Regular.ttf',

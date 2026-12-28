@@ -11,6 +11,8 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'support/icon_font.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,17 +37,7 @@ Future<void> _loadFonts() async {
   // 3am search field showed one where a magnifier belongs, and it was reported
   // as a design fault when the harness was the thing at fault. A frame whose
   // icons can silently become squares is not evidence.
-  final root = Platform.environment['FLUTTER_ROOT'];
-  if (root != null) {
-    final icons =
-        File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-    if (icons.existsSync()) {
-      final iconLoader = FontLoader('MaterialIcons')
-        ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
-      await iconLoader.load();
-      _iconsLoaded = true;
-    }
-  }
+  await loadIconFont();
   final loader = FontLoader('Almarai');
   for (final f in [
     'assets/fonts/almarai/Almarai-Regular.ttf',

@@ -8,6 +8,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../support/icon_font.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
@@ -27,14 +29,7 @@ Future<void> _loadFonts() async {
     loader.addFont(Future.value(ByteData.view(File(f).readAsBytesSync().buffer)));
   }
   await loader.load();
-  final root = Platform.environment['FLUTTER_ROOT'];
-  if (root == null) return;
-  final icons =
-      File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (!icons.existsSync()) return;
-  final iconLoader = FontLoader('MaterialIcons')
-    ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
-  await iconLoader.load();
+  await loadIconFont();
 }
 
 Future<AppState> _state(String locale) async {

@@ -11,6 +11,8 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'support/icon_font.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,16 +42,10 @@ Future<void> _loadFonts() async {
   await loader.load();
 
   // The icon font lives in the SDK rather than in the app, so a capture run
-  // does not get it for free and every icon draws as an empty square. It is
-  // loaded from FLUTTER_ROOT when that is set, and skipped when it is not,
-  // because a missing icon font must not fail the frames.
-  final root = Platform.environment['FLUTTER_ROOT'];
-  if (root == null) return;
-  final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (!icons.existsSync()) return;
-  final iconLoader = FontLoader('MaterialIcons')
-    ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
-  await iconLoader.load();
+  // does not get it for free and every icon draws as an empty square. It used to
+  // be skipped quietly when the SDK could not be found, which recorded frames
+  // full of squares and passed; loadIconFont throws instead.
+  await loadIconFont();
 }
 
 Future<AppState> _state({
