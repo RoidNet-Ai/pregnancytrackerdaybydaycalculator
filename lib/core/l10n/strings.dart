@@ -150,7 +150,6 @@ const Map<String, Map<String, String>> appStrings = {
   'week_baby': {'en': 'What is happening with the baby', 'ar': 'ما يحدث مع الطفل'},
   'week_feel': {'en': 'What you may feel', 'ar': 'ما قد تشعرين به'},
   'week_body': {'en': 'What your body is doing', 'ar': 'ما يفعله جسمك'},
-  'week_size': {'en': 'The size this week', 'ar': 'الحجم هذا الأسبوع'},
   'week_tip': {'en': 'A tip for this week', 'ar': 'نصيحة لهذا الأسبوع'},
   'week_steps': {'en': "This week's steps", 'ar': 'خطوات هذا الأسبوع'},
   // The week in full: the cards behind the week page's short fields. The
