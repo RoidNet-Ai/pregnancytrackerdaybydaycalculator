@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/onboarding_art.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
@@ -76,25 +77,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 onPageChanged: (page) => setState(() => _page = page),
                 children: [
                   _Panel(
-                    art: Image.asset(
-                      'assets/onboarding/mother.webp',
-                      fit: BoxFit.cover,
+                    art: OnboardingArt(
+                      panel: OnboardingPanel.week,
+                      semanticsLabel: t('onb_week_title', lang),
                     ),
                     title: t('onb_week_title', lang),
                     body: t('onb_week_body', lang),
                   ),
                   _Panel(
-                    art: Image.asset(
-                      'assets/onboarding/growth.webp',
-                      fit: BoxFit.cover,
+                    art: OnboardingArt(
+                      panel: OnboardingPanel.schedule,
+                      semanticsLabel: t('onb_schedule_title', lang),
                     ),
                     title: t('onb_schedule_title', lang),
                     body: t('onb_schedule_body', lang),
                   ),
                   _Panel(
-                    art: Image.asset(
-                      'assets/onboarding/safety.webp',
-                      fit: BoxFit.cover,
+                    art: OnboardingArt(
+                      panel: OnboardingPanel.call,
+                      semanticsLabel: t('onb_call_title', lang),
                     ),
                     title: t('onb_call_title', lang),
                     body: t('onb_call_body', lang),

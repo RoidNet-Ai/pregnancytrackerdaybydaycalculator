@@ -101,15 +101,13 @@ Future<void> _shoot(WidgetTester tester, Widget app, String name) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(app);
   // A golden is painted in the frame it is captured in, and an asset image
-  // decodes on a later one. Without this the intro panels capture as empty
-  // rounded boxes, which is the one thing a capture of this screen must never
-  // do. precacheImage fills the same cache the Image widget reads from.
+  // decodes on a later one. Without this the size illustrations capture as
+  // empty boxes, which is the one thing a capture of this screen must never
+  // do. precacheImage fills the same cache the Image widget reads from. The
+  // intro panels are drawn in code and need nothing here.
   await tester.runAsync(() async {
     final context = tester.element(find.byType(MaterialApp));
     for (final asset in const [
-      'assets/onboarding/mother.webp',
-      'assets/onboarding/growth.webp',
-      'assets/onboarding/safety.webp',
       'assets/size/carrot.webp',
       'assets/size/lemon.webp',
       'assets/size/avocado.webp',
