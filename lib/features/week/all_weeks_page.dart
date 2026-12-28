@@ -54,14 +54,28 @@ class AllWeeksPage extends StatelessWidget {
     // Every pregnancy week, written or not. A list that leaves out the weeks
     // nobody has written yet reads as an app with nothing for them, and the
     // gap is the honest thing to show: greyed, named, and not tappable.
+    // The pregnancy weeks only, and the last of them is the end of the scale.
+    //
+    // spec.weeks holds 54 entries: 42 pregnancy weeks and then 12 after-birth
+    // weeks. Handing all 54 to the ruler drew 54 marks - teal 1 to 12, pale 13
+    // to 42, then teal again for the postnatal tail, where "pale" means "not
+    // written yet" in one place and "after the birth" in another. And clamping
+    // the pin to spec.weeks.last.weekNumber clamped it to 12, so every week from
+    // 13 to 42 was drawn as week 12: a woman at 30 saw the pin on 12. Both come
+    // from the same mistake - treating the whole list as the pregnancy scale.
+    final pregnancyWeeks = <int>[
+      for (final w in spec.weeks)
+        if (w.phase == WeekPhase.pregnancy) w.weekNumber,
+    ];
+    final lastPregnancyWeek = pregnancyWeeks.isEmpty ? 42 : pregnancyWeeks.last;
     // Her week, from the same due date every other screen reads, or null when
-    // she has not entered one. Clamped to the list: a due date months away must
-    // not draw a position past the last tick.
+    // she has not entered one. Clamped to the pregnancy scale, so a due date
+    // months away cannot draw a position past the last tick.
     final due = state.dateFlag(kDueDateKey);
     final current = due == null
         ? null
         : weeksPregnant(dueDate: due, now: DateTime.now())
-            .clamp(1, spec.weeks.isEmpty ? 42 : spec.weeks.last.weekNumber);
+            .clamp(1, lastPregnancyWeek);
     final rows = <int>[
       for (var i = 0; i < spec.weeks.length; i++)
         if (spec.weeks[i].phase == WeekPhase.pregnancy) i,
@@ -78,7 +92,7 @@ class AllWeeksPage extends StatelessWidget {
           // words. Null when the app does not know her week: the ruler then goes
           // pale and draws no stem, rather than inventing a position.
           WeeksRuler(
-            weeks: [for (final w in spec.weeks) w.weekNumber],
+            weeks: pregnancyWeeks,
             current: current,
             rtl: lang == 'ar',
             semanticsLabel: t('weeks_ruler_label', lang),
