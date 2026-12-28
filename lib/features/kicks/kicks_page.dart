@@ -7,6 +7,7 @@ import '../../core/art/kick_trail.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import '../../core/review/review_prompt.dart';
 import '../../core/state/app_state.dart';
 
 /// Ten movements in one sitting, which is how the app that came before this one
@@ -102,6 +103,9 @@ class _KicksPageState extends State<KicksPage> {
       _count = 0;
       _startedAt = null;
     });
+    // A finished count is a real value moment: the only place the
+    // automatic rating ask may appear (capped inside ReviewPrompt).
+    await ReviewPrompt.maybeAskAfterValue();
   }
 
   void _cancel() {
