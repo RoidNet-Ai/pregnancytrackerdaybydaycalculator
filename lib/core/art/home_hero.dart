@@ -99,9 +99,16 @@ class HomeHero extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // The date is the quietest line on the screen, not the loudest. It was
+        // set in the palette's own colour at title size, which made the least
+        // important line on the page read as its heading and cost two big lines
+        // at 200%. Small, secondary, above the numeral: it is a footnote to the
+        // number, and the week's sentence is what the eye should land on.
         Text(
           copy.weekLabel(week, startedOn),
-          style: theme.textTheme.titleMedium?.copyWith(color: scheme.primary),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
         ),
         if (big)
           // The numeral and the title stay one thing even at 200%: the title
