@@ -72,10 +72,10 @@ class AdsInit {
     debugPrint('$logTag: canRequestAds=$allowed');
     try {
       await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(
-          tagForChildDirectedTreatment: TagForChildDirectedTreatment.no,
-          maxAdContentRating: MaxAdContentRating.t,
-        ),
+        // Not a children app: no child-directed treatment, content
+        // capped at T. (tagForChildDirectedTreatment is deprecated in
+        // google_mobile_ads 9.2; omitting it keeps unspecified.)
+        RequestConfiguration(maxAdContentRating: MaxAdContentRating.t),
       );
       await (initialize ?? MobileAds.instance.initialize)();
     } catch (e) {
