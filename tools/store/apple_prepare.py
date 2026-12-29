@@ -844,7 +844,8 @@ def app_availability(app):
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
                           "id": "${" + t + "}"} for t in terr]}}},
-        "included": included})
+        "included": included + [{"type": "territories",
+                                 "id": "${terr-CHN}"}]})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
         FAIL.append("app availability")
