@@ -1282,7 +1282,10 @@ def do_final(app):
     rda = (rd.get("data") or {}).get("attributes") or {}
     print("REVIEW notes_len", len(rda.get("notes") or ""))
     inspect_app(app)
-    # Existing submissions: never duplicate a live one.
+    # Existing submissions: never duplicate a live one. An unsubmitted
+    # READY_FOR_REVIEW submission from an earlier attempt may hold items
+    # (the group version was stuck in the first attempt); reuse the one
+    # holding the most items and free items held by the others.
     existing = getall(f"/v1/apps/{app}/reviewSubmissions",
                       **{"filter[platform]": "IOS", "limit": 20})
     for rs in existing:
@@ -1295,14 +1298,6 @@ def do_final(app):
         print("RESULT live submission already exists", live[0]["id"],
               live[0]["attributes"].get("state"))
         return
-    for rs in existing:
-        if rs["attributes"].get("state") == "READY_FOR_REVIEW":
-            st, _ = call("PATCH", f"/v1/reviewSubmissions/{rs['id']}",
-                         {"data": {"type": "reviewSubmissions",
-                                   "id": rs["id"],
-                                   "attributes": {"canceled": True}}})
-            print("CANCEL_STALE_SUBMISSION", rs["id"], st)
-            time.sleep(10)
     items = [("appStoreVersion", "appStoreVersions", ver["id"], "version")]
     for i in iaps:
         for iv in getall(f"/v2/inAppPurchases/{i['id']}/versions",
@@ -1329,17 +1324,51 @@ def do_final(app):
                 items.append(("subscriptionVersion", "subscriptionVersions",
                               sv["id"], s["attributes"].get("productId")))
     print("ITEMS", [(i[0], i[3]) for i in items], "count", len(items))
-    st, d = call("POST", "/v1/reviewSubmissions", {"data": {
-        "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-        "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
-    if st >= 300:
-        print("RESULT submission create blocked, exact error above")
-        FAIL.append("submission create")
-        return
-    rs_id = d["data"]["id"]
-    print("CREATED_SUBMISSION", rs_id, d["data"]["attributes"].get("state"))
+    ready = [rs for rs in existing
+             if rs["attributes"].get("state") == "READY_FOR_REVIEW"]
+    held = {}
+    for rs in ready:
+        rows = getall(f"/v1/reviewSubmissions/{rs['id']}/items",
+                      **{"limit": 50})
+        held[rs["id"]] = rows
+        print("HELD_ITEMS", rs["id"], len(rows))
+    if ready:
+        target = max(ready, key=lambda rs: len(held[rs["id"]]))
+        rs_id = target["id"]
+        print("REUSE_SUBMISSION", rs_id, "items", len(held[rs_id]))
+        for rs in ready:
+            if rs["id"] == rs_id:
+                continue
+            for row in held[rs["id"]]:
+                st, _ = call("DELETE",
+                             f"/v1/reviewSubmissionItems/{row['id']}",
+                             quiet=True)
+                print("FREE_ITEM", rs["id"], row["id"], st)
+            time.sleep(10)
+    else:
+        st, d = call("POST", "/v1/reviewSubmissions", {"data": {
+            "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+            "relationships": {"app": {"data": {"type": "apps",
+                                               "id": app}}}}})
+        if st >= 300:
+            print("RESULT submission create blocked, exact error above")
+            FAIL.append("submission create")
+            return
+        rs_id = d["data"]["id"]
+        print("CREATED_SUBMISSION", rs_id,
+              d["data"]["attributes"].get("state"))
+    st, d = call("GET", f"/v1/reviewSubmissions/{rs_id}/items", quiet=True,
+                 **{"limit": 50,
+                    "include": "appStoreVersion,subscriptionVersion,"
+                               "inAppPurchaseVersion,"
+                               "subscriptionGroupVersion"})
+    present = {x["id"] for x in d.get("included") or []}
+    print("PRESENT_ITEM_TARGETS", sorted(present))
     failed = 0
     for rel, typ, rid, label in items:
+        if rid in present:
+            print("ADD_ITEM skip present", rel, label)
+            continue
         st, d = call("POST", "/v1/reviewSubmissionItems", {"data": {
             "type": "reviewSubmissionItems",
             "relationships": {
