@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 60
     env:
       BUNDLE_ID: com.roidnet.pregnancytrackerdaybydaycalculator
