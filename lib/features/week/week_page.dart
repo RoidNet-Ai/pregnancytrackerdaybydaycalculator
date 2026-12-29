@@ -51,7 +51,7 @@ class WeekPage extends StatelessWidget {
         label: heading,
         accent: accent,
         tint: tint,
-        child: Text(text, style: theme.textTheme.bodyLarge),
+        child: ShortText(text: text, lang: lang),
       );
     }
 
@@ -206,6 +206,44 @@ class WeekPage extends StatelessWidget {
           // The fields live here now, so the line that says what they are comes
           // with them rather than staying behind on a screen that no longer
           // shows them.
+          const SizedBox(height: gapM),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: index > 0
+                      ? () => Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  WeekPage(state: state, index: index - 1),
+                            ),
+                          )
+                      : null,
+                  icon: Icon(ar ? Icons.arrow_forward : Icons.arrow_back),
+                  label: Text(t('prev_week', lang)),
+                  style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52)),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: index + 1 < spec.weeks.length
+                      ? () => Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  WeekPage(state: state, index: index + 1),
+                            ),
+                          )
+                      : null,
+                  icon: Icon(ar ? Icons.arrow_back : Icons.arrow_forward),
+                  label: Text(t('next_week', lang)),
+                  style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52)),
+                ),
+              ),
+            ],
+          ),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(4, 24, 4, 0),
             child: Text(

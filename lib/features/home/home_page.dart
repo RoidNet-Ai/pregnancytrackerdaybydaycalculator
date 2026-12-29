@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
@@ -9,27 +10,33 @@ import '../../core/monetize/native_ad_card.dart';
 import '../../core/monetize/paywall.dart';
 import '../../core/monetize/rewarded_ad.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../ai/ai_page.dart';
-import '../calculators/appointment_dates.dart';
 import '../calculators/contraction_timer.dart';
 import '../checklist/checklist_page.dart';
-import '../foods/foods_page.dart';
-import '../guide/guide_page.dart';
 import '../kicks/kicks_page.dart';
 import '../log/log_page.dart';
-import '../names/names_page.dart';
-import '../program/program_page.dart';
 import '../settings/settings_page.dart';
 import '../signature/gestation.dart';
 import '../week/all_weeks_page.dart';
+import '../week/week_page.dart';
 import 'all_tools_page.dart';
 
 /// Home shell: Today / Weeks / Tools / My log, slim bottom bar with
-/// the banner above it. Today is the rich day-by-day page: gradient
-/// week hero, countdown, progress, baby size, colored tip block,
-/// quick actions, AI door, rewarded entry, native ad, safety door.
+/// the banner above it.
+///
+/// Today is now-first (owner rules 2026-12-29): organized hero for
+/// the current week, then only what she needs now - baby, body, one
+/// thing to do, the tool for this stage, assistant, safety. Future
+/// weeks, names, guides and postpartum live behind their own doors
+/// (Weeks / Tools), not scattered here.
+///
+/// Android back on home is double-press to exit: first press shows
+/// a clear notice and stays, second within 2 seconds exits. Back
+/// from another tab returns to Today first. Subpages are pushed
+/// routes, so their back steps back normally and never exits.
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.state});
   final AppState state;
@@ -41,6 +48,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   int _tab = 0;
   DateTime? _backgroundAt;
+  DateTime? _lastBackAt;
 
   AppState get state => widget.state;
   String get lang => state.lang;
@@ -71,6 +79,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  void _onBack() {
+    if (_tab != 0) {
+      setState(() => _tab = 0);
+      _lastBackAt = null;
+      return;
+    }
+    final now = DateTime.now();
+    final last = _lastBackAt;
+    if (last != null && now.difference(last) <= const Duration(seconds: 2)) {
+      SystemNavigator.pop();
+      return;
+    }
+    _lastBackAt = now;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            t('exit_notice', lang),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
@@ -79,63 +114,69 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       AllToolsPage(state: state),
       LogPage(state: state),
     ];
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(shortName(lang),
-            maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          ValueListenableBuilder<bool>(
-            valueListenable: Billing.isPro,
-            builder: (context, pro, _) => pro
-                ? const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8),
-                    child: Icon(Icons.workspace_premium,
-                        color: Color(0xFFCE4A66)),
-                  )
-                : IconButton(
-                    icon: const Icon(Icons.workspace_premium_outlined),
-                    tooltip: t('pro_title', lang),
-                    onPressed: () => showPaywall(context, lang: lang),
-                  ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: t('settings', lang),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => SettingsPage(state: state)),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(shortName(lang),
+              maxLines: 1, overflow: TextOverflow.ellipsis),
+          actions: [
+            ValueListenableBuilder<bool>(
+              valueListenable: Billing.isPro,
+              builder: (context, pro, _) => pro
+                  ? const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: Icon(Icons.workspace_premium,
+                          color: Color(0xFFCE4A66)),
+                    )
+                  : IconButton(
+                      icon: const Icon(Icons.workspace_premium_outlined),
+                      tooltip: t('pro_title', lang),
+                      onPressed: () => showPaywall(context, lang: lang),
+                    ),
             ),
-          ),
-        ],
-      ),
-      body: IndexedStack(index: _tab, children: pages),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const AdBanner(),
-          NavigationBar(
-            height: 62,
-            selectedIndex: _tab,
-            onDestinationSelected: (i) => setState(() => _tab = i),
-            destinations: [
-              NavigationDestination(
-                  icon: const Icon(Icons.today_outlined),
-                  selectedIcon: const Icon(Icons.today),
-                  label: t('tab_today', lang)),
-              NavigationDestination(
-                  icon: const Icon(Icons.calendar_view_week_outlined),
-                  selectedIcon: const Icon(Icons.calendar_view_week),
-                  label: t('tab_weeks', lang)),
-              NavigationDestination(
-                  icon: const Icon(Icons.grid_view_outlined),
-                  selectedIcon: const Icon(Icons.grid_view),
-                  label: t('tab_tools', lang)),
-              NavigationDestination(
-                  icon: const Icon(Icons.edit_note_outlined),
-                  selectedIcon: const Icon(Icons.edit_note),
-                  label: t('tab_log', lang)),
-            ],
-          ),
-        ],
+            IconButton(
+              icon: const Icon(Icons.settings_outlined),
+              tooltip: t('settings', lang),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => SettingsPage(state: state)),
+              ),
+            ),
+          ],
+        ),
+        body: IndexedStack(index: _tab, children: pages),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const AdBanner(),
+            NavigationBar(
+              height: 62,
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              destinations: [
+                NavigationDestination(
+                    icon: const Icon(Icons.today_outlined),
+                    selectedIcon: const Icon(Icons.today),
+                    label: t('tab_today', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.calendar_view_week_outlined),
+                    selectedIcon: const Icon(Icons.calendar_view_week),
+                    label: t('tab_weeks', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.grid_view_outlined),
+                    selectedIcon: const Icon(Icons.grid_view),
+                    label: t('tab_tools', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.edit_note_outlined),
+                    selectedIcon: const Icon(Icons.edit_note),
+                    label: t('tab_log', lang)),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -193,29 +234,68 @@ class _TodayPage extends StatelessWidget {
     final theme = Theme.of(context);
     final due = state.dateFlag(kDueDateKey);
     final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     final week = due == null
         ? null
         : (weeksPregnant(dueDate: due, now: now) + 1).clamp(1, 42);
-    final dayInWeek = due == null
-        ? null
-        : (280 - due.difference(DateTime(now.year, now.month, now.day)).inDays) %
-            7;
-    final daysLeft =
-        due?.difference(DateTime(now.year, now.month, now.day)).inDays;
-    final weekData = week == null
-        ? null
-        : spec.weeks.firstWhere(
-            (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == week,
-            orElse: () => spec.weeks.first,
-          );
-    final babyName = state.flag('baby_name');
+    final dayInWeek =
+        due == null ? null : (280 - due.difference(today).inDays) % 7;
+    final daysLeft = due?.difference(today).inDays;
+    final weekIndex = week == null
+        ? -1
+        : spec.weeks.indexWhere(
+            (w) => w.phase == WeekPhase.pregnancy && w.weekNumber == week);
+    final weekData = weekIndex < 0 ? null : spec.weeks[weekIndex];
+
+    void openCurrentWeek() {
+      if (weekIndex < 0) {
+        onWeeks();
+        return;
+      }
+      Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (_) => WeekPage(state: state, index: weekIndex)),
+      );
+    }
+
+    // One next step: first unticked step of this week, else the tip.
+    String? nextStep;
+    if (weekData != null) {
+      for (var s = 0; s < weekData.steps.length; s++) {
+        if (!state.isStepDone('w${weekIndex}s$s')) {
+          nextStep = weekData.steps[s].title(lang);
+          break;
+        }
+      }
+      nextStep ??= weekData.tip(lang).isEmpty ? null : weekData.tip(lang);
+    }
+
+    // The tool for this stage, promoted contextually.
+    final (stageIcon, stageLabel, stagePage) = switch (week ?? 0) {
+      >= 36 => (
+          Icons.timer_outlined,
+          t('stage_contractions', lang),
+          ContractionTimerPage(state: state) as Widget
+        ),
+      >= 20 => (
+          Icons.favorite_outline,
+          t('stage_kicks', lang),
+          KicksPage(state: state) as Widget
+        ),
+      _ => (
+          Icons.fact_check_outlined,
+          t('stage_checklist', lang),
+          ChecklistPage(state: state) as Widget
+        ),
+    };
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
       children: [
-        // Gradient hero: week, day, countdown, progress.
+        // Organized hero: one headline, short subtitle, progress with
+        // percent, tidy info grid, one primary button.
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
             gradient: const LinearGradient(
@@ -227,62 +307,70 @@ class _TodayPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.favorite, color: Colors.white, size: 30),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      babyName == null || babyName.isEmpty
-                          ? t('onb_welcome_title', lang)
-                          : babyName,
-                      style: theme.textTheme.titleLarge
-                          ?.copyWith(color: Colors.white),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
               if (week != null) ...[
-                Text(
-                  '${t('week_word', lang)} ${lat(week)} · ${t('day_word', lang)} ${lat((dayInWeek ?? 0) + 1)}',
-                  style: theme.textTheme.displaySmall
-                      ?.copyWith(color: Colors.white, fontWeight: FontWeight.w900),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${t('week_word', lang)} ${lat(week)} · ${t('day_word', lang)} ${lat((dayInWeek ?? 0) + 1)}',
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w900),
+                      ),
+                    ),
+                    const Icon(Icons.favorite, color: Colors.white, size: 30),
+                  ],
                 ),
                 if (weekData != null) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Text(
                     _cleanTitle(weekData.title(lang)),
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(color: Colors.white),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(color: Colors.white, height: 1.35),
                   ),
                 ],
                 const SizedBox(height: 16),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: (week / 40).clamp(0, 1),
-                    minHeight: 12,
-                    backgroundColor: Colors.white.withValues(alpha: 0.3),
-                    valueColor: const AlwaysStoppedAnimation(Colors.white),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 8,
+                Row(
                   children: [
-                    _chip(
-                      Icons.event,
-                      '${t('due_date_word', lang)}: ${readableDate(due!, lang)}',
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: (week / 40).clamp(0, 1),
+                          minHeight: 10,
+                          backgroundColor: Colors.white.withValues(alpha: 0.3),
+                          valueColor:
+                              const AlwaysStoppedAnimation(Colors.white),
+                        ),
+                      ),
                     ),
+                    const SizedBox(width: 12),
+                    Text(
+                      '${lat(((week / 40).clamp(0, 1) * 100).round())}%',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _infoCell(Icons.event, t('due_date_word', lang),
+                        readableDate(due!, lang)),
                     if (daysLeft != null && daysLeft >= 0)
-                      _chip(Icons.hourglass_bottom,
-                          '${lat(daysLeft)} ${t('days_left', lang)}'),
-                    _chip(
-                      Icons.child_care,
-                      '${t('baby_size', lang)}: ${lang == 'ar' ? _fruitForWeek(week).$1 : _fruitForWeek(week).$2}',
-                    ),
+                      _infoCell(Icons.hourglass_bottom, t('days_left', lang),
+                          lat(daysLeft)),
+                    _infoCell(
+                        Icons.child_care,
+                        t('baby_size', lang),
+                        lang == 'ar'
+                            ? _fruitForWeek(week).$1
+                            : _fruitForWeek(week).$2),
                   ],
                 ),
               ] else
@@ -293,13 +381,10 @@ class _TodayPage extends StatelessWidget {
                 ),
               const SizedBox(height: 18),
               FilledButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                      builder: (_) => ProgramPage(state: state)),
-                ),
+                onPressed: openCurrentWeek,
                 style: FilledButton.styleFrom(
                   backgroundColor: Colors.white,
-                  foregroundColor: Colors.white,
+                  foregroundColor: const Color(0xFFCE4A66),
                   minimumSize: const Size.fromHeight(56),
                   textStyle: const TextStyle(
                       fontSize: 19, fontWeight: FontWeight.w900),
@@ -309,178 +394,89 @@ class _TodayPage extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        // AI door.
-        InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => AiPage(state: state)),
+        if (weekData != null) ...[
+          const SizedBox(height: 22),
+          Text(t('for_you_now', lang),
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 12),
+          _nowCard(
+            context,
+            icon: Icons.child_care,
+            color: const Color(0xFFCE4A66),
+            title: t('baby_now', lang),
+            body: weekData.development(lang),
+            onTap: openCurrentWeek,
           ),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: const Color(0xFF0F9C8E).withValues(alpha: 0.12),
-            ),
-            child: Row(
-              children: [
-                const CircleAvatar(
-                  radius: 28,
-                  backgroundColor: Color(0xFF0F9C8E),
-                  child: Icon(Icons.auto_awesome, color: Colors.white, size: 30),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(t('ai_title', lang),
-                          style: theme.textTheme.titleLarge),
-                      Text(t('ai_body', lang),
-                          style: theme.textTheme.bodyLarge),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.chevron_right, size: 30),
-              ],
-            ),
+          _nowCard(
+            context,
+            icon: Icons.self_improvement,
+            color: const Color(0xFF3B6499),
+            title: t('body_now', lang),
+            body: weekData.symptoms(lang).isNotEmpty
+                ? weekData.symptoms(lang)
+                : weekData.body(lang),
+            onTap: openCurrentWeek,
           ),
+          if (nextStep != null && nextStep.isNotEmpty)
+            _nowCard(
+              context,
+              icon: Icons.check_circle_outline,
+              color: const Color(0xFF0F9C8E),
+              title: t('do_now', lang),
+              body: nextStep,
+              onTap: openCurrentWeek,
+            ),
+        ],
+        const SizedBox(height: 6),
+        // Stage tool: one clear door for this stage.
+        _door(
+          context,
+          icon: stageIcon,
+          color: const Color(0xFF9A5A85),
+          title: stageLabel,
+          page: stagePage,
         ),
-        const SizedBox(height: 16),
-        // Quick actions grid.
-        GridView.count(
-          crossAxisCount: 3,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          // Taller tiles when the system text is larger, so the label
-          // never overflows its tile at 130% or 200% text.
-          childAspectRatio: MediaQuery.textScalerOf(context).scale(1) <= 1.05
-              ? 0.84
-              : MediaQuery.textScalerOf(context).scale(1) <= 1.45
-                  ? 0.62
-                  : 0.50,
-          children: [
-            _action(context, Icons.favorite_outline, const Color(0xFFCE4A66),
-                t('kick_title', lang), KicksPage(state: state)),
-            _action(context, Icons.timer_outlined, const Color(0xFF3B6499),
-                t('contraction_title', lang),
-                ContractionTimerPage(state: state)),
-            _action(context, Icons.event_available, const Color(0xFF0F9C8E),
-                t('home_appointments', lang),
-                AppointmentDatesPage(state: state)),
-            _action(context, Icons.fact_check_outlined,
-                const Color(0xFFB5762E), t('checklist_title', lang),
-                ChecklistPage(state: state)),
-            _action(context, Icons.restaurant_outlined,
-                const Color(0xFF4C7A6B), t('foods_title', lang),
-                FoodsPage(state: state)),
-            _action(context, Icons.child_care, const Color(0xFF9A5A85),
-                t('names_title', lang), NamesPage(state: state)),
-          ],
+        const SizedBox(height: 12),
+        // Assistant door, compact.
+        _door(
+          context,
+          icon: Icons.auto_awesome,
+          color: const Color(0xFF0F9C8E),
+          title: t('ai_title', lang),
+          subtitle: t('ai_body', lang),
+          page: AiPage(state: state),
         ),
-        const SizedBox(height: 16),
-        // Daily tip colored block from this week's cards.
-        if (weekData != null && weekData.cards.isNotEmpty)
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: const Color(0xFFB5762E).withValues(alpha: 0.12),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.lightbulb_outline,
-                        color: Color(0xFFB5762E), size: 28),
-                    const SizedBox(width: 10),
-                    Text(t('today_tip', lang),
-                        style: theme.textTheme.titleLarge),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  weekData.cards[now.day % weekData.cards.length].title(lang),
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  weekData.cards[now.day % weekData.cards.length].body(lang),
-                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
-                ),
-              ],
-            ),
-          ),
         const SizedBox(height: 16),
         NativeAdCard(lang: lang),
-        // Rewarded entry, visible before free exhaustion.
+        // Rewarded entry, visible before free exhaustion, one line.
         ValueListenableBuilder<bool>(
           valueListenable: Billing.isPro,
           builder: (context, pro, _) => pro
               ? const SizedBox.shrink()
               : Card(
                   color: const Color(0xFF3B6499).withValues(alpha: 0.09),
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(t('rewarded_title', lang),
-                            style: theme.textTheme.titleLarge),
-                        const SizedBox(height: 6),
-                        Text(t('rewarded_body', lang),
-                            style: theme.textTheme.bodyLarge),
-                        const SizedBox(height: 12),
-                        FilledButton.icon(
-                          onPressed: () async {
-                            final earned = await RewardedAds.show();
-                            if (earned && context.mounted) {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                    builder: (_) => AiPage(state: state)),
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.play_circle_outline),
-                          label: Text(t('rewarded_watch', lang)),
-                          style: FilledButton.styleFrom(
-                              minimumSize: const Size.fromHeight(52)),
-                        ),
-                      ],
+                  child: ListTile(
+                    leading: const Icon(Icons.play_circle_outline,
+                        color: Color(0xFF3B6499), size: 30),
+                    title: Text(t('rewarded_body', lang),
+                        style: theme.textTheme.titleMedium),
+                    trailing: FilledButton(
+                      onPressed: () async {
+                        final earned = await RewardedAds.show();
+                        if (earned && context.mounted) {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                                builder: (_) => AiPage(state: state)),
+                          );
+                        }
+                      },
+                      child: Text(t('rewarded_watch', lang)),
                     ),
                   ),
                 ),
         ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: onWeeks,
-                icon: const Icon(Icons.calendar_view_week),
-                label: Text(t('weeks_title', lang)),
-                style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(54)),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => GuidePage(state: state)),
-                ),
-                icon: const Icon(Icons.menu_book_outlined),
-                label: Text(t('guide', lang)),
-                style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(54)),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         // Safety door.
         InkWell(
           borderRadius: BorderRadius.circular(20),
@@ -505,7 +501,8 @@ class _TodayPage extends StatelessWidget {
                         ?.copyWith(color: theme.colorScheme.error),
                   ),
                 ),
-                const Icon(Icons.chevron_right, size: 30),
+                Icon(lang == 'ar' ? Icons.chevron_left : Icons.chevron_right,
+                    size: 30),
               ],
             ),
           ),
@@ -520,64 +517,130 @@ class _TodayPage extends StatelessWidget {
     return title.substring(i + 1).trim();
   }
 
-  Widget _chip(IconData icon, String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.22),
-        borderRadius: BorderRadius.circular(20),
+  Widget _infoCell(IconData icon, String label, String value) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: Colors.white, size: 22),
+          const SizedBox(height: 6),
+          Text(label,
+              maxLines: 2,
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700)),
+          const SizedBox(height: 2),
+          Text(value,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900)),
+        ],
       ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: Colors.white, size: 18),
-            const SizedBox(width: 6),
-            Text(text,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700)),
-          ],
+    );
+  }
+
+  Widget _nowCard(
+    BuildContext context, {
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String body,
+    required VoidCallback onTap,
+  }) {
+    final theme = Theme.of(context);
+    if (body.trim().isEmpty) return const SizedBox.shrink();
+    final preview = ShortText.previewOf(body, 150).join(' ');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            color: color.withValues(alpha: 0.10),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: color,
+                child: Icon(icon, color: Colors.white, size: 26),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: theme.textTheme.titleLarge
+                            ?.copyWith(fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 4),
+                    Text(preview,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge
+                            ?.copyWith(height: 1.45)),
+                  ],
+                ),
+              ),
+              Icon(lang == 'ar' ? Icons.chevron_left : Icons.chevron_right,
+                  size: 28, color: color),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _action(BuildContext context, IconData icon, Color color,
-      String label, Widget page) {
+  Widget _door(
+    BuildContext context, {
+    required IconData icon,
+    required Color color,
+    required String title,
+    String? subtitle,
+    required Widget page,
+  }) {
     final theme = Theme.of(context);
     return InkWell(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(24),
       onTap: () => Navigator.of(context)
           .push(MaterialPageRoute(builder: (_) => page))
           .then((_) => FullscreenAds.maybeShowInterstitial()),
       child: Container(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(24),
           color: color.withValues(alpha: 0.11),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Row(
           children: [
             CircleAvatar(
-              radius: 23,
+              radius: 26,
               backgroundColor: color,
-              child: Icon(icon, color: Colors.white, size: 25),
+              child: Icon(icon, color: Colors.white, size: 28),
             ),
-            const SizedBox(height: 8),
-            Flexible(
-              child: Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w800),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w900)),
+                  if (subtitle != null)
+                    Text(subtitle, style: theme.textTheme.bodyLarge),
+                ],
               ),
             ),
+            Icon(lang == 'ar' ? Icons.chevron_left : Icons.chevron_right,
+                size: 30),
           ],
         ),
       ),
@@ -624,8 +687,8 @@ class RedFlagPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text(item.body(lang),
-                      style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+                  // Safety text stays fully visible, in short paragraphs.
+                  ShortText(text: item.body(lang), lang: lang, previewChars: 100000),
                 ],
               ),
             ),

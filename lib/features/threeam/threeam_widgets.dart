@@ -306,7 +306,7 @@ class ThreeAmCallBlock extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
-            Text(card.body(lang), style: theme.textTheme.bodyLarge),
+            ShortText(text: card.body(lang), lang: lang),
           ],
         ],
       ),

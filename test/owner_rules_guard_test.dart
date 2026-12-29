@@ -183,4 +183,48 @@ void main() {
             'non-obvious features must explain themselves on first '
             'entry with a simple example');
   });
+
+  test('double-back exit on home (owner rule 2026-12-29, all apps)', () {
+    final home = File('lib/features/home/home_page.dart').readAsStringSync();
+    expect(home.contains('PopScope'), isTrue,
+        reason: 'shell-level PopScope missing; double-back exit removed');
+    expect(home.contains('canPop: false'), isTrue);
+    expect(home.contains('Duration(seconds: 2)'), isTrue,
+        reason: 'second press must be within 2 seconds');
+    expect(home.contains('SystemNavigator.pop'), isTrue);
+    expect(home.contains("t('exit_notice'"), isTrue,
+        reason: 'first press must show the exit notice and stay');
+    final strings = File('lib/core/l10n/strings.dart').readAsStringSync();
+    expect(strings.contains('Press back again to exit'), isTrue);
+    expect(strings.contains('اضغط مرة ثانية للخروج'), isTrue);
+    // Back from another tab returns home first.
+    expect(home.contains('_tab != 0'), isTrue);
+  });
+
+  test('no newspaper walls: short cards with read-more (2026-12-29)', () {
+    final widgets = File('lib/core/widgets/widgets.dart').readAsStringSync();
+    expect(widgets.contains('class ShortText'), isTrue,
+        reason: 'ShortText expandable short-card text removed');
+    for (final path in [
+      'lib/features/week/week_page.dart',
+      'lib/features/week/week_card_view.dart',
+      'lib/features/guide/guide_page.dart',
+    ]) {
+      final src = File(path).readAsStringSync();
+      expect(
+          src.contains('ShortText') || src.contains('ItemCard'), isTrue,
+          reason: '$path must present short cards, not a text wall');
+    }
+    final cards =
+        File('lib/features/week/week_cards_page.dart').readAsStringSync();
+    expect(cards.contains('ChoiceChip'), isTrue,
+        reason: 'week cards need group filter chips');
+    expect(cards.contains('search_cards'), isTrue,
+        reason: 'week cards need search');
+    final home = File('lib/features/home/home_page.dart').readAsStringSync();
+    expect(home.contains('WeekPage(state: state, index: weekIndex)'), isTrue,
+        reason: 'Open this week must open the current week only');
+    expect(home.contains('ProgramPage'), isFalse,
+        reason: 'Open this week must not dump the whole program');
+  });
 }

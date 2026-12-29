@@ -92,7 +92,7 @@ class PpCardView extends StatelessWidget {
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(card.body(lang), style: theme.textTheme.bodyLarge),
+        ShortText(text: card.body(lang), lang: lang),
         const SizedBox(height: gapS),
         PpSourceLine(source: card.source, checked: card.checked(lang), lang: lang),
       ],

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import '../theme/spacing.dart';
 
 import '../../spec.dart';
@@ -273,7 +274,7 @@ class _ItemCardState extends State<ItemCard> {
               ),
               if (_open) ...[
                 const SizedBox(height: 10),
-                Text(item.body(widget.lang), style: const TextStyle(height: 1.5)),
+                ShortText(text: item.body(widget.lang), lang: widget.lang),
                 if (item.source != null) ...[
                   const SizedBox(height: 10),
                   Text(
@@ -285,6 +286,92 @@ class _ItemCardState extends State<ItemCard> {
             ],
           ),
         ),
+    );
+  }
+}
+
+/// Short readable text, never a newspaper wall (owner rule 2026-12-29).
+///
+/// Long content is split into sentences. Collapsed, only the first
+/// short chunk shows (about two lines of meaning); "Read more"
+/// opens the rest in small spaced paragraphs, two sentences each.
+/// Nothing is deleted: the full text is one tap away, in place.
+class ShortText extends StatefulWidget {
+  const ShortText({super.key, required this.text, required this.lang, this.previewChars = 190});
+  final String text;
+  final String lang;
+  final int previewChars;
+
+  /// Sentences of [text], paragraph breaks kept as sentence breaks.
+  static List<String> sentencesOf(String text) {
+    final out = <String>[];
+    for (final para in text.split(RegExp(r'\n+'))) {
+      final clean = para.trim();
+      if (clean.isEmpty) continue;
+      for (final part in clean.split(RegExp(r'(?<=[.!؟?])\s+'))) {
+        final v = part.trim();
+        if (v.isNotEmpty) out.add(v);
+      }
+    }
+    return out;
+  }
+
+  /// First chunk: whole sentences up to [previewChars].
+  static List<String> previewOf(String text, int previewChars) {
+    final all = sentencesOf(text);
+    final out = <String>[];
+    var len = 0;
+    for (final sentence in all) {
+      if (out.isNotEmpty && len + sentence.length > previewChars) break;
+      out.add(sentence);
+      len += sentence.length + 1;
+      if (len >= previewChars) break;
+    }
+    return out;
+  }
+
+  @override
+  State<ShortText> createState() => _ShortTextState();
+}
+
+class _ShortTextState extends State<ShortText> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodyLarge?.copyWith(height: 1.55, fontSize: 17.5);
+    final all = ShortText.sentencesOf(widget.text);
+    if (all.isEmpty) return const SizedBox.shrink();
+    final preview = ShortText.previewOf(widget.text, widget.previewChars);
+    final hasMore = preview.length < all.length;
+    final shown = _open ? all : preview;
+    // Group two sentences per paragraph so no block is a wall.
+    final paras = <String>[];
+    for (var i = 0; i < shown.length; i += 2) {
+      paras.add(shown.skip(i).take(2).join(' '));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < paras.length; i++) ...[
+          if (i > 0) const SizedBox(height: 10),
+          Text(paras[i], style: style),
+        ],
+        if (hasMore)
+          TextButton.icon(
+            onPressed: () => setState(() => _open = !_open),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              minimumSize: const Size(0, 44),
+            ),
+            icon: Icon(_open ? Icons.expand_less : Icons.expand_more, size: 22),
+            label: Text(
+              _open ? t('show_less', widget.lang) : t('read_more', widget.lang),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            ),
+          ),
+      ],
     );
   }
 }

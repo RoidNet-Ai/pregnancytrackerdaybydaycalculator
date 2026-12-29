@@ -123,9 +123,8 @@ class _PaywallPageState extends State<PaywallPage> {
     final benefits = <(IconData, String)>[
       (Icons.block, t('pro_no_ads', lang)),
       (Icons.auto_awesome, t('pro_ai', lang)),
-      (Icons.menu_book, t('pro_all_weeks', lang)),
-      (Icons.assignment, t('pro_sheet', lang)),
       (Icons.favorite, t('pro_names', lang)),
+      (Icons.assignment, t('pro_all_weeks', lang)),
     ];
     return Scaffold(
       body: SafeArea(
@@ -197,6 +196,34 @@ class _PaywallPageState extends State<PaywallPage> {
                         ],
                       ),
                     ),
+                  const SizedBox(height: 18),
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: theme.colorScheme.primary.withValues(alpha: 0.07),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(t('free_title', lang),
+                            style: theme.textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 6),
+                        Text(t('free_body', lang),
+                            style: theme.textTheme.bodyLarge
+                                ?.copyWith(height: 1.5)),
+                        const SizedBox(height: 14),
+                        Text(t('pro_adds_title', lang),
+                            style: theme.textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 6),
+                        Text(t('pro_adds_body', lang),
+                            style: theme.textTheme.bodyLarge
+                                ?.copyWith(height: 1.5)),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 18),
                   if (_loading)
                     const Center(child: CircularProgressIndicator())

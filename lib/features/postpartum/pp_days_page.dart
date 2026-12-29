@@ -116,7 +116,7 @@ class PpDayPage extends StatelessWidget {
           TintBlock(
             label: pp('your_body', lang),
             accent: scheme.tertiary,
-            child: Text(entry.body(lang), style: theme.textTheme.bodyLarge),
+            child: ShortText(text: entry.body(lang), lang: lang),
           ),
           TintBlock(
             label: pp('normal', lang),
