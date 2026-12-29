@@ -23,7 +23,7 @@ NOTES = [
         "🛠️ تحسينات في الأداء وإصلاح أخطاء\n"
         "⭐ إذا أعجبك التطبيق، تقييمك يدعمنا!"
     )},
-    {"language": "en-US", "text": (
+    {"language": "en-GB", "text": (
         "🚀 What's New\n\n"
         "✅ Your pregnancy week by week, with clear steps for each week\n"
         "⚡ Daily log for weight, movements, sleep and mood\n"
@@ -135,7 +135,12 @@ def main():
         st, out = call("POST",
                        f"/edits/{eid}:commit?changesNotSentForReview=true", {})
         print("COMMIT_NOT_SENT", st, json.dumps(out)[:500])
-        assert st == 200, out
+        if st != 200:
+            # No draft release yet: Play would send contact change for
+            # review automatically. Do not explicit-send here; discard
+            # the staged edit. Contact is already correct live.
+            call("DELETE", f"/edits/{eid}")
+            print("CONTACT_STAGED_NOT_SENT live contact already correct")
         st, edit2 = call("POST", "/edits", {})
         assert st == 200, edit2
         read_state(edit2["id"], "AFTER")
