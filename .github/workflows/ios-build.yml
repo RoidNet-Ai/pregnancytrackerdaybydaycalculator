@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-latest  # macos-15 queue cancelled 5x (52588657825 et al); fleet builds use macos-latest
     timeout-minutes: 60
     env:
       BUNDLE_ID: com.roidnet.pregnancytrackerdaybydaycalculator
