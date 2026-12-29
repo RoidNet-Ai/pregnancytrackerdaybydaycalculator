@@ -835,7 +835,7 @@ def app_availability(app):
     included = [{"type": "territoryAvailabilities", "id": "${ta-" + t + "}",
                  "attributes": {"available": True},
                  "relationships": {"territory": {"data": {
-                     "type": "territories", "id": t}}}} for t in terr]
+                     "type": "territories", "id": t}}}} for t in all_terr]
     st, d = call("POST", "/v2/appAvailabilities", {
         "data": {"type": "appAvailabilities",
                  "attributes": {"availableInNewTerritories": True},
@@ -843,7 +843,7 @@ def app_availability(app):
                      "app": {"data": {"type": "apps", "id": app}},
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
-                          "id": "${" + t + "}"} for t in terr]}}},
+                          "id": "${ta-" + t + "}"} for t in all_terr]}}},
         "included": included})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
