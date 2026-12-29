@@ -211,6 +211,16 @@ def asc():
                 a.get("state"),
                 a.get("subscriptionPeriod"),
             )
+            q2 = urllib.parse.urlencode(
+                {"include": "subscriptionPricePoint",
+                 "filter[territory]": "USA", "limit": 50})
+            st3, d3 = http(
+                "GET", f"{base}/v1/subscriptions/{sub['id']}/prices?{q2}", tok)
+            print("   SUB_PRICES_USA", st3, len(d3.get("data", [])))
+            for inc in d3.get("included", []):
+                ia = inc.get("attributes", {})
+                print("    PRICE_POINT", ia.get("customerPrice"),
+                      ia.get("proceeds"))
 
 
 # ---------------- RevenueCat ----------------
@@ -272,6 +282,15 @@ def revenuecat():
         )
         for pk in d2.get("items", []):
             print("  PACKAGE", pk["id"], pk.get("lookup_key"), pk.get("display_name"))
+            st3, d3 = http(
+                "GET",
+                f"{base}/projects/{pid}/packages/{pk['id']}/products?limit=50",
+                key,
+            )
+            print("   PACKAGE_PRODUCTS", st3,
+                  [x.get("store_identifier") or
+                   (x.get("product") or {}).get("store_identifier")
+                   for x in d3.get("items", [])])
 
 
 if __name__ == "__main__":

@@ -97,7 +97,10 @@ def main():
     assert st == 200, edit
     eid = edit["id"]
     details, tracks, codes = read_state(eid, "BEFORE")
-    if int(CODE) not in codes:
+    contact_only = AAB == "contact-only"
+    if contact_only:
+        print("CONTACT_ONLY_MODE bundle/track untouched")
+    elif int(CODE) not in codes:
         size = os.path.getsize(AAB)
         print("AAB_UPLOAD_START", AAB, size)
         with open(AAB, "rb") as fh:
@@ -128,6 +131,17 @@ def main():
     assert st == 200, out
     print("DETAILS_SET", json.dumps(out, ensure_ascii=False))
 
+    if contact_only:
+        st, out = call("POST",
+                       f"/edits/{eid}:commit?changesNotSentForReview=true", {})
+        print("COMMIT_NOT_SENT", st, json.dumps(out)[:500])
+        assert st == 200, out
+        st, edit2 = call("POST", "/edits", {})
+        assert st == 200, edit2
+        read_state(edit2["id"], "AFTER")
+        call("DELETE", f"/edits/{edit2['id']}")
+        print("DONE_CONTACT_ONLY")
+        return
     # Production track: keep existing releases, add/replace our draft.
     releases = []
     for rel in tracks.get("releases", []):
