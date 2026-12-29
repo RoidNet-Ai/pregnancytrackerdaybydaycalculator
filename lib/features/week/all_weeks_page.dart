@@ -153,7 +153,9 @@ class AllWeeksPage extends StatelessWidget {
                         ),
                       ),
                       subtitle: Text(_what(lang, spec.weeks[index])),
-                      trailing: Column(
+                      trailing: SizedBox(
+                        width: 118,
+                        child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -168,8 +170,10 @@ class AllWeeksPage extends StatelessWidget {
                           Text(
                             '${_count(spec.weeks[index].cards.length, lang)} · ${t('free_label', lang)}',
                             style: theme.textTheme.bodySmall,
+                            textAlign: TextAlign.end,
                           ),
                         ],
+                        ),
                       ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(

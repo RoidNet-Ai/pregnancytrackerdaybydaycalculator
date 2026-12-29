@@ -456,22 +456,38 @@ class _TodayPage extends StatelessWidget {
               ? const SizedBox.shrink()
               : Card(
                   color: const Color(0xFF3B6499).withValues(alpha: 0.09),
-                  child: ListTile(
-                    leading: const Icon(Icons.play_circle_outline,
-                        color: Color(0xFF3B6499), size: 30),
-                    title: Text(t('rewarded_body', lang),
-                        style: theme.textTheme.titleMedium),
-                    trailing: FilledButton(
-                      onPressed: () async {
-                        final earned = await RewardedAds.show();
-                        if (earned && context.mounted) {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                                builder: (_) => AiPage(state: state)),
-                          );
-                        }
-                      },
-                      child: Text(t('rewarded_watch', lang)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(Icons.play_circle_outline,
+                                color: Color(0xFF3B6499), size: 30),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(t('rewarded_body', lang),
+                                  style: theme.textTheme.titleMedium),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          onPressed: () async {
+                            final earned = await RewardedAds.show();
+                            if (earned && context.mounted) {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                    builder: (_) => AiPage(state: state)),
+                              );
+                            }
+                          },
+                          style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(50)),
+                          child: Text(t('rewarded_watch', lang)),
+                        ),
+                      ],
                     ),
                   ),
                 ),
