@@ -117,6 +117,19 @@ def find_app():
         at = a["attributes"]
         print("APP", a["id"], at.get("name"), at.get("bundleId"),
               "sku", at.get("sku"), "primaryLocale", at.get("primaryLocale"))
+    if not apps:
+        # Owner says record created: search wider (name/bundle variants).
+        seen = set()
+        for params in ({"filter[name]": "Pregnancy", "limit": 50},
+                       {"limit": 200}):
+            for a in getall("/v1/apps", **params):
+                at = a["attributes"]
+                key = (at.get("name") or "") + " " + (at.get("bundleId") or "")
+                if "pregn" in key.lower() and a["id"] not in seen:
+                    seen.add(a["id"])
+                    print("APP_SEARCH", a["id"], at.get("name"),
+                          at.get("bundleId"), "sku", at.get("sku"))
+        print("APP_SEARCH_TOTAL", len(seen))
     return apps[0]["id"] if apps else None
 
 
