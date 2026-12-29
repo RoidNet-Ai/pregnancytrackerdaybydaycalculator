@@ -832,7 +832,7 @@ def app_availability(app):
         if len(avail) >= len(terr):
             return
     all_terr = terr + ["CHN"]
-    included = [{"type": "territoryAvailabilities", "id": "${" + t + "}",
+    included = [{"type": "territoryAvailabilities", "id": "${ta-" + t + "}",
                  "attributes": {"available": True},
                  "relationships": {"territory": {"data": {
                      "type": "territories", "id": t}}}} for t in terr]
@@ -844,8 +844,7 @@ def app_availability(app):
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
                           "id": "${" + t + "}"} for t in terr]}}},
-        "included": included + [{"type": "territories",
-                                 "id": "${terr-CHN}"}]})
+        "included": included})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
         FAIL.append("app availability")
