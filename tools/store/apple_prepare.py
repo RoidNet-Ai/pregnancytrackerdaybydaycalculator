@@ -543,7 +543,8 @@ def sub_usa_price(sid, plan=None):
                     **{"filter[territory]": "USA", "limit": 200})
     want = {x["id"]: x["attributes"].get("customerPrice") for x in points
             if plan is None or x["attributes"].get("customerPrice") == plan}
-    for row in getall(f"/v1/subscriptions/{sid}/prices", **{"limit": 200}):
+    for row in getall(f"/v1/subscriptions/{sid}/prices",
+                      **{"limit": 200, "include": "subscriptionPricePoint"}):
         pp = (((row.get("relationships") or {}).get("subscriptionPricePoint")
                or {}).get("data") or {}).get("id")
         if pp in want:
@@ -832,7 +833,7 @@ def app_availability(app):
             return
     all_terr = terr + ["CHN"]
     included = [{"type": "territoryAvailabilities", "id": "${" + t + "}",
-                 "attributes": {"available": t != "CHN"},
+                 "attributes": {"available": True},
                  "relationships": {"territory": {"data": {
                      "type": "territories", "id": t}}}} for t in terr]
     st, d = call("POST", "/v2/appAvailabilities", {
@@ -843,12 +844,28 @@ def app_availability(app):
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
                           "id": "${" + t + "}"} for t in terr]}}},
-        "included": included + [{"type": "territories",
-                                 "id": "${terr-" + t + "}"}
-                                for t in all_terr]})
+        "included": included})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
         FAIL.append("app availability")
+        return
+    # Disable mainland China (AI-generated text forms) after creation.
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if av.get("data"):
+        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                     "/territoryAvailabilities",
+                     **{"limit": 200, "include": "territory"})
+        for t in tas:
+            terr_id = (((t.get("relationships") or {}).get("territory")
+                        or {}).get("data") or {}).get("id")
+            if terr_id == "CHN" and (t.get("attributes") or {}).get("available"):
+                st2, _ = call("PATCH", f"/v2/territoryAvailabilities/{t['id']}",
+                              {"data": {"type": "territoryAvailabilities",
+                                        "id": t["id"],
+                                        "attributes": {"available": False}}})
+                print("APP_AVAILABILITY_CHN_OFF", st2)
+                if st2 >= 300:
+                    FAIL.append("app availability CHN off")
 
 
 def do_prepare(app):
