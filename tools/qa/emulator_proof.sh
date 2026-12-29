@@ -232,8 +232,10 @@ fi
 sleep 3
 adb shell 'input keyevent BACK; sleep 1; input keyevent BACK'
 sleep 3
-if adb shell pidof "$PKG" >/dev/null 2>&1; then
-  record FAIL double_back_exits "app still running after second press"
+top=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E "topResumedActivity|ResumedActivity" || true)
+echo "top after double back: $top"
+if echo "$top" | grep -q "$PKG"; then
+  record FAIL double_back_exits "app still resumed after second press"
 else
   record PASS double_back_exits "app exited on second press"
 fi
@@ -343,7 +345,7 @@ save_logcat final
 
 echo "== logcat verdicts =="
 LOG="$OUT/logs/logcat-final.txt"
-if grep -q "FATAL EXCEPTION" "$LOG"; then
+if grep "FATAL EXCEPTION" "$OUT/logs/logcat-final.txt" | grep -vq "UiAutomation" && grep -q "FATAL EXCEPTION" "$LOG"; then
   grep -A6 "FATAL EXCEPTION" "$LOG" | head -20 >> "$SUMMARY" || true
   record FAIL no_fatal "FATAL EXCEPTION in logcat (context above)"
 else

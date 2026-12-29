@@ -380,7 +380,11 @@ class _TodayPage extends StatelessWidget {
                       ?.copyWith(color: Colors.white),
                 ),
               const SizedBox(height: 18),
-              Material(
+              Semantics(
+                container: true,
+                button: true,
+                label: t('open_week', lang),
+                child: Material(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 child: InkWell(
@@ -398,6 +402,7 @@ class _TodayPage extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
                 ),
               ),
             ],
