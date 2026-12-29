@@ -356,7 +356,11 @@ void main() {
 
       await shoot('index_', (t) async {});
       await shoot('open_', (t) async {
-        await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+        final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
       });
       await shoot('body_', (t) async {
         await t.drag(find.byType(ListView).first, const Offset(0, -1400));
@@ -366,9 +370,8 @@ void main() {
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
           find
-              .text(locale == 'en'
-                  ? 'These hold whatever week you are in.'
-                  : 'هذه تنطبق في أي أسبوع كنت.'),
+              .text(locale == 'en' ? 'Every week' : 'في كل أسبوع')
+              .first,
           600,
           maxScrolls: 400,
         );
@@ -405,7 +408,11 @@ void main() {
 
       await shoot('index_', (t) async {});
       await shoot('open_', (t) async {
-        await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+        final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
       });
       await shoot('body_', (t) async {
         await t.drag(find.byType(ListView).first, const Offset(0, -1400));
@@ -415,9 +422,8 @@ void main() {
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
           find
-              .text(locale == 'en'
-                  ? 'These hold whatever week you are in.'
-                  : 'هذه تنطبق في أي أسبوع كنت.'),
+              .text(locale == 'en' ? 'Every week' : 'في كل أسبوع')
+              .first,
           600,
           maxScrolls: 400,
         );
@@ -458,7 +464,11 @@ void main() {
 
         await shoot('index_', (t) async {});
         await shoot('open_', (t) async {
-          await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+          final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
         });
       }
     }
@@ -515,9 +525,11 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
       await tester.scrollUntilVisible(
-        find.text(locale == 'en'
-            ? 'These symptoms carry on for a few weeks'
-            : 'هذه الأعراض تستمر أسابيع قليلة'),
+        find
+            .text(locale == 'en'
+                ? 'These symptoms carry on for a few weeks'
+                : 'هذه الأعراض تستمر أسابيع قليلة')
+            .first,
         500,
         maxScrolls: 200,
       );
