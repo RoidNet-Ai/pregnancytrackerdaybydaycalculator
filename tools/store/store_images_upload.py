@@ -350,11 +350,19 @@ def play_images():
     play_images_readback(H, E, "PLAY_EDIT_RB")
     r = requests.post(f"{PB}/edits/{E}:validate", headers=H, timeout=120)
     print("EDIT_VALIDATE ->", r.status_code, r.text[:1000])
-    r = requests.post(f"{PB}/edits/{E}:commit?changesNotSentForReview=true",
-                      headers=H, timeout=180)
-    print("EDIT_COMMIT_NOT_SENT ->", r.status_code, r.text[:1000])
-    assert r.status_code < 300, "Play commit failed"
-    play_readback(H, "PLAY_RB")
+    # This app auto-sends changes for review on commit (400 if
+    # changesNotSentForReview is set, run 52593079111), so committing IS
+    # submitting. Default: discard the edit; coordinator commits via
+    # MODE=play-images-commit as part of the final submit.
+    if MODE == "play-images-commit":
+        r = requests.post(f"{PB}/edits/{E}:commit", headers=H, timeout=180)
+        print("EDIT_COMMIT_SEND ->", r.status_code, r.text[:1000])
+        assert r.status_code < 300, "Play commit failed"
+        play_readback(H, "PLAY_RB")
+    else:
+        r = requests.delete(f"{PB}/edits/{E}", headers=H, timeout=60)
+        print("EDIT_DISCARDED_NO_SUBMIT ->", r.status_code,
+              "coordinator: run MODE=play-images-commit at final submit")
 
 if __name__ == "__main__":
     print("MODE", MODE, BUNDLE, flush=True)
@@ -363,7 +371,7 @@ if __name__ == "__main__":
         play_readback(play_client(), "PLAY_VERIFY")
     elif MODE == "apple-assets":
         apple_assets(ASC())
-    elif MODE == "play-images":
+    elif MODE in ("play-images", "play-images-commit"):
         play_images()
     else:
         raise SystemExit(f"unknown MODE {MODE}")
