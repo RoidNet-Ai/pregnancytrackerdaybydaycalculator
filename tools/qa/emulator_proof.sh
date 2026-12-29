@@ -148,6 +148,16 @@ tap_close() { # close button by semantics, else top-end corner
   sleep 3
 }
 
+
+dismiss_ad() {
+  local xml
+  xml=$(dump_ui dismiss_ad)
+  if grep -q "Test Ad" "$xml" && ! grep -q "Pregnancy Tracker" "$xml"; then
+    adb shell input keyevent BACK
+    sleep 3
+  fi
+}
+
 save_logcat() {
   adb logcat -d 2>/dev/null | redact > "$OUT/logs/logcat-$1.txt" || true
 }
@@ -183,6 +193,7 @@ read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
 echo "== open this week = current week only =="
+dismiss_ad
 tap_expect open_this_week "Open this week" "England"
 shot week_page_en
 adb shell input keyevent BACK
@@ -190,6 +201,7 @@ sleep 2
 expect_text back_home "Pregnancy Tracker"
 
 echo "== tabs =="
+dismiss_ad
 tap_expect tab_weeks "Weeks" "All weeks are free"
 shot weeks_en
 tap_expect tab_tools "Tools" "Track"
