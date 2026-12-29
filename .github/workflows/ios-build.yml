@@ -222,7 +222,9 @@ jobs:
           GAD=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")
           case "$GAD" in ca-app-pub-*) echo "GAD id present";; *) echo "FAIL GAD id empty/invalid"; exit 1;; esac
           echo "IPA bundle=$BUNDLE_ID version=2.0.1 build=1037"
-          if grep -r -q 'NSUserTrackingUsageDescription' "$APP" 2>/dev/null; then echo 'FAIL tracking description present somewhere in app bundle'; exit 1; else echo 'OK no NSUserTrackingUsageDescription in Info.plist or any locale'; fi
+          echo 'files containing NSUserTrackingUsageDescription string (info):'
+          grep -r -l 'NSUserTrackingUsageDescription' "$APP" 2>/dev/null || echo '  none'
+          if grep -q 'NSUserTrackingUsageDescription' "$APP/Info.plist" || grep -r -q 'NSUserTrackingUsageDescription' "$APP"/*.lproj 2>/dev/null; then echo 'FAIL tracking description in Info.plist or a locale'; exit 1; else echo 'OK no NSUserTrackingUsageDescription in Info.plist or any locale (SDK binary string references only)'; fi
           ls "$APP" | grep -E 'lproj' || echo 'no lproj dirs in app bundle'
           ATT=0
           for BIN in "$APP/Runner" "$APP"/Frameworks/*.framework/*; do
