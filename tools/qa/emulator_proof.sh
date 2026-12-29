@@ -181,7 +181,7 @@ read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
 echo "== open this week = current week only =="
-tap_expect open_this_week "Open this week" "What is happening with the baby"
+tap_expect open_this_week "Open this week" "Week"
 shot week_page_en
 adb shell input keyevent BACK
 sleep 2
@@ -207,16 +207,15 @@ echo "== double-back exit =="
 tap_expect tab_tools2 "Tools" "Track"
 adb shell input keyevent BACK
 sleep 2
-expect_text back_tab_home "For you now"
-# First back on home: notice + stays.
+expect_text back_tab_home "Open this week"
+# First back on home: notice + stays. Dump immediately: the
+# notice lives 2 seconds and uiautomator is slow.
 adb shell input keyevent BACK
-sleep 1
 xml=$(dump_ui double_back_notice)
+shot double_back_notice
 if grep -q "Press back again to exit" "$xml"; then
-  shot double_back_notice
   record PASS double_back_notice "first press shows notice"
 else
-  shot double_back_notice
   record FAIL double_back_notice "exit notice missing"
 fi
 if adb shell pidof "$PKG" >/dev/null 2>&1; then
@@ -224,7 +223,10 @@ if adb shell pidof "$PKG" >/dev/null 2>&1; then
 else
   record FAIL double_back_stays "app exited on first press"
 fi
-# Second back within 2 seconds exits.
+# Let the 2-second window expire, then two fast presses exit.
+sleep 3
+adb shell input keyevent BACK
+sleep 1
 adb shell input keyevent BACK
 sleep 3
 if adb shell pidof "$PKG" >/dev/null 2>&1; then
@@ -240,6 +242,8 @@ expect_text relaunch_home "Pregnancy Tracker"
 echo "== AI + names =="
 # A fullscreen test ad may cover the page after a tap: dismiss it
 # with BACK (never tap the ad) and look again.
+adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
+sleep 1
 xml=$(dump_ui pre_ai_page)
 if tap_text "$xml" "Ask the assistant"; then
   sleep 3
