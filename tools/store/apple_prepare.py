@@ -538,19 +538,16 @@ def review_shot(kind, rel, rel_type, rid, get_path):
     print(" REVIEW_SHOT uploaded", rid, st)
 
 
-def sub_usa_price(sid):
-    st, d = call("GET", f"/v1/subscriptions/{sid}/prices", quiet=True,
-                 **{"limit": 200,
-                    "include": "subscriptionPricePoint,subscriptionPricePoint.territory"})
-    inc = {i["id"]: i for i in d.get("included") or []}
-    for row in d.get("data") or []:
+def sub_usa_price(sid, plan=None):
+    points = getall(f"/v1/subscriptions/{sid}/pricePoints",
+                    **{"filter[territory]": "USA", "limit": 200})
+    want = {x["id"]: x["attributes"].get("customerPrice") for x in points
+            if plan is None or x["attributes"].get("customerPrice") == plan}
+    for row in getall(f"/v1/subscriptions/{sid}/prices", **{"limit": 200}):
         pp = (((row.get("relationships") or {}).get("subscriptionPricePoint")
                or {}).get("data") or {}).get("id")
-        if pp in inc:
-            terr = (((inc[pp].get("relationships") or {}).get("territory")
-                     or {}).get("data") or {}).get("id")
-            if terr == "USA":
-                return inc[pp]["attributes"].get("customerPrice")
+        if pp in want:
+            return want[pp]
     return None
 
 
@@ -647,7 +644,7 @@ def prepare_products(app):
                     "availableTerritories": {"data": [
                         {"type": "territories", "id": t} for t in terr]}}}})
             print(" SUB_AVAIL_POST", pid, st)
-        usa = sub_usa_price(sid)
+        usa = sub_usa_price(sid, p["usd"])
         print(" SUB_USA_PRICE", pid, usa, "plan", p["usd"])
         points = getall(f"/v1/subscriptions/{sid}/pricePoints",
                         **{"filter[territory]": "USA", "limit": 200})
@@ -846,7 +843,8 @@ def app_availability(app):
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
                           "id": "${" + t + "}"} for t in terr]}}},
-        "included": included + [{"type": "territories", "id": t}
+        "included": included + [{"type": "territories",
+                                 "id": "${terr-" + t + "}"}
                                 for t in all_terr]})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
