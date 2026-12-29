@@ -831,8 +831,9 @@ def app_availability(app):
         print("APP_AVAILABILITY exists", len(avail), "of", len(tas))
         if len(avail) >= len(terr):
             return
+    all_terr = terr + ["CHN"]
     included = [{"type": "territoryAvailabilities", "id": "${" + t + "}",
-                 "attributes": {"available": True},
+                 "attributes": {"available": t != "CHN"},
                  "relationships": {"territory": {"data": {
                      "type": "territories", "id": t}}}} for t in terr]
     st, d = call("POST", "/v2/appAvailabilities", {
