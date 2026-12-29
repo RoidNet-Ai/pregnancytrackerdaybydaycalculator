@@ -221,7 +221,18 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "1037"
           GAD=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")
           case "$GAD" in ca-app-pub-*) echo "GAD id present";; *) echo "FAIL GAD id empty/invalid"; exit 1;; esac
-          if grep -r -q 'NSUserTrackingUsageDescription' "$APP/Info.plist" "$APP"/*.lproj 2>/dev/null; then echo 'FAIL tracking description present'; exit 1; else echo 'OK no ATT description'; fi
+          echo "IPA bundle=$BUNDLE_ID version=2.0.1 build=1037"
+          if grep -r -q 'NSUserTrackingUsageDescription' "$APP" 2>/dev/null; then echo 'FAIL tracking description present somewhere in app bundle'; exit 1; else echo 'OK no NSUserTrackingUsageDescription in Info.plist or any locale'; fi
+          ls "$APP" | grep -E 'lproj' || echo 'no lproj dirs in app bundle'
+          ATT=0
+          for BIN in "$APP/Runner" "$APP"/Frameworks/*.framework/*; do
+            [ -f "$BIN" ] || continue
+            if otool -L "$BIN" 2>/dev/null | grep -q 'AppTrackingTransparency'; then echo "FAIL ATT linked in $BIN"; ATT=1; fi
+          done
+          if [ "$ATT" = 1 ]; then exit 1; else echo 'OK no AppTrackingTransparency linkage in Runner or frameworks'; fi
+          NPA=$(grep -r -c 'nonPersonalizedAds: true' lib/core/monetize/*.dart | awk -F: '{s+=$2} END {print s}')
+          echo "nonPersonalizedAds:true occurrences in monetize code = $NPA"
+          test "$NPA" -ge 5
           unzip -p "$IPA" 'Payload/Runner.app/Frameworks/App.framework/App' | strings | grep -q 'appl_' && echo 'OK RevenueCat appl_ key in binary'
           python3 - <<'PY'
           import plistlib, glob
@@ -237,6 +248,9 @@ jobs:
           assert p.get('NSPrivacyTracking') is False
           assert not p.get('NSPrivacyTrackingDomains')
           assert len(types) == 10, len(types)
+          names = [x.get('NSPrivacyCollectedDataType') for x in types]
+          assert 'NSPrivacyCollectedDataTypeOtherUserContent' in names, names
+          print('Other User Content present')
           assert all(x.get('NSPrivacyCollectedDataTypeLinked') is False and
                      x.get('NSPrivacyCollectedDataTypeTracking') is False
                      for x in types)

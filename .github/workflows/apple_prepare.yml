@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: inspect, bundle, prepare or rc_ios
+        description: inspect, bundle, prepare, rc_ios or attach
         required: true
         default: inspect
         type: choice
-        options: [inspect, bundle, prepare, rc_ios]
+        options: [inspect, bundle, prepare, rc_ios, attach]
 permissions:
   contents: read
 jobs:

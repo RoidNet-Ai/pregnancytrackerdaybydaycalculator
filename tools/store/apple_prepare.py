@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apple preparation for pregnancytrackerdaybydaycalculator (API/CI only).
 
-Modes (env MODE): inspect | bundle | prepare | rc_ios
+Modes (env MODE): inspect | bundle | prepare | rc_ios | attach
 - inspect: read-only. App record, bundle id, pinned certificate, profiles,
   versions/builds, products, screenshot counts, RevenueCat apps/products,
   and which CI secrets are present (booleans only, never values).
@@ -1014,6 +1014,90 @@ def do_rc_ios():
     inspect_rc()
 
 
+
+def do_attach(app):
+    """Wait for build BUILD to finish processing, attach it to version
+    VERSION, and read everything back. Never submits for review.
+    App Privacy publishing / medical declarations are submit-time items;
+    they do not block attaching a build via the API."""
+    deadline = time.time() + 25 * 60
+    build = None
+    while True:
+        builds = getall("/v1/builds", **{"filter[app]": app, "limit": 20,
+                                         "sort": "-uploadedDate"})
+        for b in builds:
+            ba = b["attributes"]
+            print("BUILD_SEEN", b["id"], ba.get("version"),
+                  ba.get("processingState"), ba.get("uploadedDate"),
+                  "expired", ba.get("expired"), flush=True)
+            if str(ba.get("version")) == BUILD:
+                build = b
+        if build and build["attributes"].get("processingState") == "VALID":
+            break
+        if build and build["attributes"].get("processingState") == "INVALID":
+            print("RESULT build INVALID")
+            FAIL.append("build invalid")
+            return
+        if time.time() >= deadline:
+            print("RESULT build not VALID within wait window")
+            FAIL.append("build not valid in time")
+            return
+        print("WAIT build processing...", flush=True)
+        time.sleep(60)
+    print("BUILD_VALID", build["id"], build["attributes"].get("version"))
+    vers = getall(f"/v1/apps/{app}/appStoreVersions", **{"limit": 20})
+    ver = next((v for v in vers
+                if v["attributes"].get("versionString") == VERSION
+                and v["attributes"].get("platform") == "IOS"), None)
+    assert ver, "version not found"
+    va = ver["attributes"]
+    print("VERSION_BEFORE", ver["id"], va.get("appStoreState"),
+          "releaseType", va.get("releaseType"))
+    if va.get("appStoreState") not in EDITABLE:
+        print("RESULT version not editable, not attaching")
+        FAIL.append("version not editable")
+        return
+    st, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build",
+                  quiet=True)
+    cur = (bd.get("data") or {}).get("id")
+    if cur == build["id"]:
+        print("BUILD already attached", cur)
+    else:
+        st, d = call("PATCH",
+                     f"/v1/appStoreVersions/{ver['id']}/relationships/build",
+                     {"data": {"type": "builds", "id": build["id"]}})
+        print("ATTACH", st)
+        if st >= 300:
+            FAIL.append("attach build")
+            return
+    # Independent read-back.
+    st, vd = call("GET", f"/v1/appStoreVersions/{ver['id']}", quiet=True)
+    va = (vd.get("data") or {}).get("attributes") or {}
+    print("VERSION_AFTER", va.get("versionString"), va.get("appStoreState"),
+          "releaseType", va.get("releaseType"))
+    st, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build",
+                  quiet=True)
+    ba = (bd.get("data") or {}).get("attributes") or {}
+    print("BUILD_ATTACHED", (bd.get("data") or {}).get("id"),
+          ba.get("version"), ba.get("processingState"))
+    if str(ba.get("version")) != BUILD or ba.get("processingState") != "VALID":
+        FAIL.append("attached build readback mismatch")
+    st, rd = call("GET",
+                  f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail",
+                  quiet=True)
+    rda = (rd.get("data") or {}).get("attributes") or {}
+    print("REVIEW notes_len", len(rda.get("notes") or ""))
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if av.get("data"):
+        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                     "/territoryAvailabilities", **{"limit": 200})
+        avail = [t for t in tas if (t.get("attributes") or {}).get("available")]
+        print("TERRITORIES total", len(tas), "available", len(avail),
+              "newTerritories",
+              av["data"]["attributes"].get("availableInNewTerritories"))
+    print("RESULT attach done; NOT submitted (coordinator submits combined)")
+
+
 def main():
     print("MODE", MODE, "bundle", BUNDLE, "version", VERSION, "build", BUILD)
     secret_presence()
@@ -1036,6 +1120,11 @@ def main():
         do_prepare(app)
     elif MODE == "rc_ios":
         do_rc_ios()
+    elif MODE == "attach":
+        if not app:
+            print("RESULT ASC_APP_MISSING: cannot attach")
+            sys.exit(2)
+        do_attach(app)
     else:
         print("unknown MODE", MODE)
         sys.exit(2)
