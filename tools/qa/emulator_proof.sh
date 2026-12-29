@@ -194,7 +194,11 @@ expect_text home "Pregnancy Tracker"
 
 echo "== open this week = current week only =="
 dismiss_ad
-tap_expect open_this_week "Open this week" "England"
+xml=$(dump_ui pre_open_week2)
+tap_text "$xml" "Open this week" || true
+sleep 4
+dismiss_ad
+expect_text open_this_week "England"
 shot week_page_en
 adb shell input keyevent BACK
 sleep 2
