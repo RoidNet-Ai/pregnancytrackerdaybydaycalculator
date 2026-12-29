@@ -7,7 +7,7 @@ on:
         required: true
         default: capture
         type: choice
-        options: [capture, verify, apple-assets, play-images]
+        options: [capture, verify, apple-assets, play-images, play-images-commit]
 permissions:
   contents: read
 jobs:
