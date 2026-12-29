@@ -540,14 +540,16 @@ def review_shot(kind, rel, rel_type, rid, get_path):
 
 def sub_usa_price(sid):
     st, d = call("GET", f"/v1/subscriptions/{sid}/prices", quiet=True,
-                 **{"limit": 200, "include": "subscriptionPricePoint"})
+                 **{"limit": 200,
+                    "include": "subscriptionPricePoint,subscriptionPricePoint.territory"})
     inc = {i["id"]: i for i in d.get("included") or []}
     for row in d.get("data") or []:
         pp = (((row.get("relationships") or {}).get("subscriptionPricePoint")
                or {}).get("data") or {}).get("id")
         if pp in inc:
-            terr = inc[pp]["attributes"].get("territory")
-            if terr in (None, "USA"):
+            terr = (((inc[pp].get("relationships") or {}).get("territory")
+                     or {}).get("data") or {}).get("id")
+            if terr == "USA":
                 return inc[pp]["attributes"].get("customerPrice")
     return None
 
@@ -844,7 +846,8 @@ def app_availability(app):
                      "territoryAvailabilities": {"data": [
                          {"type": "territoryAvailabilities",
                           "id": "${" + t + "}"} for t in terr]}}},
-        "included": included})
+        "included": included + [{"type": "territories", "id": t}
+                                for t in all_terr]})
     print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
     if st >= 300:
         FAIL.append("app availability")
