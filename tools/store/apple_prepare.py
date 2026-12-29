@@ -187,6 +187,11 @@ def inspect_rc():
               extra.get("package_name") or extra.get("bundle_id"),
               "fields", sorted(a.keys()),
               "store_fields", sorted(extra.keys()))
+    for a in apps:
+        for suffix in ("", "/public_api_keys", "/api_keys"):
+            st, dd = rc("GET", f"/projects/{RC_PROJECT}/apps/{a['id']}{suffix}")
+            print("RC_APP_PROBE", a["id"], suffix or "(self)", st,
+                  sorted(dd.keys()) if isinstance(dd, dict) else type(dd))
     for p in rc_all(f"/projects/{RC_PROJECT}/products?limit=100"):
         print("RC_PRODUCT", p["id"], p.get("store_identifier"),
               p.get("type"), "app", p.get("app_id"))
