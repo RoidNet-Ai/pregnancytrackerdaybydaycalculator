@@ -374,6 +374,7 @@ void main() {
               .first,
           600,
           maxScrolls: 400,
+          scrollable: find.byType(Scrollable).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -426,6 +427,7 @@ void main() {
               .first,
           600,
           maxScrolls: 400,
+          scrollable: find.byType(Scrollable).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -532,6 +534,7 @@ void main() {
             .first,
         500,
         maxScrolls: 200,
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.drag(find.byType(ListView).first, const Offset(0, 140));
       await tester.pumpAndSettle();
