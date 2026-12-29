@@ -43,6 +43,8 @@ import 'package:pregnancytrackerdaybydaycalculator/features/calculators/contract
 import 'package:pregnancytrackerdaybydaycalculator/features/ai/ai_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/names/names_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/postpartum/pp_home_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/threeam/threeam_page.dart';
+import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
 
 /// Four weeks of a real log, newest first: a weight that drifts up the way it
 /// does in the second half, a blood pressure that stays in range, and the
@@ -303,8 +305,8 @@ void main() {
     '06_assistant': (s) => AiPage(state: s),
     '07_names': (s) => NamesPage(state: s),
     '08_postpartum': (s) => PpHomePage(state: s),
-    '09_guide': (s) => GuidePage(state: s),
-    '10_log': (s) => LogPage(state: s),
+    '09_safety': (s) => ThreeAmPage(state: s),
+    '10_program': (s) => ProgramPage(state: s),
   };
   for (final arabic in [false, true]) {
     for (final entry in pages.entries) {
@@ -322,6 +324,13 @@ void main() {
         final key = GlobalKey();
         await _pumpPage(tester, state, key, entry.value(state), arabic: arabic);
         await tester.pump(const Duration(milliseconds: 600));
+        const scrolls = {'02_week': 540.0, '03_tools': 780.0, '07_names': 450.0, '09_safety': 400.0};
+        final dragBy = scrolls[entry.key];
+        if (dragBy != null) {
+          final scale = tester.view.physicalSize.height / tester.view.devicePixelRatio / 844.0;
+          await tester.drag(find.byType(Scrollable).first, Offset(0, -dragBy * scale));
+          await tester.pump(const Duration(milliseconds: 600));
+        }
         await _shoot(tester, key, '${entry.key}$suffix');
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
