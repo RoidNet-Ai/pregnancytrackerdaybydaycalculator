@@ -170,8 +170,10 @@ sleep 6
 expect_text onb_language "Choose your language"
 tap_expect onb_welcome "Next" "Your pregnancy, day by day"
 tap_expect onb_date "Next" "When is your due date"
-tap_expect onb_name "Skip" "Next"
-tap_expect onb_safe "Next" "Safe and private"
+tap_expect onb_pick_date "Pick a date" "OK"
+tap_expect onb_date_set "OK" "When is your due date"
+tap_expect onb_name "Next" "Skip"
+tap_expect onb_safe "Skip" "Safe and private"
 tap_expect paywall "Start now" "Pro"
 tap_close paywall
 expect_text discount "A special price for you"

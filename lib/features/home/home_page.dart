@@ -380,16 +380,25 @@ class _TodayPage extends StatelessWidget {
                       ?.copyWith(color: Colors.white),
                 ),
               const SizedBox(height: 18),
-              FilledButton(
-                onPressed: openCurrentWeek,
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: const Color(0xFFCE4A66),
-                  minimumSize: const Size.fromHeight(56),
-                  textStyle: const TextStyle(
-                      fontSize: 19, fontWeight: FontWeight.w900),
+              Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                child: InkWell(
+                  onTap: openCurrentWeek,
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    height: 56,
+                    alignment: Alignment.center,
+                    child: Text(
+                      t('open_week', lang),
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFFCE4A66),
+                      ),
+                    ),
+                  ),
                 ),
-                child: Text(t('open_week', lang)),
               ),
             ],
           ),
