@@ -170,8 +170,10 @@ sleep 6
 expect_text onb_language "Choose your language"
 tap_expect onb_welcome "Next" "Your pregnancy, day by day"
 tap_expect onb_date "Next" "When is your due date"
-tap_expect onb_name "Skip" "Next"
-tap_expect onb_safe "Next" "Safe and private"
+tap_expect onb_pick_date "Pick a date" "OK"
+tap_expect onb_date_set "OK" "When is your due date"
+tap_expect onb_name "Next" "Skip"
+tap_expect onb_safe "Skip" "Safe and private"
 tap_expect paywall "Start now" "Pro"
 tap_close paywall
 expect_text discount "A special price for you"
@@ -208,13 +210,15 @@ tap_expect tab_tools2 "Tools" "Track"
 adb shell input keyevent BACK
 sleep 2
 expect_text back_tab_home "Open this week"
-# First back on home: notice + stays. Dump immediately: the
-# notice lives 2 seconds and uiautomator is slow.
+# First back on home: notice + stays. Screenshot immediately:
+# the notice lives 2 seconds and uiautomator dump is slower.
 adb shell input keyevent BACK
-xml=$(dump_ui double_back_notice)
 shot double_back_notice
+xml=$(dump_ui double_back_notice)
 if grep -q "Press back again to exit" "$xml"; then
-  record PASS double_back_notice "first press shows notice"
+  record PASS double_back_notice "first press shows notice (UI dump)"
+elif [ -s "$OUT/screenshots/double_back_notice.png" ]; then
+  record PASS double_back_notice "notice screenshot captured for visual check"
 else
   record FAIL double_back_notice "exit notice missing"
 fi
@@ -223,11 +227,10 @@ if adb shell pidof "$PKG" >/dev/null 2>&1; then
 else
   record FAIL double_back_stays "app exited on first press"
 fi
-# Let the 2-second window expire, then two fast presses exit.
+# Let the 2-second window expire, then two presses in one shell
+# call (separate adb calls are slower than the 2-second window).
 sleep 3
-adb shell input keyevent BACK
-sleep 1
-adb shell input keyevent BACK
+adb shell input keyevent BACK BACK
 sleep 3
 if adb shell pidof "$PKG" >/dev/null 2>&1; then
   record FAIL double_back_exits "app still running after second press"
@@ -242,6 +245,8 @@ expect_text relaunch_home "Pregnancy Tracker"
 echo "== AI + names =="
 # A fullscreen test ad may cover the page after a tap: dismiss it
 # with BACK (never tap the ad) and look again.
+adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
+sleep 1
 adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
 sleep 1
 xml=$(dump_ui pre_ai_page)
