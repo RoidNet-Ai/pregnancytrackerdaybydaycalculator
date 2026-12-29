@@ -369,9 +369,7 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find
-              .text(locale == 'en' ? 'Every week' : 'في كل أسبوع')
-              .first,
+          find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
           600,
           maxScrolls: 400,
           scrollable: find.byType(Scrollable).first,
@@ -422,9 +420,7 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find
-              .text(locale == 'en' ? 'Every week' : 'في كل أسبوع')
-              .first,
+          find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
           600,
           maxScrolls: 400,
           scrollable: find.byType(Scrollable).first,
@@ -527,11 +523,9 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
       await tester.scrollUntilVisible(
-        find
-            .text(locale == 'en'
-                ? 'These symptoms carry on for a few weeks'
-                : 'هذه الأعراض تستمر أسابيع قليلة')
-            .first,
+        find.text(locale == 'en'
+            ? 'These symptoms carry on for a few weeks'
+            : 'هذه الأعراض تستمر أسابيع قليلة'),
         500,
         maxScrolls: 200,
         scrollable: find.byType(Scrollable).first,
