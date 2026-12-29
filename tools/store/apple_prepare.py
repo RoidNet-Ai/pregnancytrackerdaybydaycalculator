@@ -130,6 +130,13 @@ def find_app():
                     print("APP_SEARCH", a["id"], at.get("name"),
                           at.get("bundleId"), "sku", at.get("sku"))
         print("APP_SEARCH_TOTAL", len(seen))
+        # Owner created record with suffix-only bundleId; accept by SKU and
+        # fix bundleId in prepare mode before touching anything else.
+        for a in getall("/v1/apps", **{"limit": 200}):
+            at = a["attributes"]
+            if at.get("sku") == "pregnancytrackerdaybydaycalculator":
+                print("APP_BY_SKU", a["id"], at.get("name"), at.get("bundleId"))
+                return a["id"]
     return apps[0]["id"] if apps else None
 
 
@@ -815,6 +822,22 @@ def app_price_free(app):
 
 
 def do_prepare(app):
+    st, d = call("GET", f"/v1/apps/{app}")
+    cur = d["data"]["attributes"].get("bundleId")
+    print("APP_BUNDLE_CURRENT", cur)
+    if cur != BUNDLE:
+        st, d = call("PATCH", f"/v1/apps/{app}", {"data": {
+            "type": "apps", "id": app, "attributes": {"bundleId": BUNDLE}}})
+        print("APP_BUNDLE_PATCH", st, json.dumps(d)[:600])
+        if st >= 300:
+            FAIL.append("bundleId fix")
+            return
+        st, d = call("GET", f"/v1/apps/{app}")
+        print("APP_BUNDLE_READBACK", d["data"]["attributes"].get("bundleId"),
+              d["data"]["attributes"].get("name"))
+        if d["data"]["attributes"].get("bundleId") != BUNDLE:
+            FAIL.append("bundleId readback")
+            return
     ver = prepare_version(app)
     if ver is None:
         return
