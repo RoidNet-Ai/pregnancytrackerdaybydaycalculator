@@ -1,0 +1,53 @@
+name: Store images (capture / upload, no submission)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: capture, verify, apple-assets or play-images
+        required: true
+        default: capture
+        type: choice
+        options: [capture, verify, apple-assets, play-images]
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODE: ${{ inputs.mode }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+      PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture real screens (phone + iPad, en + ar)
+        if: inputs.mode == 'capture'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Render captures
+        if: inputs.mode == 'capture'
+        run: |
+          flutter pub get
+          flutter test test/store_capture10_test.dart --dart-define=CAPTURE_SUBDIR=captures10_phone --dart-define=SHOT_SIZE=1170x2532 --dart-define=DPR=3.0
+          flutter test test/store_capture10_test.dart --dart-define=CAPTURE_SUBDIR=captures10_ipad --dart-define=SHOT_SIZE=2048x2732 --dart-define=DPR=2.0
+          ls -la store/captures10_phone store/captures10_ipad
+      - name: Upload captures artifact
+        if: inputs.mode == 'capture'
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures10
+          path: |
+            store/captures10_phone
+            store/captures10_ipad
+          retention-days: 7
+      - name: Upload store images via API (no submission)
+        if: inputs.mode != 'capture'
+        run: |
+          pip install -q requests pyjwt cryptography google-auth
+          python3 tools/store/store_images_upload.py
