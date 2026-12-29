@@ -193,6 +193,28 @@ def asc():
     for i in d.get("data", []):
         a = i.get("attributes", {})
         print(" IAP", i["id"], a.get("productId"), a.get("name"), a.get("state"))
+        st3, d3 = http(
+            "GET",
+            f"{base}/v2/inAppPurchases/{i['id']}/iapPriceSchedule"
+            "?include=manualPrices,automaticPrices",
+            tok,
+        )
+        print("  IAP_PRICE_SCHEDULE", st3)
+        rels = (d3.get("data") or {}).get("relationships", {})
+        for kind in ("manualPrices", "automaticPrices"):
+            for ref in (rels.get(kind) or {}).get("data", []):
+                st4, d4 = http(
+                    "GET",
+                    f"{base}/v1/inAppPurchasePrices/{ref['id']}"
+                    "?include=inAppPurchasePricePoint,territory",
+                    tok,
+                )
+                for inc in d4.get("included", []):
+                    ia = inc.get("attributes", {})
+                    if ia.get("customerPrice"):
+                        print("   IAP_PRICE", kind, ia.get("customerPrice"))
+                if st4 >= 400:
+                    print("   IAP_PRICE_FETCH", st4, json.dumps(d4)[:200])
     st, d = http("GET", f"{base}/v1/apps/{aid}/subscriptionGroups?limit=20", tok)
     print("SUB_GROUPS", st)
     for g in d.get("data", []):
