@@ -369,7 +369,7 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
+          find.text(locale == 'en' ? 'Ask about antenatal classes' : 'اسألي عن دروس الحمل'),
           600,
           maxScrolls: 400,
           scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
@@ -420,7 +420,7 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
+          find.text(locale == 'en' ? 'Ask about antenatal classes' : 'اسألي عن دروس الحمل'),
           600,
           maxScrolls: 400,
           scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
