@@ -510,15 +510,25 @@ def upload_parts(ops, data):
 
 
 def review_shot(kind, rel, rel_type, rid, get_path):
-    """Product review screenshot from the current capture (internal only)."""
-    path = "store/captures/home.png"
+    """Product review screenshot; replaces a FAILED one (the first upload
+    used a 1170x2900 capture and Apple rejected the dimensions)."""
+    path = "store/captures/review.png"
+    if not os.path.exists(path):
+        path = "store/captures/home.png"
     if not os.path.exists(path):
         print(" REVIEW_SHOT missing capture")
         return
     st, cur = call("GET", get_path, quiet=True)
-    if cur.get("data"):
-        print(" REVIEW_SHOT exists", rid)
-        return
+    cur_data = cur.get("data")
+    if cur_data:
+        state = ((cur_data.get("attributes") or {}).get(
+            "assetDeliveryState") or {}).get("state")
+        if state == "COMPLETE":
+            print(" REVIEW_SHOT exists COMPLETE", rid)
+            return
+        print(" REVIEW_SHOT existing state", state, "deleting", cur_data["id"])
+        st, _ = call("DELETE", f"/v1/{kind}/{cur_data['id']}", quiet=True)
+        print(" REVIEW_SHOT delete", st)
     data = open(path, "rb").read()
     st, d = call("POST", f"/v1/{kind}", {"data": {
         "type": kind,
@@ -536,7 +546,14 @@ def review_shot(kind, rel, rel_type, rid, get_path):
                        "sourceFileChecksum": hashlib.md5(data).hexdigest()}}},
         quiet=True)
     print(" REVIEW_SHOT uploaded", rid, st)
-
+    for _ in range(12):
+        time.sleep(10)
+        st, cur = call("GET", get_path, quiet=True)
+        state = (((cur.get("data") or {}).get("attributes") or {}).get(
+            "assetDeliveryState") or {}).get("state")
+        print(" REVIEW_SHOT state", rid, state)
+        if state in ("COMPLETE", "FAILED"):
+            break
 
 def sub_usa_price(sid, plan=None):
     points = getall(f"/v1/subscriptions/{sid}/pricePoints",
@@ -1098,6 +1115,80 @@ def do_attach(app):
     print("RESULT attach done; NOT submitted (coordinator submits combined)")
 
 
+def ensure_ipad13(ver):
+    """Apple requires the 13-inch iPad profile set (APP_IPAD_PRO_3GEN_129,
+    2048x2732) in addition to the older APP_IPAD_PRO_129 set; without it
+    the version item fails with SCREENSHOT_REQUIRED.IPAD_13_PROFILE."""
+    for loc in getall(f"/v1/appStoreVersions/{ver['id']}"
+                      "/appStoreVersionLocalizations", **{"limit": 50}):
+        locale = loc["attributes"]["locale"]
+        sets = {s["attributes"].get("screenshotDisplayType"): s for s in
+                getall(f"/v1/appStoreVersionLocalizations/{loc['id']}"
+                       "/appScreenshotSets", **{"limit": 50})}
+        print("SETS", locale, sorted(sets))
+        sset = sets.get("APP_IPAD_PRO_3GEN_129")
+        if sset:
+            rows = getall(f"/v1/appScreenshotSets/{sset['id']}/appScreenshots",
+                          **{"limit": 50})
+            complete = sum(1 for s in rows if (s["attributes"].get(
+                "assetDeliveryState") or {}).get("state") == "COMPLETE")
+            print(" IPAD13 existing", locale, complete, "/", len(rows))
+            if complete >= 10:
+                continue
+            for row in rows:
+                call("DELETE", f"/v1/appScreenshots/{row['id']}", quiet=True)
+        else:
+            st, d = call("POST", "/v1/appScreenshotSets", {"data": {
+                "type": "appScreenshotSets",
+                "attributes": {"screenshotDisplayType":
+                               "APP_IPAD_PRO_3GEN_129"},
+                "relationships": {"appStoreVersionLocalization": {"data": {
+                    "type": "appStoreVersionLocalizations",
+                    "id": loc["id"]}}}}})
+            print(" IPAD13 set create", locale, st)
+            if st >= 300:
+                FAIL.append(f"ipad13 set {locale}")
+                continue
+            sset = d["data"]
+        ids = []
+        for i in range(1, 11):
+            path = f"store/apple/ipad13/{locale}/{i:02d}.png"
+            data = open(path, "rb").read()
+            st, d = call("POST", "/v1/appScreenshots", {"data": {
+                "type": "appScreenshots",
+                "attributes": {"fileName": f"{i:02d}.png",
+                               "fileSize": len(data)},
+                "relationships": {"appScreenshotSet": {"data": {
+                    "type": "appScreenshotSets", "id": sset["id"]}}}}},
+                quiet=True)
+            assert st < 300, (locale, i, st)
+            sid = d["data"]["id"]
+            upload_parts(d["data"]["attributes"].get("uploadOperations"), data)
+            st, _ = call("PATCH", f"/v1/appScreenshots/{sid}", {"data": {
+                "type": "appScreenshots", "id": sid,
+                "attributes": {"uploaded": True,
+                               "sourceFileChecksum":
+                                   hashlib.md5(data).hexdigest()}}},
+                quiet=True)
+            print(" IPAD13 shot", locale, i, st)
+            ids.append(sid)
+        st, _ = call("PATCH",
+                     f"/v1/appScreenshotSets/{sset['id']}"
+                     "/relationships/appScreenshots",
+                     {"data": [{"type": "appScreenshots", "id": i}
+                               for i in ids]}, quiet=True)
+        print(" IPAD13 order", locale, st)
+        for _ in range(18):
+            time.sleep(10)
+            rows = getall(f"/v1/appScreenshotSets/{sset['id']}/appScreenshots",
+                          **{"limit": 50})
+            states = [(s["attributes"].get("assetDeliveryState") or {})
+                      .get("state") for s in rows]
+            print(" IPAD13 states", locale, states)
+            if states and all(s == "COMPLETE" for s in states):
+                break
+
+
 def product_states(app):
     """Return (group, subs, iaps) with fresh states printed."""
     groups = getall(f"/v1/apps/{app}/subscriptionGroups", **{"limit": 20})
@@ -1144,6 +1235,12 @@ def do_final(app):
     version + 3 subscription versions + 2 IAP versions + group version.
     Captures exact API errors if App Privacy / medical declaration blocks."""
     prepare_products(app)
+    vers0 = getall(f"/v1/apps/{app}/appStoreVersions", **{"limit": 20})
+    ver0 = next((v for v in vers0
+                 if v["attributes"].get("versionString") == VERSION
+                 and v["attributes"].get("platform") == "IOS"), None)
+    if ver0:
+        ensure_ipad13(ver0)
     # Poll product states: metadata completion can lag.
     group = subs = iaps = None
     for attempt in range(6):
@@ -1193,11 +1290,19 @@ def do_final(app):
               rs["attributes"].get("state"),
               rs["attributes"].get("submittedDate"))
     live = [rs for rs in existing if rs["attributes"].get("state") in
-            ("WAITING_FOR_REVIEW", "IN_REVIEW", "READY_FOR_REVIEW")]
+            ("WAITING_FOR_REVIEW", "IN_REVIEW")]
     if live:
         print("RESULT live submission already exists", live[0]["id"],
               live[0]["attributes"].get("state"))
         return
+    for rs in existing:
+        if rs["attributes"].get("state") == "READY_FOR_REVIEW":
+            st, _ = call("PATCH", f"/v1/reviewSubmissions/{rs['id']}",
+                         {"data": {"type": "reviewSubmissions",
+                                   "id": rs["id"],
+                                   "attributes": {"canceled": True}}})
+            print("CANCEL_STALE_SUBMISSION", rs["id"], st)
+            time.sleep(10)
     items = [("appStoreVersion", "appStoreVersions", ver["id"], "version")]
     for i in iaps:
         for iv in getall(f"/v2/inAppPurchases/{i['id']}/versions",
