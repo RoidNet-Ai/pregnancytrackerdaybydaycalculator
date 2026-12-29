@@ -829,7 +829,10 @@ def app_availability(app):
                      "/territoryAvailabilities", **{"limit": 200})
         avail = [t for t in tas if (t.get("attributes") or {}).get("available")]
         print("APP_AVAILABILITY exists", len(avail), "of", len(tas))
-        if len(avail) >= len(terr):
+        if len(avail) == len(terr):
+            return
+        if avail:
+            disable_chn(app)
             return
     all_terr = terr + ["CHN"]
     included = [{"type": "territoryAvailabilities", "id": "${ta-" + t + "}",
@@ -849,23 +852,31 @@ def app_availability(app):
     if st >= 300:
         FAIL.append("app availability")
         return
-    # Disable mainland China (AI-generated text forms) after creation.
+    disable_chn(app)
+
+
+def disable_chn(app):
     st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
-    if av.get("data"):
-        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
-                     "/territoryAvailabilities",
-                     **{"limit": 200, "include": "territory"})
-        for t in tas:
-            terr_id = (((t.get("relationships") or {}).get("territory")
-                        or {}).get("data") or {}).get("id")
-            if terr_id == "CHN" and (t.get("attributes") or {}).get("available"):
-                st2, _ = call("PATCH", f"/v2/territoryAvailabilities/{t['id']}",
-                              {"data": {"type": "territoryAvailabilities",
-                                        "id": t["id"],
-                                        "attributes": {"available": False}}})
-                print("APP_AVAILABILITY_CHN_OFF", st2)
-                if st2 >= 300:
-                    FAIL.append("app availability CHN off")
+    if not av.get("data"):
+        return
+    tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                 "/territoryAvailabilities",
+                 **{"limit": 200, "include": "territory"})
+    for t in tas:
+        terr_id = (((t.get("relationships") or {}).get("territory")
+                    or {}).get("data") or {}).get("id")
+        if terr_id == "CHN" and (t.get("attributes") or {}).get("available"):
+            print("CHN_ROW", t["id"], json.dumps(t)[:300])
+            for ver in ("v1", "v2"):
+                st2, d2 = call("PATCH", f"/{ver}/territoryAvailabilities/{t['id']}",
+                               {"data": {"type": "territoryAvailabilities",
+                                         "id": t["id"],
+                                         "attributes": {"available": False}}})
+                print("APP_AVAILABILITY_CHN_OFF", ver, st2,
+                      json.dumps(d2)[:300])
+                if st2 < 300:
+                    return
+            FAIL.append("app availability CHN off")
 
 
 def do_prepare(app):
