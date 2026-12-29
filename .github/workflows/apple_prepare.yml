@@ -1,0 +1,38 @@
+name: Apple prepare (no submission)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect, bundle, prepare or rc_ios
+        required: true
+        default: inspect
+        type: choice
+        options: [inspect, bundle, prepare, rc_ios]
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+      REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+      ASC_SUBSCRIPTION_KEY_P8: ${{ secrets.ASC_SUBSCRIPTION_KEY_P8 }}
+      ASC_SUBSCRIPTION_KEY_ID: ${{ secrets.ASC_SUBSCRIPTION_KEY_ID }}
+      ASC_SUBSCRIPTION_ISSUER_ID: ${{ secrets.ASC_SUBSCRIPTION_ISSUER_ID }}
+      IOS_KEY_A: ${{ secrets.IOS_KEY_A }}
+      IOS_KEY_B: ${{ secrets.IOS_KEY_B }}
+      CERT_PEM_B64: ${{ secrets.CERT_PEM_B64 }}
+      PROFILE_B64: ${{ secrets.PROFILE_B64 }}
+      RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+      ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests pyjwt cryptography
+      - run: python3 tools/store/apple_prepare.py

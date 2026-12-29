@@ -1,0 +1,945 @@
+#!/usr/bin/env python3
+"""Apple preparation for pregnancytrackerdaybydaycalculator (API/CI only).
+
+Modes (env MODE): inspect | bundle | prepare | rc_ios
+- inspect: read-only. App record, bundle id, pinned certificate, profiles,
+  versions/builds, products, screenshot counts, RevenueCat apps/products,
+  and which CI secrets are present (booleans only, never values).
+- bundle: register the bundle id via the official ASC API if missing.
+  Creating the app record itself has no official API (account owner step,
+  exact fields in store/apple/README.md).
+- prepare: requires the app record. Fills draft version 2.0.1
+  (AFTER_APPROVAL, never manual), copyright, content rights, categories,
+  age rating, en-US/ar-SA metadata, review notes, free price, availability
+  excluding mainland China (AI-generated text), subscription group,
+  3 subscriptions + 2 lifetime products at plan USD, then reads back.
+  NEVER submits for review, never withdraws, never uploads store images
+  (the current framed set is stale; Omar personal owns images).
+- rc_ios: create the RevenueCat iOS app + products in proj3ea277f0, attach
+  to entitlement pro and default/discount offerings, push ASC credentials
+  from org CI secrets when present.
+429 is a hard stop. No secret value is ever printed.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+
+import jwt
+import requests
+
+MODE = os.environ.get("MODE", "inspect")
+BUNDLE = "com.roidnet.pregnancytrackerdaybydaycalculator"
+VERSION = "2.0.1"
+BUILD = "1037"
+API = "https://api.appstoreconnect.apple.com"
+PINNED_CERT = "ZJCMV85R8V"
+RC_PROJECT = "proj3ea277f0"
+PRIVACY = "https://roidnet.com/links/app-privacy.html"
+SUPPORT = "https://roidnet.com"
+EMAIL = "info@roidnet.com"
+PHONE = "+905510185488"
+EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED",
+            "METADATA_REJECTED", "INVALID_BINARY", "WAITING_FOR_EXPORT_COMPLIANCE"}
+META = json.load(open("store/apple/metadata.json"))
+PRODUCTS = META["products"]
+DESC = {"en-US": "No ads, assistant any time, all names open.",
+        "ar-SA": "بلا إعلانات، المساعد في أي وقت، كل الأسماء مفتوحة."}
+FAIL = []
+
+
+def apple_pid(pid):
+    return BUNDLE + "." + pid
+
+
+def token():
+    now = int(time.time())
+    return jwt.encode(
+        {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900,
+         "aud": "appstoreconnect-v1"},
+        os.environ["ASC_KEY_P8"].strip(), algorithm="ES256",
+        headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+
+
+def call(method, path, body=None, quiet=False, **params):
+    h = {"Authorization": "Bearer " + token()}
+    if body is not None:
+        h["Content-Type"] = "application/json"
+    r = requests.request(method, API + path, headers=h, params=params,
+                         json=body, timeout=180)
+    try:
+        d = r.json() if r.content else {}
+    except Exception:
+        d = {"raw": r.text[:500]}
+    if not quiet or r.status_code >= 300:
+        print(method, path, "->", r.status_code, flush=True)
+    if r.status_code >= 300:
+        print(json.dumps(d)[:2000], flush=True)
+    if r.status_code == 429:
+        print("429 HARD STOP")
+        sys.exit(3)
+    return r.status_code, d
+
+
+def getall(path, **params):
+    out, url, first = [], path, True
+    while url:
+        if first:
+            _, d = call("GET", url, quiet=True, **params)
+            first = False
+        else:
+            r = requests.get(url, headers={"Authorization": "Bearer " + token()},
+                             timeout=180)
+            if r.status_code == 429:
+                print("429 HARD STOP")
+                sys.exit(3)
+            d = r.json() if r.content else {}
+        out += d.get("data", []) if isinstance(d.get("data"), list) else []
+        url = (d.get("links") or {}).get("next")
+    return out
+
+
+def secret_presence():
+    names = ["ASC_KEY_P8", "REVENUECAT_DEV_KEY", "ASC_SUBSCRIPTION_KEY_P8",
+             "ASC_SUBSCRIPTION_KEY_ID", "ASC_SUBSCRIPTION_ISSUER_ID",
+             "IOS_KEY_A", "IOS_KEY_B", "CERT_PEM_B64", "PROFILE_B64",
+             "RC_IOS_KEY", "ADMOB_APP_ID_IOS"]
+    for n in names:
+        print("SECRET_PRESENT", n, bool(os.environ.get(n, "").strip()))
+
+
+def find_app():
+    apps = getall("/v1/apps", **{"filter[bundleId]": BUNDLE, "limit": 5})
+    print("ASC_APPS", len(apps))
+    for a in apps:
+        at = a["attributes"]
+        print("APP", a["id"], at.get("name"), at.get("bundleId"),
+              "sku", at.get("sku"), "primaryLocale", at.get("primaryLocale"))
+    return apps[0]["id"] if apps else None
+
+
+def find_bundle_id():
+    rows = getall("/v1/bundleIds", **{"filter[identifier]": BUNDLE, "limit": 5})
+    for b in rows:
+        print("BUNDLE_ID", b["id"], b["attributes"].get("identifier"),
+              b["attributes"].get("name"), b["attributes"].get("platform"))
+    if not rows:
+        print("BUNDLE_ID_MISSING")
+    return rows[0] if rows else None
+
+
+def inspect_signing():
+    st, d = call("GET", f"/v1/certificates/{PINNED_CERT}", quiet=True)
+    a = (d.get("data") or {}).get("attributes") or {}
+    print("PINNED_CERT", st, PINNED_CERT, a.get("certificateType"),
+          "expires", a.get("expirationDate"), "name", a.get("name"))
+    profs = getall("/v1/profiles", **{"filter[profileType]": "IOS_APP_STORE",
+                                      "limit": 200})
+    mine = [p for p in profs
+            if BUNDLE in (p["attributes"].get("name") or "")]
+    print("PROFILES total", len(profs), "for_bundle", len(mine))
+    for p in mine:
+        print(" PROFILE", p["id"], p["attributes"].get("name"),
+              p["attributes"].get("profileState"),
+              "expires", p["attributes"].get("expirationDate"))
+
+
+def rc(method, path, body=None):
+    key = os.environ.get("REVENUECAT_DEV_KEY", "").strip()
+    if not key:
+        print("RC_KEY_MISSING")
+        return 0, {}
+    r = requests.request(method, "https://api.revenuecat.com/v2" + path,
+                         headers={"Authorization": "Bearer " + key,
+                                  "Content-Type": "application/json"},
+                         json=body, timeout=120)
+    if r.status_code == 429:
+        print("429 HARD STOP")
+        sys.exit(3)
+    try:
+        d = r.json() if r.content else {}
+    except Exception:
+        d = {"raw": r.text[:400]}
+    if r.status_code >= 300:
+        print("RC", method, path, r.status_code, json.dumps(d)[:600])
+    return r.status_code, d
+
+
+def rc_all(path):
+    out, url = [], path
+    while url:
+        st, d = rc("GET", url)
+        if st >= 300:
+            return out
+        out += d.get("items", [])
+        nxt = d.get("next_page")
+        url = nxt.replace("https://api.revenuecat.com/v2", "") if nxt else None
+    return out
+
+
+def inspect_rc():
+    apps = rc_all(f"/projects/{RC_PROJECT}/apps?limit=100")
+    for a in apps:
+        extra = a.get("play_store") or a.get("app_store") or {}
+        print("RC_APP", a["id"], a.get("name"), a.get("type"),
+              extra.get("package_name") or extra.get("bundle_id"),
+              "fields", sorted(a.keys()),
+              "store_fields", sorted(extra.keys()))
+    for p in rc_all(f"/projects/{RC_PROJECT}/products?limit=100"):
+        print("RC_PRODUCT", p["id"], p.get("store_identifier"),
+              p.get("type"), "app", p.get("app_id"))
+
+
+def inspect_app(app):
+    for v in getall(f"/v1/apps/{app}/appStoreVersions", **{"limit": 20}):
+        a = v["attributes"]
+        print("VERSION", v["id"], a.get("platform"), a.get("versionString"),
+              a.get("appStoreState"), "releaseType", a.get("releaseType"),
+              "copyright", a.get("copyright"))
+        st, bd = call("GET", f"/v1/appStoreVersions/{v['id']}/build", quiet=True)
+        ba = (bd.get("data") or {}).get("attributes") or {}
+        print(" BUILD attached", (bd.get("data") or {}).get("id"),
+              ba.get("version"), ba.get("processingState"))
+        st, rd = call("GET", f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail",
+                      quiet=True)
+        rda = (rd.get("data") or {}).get("attributes") or {}
+        print(" REVIEW notes_len", len(rda.get("notes") or ""))
+        for loc in getall(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations",
+                          **{"limit": 50}):
+            la = loc["attributes"]
+            shots = []
+            for sset in getall(
+                    f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets",
+                    **{"limit": 50}):
+                rows = getall(f"/v1/appScreenshotSets/{sset['id']}/appScreenshots",
+                              **{"limit": 50})
+                complete = sum(1 for s in rows if (s["attributes"].get(
+                    "assetDeliveryState") or {}).get("state") == "COMPLETE")
+                shots.append(f"{sset['attributes'].get('screenshotDisplayType')}"
+                             f":{complete}/{len(rows)}")
+            pls = getall(f"/v1/appStoreVersionLocalizations/{loc['id']}/placements",
+                         **{"limit": 50})
+            print(" LOC", la.get("locale"), "desc_len",
+                  len(la.get("description") or ""), "keywords",
+                  repr(la.get("keywords")), "promo_len",
+                  len(la.get("promotionalText") or ""), "shots", shots,
+                  "placements", sorted(p["attributes"].get("placementType")
+                                        for p in pls))
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if av.get("data"):
+        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}/territoryAvailabilities",
+                     **{"limit": 200})
+        avail = [t for t in tas if (t.get("attributes") or {}).get("available")]
+        print("TERRITORIES total", len(tas), "available", len(avail),
+              "newTerritories",
+              av["data"]["attributes"].get("availableInNewTerritories"))
+    else:
+        print("TERRITORIES none", st)
+    for i in getall(f"/v1/apps/{app}/inAppPurchasesV2", **{"limit": 50}):
+        print("IAP", i["id"], i["attributes"].get("productId"),
+              i["attributes"].get("state"))
+    for g in getall(f"/v1/apps/{app}/subscriptionGroups", **{"limit": 20}):
+        print("GROUP", g["id"], g["attributes"].get("referenceName"))
+        for s in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions",
+                        **{"limit": 50}):
+            print(" SUB", s["id"], s["attributes"].get("productId"),
+                  s["attributes"].get("state"),
+                  s["attributes"].get("subscriptionPeriod"))
+    builds = getall("/v1/builds", **{"filter[app]": app, "limit": 10,
+                                     "sort": "-uploadedDate"})
+    for b in builds:
+        print("BUILD", b["id"], b["attributes"].get("version"),
+              b["attributes"].get("processingState"),
+              b["attributes"].get("uploadedDate"))
+
+
+def do_bundle():
+    if find_bundle_id():
+        print("RESULT bundle id already registered")
+        return
+    st, d = call("POST", "/v1/bundleIds", {"data": {
+        "type": "bundleIds",
+        "attributes": {"name": "Pregnancy Tracker Bump Baby",
+                       "identifier": BUNDLE, "platform": "IOS"}}})
+    print("BUNDLE_CREATE", st, (d.get("data") or {}).get("id"))
+    if st >= 300:
+        FAIL.append("bundle create")
+    find_bundle_id()
+
+
+def territories_excl_chn():
+    terr = [t["id"] for t in getall("/v1/territories", **{"limit": 200})]
+    return [t for t in terr if t != "CHN"], len(terr)
+
+
+def prepare_version(app):
+    versions = getall(f"/v1/apps/{app}/appStoreVersions",
+                      **{"filter[platform]": "IOS", "limit": 20})
+    ver = None
+    for v in versions:
+        a = v["attributes"]
+        print("VERSION", a.get("versionString"), a.get("appStoreState"),
+              a.get("releaseType"), v["id"])
+        if a.get("appStoreState") in EDITABLE and ver is None:
+            ver = v
+    if ver is None:
+        if versions:
+            print("RESULT no editable version; not touching anything")
+            FAIL.append("no editable version")
+            return None
+        st, d = call("POST", "/v1/appStoreVersions", {"data": {
+            "type": "appStoreVersions",
+            "attributes": {"platform": "IOS", "versionString": VERSION,
+                           "releaseType": "AFTER_APPROVAL",
+                           "copyright": META["copyright"]},
+            "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+        print("VERSION_CREATE", st, (d.get("data") or {}).get("id"))
+        if st >= 300:
+            FAIL.append("version create")
+            return None
+        ver = d["data"]
+    attrs = {}
+    va = ver["attributes"]
+    if va.get("versionString") != VERSION:
+        attrs["versionString"] = VERSION
+    if va.get("releaseType") != "AFTER_APPROVAL":
+        attrs["releaseType"] = "AFTER_APPROVAL"
+    if va.get("copyright") != META["copyright"]:
+        attrs["copyright"] = META["copyright"]
+    if attrs:
+        st, _ = call("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {
+            "type": "appStoreVersions", "id": ver["id"], "attributes": attrs}})
+        print("VERSION_PATCHED", attrs, st)
+        if st >= 300:
+            FAIL.append("version patch")
+    st, d = call("GET", f"/v1/apps/{app}", quiet=True)
+    cr = (d.get("data") or {}).get("attributes", {}).get("contentRightsDeclaration")
+    print("CONTENT_RIGHTS", cr)
+    if cr != "DOES_NOT_USE_THIRD_PARTY_CONTENT":
+        st, _ = call("PATCH", f"/v1/apps/{app}", {"data": {
+            "type": "apps", "id": app,
+            "attributes": {"contentRightsDeclaration":
+                           "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}})
+        print("CONTENT_RIGHTS patch", st)
+        if st >= 300:
+            FAIL.append("content rights")
+    return ver
+
+
+def prepare_app_info(app):
+    for ai in getall(f"/v1/apps/{app}/appInfos", **{"limit": 10}):
+        _, cat = call("GET", f"/v1/appInfos/{ai['id']}/primaryCategory", quiet=True)
+        _, cat2 = call("GET", f"/v1/appInfos/{ai['id']}/secondaryCategory", quiet=True)
+        prim = (cat.get("data") or {}).get("id")
+        sec = (cat2.get("data") or {}).get("id")
+        print("CATEGORIES", prim, sec)
+        if prim != META["primaryCategory"] or sec != META["secondaryCategory"]:
+            st, _ = call("PATCH", f"/v1/appInfos/{ai['id']}", {"data": {
+                "type": "appInfos", "id": ai["id"], "relationships": {
+                    "primaryCategory": {"data": {"type": "appCategories",
+                                                 "id": META["primaryCategory"]}},
+                    "secondaryCategory": {"data": {"type": "appCategories",
+                                                   "id": META["secondaryCategory"]}}}}})
+            print("CATEGORIES patch", st)
+            if st >= 300:
+                FAIL.append("categories")
+        st, ard = call("GET", f"/v1/appInfos/{ai['id']}/ageRatingDeclaration",
+                       quiet=True)
+        decl = ard.get("data")
+        if decl:
+            print("AGE_RATING before", json.dumps(decl["attributes"])[:700])
+            want = {"advertising": True, "ageAssurance": False, "gambling": False,
+                    "lootBox": False, "messagingAndChat": False,
+                    "parentalControls": False, "sharedLocation": False,
+                    "socialMedia": False, "socialMediaAgeRestricted": False,
+                    "unrestrictedWebAccess": False, "userGeneratedContent": False,
+                    "healthOrWellnessTopics": True}
+            for k in ("alcoholTobaccoOrDrugUseOrReferences", "contests",
+                      "datingAndRelationships", "gamblingSimulated",
+                      "gunsOrOtherWeapons", "horrorOrFearThemes",
+                      "matureOrSuggestiveThemes", "profanityOrCrudeHumor",
+                      "sexualContentGraphicAndNudity", "sexualContentOrNudity",
+                      "violenceCartoonOrFantasy", "violenceRealistic",
+                      "violenceRealisticProlongedGraphicOrSadistic"):
+                want[k] = "NONE"
+            want["medicalOrTreatmentInformation"] = "INFREQUENT_OR_MILD"
+            attrs = {k: v for k, v in want.items() if k in decl["attributes"]}
+            for _ in range(12):
+                st, d = call("PATCH", f"/v1/ageRatingDeclarations/{decl['id']}",
+                             {"data": {"type": "ageRatingDeclarations",
+                                       "id": decl["id"], "attributes": attrs}})
+                if st < 400:
+                    break
+                err = (d.get("errors") or [{}])[0]
+                m = re.search(r"attribute '([^']+)'\. Expected a (BOOLEAN|STRING)",
+                              err.get("detail") or "")
+                if not m:
+                    FAIL.append("age rating")
+                    break
+                attrs[m.group(1)] = False if m.group(2) == "BOOLEAN" else "NONE"
+            st, ard = call("GET", f"/v1/appInfos/{ai['id']}/ageRatingDeclaration",
+                           quiet=True)
+            print("AGE_RATING after",
+                  json.dumps((ard.get("data") or {}).get("attributes"))[:700])
+        locs = {l["attributes"]["locale"]: l for l in getall(
+            f"/v1/appInfos/{ai['id']}/appInfoLocalizations", **{"limit": 50})}
+        for loc, t in META["locales"].items():
+            attrs = {"name": t["name"], "subtitle": t["subtitle"],
+                     "privacyPolicyUrl": PRIVACY}
+            if loc in locs:
+                st, _ = call("PATCH", f"/v1/appInfoLocalizations/{locs[loc]['id']}",
+                             {"data": {"type": "appInfoLocalizations",
+                                       "id": locs[loc]["id"], "attributes": attrs}})
+                if st >= 400:
+                    attrs.pop("name")
+                    st, _ = call("PATCH",
+                                 f"/v1/appInfoLocalizations/{locs[loc]['id']}",
+                                 {"data": {"type": "appInfoLocalizations",
+                                           "id": locs[loc]["id"],
+                                           "attributes": attrs}})
+                    print(" APPINFO_LOC name kept existing", loc)
+            else:
+                st, _ = call("POST", "/v1/appInfoLocalizations", {"data": {
+                    "type": "appInfoLocalizations",
+                    "attributes": dict(attrs, locale=loc),
+                    "relationships": {"appInfo": {"data": {
+                        "type": "appInfos", "id": ai["id"]}}}}})
+            print(" APPINFO_LOC", loc, st)
+            if st >= 400:
+                FAIL.append(f"appInfo loc {loc}")
+
+
+def prepare_version_locs(ver):
+    locs = {l["attributes"]["locale"]: l for l in getall(
+        f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",
+        **{"limit": 50})}
+    for loc, t in META["locales"].items():
+        attrs = {"description": t["description"], "keywords": t["keywords"],
+                 "promotionalText": t["promotionalText"],
+                 "supportUrl": SUPPORT, "marketingUrl": SUPPORT}
+        if loc in locs:
+            st, _ = call("PATCH",
+                         f"/v1/appStoreVersionLocalizations/{locs[loc]['id']}",
+                         {"data": {"type": "appStoreVersionLocalizations",
+                                   "id": locs[loc]["id"],
+                                   "attributes": dict(attrs, whatsNew=t["whatsNew"])}})
+            if st >= 400:
+                st, _ = call("PATCH",
+                             f"/v1/appStoreVersionLocalizations/{locs[loc]['id']}",
+                             {"data": {"type": "appStoreVersionLocalizations",
+                                       "id": locs[loc]["id"], "attributes": attrs}})
+                print(" VLOC whatsNew rejected, set without", loc, st)
+        else:
+            st, _ = call("POST", "/v1/appStoreVersionLocalizations", {"data": {
+                "type": "appStoreVersionLocalizations",
+                "attributes": dict(attrs, locale=loc, whatsNew=t["whatsNew"]),
+                "relationships": {"appStoreVersion": {"data": {
+                    "type": "appStoreVersions", "id": ver["id"]}}}}})
+            if st >= 400:
+                st, _ = call("POST", "/v1/appStoreVersionLocalizations", {"data": {
+                    "type": "appStoreVersionLocalizations",
+                    "attributes": dict(attrs, locale=loc),
+                    "relationships": {"appStoreVersion": {"data": {
+                        "type": "appStoreVersions", "id": ver["id"]}}}}})
+                print(" VLOC whatsNew rejected, created without", loc, st)
+        print(" VLOC", loc, st)
+        if st >= 400:
+            FAIL.append(f"version loc {loc}")
+
+
+def prepare_review_detail(ver):
+    notes = open("store/apple/app-review-notes.txt").read().strip()
+    st, rd = call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail",
+                  quiet=True)
+    data = rd.get("data")
+    attrs = {"notes": notes, "contactFirstName": "Muhammad",
+             "contactLastName": "RoidNet", "contactEmail": EMAIL,
+             "contactPhone": PHONE, "demoAccountRequired": False}
+    if data:
+        for k in ("contactFirstName", "contactLastName"):
+            if data["attributes"].get(k):
+                attrs[k] = data["attributes"][k]
+        st, _ = call("PATCH", f"/v1/appStoreReviewDetails/{data['id']}",
+                     {"data": {"type": "appStoreReviewDetails", "id": data["id"],
+                               "attributes": attrs}})
+    else:
+        st, _ = call("POST", "/v1/appStoreReviewDetails", {"data": {
+            "type": "appStoreReviewDetails", "attributes": attrs,
+            "relationships": {"appStoreVersion": {"data": {
+                "type": "appStoreVersions", "id": ver["id"]}}}}})
+    print("REVIEW_DETAIL", st, "notes_len", len(notes))
+    if st >= 400:
+        FAIL.append("review detail")
+
+
+def upload_parts(ops, data):
+    for op in ops or []:
+        headers = {h["name"]: h["value"] for h in op.get("requestHeaders", [])}
+        r = requests.request(op["method"], op["url"],
+                             data=data[op["offset"]:op["offset"] + op["length"]],
+                             headers=headers, timeout=300)
+        if r.status_code >= 300:
+            raise RuntimeError(f"upload part {r.status_code}")
+
+
+def review_shot(kind, rel, rel_type, rid, get_path):
+    """Product review screenshot from the current capture (internal only)."""
+    path = "store/captures/home.png"
+    if not os.path.exists(path):
+        print(" REVIEW_SHOT missing capture")
+        return
+    st, cur = call("GET", get_path, quiet=True)
+    if cur.get("data"):
+        print(" REVIEW_SHOT exists", rid)
+        return
+    data = open(path, "rb").read()
+    st, d = call("POST", f"/v1/{kind}", {"data": {
+        "type": kind,
+        "attributes": {"fileName": "review-home.png", "fileSize": len(data)},
+        "relationships": {rel: {"data": {"type": rel_type, "id": rid}}}}},
+        quiet=True)
+    if st >= 300:
+        print(" REVIEW_SHOT create failed", st)
+        return
+    sid = d["data"]["id"]
+    upload_parts(d["data"]["attributes"].get("uploadOperations"), data)
+    st, _ = call("PATCH", f"/v1/{kind}/{sid}", {"data": {
+        "type": kind, "id": sid,
+        "attributes": {"uploaded": True,
+                       "sourceFileChecksum": hashlib.md5(data).hexdigest()}}},
+        quiet=True)
+    print(" REVIEW_SHOT uploaded", rid, st)
+
+
+def sub_usa_price(sid):
+    st, d = call("GET", f"/v1/subscriptions/{sid}/prices", quiet=True,
+                 **{"limit": 200, "include": "subscriptionPricePoint"})
+    inc = {i["id"]: i for i in d.get("included") or []}
+    for row in d.get("data") or []:
+        pp = (((row.get("relationships") or {}).get("subscriptionPricePoint")
+               or {}).get("data") or {}).get("id")
+        if pp in inc:
+            terr = inc[pp]["attributes"].get("territory")
+            if terr in (None, "USA"):
+                return inc[pp]["attributes"].get("customerPrice")
+    return None
+
+
+def iap_usa_price(iid):
+    st, d = call("GET", f"/v2/inAppPurchases/{iid}/iapPriceSchedule", quiet=True)
+    sched = d.get("data")
+    if not sched:
+        return None
+    st, d = call("GET",
+                 f"/v1/inAppPurchasePriceSchedules/{sched['id']}/manualPrices",
+                 quiet=True, **{"limit": 50, "include": "inAppPurchasePricePoint"})
+    inc = {i["id"]: i for i in d.get("included") or []}
+    for row in d.get("data") or []:
+        pp = (((row.get("relationships") or {}).get("inAppPurchasePricePoint")
+               or {}).get("data") or {}).get("id")
+        if pp in inc:
+            return inc[pp]["attributes"].get("customerPrice")
+    return None
+
+
+def prepare_products(app):
+    terr, total = territories_excl_chn()
+    print("TERRITORIES plan", len(terr), "of", total, "(CHN excluded: AI text)")
+    groups = getall(f"/v1/apps/{app}/subscriptionGroups", **{"limit": 50})
+    if groups:
+        group = groups[0]
+        print("GROUP existing", group["id"])
+    else:
+        st, d = call("POST", "/v1/subscriptionGroups", {"data": {
+            "type": "subscriptionGroups", "attributes": {"referenceName": "Pro"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+        if st >= 300:
+            FAIL.append("group create")
+            return
+        group = d["data"]
+        print("GROUP created", group["id"])
+    gid = group["id"]
+    glocs = {l["attributes"]["locale"] for l in getall(
+        f"/v1/subscriptionGroups/{gid}/subscriptionGroupLocalizations",
+        **{"limit": 50})}
+    for loc, name in (("en-US", "Pro"), ("ar-SA", "برو")):
+        if loc not in glocs:
+            st, _ = call("POST", "/v1/subscriptionGroupLocalizations", {"data": {
+                "type": "subscriptionGroupLocalizations",
+                "attributes": {"locale": loc, "name": name},
+                "relationships": {"subscriptionGroup": {"data": {
+                    "type": "subscriptionGroups", "id": gid}}}}})
+            print(" GROUP_LOC", loc, st)
+    subs = {s["attributes"]["productId"]: s for s in getall(
+        f"/v1/subscriptionGroups/{gid}/subscriptions", **{"limit": 50})}
+    for pid, p in PRODUCTS.items():
+        if p["kind"] != "sub":
+            continue
+        sub = subs.get(apple_pid(pid))
+        if not sub:
+            st, d = call("POST", "/v1/subscriptions", {"data": {
+                "type": "subscriptions",
+                "attributes": {"name": p["en"], "productId": apple_pid(pid),
+                               "subscriptionPeriod": p["period"],
+                               "groupLevel": 1, "familySharable": False},
+                "relationships": {"group": {"data": {
+                    "type": "subscriptionGroups", "id": gid}}}}})
+            if st >= 300:
+                FAIL.append(f"sub create {pid}")
+                continue
+            sub = d["data"]
+        sid = sub["id"]
+        print("SUB", pid, sid, sub["attributes"].get("state"))
+        locs = {l["attributes"]["locale"] for l in getall(
+            f"/v1/subscriptions/{sid}/subscriptionLocalizations", **{"limit": 50})}
+        for loc, name in (("en-US", p["en"]), ("ar-SA", p["ar"])):
+            if loc not in locs:
+                st, _ = call("POST", "/v1/subscriptionLocalizations", {"data": {
+                    "type": "subscriptionLocalizations",
+                    "attributes": {"locale": loc, "name": name,
+                                   "description": DESC[loc]},
+                    "relationships": {"subscription": {"data": {
+                        "type": "subscriptions", "id": sid}}}}})
+                print(" SUB_LOC", pid, loc, st)
+        st, av = call("GET", f"/v1/subscriptions/{sid}/subscriptionAvailability",
+                      quiet=True)
+        need = True
+        if av.get("data"):
+            cur = getall(f"/v1/subscriptionAvailabilities/{av['data']['id']}"
+                         "/availableTerritories", **{"limit": 200})
+            print(" SUB_AVAIL", pid, len(cur))
+            need = len(cur) < len(terr)
+        if need:
+            st, _ = call("POST", "/v1/subscriptionAvailabilities", {"data": {
+                "type": "subscriptionAvailabilities",
+                "attributes": {"availableInNewTerritories": True},
+                "relationships": {
+                    "subscription": {"data": {"type": "subscriptions", "id": sid}},
+                    "availableTerritories": {"data": [
+                        {"type": "territories", "id": t} for t in terr]}}}})
+            print(" SUB_AVAIL_POST", pid, st)
+        usa = sub_usa_price(sid)
+        print(" SUB_USA_PRICE", pid, usa, "plan", p["usd"])
+        points = getall(f"/v1/subscriptions/{sid}/pricePoints",
+                        **{"filter[territory]": "USA", "limit": 200})
+        point = next((x for x in points
+                      if x["attributes"].get("customerPrice") == p["usd"]), None)
+        if usa != p["usd"]:
+            if point:
+                st, _ = call("POST", "/v1/subscriptionPrices", {"data": {
+                    "type": "subscriptionPrices",
+                    "attributes": {"preserveCurrentPrice": False},
+                    "relationships": {
+                        "subscription": {"data": {"type": "subscriptions",
+                                                  "id": sid}},
+                        "subscriptionPricePoint": {"data": {
+                            "type": "subscriptionPricePoints",
+                            "id": point["id"]}}}}})
+                print(" SUB_PRICE_POST", pid, st)
+                if st >= 300:
+                    FAIL.append(f"sub price {pid}")
+            else:
+                FAIL.append(f"sub price point {pid}")
+        rows = getall(f"/v1/subscriptions/{sid}/prices", **{"limit": 200})
+        print(" SUB_PRICE_ROWS", pid, len(rows))
+        if point and len(rows) < len(terr):
+            eq = getall(f"/v1/subscriptionPricePoints/{point['id']}/equalizations",
+                        **{"limit": 200})
+            have = set()
+            for row in rows:
+                ppid = (((row.get("relationships") or {})
+                         .get("subscriptionPricePoint") or {}).get("data")
+                        or {}).get("id")
+                if ppid:
+                    have.add(ppid)
+            done = 0
+            for e in eq:
+                if e["id"] in have:
+                    continue
+                st2, _ = call("POST", "/v1/subscriptionPrices", {"data": {
+                    "type": "subscriptionPrices",
+                    "attributes": {"preserveCurrentPrice": False},
+                    "relationships": {
+                        "subscription": {"data": {"type": "subscriptions",
+                                                  "id": sid}},
+                        "subscriptionPricePoint": {"data": {
+                            "type": "subscriptionPricePoints", "id": e["id"]}}}}},
+                    quiet=True)
+                if st2 < 300:
+                    done += 1
+                else:
+                    print("  equalize fail", pid, st2)
+                    break
+                time.sleep(0.2)
+            print(" SUB_EQUALIZED", pid, done)
+        review_shot("subscriptionAppStoreReviewScreenshots", "subscription",
+                    "subscriptions", sid,
+                    f"/v1/subscriptions/{sid}/appStoreReviewScreenshot")
+    iaps = {i["attributes"]["productId"]: i for i in getall(
+        f"/v1/apps/{app}/inAppPurchasesV2", **{"limit": 50})}
+    for pid, p in PRODUCTS.items():
+        if p["kind"] != "iap":
+            continue
+        iap = iaps.get(apple_pid(pid))
+        if not iap:
+            st, d = call("POST", "/v2/inAppPurchases", {"data": {
+                "type": "inAppPurchases",
+                "attributes": {"name": p["en"], "productId": apple_pid(pid),
+                               "inAppPurchaseType": "NON_CONSUMABLE",
+                               "familySharable": False},
+                "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+            if st >= 300:
+                FAIL.append(f"iap create {pid}")
+                continue
+            iap = d["data"]
+        iid = iap["id"]
+        print("IAP", pid, iid, iap["attributes"].get("state"))
+        locs = {l["attributes"]["locale"] for l in getall(
+            f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations", **{"limit": 50})}
+        for loc, name in (("en-US", p["en"]), ("ar-SA", p["ar"])):
+            if loc not in locs:
+                st, _ = call("POST", "/v1/inAppPurchaseLocalizations", {"data": {
+                    "type": "inAppPurchaseLocalizations",
+                    "attributes": {"locale": loc, "name": name,
+                                   "description": DESC[loc]},
+                    "relationships": {"inAppPurchaseV2": {"data": {
+                        "type": "inAppPurchases", "id": iid}}}}})
+                print(" IAP_LOC", pid, loc, st)
+        st, av = call("GET", f"/v2/inAppPurchases/{iid}/inAppPurchaseAvailability",
+                      quiet=True)
+        need = True
+        if av.get("data"):
+            cur = getall(f"/v1/inAppPurchaseAvailabilities/{av['data']['id']}"
+                         "/availableTerritories", **{"limit": 200})
+            print(" IAP_AVAIL", pid, len(cur))
+            need = len(cur) < len(terr)
+        if need:
+            st, _ = call("POST", "/v1/inAppPurchaseAvailabilities", {"data": {
+                "type": "inAppPurchaseAvailabilities",
+                "attributes": {"availableInNewTerritories": True},
+                "relationships": {
+                    "inAppPurchase": {"data": {"type": "inAppPurchases",
+                                               "id": iid}},
+                    "availableTerritories": {"data": [
+                        {"type": "territories", "id": t} for t in terr]}}}})
+            print(" IAP_AVAIL_POST", pid, st)
+        usa = iap_usa_price(iid)
+        print(" IAP_USA_PRICE", pid, usa, "plan", p["usd"])
+        if usa != p["usd"]:
+            points = getall(f"/v2/inAppPurchases/{iid}/pricePoints",
+                            **{"filter[territory]": "USA", "limit": 200})
+            point = next((x for x in points
+                          if x["attributes"].get("customerPrice") == p["usd"]), None)
+            if point:
+                st, _ = call("POST", "/v1/inAppPurchasePriceSchedules",
+                             {"data": {"type": "inAppPurchasePriceSchedules",
+                                       "relationships": {
+                                           "inAppPurchase": {"data": {
+                                               "type": "inAppPurchases",
+                                               "id": iid}},
+                                           "baseTerritory": {"data": {
+                                               "type": "territories",
+                                               "id": "USA"}},
+                                           "manualPrices": {"data": [{
+                                               "type": "inAppPurchasePrices",
+                                               "id": "${newprice}"}]}}},
+                              "included": [{
+                                  "type": "inAppPurchasePrices",
+                                  "id": "${newprice}",
+                                  "attributes": {"startDate": None},
+                                  "relationships": {
+                                      "inAppPurchasePricePoint": {"data": {
+                                          "type": "inAppPurchasePricePoints",
+                                          "id": point["id"]}}}}]})
+                print(" IAP_PRICE_POST", pid, st)
+                if st >= 300:
+                    FAIL.append(f"iap price {pid}")
+            else:
+                FAIL.append(f"iap price point {pid}")
+        print(" IAP_USA_PRICE after", pid, iap_usa_price(iid))
+        review_shot("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2",
+                    "inAppPurchases", iid,
+                    f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot")
+
+
+def app_price_free(app):
+    st, d = call("GET", f"/v1/apps/{app}/appPriceSchedule", quiet=True)
+    sched = (d.get("data") or {}).get("id")
+    manual = getall(f"/v1/appPriceSchedules/{sched}/manualPrices",
+                    **{"limit": 50}) if sched else []
+    print("APP_PRICE_SCHEDULE", st, sched, "manual", len(manual))
+    if sched and manual:
+        return
+    pts = getall(f"/v1/apps/{app}/appPricePoints",
+                 **{"filter[territory]": "USA", "limit": 200})
+    free = [p for p in pts
+            if str(p["attributes"].get("customerPrice")) in ("0", "0.0", "0.00")]
+    if not free:
+        FAIL.append("no free price point")
+        return
+    st, _ = call("POST", "/v1/appPriceSchedules", {
+        "data": {"type": "appPriceSchedules", "relationships": {
+            "app": {"data": {"type": "apps", "id": app}},
+            "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+            "manualPrices": {"data": [{"type": "appPrices", "id": "${price1}"}]}}},
+        "included": [{"type": "appPrices", "id": "${price1}",
+                      "attributes": {"startDate": None},
+                      "relationships": {
+                          "appPricePoint": {"data": {
+                              "type": "appPricePoints", "id": free[0]["id"]}},
+                          "territory": {"data": {"type": "territories",
+                                                 "id": "USA"}}}}]})
+    print("APP_PRICE_SCHEDULE_CREATED", st)
+    if st >= 300:
+        FAIL.append("app price schedule")
+
+
+def do_prepare(app):
+    ver = prepare_version(app)
+    if ver is None:
+        return
+    prepare_app_info(app)
+    prepare_version_locs(ver)
+    prepare_review_detail(ver)
+    app_price_free(app)
+    prepare_products(app)
+    print("== READBACK (no submission made) ==")
+    inspect_app(app)
+
+
+def do_rc_ios():
+    apps = rc_all(f"/projects/{RC_PROJECT}/apps?limit=100")
+    ios = next((a for a in apps if a.get("type") == "app_store" and
+                (a.get("app_store") or {}).get("bundle_id") == BUNDLE), None)
+    if ios:
+        print("RC_IOS_APP exists", ios["id"])
+    else:
+        st, d = rc("POST", f"/projects/{RC_PROJECT}/apps", {
+            "name": "Pregnancy Day by Day (iOS)", "type": "app_store",
+            "app_store": {"bundle_id": BUNDLE}})
+        print("RC_IOS_APP create", st, d.get("id"))
+        if st >= 300:
+            FAIL.append("rc ios app create")
+            return
+        ios = d
+    # Push ASC credentials from org CI secrets when present (never printed).
+    sub_p8 = os.environ.get("ASC_SUBSCRIPTION_KEY_P8", "").strip()
+    if sub_p8 and os.environ.get("ASC_KEY_P8", "").strip():
+        def pem(v):
+            return v if "BEGIN" in v else ("-----BEGIN PRIVATE KEY-----\n"
+                                            + v + "\n-----END PRIVATE KEY-----")
+        st, _ = rc("POST", f"/projects/{RC_PROJECT}/apps/{ios['id']}", {
+            "app_store": {
+                "bundle_id": BUNDLE,
+                "app_store_connect_api_key": pem(os.environ["ASC_KEY_P8"].strip()),
+                "app_store_connect_api_key_id": os.environ["ASC_KEY_ID"],
+                "app_store_connect_api_key_issuer": os.environ["ASC_ISSUER_ID"],
+                "subscription_private_key": pem(sub_p8),
+                "subscription_key_id": os.environ.get("ASC_SUBSCRIPTION_KEY_ID", ""),
+                "subscription_key_issuer": os.environ.get(
+                    "ASC_SUBSCRIPTION_ISSUER_ID", ""),
+                "app_store_connect_vendor_number": "91129713"}})
+        print("RC_IOS_CREDS push", st)
+        if st >= 300:
+            FAIL.append("rc ios creds")
+    else:
+        print("RC_IOS_CREDS skipped: subscription key secret absent")
+    products = rc_all(f"/projects/{RC_PROJECT}/products?limit=100")
+    by_id = {(p.get("app_id"), p.get("store_identifier")): p for p in products}
+    created = {}
+    for pid, p in PRODUCTS.items():
+        sid = apple_pid(pid)
+        existing = by_id.get((ios["id"], sid))
+        print("RC_PRODUCT", "exists" if existing else "missing", sid)
+        if existing:
+            created[pid] = existing
+            continue
+        st, d = rc("POST", f"/projects/{RC_PROJECT}/products", {
+            "store_identifier": sid, "app_id": ios["id"],
+            "type": "subscription" if p["kind"] == "sub" else "non_consumable",
+            "display_name": p["en"]})
+        print("RC_PRODUCT create", sid, st)
+        if st < 300:
+            created[pid] = d
+        else:
+            FAIL.append(f"rc product {pid}")
+    ents = rc_all(f"/projects/{RC_PROJECT}/entitlements?limit=100")
+    ent = next((e for e in ents if e.get("lookup_key") == "pro"), None)
+    if ent and created:
+        attached = {p["id"] for p in rc_all(
+            f"/projects/{RC_PROJECT}/entitlements/{ent['id']}/products?limit=100")}
+        todo = [p["id"] for p in created.values() if p["id"] not in attached]
+        if todo:
+            st, _ = rc("POST",
+                       f"/projects/{RC_PROJECT}/entitlements/{ent['id']}"
+                       "/actions/attach_products", {"product_ids": todo})
+            print("RC_ENTITLEMENT attach", st, len(todo))
+    offerings = rc_all(f"/projects/{RC_PROJECT}/offerings?limit=100")
+    plan = {"default": [("$rc_monthly", "pro_monthly"),
+                        ("$rc_annual", "pro_yearly"),
+                        ("$rc_lifetime", "pro_lifetime")],
+            "discount": [("$rc_annual", "pro_yearly_discount"),
+                         ("$rc_lifetime", "pro_lifetime_discount")]}
+    for lookup, packages in plan.items():
+        offering = next((o for o in offerings
+                         if o.get("lookup_key") == lookup), None)
+        if not offering:
+            print("RC_OFFERING missing", lookup)
+            FAIL.append(f"rc offering {lookup}")
+            continue
+        pkgs = {p.get("lookup_key"): p for p in rc_all(
+            f"/projects/{RC_PROJECT}/offerings/{offering['id']}/packages?limit=100")}
+        for pkg_lookup, pid in packages:
+            pkg = pkgs.get(pkg_lookup)
+            product = created.get(pid)
+            if not pkg or not product:
+                print("RC_PACKAGE skip", lookup, pkg_lookup)
+                continue
+            attached = {p["id"] for p in rc_all(
+                f"/projects/{RC_PROJECT}/packages/{pkg['id']}/products?limit=100")}
+            if product["id"] not in attached:
+                st, _ = rc("POST",
+                           f"/projects/{RC_PROJECT}/packages/{pkg['id']}"
+                           "/actions/attach_products",
+                           {"products": [{"product_id": product["id"],
+                                          "eligibility_criteria": "all"}]})
+                print("RC_PACKAGE attach", lookup, pkg_lookup, st)
+                if st >= 300:
+                    FAIL.append(f"rc package {lookup} {pkg_lookup}")
+    inspect_rc()
+
+
+def main():
+    print("MODE", MODE, "bundle", BUNDLE, "version", VERSION, "build", BUILD)
+    secret_presence()
+    app = find_app()
+    find_bundle_id()
+    inspect_signing()
+    if MODE == "inspect":
+        if app:
+            inspect_app(app)
+        else:
+            print("RESULT ASC_APP_MISSING: owner creates the record "
+                  "(store/apple/README.md), then mode=prepare")
+        inspect_rc()
+    elif MODE == "bundle":
+        do_bundle()
+    elif MODE == "prepare":
+        if not app:
+            print("RESULT ASC_APP_MISSING: cannot prepare, owner step first")
+            sys.exit(2)
+        do_prepare(app)
+    elif MODE == "rc_ios":
+        do_rc_ios()
+    else:
+        print("unknown MODE", MODE)
+        sys.exit(2)
+    print("FAIL", FAIL)
+    print("DONE")
+    sys.exit(1 if FAIL else 0)
+
+
+if __name__ == "__main__":
+    main()
