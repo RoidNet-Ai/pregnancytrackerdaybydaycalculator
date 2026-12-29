@@ -183,7 +183,7 @@ read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
 echo "== open this week = current week only =="
-tap_expect open_this_week "Open this week" "Week"
+tap_expect open_this_week "Open this week" "England"
 shot week_page_en
 adb shell input keyevent BACK
 sleep 2
@@ -230,7 +230,7 @@ fi
 # Let the 2-second window expire, then two presses in one shell
 # call (separate adb calls are slower than the 2-second window).
 sleep 3
-adb shell input keyevent BACK BACK
+adb shell 'input keyevent BACK; sleep 1; input keyevent BACK'
 sleep 3
 if adb shell pidof "$PKG" >/dev/null 2>&1; then
   record FAIL double_back_exits "app still running after second press"
@@ -241,6 +241,8 @@ fi
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 6
 expect_text relaunch_home "Pregnancy Tracker"
+adb shell input keyevent BACK
+sleep 2
 
 echo "== AI + names =="
 # A fullscreen test ad may cover the page after a tap: dismiss it
