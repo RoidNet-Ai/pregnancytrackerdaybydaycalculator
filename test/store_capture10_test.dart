@@ -28,12 +28,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/guide/guide_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/home/home_page.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/log/log_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/clock.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/report/report_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/monetize/billing.dart';
 import 'package:pregnancytrackerdaybydaycalculator/spec.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/week/week_cards_page.dart';
@@ -44,7 +41,6 @@ import 'package:pregnancytrackerdaybydaycalculator/features/ai/ai_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/names/names_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/postpartum/pp_home_page.dart';
 import 'package:pregnancytrackerdaybydaycalculator/features/foods/foods_page.dart';
-import 'package:pregnancytrackerdaybydaycalculator/features/program/program_page.dart';
 
 /// Four weeks of a real log, newest first: a weight that drifts up the way it
 /// does in the second half, a blood pressure that stays in range, and the
@@ -186,11 +182,6 @@ List<String> _doneSteps() {
   }
   return done;
 }
-
-/// The instant the report page says it was prepared at. The page reads the
-/// clock in normal use; the harness passes this, so the frame the store uploads
-/// does not change with the day it happens to be rendered on.
-final DateTime _preparedAt = DateTime(2026, 12, 20, 9, 30);
 
 Future<AppState> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apple preparation for pregnancytrackerdaybydaycalculator (API/CI only).
 
-Modes (env MODE): inspect | bundle | prepare | rc_ios | attach
+Modes (env MODE): inspect | bundle | prepare | rc_ios | attach | final
 - inspect: read-only. App record, bundle id, pinned certificate, profiles,
   versions/builds, products, screenshot counts, RevenueCat apps/products,
   and which CI secrets are present (booleans only, never values).
@@ -33,7 +33,7 @@ import requests
 MODE = os.environ.get("MODE", "inspect")
 BUNDLE = "com.roidnet.pregnancytrackerdaybydaycalculator"
 VERSION = "2.0.1"
-BUILD = "1037"
+BUILD = "1038"
 API = "https://api.appstoreconnect.apple.com"
 PINNED_CERT = "ZJCMV85R8V"
 RC_PROJECT = "proj3ea277f0"
@@ -1098,6 +1098,187 @@ def do_attach(app):
     print("RESULT attach done; NOT submitted (coordinator submits combined)")
 
 
+def product_states(app):
+    """Return (group, subs, iaps) with fresh states printed."""
+    groups = getall(f"/v1/apps/{app}/subscriptionGroups", **{"limit": 20})
+    group = groups[0] if groups else None
+    subs, iaps = [], []
+    if group:
+        print("GROUP", group["id"],
+              group["attributes"].get("referenceName"))
+        glocs = getall(f"/v1/subscriptionGroups/{group['id']}"
+                       "/subscriptionGroupLocalizations", **{"limit": 50})
+        print(" GROUP_LOCS", sorted(l["attributes"]["locale"]
+                                    for l in glocs))
+        subs = getall(f"/v1/subscriptionGroups/{group['id']}/subscriptions",
+                      **{"limit": 50})
+    iaps = getall(f"/v1/apps/{app}/inAppPurchasesV2", **{"limit": 50})
+    for s in subs:
+        a = s["attributes"]
+        locs = getall(f"/v1/subscriptions/{s['id']}/subscriptionLocalizations",
+                      **{"limit": 50})
+        st, shot = call("GET", f"/v1/subscriptions/{s['id']}"
+                        "/appStoreReviewScreenshot", quiet=True)
+        shot_state = ((shot.get("data") or {}).get("attributes") or {}).get(
+            "assetDeliveryState")
+        print("SUB", a.get("productId"), s["id"], a.get("state"),
+              "locs", sorted(l["attributes"]["locale"] for l in locs),
+              "usa", sub_usa_price(s["id"]), "review_shot", shot_state)
+    for i in iaps:
+        a = i["attributes"]
+        locs = getall(f"/v2/inAppPurchases/{i['id']}"
+                      "/inAppPurchaseLocalizations", **{"limit": 50})
+        st, shot = call("GET", f"/v2/inAppPurchases/{i['id']}"
+                        "/appStoreReviewScreenshot", quiet=True)
+        shot_state = ((shot.get("data") or {}).get("attributes") or {}).get(
+            "assetDeliveryState")
+        print("IAP", a.get("productId"), i["id"], a.get("state"),
+              "locs", sorted(l["attributes"]["locale"] for l in locs),
+              "usa", iap_usa_price(i["id"]), "review_shot", shot_state)
+    return group, subs, iaps
+
+
+def do_final(app):
+    """Muhammad ordered upload (2026-12-29): complete product metadata,
+    verify everything, then ONE combined review submission:
+    version + 3 subscription versions + 2 IAP versions + group version.
+    Captures exact API errors if App Privacy / medical declaration blocks."""
+    prepare_products(app)
+    # Poll product states: metadata completion can lag.
+    group = subs = iaps = None
+    for attempt in range(6):
+        group, subs, iaps = product_states(app)
+        states = [x["attributes"].get("state") for x in subs + iaps]
+        print("PRODUCT_STATES", states, "attempt", attempt)
+        if states and all(s in ("READY_TO_SUBMIT", "APPROVED")
+                          for s in states):
+            break
+        if attempt < 5:
+            time.sleep(45)
+    vers = getall(f"/v1/apps/{app}/appStoreVersions", **{"limit": 20})
+    ver = next((v for v in vers
+                if v["attributes"].get("versionString") == VERSION
+                and v["attributes"].get("platform") == "IOS"), None)
+    assert ver, "version not found"
+    va = ver["attributes"]
+    print("VERSION", ver["id"], va.get("versionString"),
+          va.get("appStoreState"), "releaseType", va.get("releaseType"))
+    if va.get("releaseType") != "AFTER_APPROVAL" and \
+            va.get("appStoreState") in EDITABLE:
+        st, _ = call("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {
+            "type": "appStoreVersions", "id": ver["id"],
+            "attributes": {"releaseType": "AFTER_APPROVAL"}}})
+        print("RELEASE_TYPE_PATCH", st)
+    st, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build",
+                  quiet=True)
+    ba = (bd.get("data") or {}).get("attributes") or {}
+    print("BUILD_ATTACHED", (bd.get("data") or {}).get("id"),
+          ba.get("version"), ba.get("processingState"))
+    if str(ba.get("version")) != BUILD or \
+            ba.get("processingState") != "VALID":
+        print("RESULT attached build is not", BUILD, "VALID; not submitting")
+        FAIL.append("attached build mismatch")
+        return
+    st, rd = call("GET",
+                  f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail",
+                  quiet=True)
+    rda = (rd.get("data") or {}).get("attributes") or {}
+    print("REVIEW notes_len", len(rda.get("notes") or ""))
+    inspect_app(app)
+    # Existing submissions: never duplicate a live one.
+    existing = getall(f"/v1/apps/{app}/reviewSubmissions",
+                      **{"filter[platform]": "IOS", "limit": 20})
+    for rs in existing:
+        print("EXISTING_SUBMISSION", rs["id"],
+              rs["attributes"].get("state"),
+              rs["attributes"].get("submittedDate"))
+    live = [rs for rs in existing if rs["attributes"].get("state") in
+            ("WAITING_FOR_REVIEW", "IN_REVIEW", "READY_FOR_REVIEW")]
+    if live:
+        print("RESULT live submission already exists", live[0]["id"],
+              live[0]["attributes"].get("state"))
+        return
+    items = [("appStoreVersion", "appStoreVersions", ver["id"], "version")]
+    for i in iaps:
+        for iv in getall(f"/v2/inAppPurchases/{i['id']}/versions",
+                         **{"limit": 20}):
+            print("IAPVERSION", i["attributes"].get("productId"), iv["id"],
+                  iv["attributes"].get("state"))
+            if iv["attributes"].get("state") != "APPROVED":
+                items.append(("inAppPurchaseVersion",
+                              "inAppPurchaseVersions", iv["id"],
+                              i["attributes"].get("productId")))
+    if group:
+        for gv in getall(f"/v1/subscriptionGroups/{group['id']}/versions",
+                         **{"limit": 20}):
+            print("GROUPVERSION", gv["id"], gv["attributes"].get("state"))
+            if gv["attributes"].get("state") != "APPROVED":
+                items.append(("subscriptionGroupVersion",
+                              "subscriptionGroupVersions", gv["id"], "group"))
+    for s in subs:
+        for sv in getall(f"/v1/subscriptions/{s['id']}/versions",
+                         **{"limit": 20}):
+            print("SUBVERSION", s["attributes"].get("productId"), sv["id"],
+                  sv["attributes"].get("state"))
+            if sv["attributes"].get("state") != "APPROVED":
+                items.append(("subscriptionVersion", "subscriptionVersions",
+                              sv["id"], s["attributes"].get("productId")))
+    print("ITEMS", [(i[0], i[3]) for i in items], "count", len(items))
+    st, d = call("POST", "/v1/reviewSubmissions", {"data": {
+        "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+        "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+    if st >= 300:
+        print("RESULT submission create blocked, exact error above")
+        FAIL.append("submission create")
+        return
+    rs_id = d["data"]["id"]
+    print("CREATED_SUBMISSION", rs_id, d["data"]["attributes"].get("state"))
+    failed = 0
+    for rel, typ, rid, label in items:
+        st, d = call("POST", "/v1/reviewSubmissionItems", {"data": {
+            "type": "reviewSubmissionItems",
+            "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions",
+                                              "id": rs_id}},
+                rel: {"data": {"type": typ, "id": rid}}}}})
+        print("ADD_ITEM", rel, label, st)
+        if st >= 300:
+            failed += 1
+    print("ADD_FAILED", failed)
+    if failed:
+        print("RESULT item add blocked, exact errors above; "
+              "submission left unsubmitted", rs_id)
+        FAIL.append("item add")
+        return
+    st, d = call("PATCH", f"/v1/reviewSubmissions/{rs_id}", {"data": {
+        "type": "reviewSubmissions", "id": rs_id,
+        "attributes": {"submitted": True}}})
+    print("SUBMIT_PATCH", st,
+          json.dumps((d.get("data") or {}).get("attributes", {})))
+    if st >= 300:
+        print("RESULT submit blocked, exact error above; "
+              "submission left unsubmitted", rs_id)
+        FAIL.append("submit patch")
+        return
+    time.sleep(20)
+    st, d = call("GET", f"/v1/reviewSubmissions/{rs_id}",
+                 quiet=True, **{"include": "items"})
+    ra = (d.get("data") or {}).get("attributes") or {}
+    print("SUBMISSION_READBACK", rs_id, ra.get("state"),
+          "submittedDate", ra.get("submittedDate"),
+          "items_included", len(d.get("included") or []))
+    rows = getall(f"/v1/reviewSubmissions/{rs_id}/items", **{"limit": 50})
+    for row in rows:
+        print(" ITEM", row["id"], row["attributes"].get("state"))
+    print("ITEMS_READBACK count", len(rows))
+    st, vd = call("GET", f"/v1/appStoreVersions/{ver['id']}", quiet=True)
+    va = (vd.get("data") or {}).get("attributes") or {}
+    print("VERSION_READBACK", va.get("versionString"),
+          va.get("appStoreState"), "releaseType", va.get("releaseType"))
+    product_states(app)
+    print("RESULT final done submission", rs_id, ra.get("state"))
+
+
 def main():
     print("MODE", MODE, "bundle", BUNDLE, "version", VERSION, "build", BUILD)
     secret_presence()
@@ -1120,6 +1301,11 @@ def main():
         do_prepare(app)
     elif MODE == "rc_ios":
         do_rc_ios()
+    elif MODE == "final":
+        if not app:
+            print("RESULT ASC_APP_MISSING: cannot submit")
+            sys.exit(2)
+        do_final(app)
     elif MODE == "attach":
         if not app:
             print("RESULT ASC_APP_MISSING: cannot attach")
