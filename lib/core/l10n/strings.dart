@@ -82,8 +82,8 @@ const Map<String, Map<String, String>> uiStrings = {
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
-    'en': 'No ads. Ask the assistant any time. Everything open.',
-    'ar': 'بلا إعلانات. اسألي المساعد في أي وقت. كل شيء مفتوح.'
+    'en': 'No ads. Ask the assistant any time. All names open.',
+    'ar': 'بلا إعلانات. اسألي المساعد في أي وقت. كل الأسماء مفتوحة.'
   },
   'pro_no_ads': {'en': 'No ads anywhere in the app', 'ar': 'بلا إعلانات في التطبيق'},
   'pro_sheet': {
@@ -402,7 +402,7 @@ const Map<String, Map<String, String>> appStrings = {
   'pro_buy': {'en': 'Continue', 'ar': 'متابعة'},
   'pro_wait': {'en': 'Please wait...', 'ar': 'انتظري قليلًا...'},
   'pro_ai': {'en': 'Ask the assistant any time', 'ar': 'اسألي المساعد في أي وقت'},
-  'pro_all_weeks': {'en': 'Every week and guide, open', 'ar': 'كل الأسابيع والدليل مفتوح'},
+  'pro_all_weeks': {'en': 'Kick history and appointment sheet', 'ar': 'سجل الحركات وورقة الموعد'},
   'pro_names': {'en': 'All baby names', 'ar': 'كل أسماء الأطفال'},
   'pro_discount_title': {'en': 'A special price for you', 'ar': 'سعر خاص لك'},
   'pro_discount_body': {'en': 'Same Pro, lower price. One time only.', 'ar': 'نفس برو بسعر أقل. مرة واحدة فقط.'},
@@ -435,6 +435,41 @@ const Map<String, Map<String, String>> appStrings = {
   'trimester_word': {'en': 'Trimester', 'ar': 'الثلث'},
   'contraction_title': {'en': 'Contractions', 'ar': 'الطلق'},
   'foods_title': {'en': 'Food guide', 'ar': 'دليل الأكل'},
+  // 2.0.1 simplicity pass: now-first Today, short cards, clear free/Pro.
+  'exit_notice': {'en': 'Press back again to exit', 'ar': 'اضغط مرة ثانية للخروج'},
+  'for_you_now': {'en': 'For you now', 'ar': 'لك الآن'},
+  'baby_now': {'en': 'Your baby this week', 'ar': 'طفلك هذا الأسبوع'},
+  'body_now': {'en': 'Your body this week', 'ar': 'جسمك هذا الأسبوع'},
+  'do_now': {'en': 'One thing to do', 'ar': 'شيء واحد لفعله'},
+  'this_week_free': {'en': 'All weeks are free', 'ar': 'كل الأسابيع مجانية'},
+  'free_label': {'en': 'Free', 'ar': 'مجاني'},
+  'show_less': {'en': 'Show less', 'ar': 'عرض أقل'},
+  'guide_hint': {'en': 'Pick a topic. Short answers, one by one.', 'ar': 'اختاري موضوعًا. إجابات قصيرة، واحدة واحدة.'},
+  'search_cards': {'en': 'Search this week', 'ar': 'ابحثي في هذا الأسبوع'},
+  'filter_all': {'en': 'All', 'ar': 'الكل'},
+  'prev_week': {'en': 'Previous week', 'ar': 'الأسبوع السابق'},
+  'next_week': {'en': 'Next week', 'ar': 'الأسبوع التالي'},
+  'tools_track': {'en': 'Track', 'ar': 'تابعي'},
+  'tools_learn': {'en': 'Learn', 'ar': 'تعرّفي'},
+  'tools_more': {'en': 'More', 'ar': 'المزيد'},
+  'free_title': {'en': 'Free for everyone', 'ar': 'مجاني للجميع'},
+  'free_body': {
+    'en': 'All weeks and the guide. All tools and your log. 3 assistant questions. 14 girl names and 14 boy names.',
+    'ar': 'كل الأسابيع والدليل. كل الأدوات وسجلك. 3 أسئلة للمساعد. 14 اسم بنت و14 اسم ولد.',
+  },
+  'pro_adds_title': {'en': 'Pro adds', 'ar': 'برو تضيف'},
+  'pro_adds_body': {
+    'en': 'No ads. Assistant any time. All 80 names. Kick history and the appointment sheet.',
+    'ar': 'بلا إعلانات. المساعد في أي وقت. كل الأسماء 80. سجل الحركات وورقة الموعد.',
+  },
+  'names_free_note': {
+    'en': '14 of 40 names are free in each list. A video opens 10 more. Pro opens all.',
+    'ar': '14 من 40 اسمًا مجانية في كل قائمة. الفيديو يفتح 10 أخرى. برو تفتح الكل.',
+  },
+  'stage_checklist': {'en': 'Your visits and tests', 'ar': 'زياراتك وفحوصاتك'},
+  'stage_kicks': {'en': 'Count baby movements', 'ar': 'عدّي حركات طفلك'},
+  'stage_contractions': {'en': 'Time contractions', 'ar': 'وقّتي الطلق'},
+  'log_hint': {'en': 'One entry a day is enough.', 'ar': 'تسجيلة واحدة في اليوم تكفي.'},
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a

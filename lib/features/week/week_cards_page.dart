@@ -12,19 +12,14 @@ import '../guide/guide_page.dart';
 import '../../data/standing_cards.dart';
 import '../../spec.dart';
 
-/// The week in full: the depth behind the week page, one idea a card.
+/// The week in full, as short cards behind simple doors.
 ///
-/// The week page is the surface and it stays the surface. This is where the
-/// rest of the week lives, and the reader reaches it in one tap rather than
-/// walking past eighty cards to find the size. A card here is one thought with
-/// its own heading, its own source and the date that source was read, because
-/// a card that cannot say where it came from is a claim this app cannot keep.
-///
-/// The groups are read in the order the owner set: the baby, her body, the
-/// appointments, what to ask, what to avoid, and the flags. The flags are not
-/// another kind of card: they keep the alert tint and the dot the red flag
-/// page uses, so the one part of this page that must be found in a hurry is
-/// found by colour rather than by scrolling.
+/// Owner rule 2026-12-29: written content must never open as a long
+/// newspaper wall. Competitors (Flo, What to Expect, BabyCenter)
+/// present a week as baby / body / tips cards with depth behind a
+/// tap. So: search + group filter chips at the top, then short
+/// cards only - title, a few lines, "Read more" opens the rest in
+/// place. Every card and source is preserved.
 class WeekCardsPage extends StatefulWidget {
   const WeekCardsPage({super.key, required this.state, required this.index});
 
@@ -36,33 +31,8 @@ class WeekCardsPage extends StatefulWidget {
 }
 
 class _WeekCardsPageState extends State<WeekCardsPage> {
-  /// One key per card, so the index can put a card at the top of the screen.
-  ///
-  /// The index is not a filter and not a second page: a week of eighty cards
-  /// cannot be read by scrolling until the right one appears, so the week's
-  /// cards are listed above them and a tap puts that card where the reader is
-  /// looking. The map is keyed by the card itself, because two cards may share
-  /// a title and only the object tells them apart.
-  final _keys = <WeekCard, GlobalKey>{};
-
-  /// Which group of the contents page is open. One at a time, and none by
-  /// default: the closed page shows the shape of the week in one screen, and a
-  /// tap shows the titles of the group the reader wants.
-  CardGroup? _open;
-
-  GlobalKey _keyFor(WeekCard card) =>
-      _keys.putIfAbsent(card, () => GlobalKey());
-
-  void _jump(WeekCard card) {
-    final target = _keyFor(card).currentContext;
-    if (target == null) return;
-    Scrollable.ensureVisible(
-      target,
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-      alignment: 0.02,
-    );
-  }
+  CardGroup? _filter;
+  String _query = '';
 
   List<(CardGroup, String)> _groups(String lang) => [
         (CardGroup.baby, t('cards_baby', lang)),
@@ -71,23 +41,30 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         (CardGroup.ask, t('cards_ask', lang)),
         (CardGroup.avoid, t('cards_avoid', lang)),
         (CardGroup.flags, t('cards_flags', lang)),
+        (CardGroup.standing, t('cards_standing', lang)),
       ];
-
-  List<WeekCard> _standing() => standingCards;
 
   @override
   Widget build(BuildContext context) {
     final lang = widget.state.lang;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final week = spec.weeks[widget.index];
+    final all = <WeekCard>[
+      ...week.cards.where((c) => c.visibleIn(lang)),
+      ...standingCards,
+    ];
+    bool matches(WeekCard c) {
+      if (_filter != null && c.group != _filter) return false;
+      if (_query.isEmpty) return true;
+      final q = _query.toLowerCase();
+      return c.title(lang).toLowerCase().contains(q) ||
+          c.body(lang).toLowerCase().contains(q);
+    }
+
+    final shown = all.where(matches).toList();
 
     return Scaffold(
-      // A page that is read, like the week page it opens from, so it gets the
-      // white reading surface rather than the tinted browsing one.
       backgroundColor: Colors.white,
-      // The week's own title is too long for an app bar and truncates, so the
-      // bar carries the number and the page's first heading carries the rest.
       appBar: AppBar(
         title: Text(
           lang == 'ar'
@@ -96,155 +73,78 @@ class _WeekCardsPageState extends State<WeekCardsPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, gapM, 24, 40),
-        children: [
-          _index(week, lang, theme),
-          for (final (group, heading) in _groups(lang)) ...[
-            for (final card in week.cards.where((c) => c.group == group && c.visibleIn(lang))) ...[
-              if (card == week.cards.firstWhere((c) => c.group == group && c.visibleIn(lang)))
-                SectionLabel(heading),
-              KeyedSubtree(
-                key: _keyFor(card),
-                child: _card(card, group, theme, scheme, lang),
-              ),
-            ],
-          ],
-          // The cards that hold whatever week she is in. They live in one file
-          // and are rendered here rather than copied into the week, and they
-          // are not part of the week's own count.
-          if (_standing().isNotEmpty) ...[
-            SectionLabel(t('cards_standing', lang)),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(2, 0, 2, gapM),
-              child: Text(
-                t('cards_standing_note', lang),
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-            for (final card in _standing())
-              KeyedSubtree(
-                key: _keyFor(card),
-                child: _card(card, card.group, theme, scheme, lang),
-              ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  /// The week's cards, as a contents page: group headings with their counts.
-  ///
-  /// Eighty-eight titles in a column is not an index, it is a second page - it
-  /// pushed the first card four screens down. So the closed page shows the
-  /// shape of the week in one screen, and a tap opens that group's titles in
-  /// place. One group at a time, because the point is to find a card rather
-  /// than to read the list.
-  Widget _index(Week week, String lang, ThemeData theme) {
-    final style = theme.textTheme.bodyLarge;
-    return CardBox(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.fromLTRB(20, gapM, 20, 40),
         children: [
           Text(
-            t('cards_index', lang),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+            _cleanTitle(week.title(lang)),
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${lat(all.length)} ${t('cards_unit', lang)} · ${t('this_week_free', lang)}',
+            style: theme.textTheme.bodyLarge
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            decoration: InputDecoration(
+              hintText: t('search_cards', lang),
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+            onChanged: (v) => setState(() => _query = v.trim()),
+          ),
+          const SizedBox(height: 12),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ChoiceChip(
+                    label: Text(t('filter_all', lang)),
+                    selected: _filter == null,
+                    onSelected: (_) => setState(() => _filter = null),
+                  ),
+                ),
+                for (final (group, heading) in _groups(lang))
+                  if (all.any((c) => c.group == group))
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: ChoiceChip(
+                        label: Text(
+                            '$heading · ${lat(all.where((c) => c.group == group).length)}'),
+                        selected: _filter == group,
+                        onSelected: (v) =>
+                            setState(() => _filter = v ? group : null),
+                      ),
+                    ),
+              ],
             ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 18),
+          if (shown.isEmpty) EmptyNote(t('nothing_found', lang)),
           for (final (group, heading) in _groups(lang))
-            if (week.cards.any((c) => c.group == group && c.visibleIn(lang)))
-              _indexGroup(group, heading, week, lang, theme, style),
-          if (_standing().isNotEmpty)
-            _indexGroup(
-              CardGroup.standing,
-              t('cards_standing', lang),
-              week,
-              lang,
-              theme,
-              style,
-              count: _standing().length,
-            ),
+            if (shown.any((c) => c.group == group)) ...[
+              if (_filter == null && _query.isEmpty) SectionLabel(heading),
+              for (final card in shown.where((c) => c.group == group))
+                _card(card, lang),
+            ],
         ],
       ),
     );
   }
 
-  Widget _indexGroup(
-    CardGroup group,
-    String heading,
-    Week week,
-    String lang,
-    ThemeData theme,
-    TextStyle? style, {
-    int? count,
-  }) {
-    final cards = group == CardGroup.standing
-        ? _standing()
-        : week.cards.where((c) => c.group == group && c.visibleIn(lang)).toList();
-    final open = _open == group;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => setState(() => _open = open ? null : group),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      heading,
-                      style: style?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  Text(
-                    lat(count ?? cards.length),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(
-                    open ? Icons.expand_less : Icons.expand_more,
-                    size: 20,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        if (open)
-          for (final card in cards)
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () {
-                  setState(() => _open = null);
-                  _jump(card);
-                },
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 12, top: 5, bottom: 5),
-                  child: Text(card.title(lang), style: style),
-                ),
-              ),
-            ),
-      ],
-    );
+  String _cleanTitle(String title) {
+    final i = title.indexOf(':');
+    if (i < 0 || i > 24) return title;
+    return title.substring(i + 1).trim();
   }
 
-  Widget _card(
-    WeekCard card,
-    CardGroup group,
-    ThemeData theme,
-    ColorScheme scheme,
-    String lang,
-  ) {
-    // The card itself is a widget of its own, so a test can build one without
-    // a page. What stays here is only where it goes when it is tapped.
+  Widget _card(WeekCard card, String lang) {
     final box = WeekCardView(card: card, lang: lang);
     final sectionId = card.opensSection;
     if (sectionId != null) {

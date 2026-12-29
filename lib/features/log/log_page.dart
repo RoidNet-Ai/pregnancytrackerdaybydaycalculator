@@ -5,6 +5,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/review/review_prompt.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
+import '../report/report_page.dart';
 import 'log_steps_page.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -42,10 +43,39 @@ class _LogPageState extends State<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          FilledButton.tonalIcon(
+          FilledButton.icon(
             onPressed: _openSteps,
             icon: const Icon(Icons.add),
             label: Text(t('add_entry', lang)),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+              textStyle:
+                  const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            t('log_hint', lang),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const Icon(Icons.summarize_outlined, size: 28),
+              title: Text(spec.reportTitle(lang),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700)),
+              trailing: Icon(
+                  lang == 'ar' ? Icons.chevron_left : Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => ReportPage(state: widget.state)),
+              ),
+            ),
           ),
           // The explanation belongs here: this is where the sample entries are
           // shown as if they were hers, and where a person could believe they
@@ -66,7 +96,12 @@ class _LogPageState extends State<LogPage> {
           // own word rather than repeating the title.
           SectionLabel(t('log_history', lang)),
           if (entries.isEmpty) EmptyNote(t('no_entries', lang)),
-          for (var i = 0; i < entries.length; i++)
+          for (var i = 0; i < entries.length; i++) ...[
+            if (i == 0 ||
+                entries[i].date.year != entries[i - 1].date.year ||
+                entries[i].date.month != entries[i - 1].date.month)
+              SectionLabel(
+                  '${lat(entries[i].date.month)}/${lat(entries[i].date.year)}'),
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Card(
@@ -147,6 +182,7 @@ class _LogPageState extends State<LogPage> {
                 ),
               ),
             ),
+          ],
         ],
       ),
     );

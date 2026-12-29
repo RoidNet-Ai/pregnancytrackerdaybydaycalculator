@@ -17,7 +17,7 @@ jobs:
       - run: flutter pub get
       - name: Regenerate screen goldens and store captures for the rebuilt UI
         run: |
-          flutter test --update-goldens test/screens_shots_test.dart test/store_shots_test.dart
+          flutter test --update-goldens test/screens_shots_test.dart test/store_shots_test.dart test/art_screens_shots_test.dart test/country_frames_test.dart
       - name: Refresh art manifest hashes to the regenerated captures
         run: |
           python3 - <<'PY'

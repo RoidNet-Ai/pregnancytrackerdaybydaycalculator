@@ -9,7 +9,7 @@ import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../signature/gestation.dart';
-import 'week_cards_page.dart';
+import 'week_page.dart';
 
 /// The front door to the week cards.
 ///
@@ -102,6 +102,14 @@ class AllWeeksPage extends StatelessWidget {
             t('all_weeks_note', lang),
             style: theme.textTheme.bodyMedium,
           ),
+          const SizedBox(height: 6),
+          Text(
+            t('this_week_free', lang),
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
           const SizedBox(height: gapS),
           Text(
             t('all_weeks_rest', lang),
@@ -144,15 +152,19 @@ class AllWeeksPage extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      subtitle: Text(_what(lang, spec.weeks[index])),
+                      subtitle: Text(
+                        current == spec.weeks[index].weekNumber
+                            ? '${t('current_week', lang)} · ${_what(lang, spec.weeks[index])}'
+                            : _what(lang, spec.weeks[index]),
+                      ),
                       trailing: Text(
-                        _count(spec.weeks[index].cards.length, lang),
+                        '${_count(spec.weeks[index].cards.length, lang)} · ${t('free_label', lang)}',
                         style: theme.textTheme.bodySmall,
                       ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) =>
-                              WeekCardsPage(state: state, index: index),
+                              WeekPage(state: state, index: index),
                         ),
                       ),
                     ),

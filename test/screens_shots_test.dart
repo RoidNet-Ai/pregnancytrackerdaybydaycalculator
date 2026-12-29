@@ -356,7 +356,11 @@ void main() {
 
       await shoot('index_', (t) async {});
       await shoot('open_', (t) async {
-        await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+        final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
       });
       await shoot('body_', (t) async {
         await t.drag(find.byType(ListView).first, const Offset(0, -1400));
@@ -365,12 +369,10 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find
-              .text(locale == 'en'
-                  ? 'These hold whatever week you are in.'
-                  : 'هذه تنطبق في أي أسبوع كنت.'),
+          find.text(locale == 'en' ? 'Ask about antenatal classes' : 'اسألي عن دروس الحمل'),
           600,
           maxScrolls: 400,
+          scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -405,7 +407,11 @@ void main() {
 
       await shoot('index_', (t) async {});
       await shoot('open_', (t) async {
-        await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+        final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
       });
       await shoot('body_', (t) async {
         await t.drag(find.byType(ListView).first, const Offset(0, -1400));
@@ -414,12 +420,10 @@ void main() {
         // To the standing group's own heading rather than to the end of the
         // page: the point of the shot is that the group announces itself.
         await t.scrollUntilVisible(
-          find
-              .text(locale == 'en'
-                  ? 'These hold whatever week you are in.'
-                  : 'هذه تنطبق في أي أسبوع كنت.'),
+          find.text(locale == 'en' ? 'Ask about antenatal classes' : 'اسألي عن دروس الحمل'),
           600,
           maxScrolls: 400,
+          scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -458,7 +462,11 @@ void main() {
 
         await shoot('index_', (t) async {});
         await shoot('open_', (t) async {
-          await t.tap(find.text(locale == 'en' ? 'Your body' : 'جسمك').first);
+          final chip =
+              find.textContaining(locale == 'en' ? 'Your body' : 'جسمك').first;
+          await t.ensureVisible(chip);
+          await t.pumpAndSettle();
+          await t.tap(chip);
         });
       }
     }
@@ -520,6 +528,7 @@ void main() {
             : 'هذه الأعراض تستمر أسابيع قليلة'),
         500,
         maxScrolls: 200,
+        scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
       );
       await tester.drag(find.byType(ListView).first, const Offset(0, 140));
       await tester.pumpAndSettle();

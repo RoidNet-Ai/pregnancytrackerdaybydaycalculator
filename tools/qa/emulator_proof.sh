@@ -180,11 +180,62 @@ save_logcat paywall
 read -r W H < <(adb shell wm size | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
 expect_text home "Pregnancy Tracker"
 
+echo "== open this week = current week only =="
+tap_expect open_this_week "Open this week" "What is happening with the baby"
+shot week_page_en
+adb shell input keyevent BACK
+sleep 2
+expect_text back_home "Pregnancy Tracker"
+
 echo "== tabs =="
-tap_expect tab_weeks "Weeks" "Week"
-tap_expect tab_tools "Tools" "Tools"
+tap_expect tab_weeks "Weeks" "All weeks are free"
+shot weeks_en
+tap_expect tab_tools "Tools" "Track"
+shot tools_en
+echo "== guide doors =="
+tap_expect guide_page "Guide" "Pick a topic"
+shot guide_en
+adb shell input keyevent BACK
+sleep 2
 tap_expect tab_log "My log" "log"
+shot log_en
 tap_expect tab_today "Today" "Pregnancy Tracker"
+shot today_en
+
+echo "== double-back exit =="
+# Back from another tab returns home first.
+tap_expect tab_tools2 "Tools" "Track"
+adb shell input keyevent BACK
+sleep 2
+expect_text back_tab_home "For you now"
+# First back on home: notice + stays.
+adb shell input keyevent BACK
+sleep 1
+xml=$(dump_ui double_back_notice)
+if grep -q "Press back again to exit" "$xml"; then
+  shot double_back_notice
+  record PASS double_back_notice "first press shows notice"
+else
+  shot double_back_notice
+  record FAIL double_back_notice "exit notice missing"
+fi
+if adb shell pidof "$PKG" >/dev/null 2>&1; then
+  record PASS double_back_stays "app still running after first press"
+else
+  record FAIL double_back_stays "app exited on first press"
+fi
+# Second back within 2 seconds exits.
+adb shell input keyevent BACK
+sleep 3
+if adb shell pidof "$PKG" >/dev/null 2>&1; then
+  record FAIL double_back_exits "app still running after second press"
+else
+  record PASS double_back_exits "app exited on second press"
+fi
+# Relaunch for the rest of the proof.
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 6
+expect_text relaunch_home "Pregnancy Tracker"
 
 echo "== AI + names =="
 # A fullscreen test ad may cover the page after a tap: dismiss it
@@ -204,16 +255,22 @@ else
 fi
 adb shell input keyevent BACK
 sleep 2
-# Names quick action may need a scroll on small screens.
+# Names live in Tools > Learn now.
+tap_expect tools_for_names "Tools" "Track"
 adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
 sleep 1
 xml=$(dump_ui pre_names)
 if tap_text "$xml" "Baby names"; then
-  expect_text names_page "Baby names"
+  expect_text names_page "14 of 40"
+  shot names_en
+  adb shell input keyevent BACK
+  sleep 2
   adb shell input keyevent BACK
   sleep 2
 else
-  record NOTE names_page "quick action not in viewport after scroll"
+  record NOTE names_page "names door not in viewport after scroll"
+  adb shell input keyevent BACK
+  sleep 2
 fi
 
 echo "== settings + Arabic RTL =="
@@ -232,7 +289,35 @@ xml=$(dump_ui pre_arabic)
 if tap_text "$xml" "العربية" || tap_text "$xml" "Arabic"; then
   sleep 2
   expect_text settings_ar "الإعدادات"
-  shot home_arabic
+  adb shell input keyevent BACK
+  sleep 2
+  shot today_ar
+  xml=$(dump_ui pre_week_ar)
+  if tap_text "$xml" "افتحي هذا الأسبوع"; then
+    sleep 2
+    shot week_page_ar
+    adb shell input keyevent BACK
+    sleep 2
+  else
+    record NOTE week_page_ar "open-week button not found in Arabic"
+  fi
+  xml=$(dump_ui pre_tools_ar)
+  if tap_text "$xml" "الأدوات"; then
+    sleep 2
+    shot tools_ar
+    xml=$(dump_ui pre_guide_ar)
+    if tap_text "$xml" "الدليل"; then
+      sleep 2
+      shot guide_ar
+      adb shell input keyevent BACK
+      sleep 2
+    fi
+    xml=$(dump_ui pre_weeks_ar)
+    if tap_text "$xml" "الأسابيع"; then
+      sleep 2
+      shot weeks_ar
+    fi
+  fi
 else
   record NOTE settings_ar "Arabic segment not found"
 fi

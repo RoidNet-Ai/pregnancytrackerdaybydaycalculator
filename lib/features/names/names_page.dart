@@ -175,6 +175,10 @@ class _NamesPageState extends State<NamesPage> {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
           Text(t('names_body', lang), style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 6),
+          Text(t('names_free_note', lang),
+              style: theme.textTheme.bodyLarge
+                  ?.copyWith(color: theme.colorScheme.primary)),
           const SizedBox(height: 14),
           SegmentedButton<bool>(
             showSelectedIcon: false,

@@ -12,7 +12,7 @@ on:
       version_name:
         description: 'Version name (e.g. 1.1.0)'
         required: true
-        default: '2.0.0'
+        default: '2.0.1'
       test_build_ads_off:
         description: 'Test build only: ads unconfigured pending AdMob creation (not store build)'
         required: false
@@ -21,7 +21,7 @@ on:
       version_code:
         description: 'Version code (e.g. 2)'
         required: true
-        default: '1036'
+        default: '1037'
 
 permissions:
   contents: read
@@ -73,7 +73,7 @@ jobs:
           python3 -m pip install --quiet telethon
           python3 .github/scripts/send_to_telegram.py \
             dist/pregnancytrackerdaybydaycalculator-${{ inputs.version_name }}+${{ inputs.version_code }}-arm64-release.apk \
-            "🚀 pregnancytrackerdaybydaycalculator v${{ inputs.version_name }}+${{ inputs.version_code }} — Rebuild by Muse: step-by-step onboarding, rich Today page, 5 ad formats, Pro + discount, AI assistant, baby names. For Muhammad test; not submitted to stores."
+            "🚀 pregnancytrackerdaybydaycalculator v${{ inputs.version_name }}+${{ inputs.version_code }} — Simplicity pass: now-first Today, organized hero, short cards (no newspaper walls), double-back exit, clear free/Pro. For Muhammad test; not submitted to stores."
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
