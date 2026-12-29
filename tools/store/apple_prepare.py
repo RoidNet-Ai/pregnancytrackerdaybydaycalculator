@@ -821,6 +821,34 @@ def app_price_free(app):
         FAIL.append("app price schedule")
 
 
+def app_availability(app):
+    terr = territories_excl_chn()
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if av.get("data"):
+        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                     "/territoryAvailabilities", **{"limit": 200})
+        avail = [t for t in tas if (t.get("attributes") or {}).get("available")]
+        print("APP_AVAILABILITY exists", len(avail), "of", len(tas))
+        if len(avail) >= len(terr):
+            return
+    included = [{"type": "territoryAvailabilities", "id": "${" + t + "}",
+                 "attributes": {"available": True},
+                 "relationships": {"territory": {"data": {
+                     "type": "territories", "id": t}}}} for t in terr]
+    st, d = call("POST", "/v2/appAvailabilities", {
+        "data": {"type": "appAvailabilities",
+                 "attributes": {"availableInNewTerritories": True},
+                 "relationships": {
+                     "app": {"data": {"type": "apps", "id": app}},
+                     "territoryAvailabilities": {"data": [
+                         {"type": "territoryAvailabilities",
+                          "id": "${" + t + "}"} for t in terr]}}},
+        "included": included})
+    print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
+    if st >= 300:
+        FAIL.append("app availability")
+
+
 def do_prepare(app):
     st, d = call("GET", f"/v1/apps/{app}")
     cur = d["data"]["attributes"].get("bundleId")
@@ -845,6 +873,7 @@ def do_prepare(app):
     prepare_version_locs(ver)
     prepare_review_detail(ver)
     app_price_free(app)
+    app_availability(app)
     prepare_products(app)
     print("== READBACK (no submission made) ==")
     inspect_app(app)
