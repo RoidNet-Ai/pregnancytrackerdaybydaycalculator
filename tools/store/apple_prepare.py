@@ -117,6 +117,26 @@ def find_app():
         at = a["attributes"]
         print("APP", a["id"], at.get("name"), at.get("bundleId"),
               "sku", at.get("sku"), "primaryLocale", at.get("primaryLocale"))
+    if not apps:
+        # Owner says record created: search wider (name/bundle variants).
+        seen = set()
+        for params in ({"filter[name]": "Pregnancy", "limit": 50},
+                       {"limit": 200}):
+            for a in getall("/v1/apps", **params):
+                at = a["attributes"]
+                key = (at.get("name") or "") + " " + (at.get("bundleId") or "")
+                if "pregn" in key.lower() and a["id"] not in seen:
+                    seen.add(a["id"])
+                    print("APP_SEARCH", a["id"], at.get("name"),
+                          at.get("bundleId"), "sku", at.get("sku"))
+        print("APP_SEARCH_TOTAL", len(seen))
+        # Owner created record with suffix-only bundleId; accept by SKU and
+        # fix bundleId in prepare mode before touching anything else.
+        for a in getall("/v1/apps", **{"limit": 200}):
+            at = a["attributes"]
+            if at.get("sku") == "pregnancytrackerdaybydaycalculator":
+                print("APP_BY_SKU", a["id"], at.get("name"), at.get("bundleId"))
+                return a["id"]
     return apps[0]["id"] if apps else None
 
 
@@ -518,17 +538,17 @@ def review_shot(kind, rel, rel_type, rid, get_path):
     print(" REVIEW_SHOT uploaded", rid, st)
 
 
-def sub_usa_price(sid):
-    st, d = call("GET", f"/v1/subscriptions/{sid}/prices", quiet=True,
-                 **{"limit": 200, "include": "subscriptionPricePoint"})
-    inc = {i["id"]: i for i in d.get("included") or []}
-    for row in d.get("data") or []:
+def sub_usa_price(sid, plan=None):
+    points = getall(f"/v1/subscriptions/{sid}/pricePoints",
+                    **{"filter[territory]": "USA", "limit": 200})
+    want = {x["id"]: x["attributes"].get("customerPrice") for x in points
+            if plan is None or x["attributes"].get("customerPrice") == plan}
+    for row in getall(f"/v1/subscriptions/{sid}/prices",
+                      **{"limit": 200, "include": "subscriptionPricePoint"}):
         pp = (((row.get("relationships") or {}).get("subscriptionPricePoint")
                or {}).get("data") or {}).get("id")
-        if pp in inc:
-            terr = inc[pp]["attributes"].get("territory")
-            if terr in (None, "USA"):
-                return inc[pp]["attributes"].get("customerPrice")
+        if pp in want:
+            return want[pp]
     return None
 
 
@@ -625,7 +645,7 @@ def prepare_products(app):
                     "availableTerritories": {"data": [
                         {"type": "territories", "id": t} for t in terr]}}}})
             print(" SUB_AVAIL_POST", pid, st)
-        usa = sub_usa_price(sid)
+        usa = sub_usa_price(sid, p["usd"])
         print(" SUB_USA_PRICE", pid, usa, "plan", p["usd"])
         points = getall(f"/v1/subscriptions/{sid}/pricePoints",
                         **{"filter[territory]": "USA", "limit": 200})
@@ -801,7 +821,81 @@ def app_price_free(app):
         FAIL.append("app price schedule")
 
 
+def app_availability(app):
+    terr, _total = territories_excl_chn()
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if av.get("data"):
+        tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                     "/territoryAvailabilities", **{"limit": 200})
+        avail = [t for t in tas if (t.get("attributes") or {}).get("available")]
+        print("APP_AVAILABILITY exists", len(avail), "of", len(tas))
+        if len(avail) == len(terr):
+            return
+        if avail:
+            disable_chn(app)
+            return
+    all_terr = terr + ["CHN"]
+    included = [{"type": "territoryAvailabilities", "id": "${ta-" + t + "}",
+                 "attributes": {"available": True},
+                 "relationships": {"territory": {"data": {
+                     "type": "territories", "id": t}}}} for t in all_terr]
+    st, d = call("POST", "/v2/appAvailabilities", {
+        "data": {"type": "appAvailabilities",
+                 "attributes": {"availableInNewTerritories": True},
+                 "relationships": {
+                     "app": {"data": {"type": "apps", "id": app}},
+                     "territoryAvailabilities": {"data": [
+                         {"type": "territoryAvailabilities",
+                          "id": "${ta-" + t + "}"} for t in all_terr]}}},
+        "included": included})
+    print("APP_AVAILABILITY_POST", st, json.dumps(d)[:400])
+    if st >= 300:
+        FAIL.append("app availability")
+        return
+    disable_chn(app)
+
+
+def disable_chn(app):
+    st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
+    if not av.get("data"):
+        return
+    tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
+                 "/territoryAvailabilities",
+                 **{"limit": 200, "include": "territory"})
+    for t in tas:
+        terr_id = (((t.get("relationships") or {}).get("territory")
+                    or {}).get("data") or {}).get("id")
+        if terr_id == "CHN" and (t.get("attributes") or {}).get("available"):
+            print("CHN_ROW", t["id"], json.dumps(t)[:300])
+            for ver in ("v1", "v2"):
+                st2, d2 = call("PATCH", f"/{ver}/territoryAvailabilities/{t['id']}",
+                               {"data": {"type": "territoryAvailabilities",
+                                         "id": t["id"],
+                                         "attributes": {"available": False}}})
+                print("APP_AVAILABILITY_CHN_OFF", ver, st2,
+                      json.dumps(d2)[:300])
+                if st2 < 300:
+                    return
+            FAIL.append("app availability CHN off")
+
+
 def do_prepare(app):
+    st, d = call("GET", f"/v1/apps/{app}")
+    cur = d["data"]["attributes"].get("bundleId")
+    print("APP_BUNDLE_CURRENT", cur)
+    if cur != BUNDLE:
+        st, d = call("PATCH", f"/v1/apps/{app}", {"data": {
+            "type": "apps", "id": app, "attributes": {"bundleId": BUNDLE}}})
+        print("APP_BUNDLE_PATCH", st, json.dumps(d)[:600])
+        if st >= 300:
+            FAIL.append("bundleId fix")
+            return
+        st, d = call("GET", f"/v1/apps/{app}")
+        print("APP_BUNDLE_READBACK", d["data"]["attributes"].get("bundleId"),
+              d["data"]["attributes"].get("name"))
+        if d["data"]["attributes"].get("bundleId") != BUNDLE:
+            FAIL.append("bundleId readback")
+            return
     ver = prepare_version(app)
     if ver is None:
         return
@@ -809,6 +903,7 @@ def do_prepare(app):
     prepare_version_locs(ver)
     prepare_review_detail(ver)
     app_price_free(app)
+    app_availability(app)
     prepare_products(app)
     print("== READBACK (no submission made) ==")
     inspect_app(app)
