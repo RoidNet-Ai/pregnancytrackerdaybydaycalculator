@@ -822,7 +822,7 @@ def app_price_free(app):
 
 
 def app_availability(app):
-    terr = territories_excl_chn()
+    terr, _total = territories_excl_chn()
     st, av = call("GET", f"/v1/apps/{app}/appAvailabilityV2", quiet=True)
     if av.get("data"):
         tas = getall(f"/v2/appAvailabilities/{av['data']['id']}"
