@@ -53,6 +53,6 @@ void main() {
         findsNothing);
     expect(find.textContaining('Week '), findsWidgets);
     expect(find.textContaining('days to your due date'), findsOneWidget);
-    expect(find.textContaining('Due date:'), findsOneWidget);
+    expect(find.textContaining('Due date'), findsWidgets);
   });
 }

@@ -152,28 +152,14 @@ class AllWeeksPage extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      subtitle: Text(_what(lang, spec.weeks[index])),
-                      trailing: SizedBox(
-                        width: 118,
-                        child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          if (current == spec.weeks[index].weekNumber)
-                            Text(
-                              t('current_week', lang),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.primary,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          Text(
-                            '${_count(spec.weeks[index].cards.length, lang)} · ${t('free_label', lang)}',
-                            style: theme.textTheme.bodySmall,
-                            textAlign: TextAlign.end,
-                          ),
-                        ],
-                        ),
+                      subtitle: Text(
+                        current == spec.weeks[index].weekNumber
+                            ? '${t('current_week', lang)} · ${_what(lang, spec.weeks[index])}'
+                            : _what(lang, spec.weeks[index]),
+                      ),
+                      trailing: Text(
+                        '${_count(spec.weeks[index].cards.length, lang)} · ${t('free_label', lang)}',
+                        style: theme.textTheme.bodySmall,
                       ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
