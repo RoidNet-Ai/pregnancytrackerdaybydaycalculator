@@ -897,8 +897,11 @@ def do_rc_ios():
             if not pkg or not product:
                 print("RC_PACKAGE skip", lookup, pkg_lookup)
                 continue
-            attached = {p["id"] for p in rc_all(
-                f"/projects/{RC_PROJECT}/packages/{pkg['id']}/products?limit=100")}
+            rows = rc_all(
+                f"/projects/{RC_PROJECT}/packages/{pkg['id']}/products?limit=100")
+            attached = {(p.get("id") or p.get("product_id")) for p in rows}
+            print("RC_PACKAGE rows", lookup, pkg_lookup,
+                  [sorted(p.keys()) for p in rows[:1]], len(rows))
             if product["id"] not in attached:
                 st, _ = rc("POST",
                            f"/projects/{RC_PROJECT}/packages/{pkg['id']}"
