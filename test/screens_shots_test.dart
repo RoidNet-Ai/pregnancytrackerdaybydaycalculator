@@ -372,7 +372,7 @@ void main() {
           find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
           600,
           maxScrolls: 400,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -423,7 +423,7 @@ void main() {
           find.text(locale == 'en' ? 'Every week' : 'في كل أسبوع'),
           600,
           maxScrolls: 400,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
         );
         await t.drag(find.byType(ListView).first, const Offset(0, 160));
       });
@@ -528,7 +528,7 @@ void main() {
             : 'هذه الأعراض تستمر أسابيع قليلة'),
         500,
         maxScrolls: 200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
       );
       await tester.drag(find.byType(ListView).first, const Offset(0, 140));
       await tester.pumpAndSettle();
