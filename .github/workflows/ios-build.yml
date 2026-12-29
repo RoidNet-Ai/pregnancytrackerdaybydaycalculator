@@ -107,10 +107,11 @@ jobs:
           st, d = call("GET", "/v1/certificates/ZJCMV85R8V")
           assert st < 300, "pinned certificate not readable"
           cert_b64 = d["data"]["attributes"]["certificateContent"]
-          pem = base64.b64decode(cert_b64)
+          der = base64.b64decode(cert_b64)
+          cert = x509.load_der_x509_certificate(der)
+          pem = cert.public_bytes(S.Encoding.PEM)
           t = os.environ["RUNNER_TEMP"]
           open(t + "/cert.pem", "wb").write(pem)
-          cert = x509.load_pem_x509_certificate(pem)
           print("CERT expires", cert.not_valid_after_utc)
           N = cert.public_key().public_numbers().n
           a = (os.environ["KEY_A"] + os.environ["KEY_B"]).strip()
