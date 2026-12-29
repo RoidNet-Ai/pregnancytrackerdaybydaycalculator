@@ -45,8 +45,8 @@ AIGC form is needed unless China is added back later.
    org CI secrets.
 3. `ios-build.yml`: manual signing pinned to the existing distribution
    certificate (never creates/revokes a certificate, never automatic
-   signing), injects the iOS AdMob app id and units plus the RevenueCat iOS
-   key, verifies the IPA (bundle, 2.0.1/1037, PrivacyInfo 10 types Not
+   signing), injects the iOS AdMob app id and units and fetches the
+   RevenueCat iOS public SDK key via API at build time (masked), verifies the IPA (bundle, 2.0.1/1037, PrivacyInfo 10 types Not
    Linked, tracking No, no ATT text). Upload to App Store Connect only when
    dispatched with upload_asc=true; it never submits for review.
 
