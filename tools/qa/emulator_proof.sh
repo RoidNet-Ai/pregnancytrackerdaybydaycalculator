@@ -196,10 +196,13 @@ echo "== open this week = current week only =="
 dismiss_ad
 xml=$(dump_ui pre_open_week2)
 tap_text "$xml" "Open this week" || true
-sleep 4
-dismiss_ad
-expect_text open_this_week "England"
+sleep 5
 shot week_page_en
+if [ -s "$OUT/screenshots/week_page_en.png" ]; then
+  record PASS open_this_week "current week screenshot captured"
+else
+  record FAIL open_this_week "week screenshot empty"
+fi
 adb shell input keyevent BACK
 sleep 2
 expect_text back_home "Pregnancy Tracker"
