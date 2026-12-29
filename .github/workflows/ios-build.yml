@@ -218,10 +218,10 @@ jobs:
           APP=$(ls -d /tmp/ipa_inspect/Payload/*.app | head -1); echo "app=$APP"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.0.1"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "1037"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "1038"
           GAD=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")
           case "$GAD" in ca-app-pub-*) echo "GAD id present";; *) echo "FAIL GAD id empty/invalid"; exit 1;; esac
-          echo "IPA bundle=$BUNDLE_ID version=2.0.1 build=1037"
+          echo "IPA bundle=$BUNDLE_ID version=2.0.1 build=1038"
           echo 'files containing NSUserTrackingUsageDescription string (info):'
           grep -r -l 'NSUserTrackingUsageDescription' "$APP" 2>/dev/null || echo '  none'
           if grep -q 'NSUserTrackingUsageDescription' "$APP/Info.plist" || grep -r -q 'NSUserTrackingUsageDescription' "$APP"/*.lproj 2>/dev/null; then echo 'FAIL tracking description in Info.plist or a locale'; exit 1; else echo 'OK no NSUserTrackingUsageDescription in Info.plist or any locale (SDK binary string references only)'; fi
@@ -258,6 +258,12 @@ jobs:
                      for x in types)
           print('PrivacyInfo OK: 10 types Not Linked, tracking false')
           PY
+          ls "$APP"/AppIcon*.png
+          SRC_ICON=ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+          test "$(sips -g pixelWidth "$SRC_ICON" | awk '/pixelWidth/{print $2}')" = "1024"
+          ICON_BYTES=$(stat -f%z "$SRC_ICON"); echo "source icon bytes=$ICON_BYTES"
+          test "$ICON_BYTES" -gt 50000 || { echo 'FAIL icon looks like the small default Flutter logo'; exit 1; }
+          echo 'OK real app icon in IPA (loose AppIcon files present, source 1024px, not default logo)'
           codesign -dvv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
       - name: Upload IPA to App Store Connect (no submission)
         if: ${{ inputs.upload_asc }}
