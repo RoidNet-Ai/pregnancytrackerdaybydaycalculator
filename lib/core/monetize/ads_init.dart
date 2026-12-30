@@ -36,7 +36,25 @@ class AdsInit {
   static String get logLine =>
       error == null ? '$logTag: ${state.name}' : '$logTag: ${state.name} $error';
 
+  static Future<AdsState>? _starting;
+
+  /// Consent + SDK init, once: a second call joins the first instead
+  /// of re-running UMP and re-initialising the SDK.
   static Future<AdsState> start({
+    Future<bool> Function()? askConsent,
+    Future<bool> Function()? canRequestAds,
+    Future<void> Function()? initialize,
+    bool? configured,
+  }) {
+    return _starting ??= _startOnce(
+      askConsent: askConsent,
+      canRequestAds: canRequestAds,
+      initialize: initialize,
+      configured: configured,
+    );
+  }
+
+  static Future<AdsState> _startOnce({
     Future<bool> Function()? askConsent,
     Future<bool> Function()? canRequestAds,
     Future<void> Function()? initialize,

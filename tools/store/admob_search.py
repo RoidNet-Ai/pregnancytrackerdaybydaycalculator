@@ -6,6 +6,7 @@ registered under the store name instead of the repo slug. Lists every
 app whose display name or linked store id mentions pregnancy/bump/
 the package, with its units. Identifiers only, no secrets.
 """
+import datetime
 import json
 import os
 import urllib.error
@@ -88,6 +89,53 @@ def main():
                 if u.get("appId") == app.get("appId"):
                     print(" UNIT", u.get("adFormat"), u.get("adUnitId"),
                           repr(u.get("displayName")))
+    # Network report, last 30 days, by format for each matched app:
+    # requests vs matched vs impressions is the inflation evidence.
+    # (These numbers are the OLD live build; the rebuilt code is
+    # audited separately in lib/core/monetize.)
+    today = datetime.date.today()
+    start = today - datetime.timedelta(days=30)
+    for app in apps:
+        manual = app.get("manualAppInfo", {}) or {}
+        linked = app.get("linkedAppInfo", {}) or {}
+        display = (app.get("displayName") or manual.get("displayName")
+                   or linked.get("displayName") or "")
+        store_id = linked.get("appStoreId") or manual.get("appStoreId") or ""
+        if not any(n in (display + " " + store_id).lower() for n in needles):
+            continue
+        body = {"reportSpec": {
+            "dateRange": {
+                "startDate": {"year": start.year, "month": start.month,
+                              "day": start.day},
+                "endDate": {"year": today.year, "month": today.month,
+                            "day": today.day}},
+            "dimensions": ["FORMAT"],
+            "metrics": ["AD_REQUESTS", "MATCHED_REQUESTS", "IMPRESSIONS",
+                        "CLICKS", "ESTIMATED_EARNINGS"],
+            "dimensionFilters": [{"dimension": "APP", "matchesAny": {
+                "values": [app.get("appId")]}}],
+        }}
+        st, rows = http("POST", f"{base}/networkReport:generate",
+                        data=body,
+                        headers={**auth, "Content-Type": "application/json"})
+        print("REPORT", app.get("platform"), repr(display), st,
+              f"{start}..{today}")
+        if st != 200:
+            print(" REPORT_ERROR", json.dumps(rows)[:500])
+            continue
+        if isinstance(rows, dict):
+            rows = [rows]
+        for row in rows:
+            r = row.get("row", {}) if isinstance(row, dict) else {}
+            if not r:
+                continue
+            dims = {k: v.get("value") for k, v in
+                    r.get("dimensionValues", {}).items()}
+            mets = {}
+            for k, v in r.get("metricValues", {}).items():
+                mets[k] = v.get("integerValue") or v.get("microsValue") \
+                    or v.get("doubleValue")
+            print(" FORMAT_ROW", dims, mets)
     print("DONE")
     return 0
 

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'core/monetize/ads_init.dart';
 import 'core/monetize/billing.dart';
-import 'core/monetize/fullscreen_ads.dart';
 import 'core/state/app_state.dart';
 
 Future<void> main() async {
@@ -18,6 +17,8 @@ Future<void> main() async {
   await Billing.start();
   AdsInit.pro = Billing.isPro.value;
   Billing.isPro.addListener(() => AdsInit.pro = Billing.isPro.value);
-  unawaited(AdsInit.start().then((_) => FullscreenAds.preload()));
+  // No fullscreen preload: interstitial loads at its natural break,
+  // app-open primes on backgrounding (see fullscreen_ads.dart).
+  unawaited(AdsInit.start());
   runApp(AppRoot(state: state));
 }

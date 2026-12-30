@@ -5,8 +5,14 @@ import 'ad_config.dart';
 import 'ads_init.dart';
 import 'billing.dart';
 
-/// Banner pinned above the slim bottom bar. Zero height until an ad
-/// actually loads — no grey box, no reserved space, Pro sees nothing.
+/// Anchored adaptive banner pinned above the slim bottom bar. Zero
+/// height until an ad actually loads — no grey box, no reserved
+/// space, Pro sees nothing.
+///
+/// Request-inflation guard (2026-12-30 audit): one request per banner
+/// instance, ever. A failure collapses the slot for the session
+/// instead of re-requesting on the next adsReady/Pro notification,
+/// and buying Pro disposes the loaded ad.
 class AdBanner extends StatefulWidget {
   const AdBanner({super.key});
 
@@ -17,6 +23,7 @@ class AdBanner extends StatefulWidget {
 class _AdBannerState extends State<AdBanner> {
   BannerAd? _ad;
   bool _loaded = false;
+  bool _requested = false;
 
   @override
   void initState() {
@@ -24,7 +31,7 @@ class _AdBannerState extends State<AdBanner> {
     if (AdConfig.captureMode) return;
     AdsInit.adsReady.addListener(_onChange);
     Billing.isPro.addListener(_onChange);
-    _load();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   @override
@@ -37,15 +44,34 @@ class _AdBannerState extends State<AdBanner> {
 
   void _onChange() {
     if (!mounted) return;
-    if (AdsInit.adsReady.value && _ad == null) _load();
+    if (Billing.isPro.value) {
+      _ad?.dispose();
+      _ad = null;
+      _loaded = false;
+    } else if (AdsInit.adsReady.value && !_requested) {
+      _load();
+    }
     setState(() {});
   }
 
-  void _load() {
-    if (!AdsInit.adsReady.value || Billing.isPro.value || _ad != null) return;
+  Future<void> _load() async {
+    if (!mounted ||
+        _requested ||
+        !AdsInit.adsReady.value ||
+        Billing.isPro.value) {
+      return;
+    }
     if (!AdConfig.isUsable(AdConfig.bannerUnitId)) return;
+    _requested = true;
+    final width = MediaQuery.sizeOf(context).width.truncate();
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
+          Orientation.portrait,
+          width,
+        ) ??
+        AdSize.banner;
+    if (!mounted || Billing.isPro.value) return;
     final ad = BannerAd(
-      size: AdSize.banner,
+      size: size,
       adUnitId: AdConfig.bannerUnitId,
       request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
@@ -54,7 +80,7 @@ class _AdBannerState extends State<AdBanner> {
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
-          debugPrint('${AdsInit.logTag}: banner failed ${error.code}');
+          debugPrint('${AdsInit.logTag}: banner load failed ${error.code}');
           ad.dispose();
           if (mounted) {
             setState(() {
@@ -62,11 +88,13 @@ class _AdBannerState extends State<AdBanner> {
               _loaded = false;
             });
           }
+          // _requested stays true: collapsed, no re-request loop.
         },
       ),
     );
     _ad = ad;
-    ad.load();
+    debugPrint('${AdsInit.logTag}: banner requesting');
+    await ad.load();
   }
 
   @override

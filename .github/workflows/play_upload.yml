@@ -1,4 +1,4 @@
-name: Play upload (draft, not sent)
+name: Play upload (explicit send)
 on:
   workflow_dispatch:
 permissions:
@@ -37,7 +37,7 @@ jobs:
           printf 'storeFile=upload-key.jks\n' >> android/key.properties
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-key.jks
           sed -i '/org.gradle.java.home/d' android/gradle.properties || true
-      - name: Build signed AAB 2.0.1+1037
+      - name: Build signed AAB 2.0.2+1039
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
@@ -50,7 +50,7 @@ jobs:
           DART_DEFINES: ${{ secrets.DART_DEFINES }}
         run: |
           set -eu
-          grep -q '^version: 2.0.1+1037' pubspec.yaml
+          grep -q '^version: 2.0.2+1039' pubspec.yaml
           test -n "$RC_ANDROID_KEY"
           flutter pub get
           ARGS=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY")
@@ -72,7 +72,7 @@ jobs:
           java -jar /tmp/bundletool.jar dump manifest --bundle="$AAB" > /tmp/manifest.xml
           head -c 2000 /tmp/manifest.xml; echo
           grep -q 'com.roidnet.pregnancytrackerdaybydaycalculator' /tmp/manifest.xml
-          grep -q 'versionCode="1037"' /tmp/manifest.xml || grep -q 'versionCode.*1037' /tmp/manifest.xml
+          grep -q 'versionCode="1039"' /tmp/manifest.xml || grep -q 'versionCode.*1039' /tmp/manifest.xml
           grep -q 'com.android.vending.BILLING' /tmp/manifest.xml
           echo "MANIFEST_OK package versionCode BILLING"
           jarsigner -verify "$AAB" && echo "SIGNATURE_OK"
@@ -81,5 +81,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q google-auth requests
-      - name: Upload to Play production draft + contact + read-back
-        run: python3 tools/store/play_upload.py "$AAB"
+      - name: Upload to Play production, explicit send + contact + read-back
+        run: PLAY_SEND=1 python3 tools/store/play_upload.py "$AAB"

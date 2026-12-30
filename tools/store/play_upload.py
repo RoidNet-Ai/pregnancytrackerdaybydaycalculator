@@ -11,8 +11,8 @@ import os
 import sys
 
 PKG = "com.roidnet.pregnancytrackerdaybydaycalculator"
-CODE = "1037"
-NAME = "2.0.1 (1037)"
+CODE = "1039"
+NAME = "2.0.2 (1039)"
 AAB = sys.argv[1] if len(sys.argv) > 1 else "app-release.aab"
 NOTES = [
     {"language": "ar", "text": (
@@ -153,10 +153,11 @@ def main():
         if CODE in [str(c) for c in rel.get("versionCodes", [])]:
             continue
         releases.append(rel)
+    send = os.environ.get("PLAY_SEND") == "1"
     releases.append({
         "name": NAME,
         "versionCodes": [CODE],
-        "status": "draft",
+        "status": "completed" if send else "draft",
         "releaseNotes": NOTES,
     })
     st, out = call("PUT", f"/edits/{eid}/tracks/production",
@@ -168,10 +169,16 @@ def main():
 
     st, out = call("POST", f"/edits/{eid}:validate", {})
     print("VALIDATE", st, json.dumps(out)[:500])
-    st, out = call("POST",
-                   f"/edits/{eid}:commit?changesNotSentForReview=true", {})
-    print("COMMIT_NOT_SENT", st, json.dumps(out)[:500])
-    assert st == 200, out
+    if send:
+        # Explicit send for review (Muhammad order), then read back.
+        st, out = call("POST", f"/edits/{eid}:commit", {})
+        print("COMMIT_SENT_FOR_REVIEW", st, json.dumps(out)[:500])
+        assert st == 200, out
+    else:
+        st, out = call("POST",
+                       f"/edits/{eid}:commit?changesNotSentForReview=true", {})
+        print("COMMIT_NOT_SENT", st, json.dumps(out)[:500])
+        assert st == 200, out
 
     # Independent read-back in a fresh edit (deleted after).
     st, edit2 = call("POST", "/edits", {})
@@ -180,7 +187,7 @@ def main():
     call("DELETE", f"/edits/{edit2['id']}")
     print("FAMILIES_API none: target audience is not exposed by Play API; "
           "repo docs/health-declarations.md says adults only, ads stay")
-    print("DONE_DRAFT_NOT_SENT")
+    print("DONE_SENT" if send else "DONE_DRAFT_NOT_SENT")
 
 
 if __name__ == "__main__":

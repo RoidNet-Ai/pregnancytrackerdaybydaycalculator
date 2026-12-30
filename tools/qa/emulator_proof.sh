@@ -379,7 +379,15 @@ for fmt in banner interstitial rewarded native appOpen; do
     record_ad_note "ad_$fmt" "no log line; check AdsInit state"
   fi
 done
-grep -E "AdsInit:|Billing:" "$LOG" | tail -20 | redact >> "$SUMMARY" || true
+# Loads vs shows per format: the request-inflation evidence. A format
+# that requests many times and shows never is the bug this counts.
+for fmt in banner interstitial rewarded native appOpen; do
+  req=$(grep -c "AdsInit: $fmt requesting" "$LOG" || true)
+  loaded=$(grep -c "AdsInit: $fmt loaded" "$LOG" || true)
+  showing=$(grep -c "AdsInit: $fmt showing" "$LOG" || true)
+  echo "ADS_COUNT $fmt requesting=$req loaded=$loaded showing=$showing" | tee -a "$SUMMARY"
+done
+grep -E "AdsInit:|Billing:" "$LOG" | tail -30 | redact >> "$SUMMARY" || true
 
 echo "SUMMARY pass=$PASS_COUNT note=$NOTE_COUNT fail=$FAIL_COUNT" | tee -a "$SUMMARY"
 [ "$FAIL_COUNT" -eq 0 ]
