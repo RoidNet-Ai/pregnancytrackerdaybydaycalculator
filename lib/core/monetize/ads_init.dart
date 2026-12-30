@@ -62,6 +62,7 @@ class AdsInit {
   }) async {
     adsReady.value = false;
     error = null;
+    debugPrint('$logTag: start');
     if (kIsWeb || !(configured ?? AdConfig.isConfigured)) {
       state = AdsState.unconfigured;
       debugPrint('$logTag: unconfigured missing=${AdConfig.missingFormats}');
@@ -110,9 +111,15 @@ class AdsInit {
   }
 
   static Future<bool> _askConsent() async {
-    await _updateConsentInfo(retries: 1);
+    // Timeouts: a UMP callback that never arrives must not leave ads
+    // silently uninitialised for the whole session (emulator proof
+    // 2026-12-30 showed no AdsInit line at all past start).
+    await _updateConsentInfo(retries: 1)
+        .timeout(const Duration(seconds: 10));
     await ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) {
       if (e != null) debugPrint('$logTag: consent form ${e.message}');
+    }).timeout(const Duration(seconds: 20), onTimeout: () {
+      debugPrint('$logTag: consent form timed out');
     });
     return ConsentInformation.instance.canRequestAds();
   }
