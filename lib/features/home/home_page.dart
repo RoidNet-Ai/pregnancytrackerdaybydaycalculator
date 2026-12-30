@@ -57,7 +57,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    FullscreenAds.preload();
   }
 
   @override
@@ -70,6 +69,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
     if (lifecycle == AppLifecycleState.paused) {
       _backgroundAt = DateTime.now();
+      // Prime app-open now: the next warm resume is its show.
+      FullscreenAds.primeAppOpen();
     } else if (lifecycle == AppLifecycleState.resumed) {
       final since = _backgroundAt;
       _backgroundAt = null;
