@@ -38,7 +38,7 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-key.jks
           sed -i '/org.gradle.java.home/d' android/gradle.properties || true
           keytool -list -v -keystore android/app/upload-key.jks -storepass "$KEYSTORE_STORE_PASSWORD" -alias "$KEYSTORE_KEY_ALIAS" | grep -E 'Alias name|SHA256' || true
-      - name: Build signed AAB 2.0.1+1037
+      - name: Build signed AAB 2.0.1+1038
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
@@ -51,7 +51,7 @@ jobs:
           DART_DEFINES: ${{ secrets.DART_DEFINES }}
         run: |
           set -eu
-          grep -q '^version: 2.0.1+1037' pubspec.yaml
+          grep -q '^version: 2.0.1+1038' pubspec.yaml
           test -n "$RC_ANDROID_KEY"
           flutter pub get
           ARGS=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY")
@@ -72,7 +72,7 @@ jobs:
           curl -sL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
           java -jar /tmp/bundletool.jar dump manifest --bundle="$AAB" > /tmp/manifest.xml
           grep -q 'com.roidnet.pregnancytrackerdaybydaycalculator' /tmp/manifest.xml
-          grep -q 'versionCode="1037"' /tmp/manifest.xml || grep -q 'versionCode.*1037' /tmp/manifest.xml
+          grep -q 'versionCode="1038"' /tmp/manifest.xml || grep -q 'versionCode.*1038' /tmp/manifest.xml
           grep -q 'com.android.vending.BILLING' /tmp/manifest.xml
           echo "MANIFEST_OK package versionCode BILLING"
           jarsigner -verify "$AAB" && echo "SIGNATURE_OK"
