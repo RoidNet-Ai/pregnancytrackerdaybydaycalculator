@@ -64,7 +64,7 @@ class _AdBannerState extends State<AdBanner> {
     if (!AdConfig.isUsable(AdConfig.bannerUnitId)) return;
     _requested = true;
     final width = MediaQuery.sizeOf(context).width.truncate();
-    final size = await AdSize.getAnchoredAdaptiveBannerAdSize(
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
           Orientation.portrait,
           width,
         ) ??

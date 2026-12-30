@@ -71,7 +71,7 @@ void main() {
 
   test('banner is adaptive, single-request, collapses on failure', () {
     final s = read('lib/core/monetize/ad_banner.dart');
-    expect(s.contains('getAnchoredAdaptiveBannerAdSize'), isTrue);
+    expect(s.contains('AnchoredAdaptiveBannerAdSize'), isTrue);
     expect(s.contains('_requested = false'), isFalse,
         reason: 'a failed banner must not re-request on the next '
             'adsReady/Pro notification');
