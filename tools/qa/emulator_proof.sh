@@ -177,6 +177,12 @@ record PASS launcher "screenshot taken; icon checked visually from artifact"
 echo "== first launch / onboarding =="
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 6
+# UMP consent form, when required, sits over onboarding: accept it
+# (never tap an ad; this is the consent dialog's own button).
+xml=$(dump_ui consent_try)
+for word in Consent Agree Accept "Do not consent"; do
+  if tap_text "$xml" "$word"; then sleep 3; break; fi
+done
 expect_text onb_language "Choose your language"
 tap_expect onb_welcome "Next" "Your pregnancy, day by day"
 tap_expect onb_date "Next" "When is your due date"
@@ -352,6 +358,26 @@ if tap_text "$xml" "العربية" || tap_text "$xml" "Arabic"; then
   fi
 else
   record NOTE settings_ar "Arabic segment not found"
+fi
+
+echo "== rewarded on tap (loads only here) =="
+adb shell input keyevent BACK
+sleep 2
+for i in 1 2 3 4 5 6; do
+  xml=$(dump_ui pre_rewarded)
+  if grep -q "Watch video" "$xml"; then break; fi
+  adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 3)) 400
+  sleep 1
+done
+xml=$(dump_ui pre_rewarded)
+if tap_text "$xml" "Watch video"; then
+  sleep 12
+  shot rewarded_try
+  adb shell input keyevent BACK
+  sleep 3
+  record PASS rewarded_tap "rewarded entry tapped; counts in ADS_COUNT"
+else
+  record NOTE rewarded_tap "Watch video entry not reached"
 fi
 
 echo "== warm resume app-open =="
