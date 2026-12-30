@@ -117,9 +117,9 @@ class _NativeAdCardState extends State<NativeAdCard> {
   Widget build(BuildContext context) {
     final ad = _ad;
     if (!_loaded || ad == null || AdsInit.pro || Billing.isPro.value) {
-      // A 1dp anchor so the viewport check has a position to measure;
-      // visually collapsed, no reserved ad space.
-      return const SizedBox(height: 1);
+      // Collapsed to nothing; the zero-size box still has a position
+      // the viewport check can measure.
+      return const SizedBox.shrink();
     }
     return Card(
       margin: const EdgeInsets.only(bottom: 12),

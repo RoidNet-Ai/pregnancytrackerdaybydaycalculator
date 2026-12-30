@@ -65,16 +65,17 @@ void main() {
     expect(s.contains('_checkViewport'), isTrue,
         reason: 'plain ListViews build below-fold children at once; '
             'initState loading requests ads nobody scrolls to');
-    expect(s.contains('_requested = false'), isFalse,
-        reason: 'resetting the request flag after failure is a retry loop');
+    expect(RegExp(r'_requested = false').allMatches(s).length, 1,
+        reason: 'only the declaration may set it false; resetting after '
+            'failure is a retry loop');
   });
 
   test('banner is adaptive, single-request, collapses on failure', () {
     final s = read('lib/core/monetize/ad_banner.dart');
     expect(s.contains('AnchoredAdaptiveBannerAdSize'), isTrue);
-    expect(s.contains('_requested = false'), isFalse,
-        reason: 'a failed banner must not re-request on the next '
-            'adsReady/Pro notification');
+    expect(RegExp(r'_requested = false').allMatches(s).length, 1,
+        reason: 'only the declaration may set it false; a failed banner '
+            'must not re-request on the next notification');
     expect(s.contains('SizedBox.shrink'), isTrue);
   });
 
