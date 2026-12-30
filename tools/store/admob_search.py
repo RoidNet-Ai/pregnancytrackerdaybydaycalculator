@@ -116,7 +116,8 @@ def main():
                 "values": [app.get("appId")]}}],
         }}
         st, rows = http("POST", f"{base}/networkReport:generate",
-                        data=body, headers=auth)
+                        data=body,
+                        headers={**auth, "Content-Type": "application/json"})
         print("REPORT", app.get("platform"), repr(display), st,
               f"{start}..{today}")
         if st != 200:
