@@ -3,6 +3,7 @@
 # The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
+store/apple/icon-1024.png	dc3630db2f79e46f58e7a6cc0b3d5b148d0e0428839bcedb1205707daf50abad
 store/captures/guide.png	a4576a7f020aa645053625239af3abf966c219b72c43d9f682b343a0d20f8117
 store/captures/guide_ar.png	451750268595df55d622d285bea27af39c78f2b3646b6a03ac9f71febbc7ec36
 store/captures/home.png	ee225cbb061f62c992830563cbb52c1c067e3b5689c60886728b58e5434f924e
@@ -23,6 +24,8 @@ store/captures_play/program.png	d88ee091ddb2347440d30392e58c6c7882c1b980aa28aacf
 store/captures_play/program_ar.png	87da7044b2340cde1f212605513e6a6e9bd2e77ab407f5f37734b69bd561442f
 store/captures_play/report.png	894b86c4048c3a4d7260aa5191438cbcc779d2a02152005674c3757efc5169ec
 store/captures_play/report_ar.png	b635605d317c451cdeedb9f3a3494fee704195d3bbf47950c5cc87f092dca480
+store/icon-1024.png	dc3630db2f79e46f58e7a6cc0b3d5b148d0e0428839bcedb1205707daf50abad
+store/icon-512.png	45918d08d9ea5bfd6ef332332ee8c8a8ea7b344ed83adcdb540c8efa37fe0b7e
 store/screenshots/app-store/ar/01.png	65eea4ff5dcc4678e8ea3ebd32ebad51b1884fb79ee3875a8c11c4754cf3e5b7
 store/screenshots/app-store/ar/02.png	4d6676017384e67e6ba48323ce5d80535ff1592f403e12f25a2de69bcd3d2205
 store/screenshots/app-store/ar/03.png	004d19fbf21573bda458aa9ed127d438590263551a7e3bd3ea6c8b4f31f0a140
