@@ -12,6 +12,7 @@ import '../../core/widgets/widgets.dart';
 import 'postpartum_strings.dart';
 import 'pp_mood.dart';
 import 'pp_widgets.dart';
+import '../../core/clock.dart';
 
 class PpMoodPage extends StatefulWidget {
   const PpMoodPage({super.key, required this.state});
@@ -50,7 +51,7 @@ class _PpMoodPageState extends State<PpMoodPage> {
     );
     if (result == null || !mounted) return;
     await _store.add(PpMoodRecord(
-      at: DateTime.now(),
+      at: appNow(),
       kind: kind,
       total: result.total,
       band: result.band,
