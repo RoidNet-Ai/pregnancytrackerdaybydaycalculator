@@ -11,6 +11,7 @@ import '../../core/widgets/widgets.dart';
 import 'calc_common.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
+import '../../core/clock.dart';
 
 /// The route constant the landing screen wires.
 const String contractionTimerRoute = '/calculators/contraction-timer';
@@ -142,7 +143,7 @@ class _ContractionTimerPageState extends State<ContractionTimerPage> {
   }
 
   void _start() {
-    setState(() => _running = DateTime.now());
+    setState(() => _running = appNow());
     _ticker?.cancel();
     // The length is on screen while it runs, so it has to move without a tap.
     // A second is the unit that matters here: a contraction is timed to the
@@ -156,7 +157,7 @@ class _ContractionTimerPageState extends State<ContractionTimerPage> {
     final started = _running;
     if (started == null) return;
     _ticker?.cancel();
-    final contraction = Contraction(start: started, end: DateTime.now());
+    final contraction = Contraction(start: started, end: appNow());
     setState(() {
       _items = [..._items, contraction]..sort((a, b) => a.start.compareTo(b.start));
       _running = null;
@@ -191,7 +192,7 @@ class _ContractionTimerPageState extends State<ContractionTimerPage> {
   Widget build(BuildContext context) {
     final lang = widget.state.lang;
     final theme = Theme.of(context);
-    final now = DateTime.now();
+    final now = appNow();
     final log = ContractionLog(_items);
     final recent = log.inLastHour(now);
     final averageLength = log.averageLength(now);
