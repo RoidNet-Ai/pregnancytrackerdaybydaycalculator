@@ -4,6 +4,7 @@ import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import 'gestation.dart';
+import '../../core/clock.dart';
 
 /// The other ways to say when it started, one question per screen.
 ///
@@ -66,7 +67,7 @@ class _ConceptionDatePageState extends State<_ConceptionDatePage> {
   DateTime? _conception;
 
   Future<void> _pick() async {
-    final now = DateTime.now();
+    final now = appNow();
     final picked = await showDatePicker(
       context: context,
       initialDate: _conception ?? now.subtract(const Duration(days: 70)),
@@ -146,7 +147,7 @@ class _TransferDatePageState extends State<_TransferDatePage> {
   int _embryoDay = 5;
 
   Future<void> _pick() async {
-    final now = DateTime.now();
+    final now = appNow();
     final picked = await showDatePicker(
       context: context,
       initialDate: _transfer ?? now.subtract(const Duration(days: 60)),
