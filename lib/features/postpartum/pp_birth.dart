@@ -13,6 +13,7 @@ import '../../core/theme/spacing.dart';
 import '../signature/gestation.dart';
 import 'postpartum_strings.dart';
 import 'pp_widgets.dart';
+import '../../core/clock.dart';
 
 /// The birth date if it is set, or null.
 DateTime? ppBirthDate(AppState state) => state.dateFlag(kBirthDateKey);
@@ -20,7 +21,7 @@ DateTime? ppBirthDate(AppState state) => state.dateFlag(kBirthDateKey);
 /// Opens the picker and stores the date under the key the rest of the app
 /// already reads.
 Future<void> ppPickBirthDate(BuildContext context, AppState state) async {
-  final now = DateTime.now();
+  final now = appNow();
   final picked = await showDatePicker(
     context: context,
     initialDate: state.dateFlag(kBirthDateKey) ?? now,
