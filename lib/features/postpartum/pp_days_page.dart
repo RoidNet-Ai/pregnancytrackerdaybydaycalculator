@@ -12,6 +12,7 @@ import 'postpartum_strings.dart';
 import 'pp_birth.dart';
 import 'pp_days.dart';
 import 'pp_widgets.dart';
+import '../../core/clock.dart';
 
 class PpDaysPage extends StatelessWidget {
   const PpDaysPage({super.key, required this.state});
@@ -22,7 +23,7 @@ class PpDaysPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = state.lang;
     final birth = ppBirthDate(state);
-    final today = birth == null ? null : ppDayNumber(birthDate: birth, now: DateTime.now());
+    final today = birth == null ? null : ppDayNumber(birthDate: birth, now: appNow());
     return Scaffold(
       appBar: AppBar(title: Text(pp('first_forty', lang))),
       body: ListView(
