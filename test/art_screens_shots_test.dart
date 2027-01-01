@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pregnancytrackerdaybydaycalculator/core/art/motion.dart';
+import 'package:pregnancytrackerdaybydaycalculator/core/clock.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
@@ -98,6 +99,11 @@ void main() {
   });
   // The drawings hold their settled pose, so a frame is a frame.
   setUp(() => artMotionPausedForTests = true);
+  // Pinned to the day the goldens were recorded: home prints the due
+  // date and the days to it, so an unpinned clock goes red tomorrow.
+  setUp(() => appNow = () => DateTime(2026, 12, 29));
+  tearDown(() => appNow = DateTime.now);
+
 
   // Not just "the font is loaded" but "this page asks for it": a page whose
   // icons fall back to the text font draws squares, and squares on a list of
