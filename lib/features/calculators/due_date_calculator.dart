@@ -9,6 +9,7 @@ import 'calc_common.dart';
 import 'gestation_math.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
+import '../../core/clock.dart';
 
 /// The route constant the landing screen wires. The calculators add no route to
 /// lib/app.dart: the lane that owns the landing page does that in one commit of
@@ -65,7 +66,7 @@ class _DueDateCalculatorPageState extends State<DueDateCalculatorPage> {
   }
 
   Future<void> _pick(DueDateInput input) async {
-    final now = DateTime.now();
+    final now = appNow();
     final known = input == DueDateInput.knownDueDate;
     final DateTime? picked = await showDatePicker(
       context: context,
@@ -115,7 +116,7 @@ class _DueDateCalculatorPageState extends State<DueDateCalculatorPage> {
     final due = _due;
     // One reading of the clock for the three numbers, so the week, the day and
     // the trimester are all the same moment.
-    final gestation = due == null ? null : gestationAt(dueDate: due, now: DateTime.now());
+    final gestation = due == null ? null : gestationAt(dueDate: due, now: appNow());
 
     return CalcScaffold(
       title: ct('calc_due_title', lang),
