@@ -17,6 +17,7 @@ import 'pp_routes.dart';
 import 'pp_widgets.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
+import '../../core/clock.dart';
 
 class PpHomePage extends StatelessWidget {
   const PpHomePage({super.key, required this.state});
@@ -28,7 +29,7 @@ class PpHomePage extends StatelessWidget {
     final lang = state.lang;
     final theme = Theme.of(context);
     final birth = ppBirthDate(state);
-    final now = DateTime.now();
+    final now = appNow();
     final days = birth == null ? null : daysSinceBirth(birthDate: birth, now: now);
     final dayNumber = birth == null ? null : ppDayNumber(birthDate: birth, now: now);
 

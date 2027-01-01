@@ -23,6 +23,7 @@ import '../signature/gestation.dart';
 import '../week/all_weeks_page.dart';
 import '../week/week_page.dart';
 import 'all_tools_page.dart';
+import '../../core/clock.dart';
 
 /// Home shell: Today / Weeks / Tools / My log, slim bottom bar with
 /// the banner above it.
@@ -86,7 +87,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _lastBackAt = null;
       return;
     }
-    final now = DateTime.now();
+    final now = appNow();
     final last = _lastBackAt;
     if (last != null && now.difference(last) <= const Duration(seconds: 2)) {
       SystemNavigator.pop();
@@ -234,7 +235,7 @@ class _TodayPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final due = state.dateFlag(kDueDateKey);
-    final now = DateTime.now();
+    final now = appNow();
     final today = DateTime(now.year, now.month, now.day);
     final week = due == null
         ? null

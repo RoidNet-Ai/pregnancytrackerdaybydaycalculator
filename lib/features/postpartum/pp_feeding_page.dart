@@ -12,6 +12,7 @@ import '../../core/widgets/widgets.dart';
 import 'postpartum_strings.dart';
 import 'pp_feeding.dart';
 import 'pp_widgets.dart';
+import '../../core/clock.dart';
 
 class PpFeedingPage extends StatefulWidget {
   const PpFeedingPage({super.key, required this.state});
@@ -60,7 +61,7 @@ class _PpFeedingPageState extends State<PpFeedingPage> {
   Widget build(BuildContext context) {
     final lang = widget.state.lang;
     final theme = Theme.of(context);
-    final now = DateTime.now();
+    final now = appNow();
     final summary = ppSummariseFeeds(_feeds, now);
     final last24 = _feeds
         .where((f) => !f.at.isAfter(now) && f.at.isAfter(now.subtract(const Duration(hours: 24))))
@@ -272,8 +273,8 @@ class _PpFeedingPageState extends State<PpFeedingPage> {
     );
     if (saved == true) {
       await _add(PpFeed(
-        id: '${DateTime.now().microsecondsSinceEpoch}',
-        at: DateTime.now(),
+        id: '${appNow().microsecondsSinceEpoch}',
+        at: appNow(),
         kind: kind,
         side: kind == PpFeedKind.bottle ? PpSide.none : side,
         minutes: minutes,

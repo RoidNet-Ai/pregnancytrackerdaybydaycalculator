@@ -13,6 +13,7 @@ import 'postpartum_strings.dart';
 import 'pp_baby.dart';
 import 'pp_birth.dart';
 import 'pp_widgets.dart';
+import '../../core/clock.dart';
 
 /// The flag that remembers which country's schedule she chose. Nothing is
 /// assumed: England is offered, not applied.
@@ -29,7 +30,7 @@ class PpBabyPage extends StatelessWidget {
     final theme = Theme.of(context);
     final birth = ppBirthDate(state);
     final country = state.flag(ppCountryKey) == 'other' ? PpCountry.other : PpCountry.england;
-    final today = DateTime.now();
+    final today = appNow();
 
     return Scaffold(
       appBar: AppBar(title: Text(pp('baby', lang))),

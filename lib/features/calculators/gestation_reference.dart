@@ -9,6 +9,7 @@ import '../signature/gestation.dart';
 import 'calc_common.dart';
 import 'due_date_calculator.dart';
 import 'gestation_math.dart';
+import '../../core/clock.dart';
 
 /// The route constant the landing screen wires.
 const String gestationReferenceRoute = '/calculators/week-and-day';
@@ -53,7 +54,7 @@ class GestationReferencePage extends StatelessWidget {
       );
     }
 
-    final now = DateTime.now();
+    final now = appNow();
     final gestation = gestationAt(dueDate: due, now: now);
     final spans = trimesterSpans(due);
     final daysLeft = gestation.daysLeft;

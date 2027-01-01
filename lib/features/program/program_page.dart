@@ -8,6 +8,7 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../signature/gestation.dart';
 import '../week/week_page.dart';
+import '../../core/clock.dart';
 
 /// The whole plan in one list, in the order it happens: the pregnancy weeks
 /// counted from the due date, then the twelve recovery weeks counted from the
@@ -182,7 +183,7 @@ class ProgramPage extends StatelessWidget {
   /// birth date afterwards. Without this the list marked week one as "this
   /// week" for everybody, which is wrong in both halves.
   int _currentIndex() {
-    final now = DateTime.now();
+    final now = appNow();
     final birth = state.dateFlag(kBirthDateKey);
     if (birth != null) {
       final week = recoveryWeekFor(daysSinceBirth(birthDate: birth, now: now));

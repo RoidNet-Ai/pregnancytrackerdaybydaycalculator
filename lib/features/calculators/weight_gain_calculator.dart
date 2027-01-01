@@ -8,6 +8,7 @@ import 'calc_common.dart';
 import 'gestation_math.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
+import '../../core/clock.dart';
 
 /// The route constant the landing screen wires.
 const String weightGainCalculatorRoute = '/calculators/weight-gain';
@@ -195,7 +196,7 @@ class _WeightGainCalculatorPageState extends State<WeightGainCalculatorPage> {
 
     final due = widget.state.dateFlag(kDueDateKey);
     final gestation =
-        due == null ? null : gestationAt(dueDate: due, now: DateTime.now());
+        due == null ? null : gestationAt(dueDate: due, now: appNow());
     final weeks = gestation == null ? null : gestation.weeks + gestation.days / 7;
     final rangeNow =
         plan == null || weeks == null ? null : plan.rangeAt(weeks);

@@ -185,21 +185,13 @@ List<String> _doneSteps() {
 
 Future<AppState> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
-  // Deliberately relative, not pinned. The app computes the week and the days
-  // to the due date from the clock, so a due date taken from the clock keeps
-  // the frame constant: it reads "20 weeks, 140 days to go" on any day. Pinning
-  // this to a literal makes the frame absolute instead, and the same frame then
-  // reads "21 weeks, 133 days to go" and ticks down every morning - a manifest
-  // check that fails daily for a reason that has nothing to do with the art.
-  // The log rows below are pinned because they are dates the app prints, not
-  // dates it counts from.
-  //
-  // What this argument is not: a test. There is no faketime on the build box,
-  // so nobody has moved this frame's clock a day forward and watched it come
-  // out identical. If that ever becomes possible, do it here - the argument
-  // above says the frame cannot drift, and only a shifted clock can show that
-  // it does not.
-  final today = DateTime.now();
+  // Pinned clock (2026-12-29, the day the captures were recorded): home
+  // prints the due date and the days to it through appNow(), so seeding
+  // the due date from appNow() keeps the frame identical on any day.
+  // Seeding from the real clock while the app read the real clock too
+  // still drifted, because the printed due date moved every morning and
+  // the art-manifest check went red daily (2026-12-31 CI).
+  final today = appNow();
   SharedPreferences.setMockInitialValues({
     'locale': arabic ? 'ar' : 'en',
     'entries': jsonEncode(_entries(arabic: arabic)),
@@ -276,7 +268,7 @@ Future<void> _pumpPage(
 
 
 void main() {
-  setUp(() => appNow = () => DateTime(2026, 12, 20));
+  setUp(() => appNow = () => DateTime(2026, 12, 29));
   tearDown(() => appNow = DateTime.now);
   debugDisableShadows = false;
   setUpAll(() async {

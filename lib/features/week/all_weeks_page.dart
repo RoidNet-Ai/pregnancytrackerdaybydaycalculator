@@ -10,6 +10,7 @@ import '../../data/app_spec.dart';
 import '../../spec.dart';
 import '../signature/gestation.dart';
 import 'week_page.dart';
+import '../../core/clock.dart';
 
 /// The front door to the week cards.
 ///
@@ -74,7 +75,7 @@ class AllWeeksPage extends StatelessWidget {
     final due = state.dateFlag(kDueDateKey);
     final current = due == null
         ? null
-        : weeksPregnant(dueDate: due, now: DateTime.now())
+        : weeksPregnant(dueDate: due, now: appNow())
             .clamp(1, lastPregnancyWeek);
     final rows = <int>[
       for (var i = 0; i < spec.weeks.length; i++)

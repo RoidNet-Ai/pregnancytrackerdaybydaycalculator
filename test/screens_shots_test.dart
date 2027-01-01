@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:pregnancytrackerdaybydaycalculator/core/clock.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/state/app_state.dart';
 import 'package:pregnancytrackerdaybydaycalculator/core/theme/app_theme.dart';
 import 'package:pregnancytrackerdaybydaycalculator/data/app_spec.dart';
@@ -65,7 +66,9 @@ Future<AppState> _state({
   if (weeksPregnantNow > 0) {
     // A due date that puts her in the week asked for, counted the way the app
     // counts: the due date is 280 days from the first day of the last period.
-    final due = DateTime.now().add(Duration(days: 280 - weeksPregnantNow * 7));
+    // Pinned clock (see main): the frame prints the due date and the days
+    // to it, so a due date taken from the real clock goes red tomorrow.
+    final due = appNow().add(Duration(days: 280 - weeksPregnantNow * 7));
     await state.setDateFlag(kDueDateKey, due);
   }
   return state;
@@ -129,6 +132,10 @@ void main() {
   // Every drawing in the app holds its settled pose in tests: a repeating
   // animation and pumpAndSettle cannot both be right.
   setUp(() => artMotionPausedForTests = true);
+  // Pinned to the day the goldens were recorded: home prints the due
+  // date and the days to it, so an unpinned clock goes red tomorrow.
+  setUp(() => appNow = () => DateTime(2026, 12, 29));
+  tearDown(() => appNow = DateTime.now);
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
