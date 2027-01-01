@@ -6,6 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/record_table.dart';
 import '../../data/app_spec.dart';
+import '../../core/clock.dart';
 
 /// The record as a page for an appointment: the days as rows, the measures as
 /// columns, and the average on the last line.
@@ -29,7 +30,7 @@ class ReportPage extends StatelessWidget {
     final lang = state.lang;
     final theme = Theme.of(context);
     final entries = state.entries;
-    final prepared = preparedAt ?? DateTime.now();
+    final prepared = preparedAt ?? appNow();
     return Scaffold(
       appBar: AppBar(title: Text(spec.reportTitle(lang))),
       body: ListView(
@@ -110,7 +111,7 @@ class ReportPage extends StatelessWidget {
   /// The same page as text, for pasting into a message to a midwife.
   List<String> reportLines(String lang) {
     final entries = state.entries;
-    final prepared = preparedAt ?? DateTime.now();
+    final prepared = preparedAt ?? appNow();
     final lines = <String>[
       spec.name(lang),
       spec.reportTitle(lang),
