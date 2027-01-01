@@ -11,6 +11,7 @@ import 'gestation.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
 import '../week/week_page.dart';
+import '../../core/clock.dart';
 
 /// Where the person is, from the one date the app needs.
 ///
@@ -33,7 +34,7 @@ class SignatureSection extends StatefulWidget {
 class _SignatureSectionState extends State<SignatureSection> {
 
   Future<void> _pickDueDate() async {
-    final now = DateTime.now();
+    final now = appNow();
     final picked = await showDatePicker(
       context: context,
       initialDate: widget.state.dateFlag(kDueDateKey) ?? now.add(const Duration(days: 200)),
@@ -59,7 +60,7 @@ class _SignatureSectionState extends State<SignatureSection> {
   }
 
   Future<DateTime?> _pickPastDate({required int daysBack, required int window}) {
-    final now = DateTime.now();
+    final now = appNow();
     return showDatePicker(
       context: context,
       initialDate: now.subtract(Duration(days: daysBack)),
@@ -122,7 +123,7 @@ class _SignatureSectionState extends State<SignatureSection> {
   }
 
   Future<void> _pickBirthDate() async {
-    final now = DateTime.now();
+    final now = appNow();
     final due = widget.state.dateFlag(kDueDateKey);
     // A birth can be a long way before the due date, and the date picker needs
     // a floor that is wide enough for a premature birth and still narrow enough
@@ -150,7 +151,7 @@ class _SignatureSectionState extends State<SignatureSection> {
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
-    final now = DateTime.now();
+    final now = appNow();
     final birth = state.dateFlag(kBirthDateKey);
     if (birth != null) return _recovery(context, birth, now);
     final due = state.dateFlag(kDueDateKey);
