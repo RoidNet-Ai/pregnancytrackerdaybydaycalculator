@@ -10,6 +10,7 @@ import 'due_date_calculator.dart';
 import 'gestation_math.dart';
 import '../../core/art/figures.dart';
 import '../../core/art/motion.dart';
+import '../../core/clock.dart';
 
 /// The route constant the landing screen wires.
 const String appointmentDatesRoute = '/calculators/appointments';
@@ -217,7 +218,7 @@ class AppointmentDatesPage extends StatelessWidget {
     }
 
     final appointments = datedAppointments(due);
-    final today = DateTime.now();
+    final today = appNow();
     final next = nextAppointment(appointments, today);
     final where = next == null ? WindowState.past : windowState(next, today);
     final dueNow = where == WindowState.open || where == WindowState.lastDay;
